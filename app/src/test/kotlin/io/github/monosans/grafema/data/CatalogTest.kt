@@ -52,12 +52,20 @@ class CatalogTest {
                 "Л" to listOf("Lucky App", "Луковый рыцарь"),
                 "Р" to listOf("АЗС Рядом")
             ),
-            catalog(Preferences()).names()
+            catalog(Preferences(language = "ru")).names()
         )
         assertEquals(
             mapOf("A" to listOf("АЗС Рядом"), "L" to listOf("Lucky App", "Луковый рыцарь")),
             catalog(Preferences(language = "en", everyWord = false)).names()
         )
+    }
+
+    @Test
+    fun `only those who never chose keep the alphabet of the phone`() {
+        assertEquals("en", catalog(Preferences()).alphabet.language)
+        assertEquals("ru", catalog(Preferences(introduced = true)).alphabet.language)
+        val english = Preferences(language = "en", introduced = true)
+        assertEquals("en", catalog(english).alphabet.language)
     }
 
     @Test
@@ -84,7 +92,7 @@ class CatalogTest {
 
     @Test
     fun `the second alphabet takes letters on both sides`() {
-        val preferences = Preferences(secondLanguage = "en", everyWord = false)
+        val preferences = Preferences(language = "ru", secondLanguage = "en", everyWord = false)
         assertNull(catalog(preferences).secondSections)
 
         val both = catalog(preferences.copy(rails = RailSide.entries.toSet()))
@@ -108,14 +116,14 @@ class CatalogTest {
         val renamed = mapOf(lucky.key to Customization(name = "Яблоко"))
         assertEquals(
             listOf("Яблоко"),
-            catalog(Preferences(customizations = renamed)).names()["Я"]
+            catalog(Preferences(language = "ru", customizations = renamed)).names()["Я"]
         )
     }
 
     @Test
     fun `chosen letters replace the automatic ones and follow the alphabet`() {
         val chosen = mapOf(lucky.key to Customization(letters = mapOf("ru" to setOf("Ш", "Р"))))
-        val russian = catalog(Preferences(customizations = chosen)).names()
+        val russian = catalog(Preferences(language = "ru", customizations = chosen)).names()
         assertEquals(listOf("Луковый рыцарь"), russian["Л"])
         assertEquals(listOf("Lucky App"), russian["Ш"])
         // Neither begins with the letter, so they go by their names.
@@ -143,6 +151,7 @@ class CatalogTest {
         val chosen = linkedMapOf("ru" to setOf("Ч"), "en" to setOf("M"))
         val preferences =
             Preferences(
+                language = "ru",
                 rails = RailSide.entries.toSet(),
                 secondLanguage = "en",
                 customizations = mapOf(lucky.key to Customization(letters = chosen))
@@ -156,7 +165,8 @@ class CatalogTest {
 
     @Test
     fun `a hidden app is nowhere until it is shown again`() {
-        val preferences = Preferences(favorites = listOf(lucky.key), hidden = setOf(lucky.key))
+        val preferences =
+            Preferences(language = "ru", favorites = listOf(lucky.key), hidden = setOf(lucky.key))
         val catalog = catalog(preferences)
         assertEquals(listOf("Lucky App"), catalog.hidden.map(App::name))
         assertEquals(2, catalog.apps.size)
@@ -168,7 +178,7 @@ class CatalogTest {
     @Test
     fun `an app without letters stays out of the list but not out of the search`() {
         val hidden = mapOf(lucky.key to Customization(letters = mapOf("ru" to emptySet())))
-        val catalog = catalog(Preferences(customizations = hidden))
+        val catalog = catalog(Preferences(language = "ru", customizations = hidden))
         assertEquals(listOf("Луковый рыцарь"), catalog.names()["Л"])
         assertEquals(3, catalog.apps.size)
     }
@@ -183,10 +193,11 @@ class CatalogTest {
         val page = PinnedShortcut(info, 0)
         val preferences =
             Preferences(
+                language = "ru",
                 favorites = listOf(page.key),
                 customizations = mapOf(page.key to Customization(name = "Bank"))
             )
-        assertEquals(listOf("Мой банк"), catalog(Preferences(), page).names()["М"])
+        assertEquals(listOf("Мой банк"), catalog(Preferences(language = "ru"), page).names()["М"])
         val catalog = catalog(preferences, page)
         assertEquals(listOf("Bank"), catalog.names()["Б"])
         assertEquals(listOf("Bank"), catalog.favorites.map(App::name))
@@ -205,7 +216,7 @@ class CatalogTest {
         val favorites = listOf(knight.key, "gone", station.key)
         assertEquals(
             listOf("Луковый рыцарь", "АЗС Рядом"),
-            catalog(Preferences(favorites = favorites)).favorites.map(App::name)
+            catalog(Preferences(language = "ru", favorites = favorites)).favorites.map(App::name)
         )
     }
 
@@ -213,7 +224,12 @@ class CatalogTest {
     fun `a folder is listed among the apps and takes its own off the list only when told to`() {
         val folder = Folder("folder:1", "Рыцари", setOf(knight.key, lucky.key, "gone"))
         val preferences =
-            Preferences(everyWord = false, favorites = listOf(folder.key), folders = listOf(folder))
+            Preferences(
+                language = "ru",
+                everyWord = false,
+                favorites = listOf(folder.key),
+                folders = listOf(folder)
+            )
         val catalog = catalog(preferences)
         val content = (catalog.favorites.single().installed as AppFolder).content
         assertEquals(listOf("Lucky App", "Луковый рыцарь"), content.map(App::name))
@@ -233,7 +249,8 @@ class CatalogTest {
     @Test
     fun `a hidden app is not in its folder either`() {
         val folder = Folder("folder:1", "Рыцари", setOf(knight.key, lucky.key))
-        val preferences = Preferences(folders = listOf(folder), hidden = setOf(lucky.key))
+        val preferences =
+            Preferences(language = "ru", folders = listOf(folder), hidden = setOf(lucky.key))
         val shown = catalog(preferences).apps.first { it.key == folder.key }.installed as AppFolder
         assertEquals(listOf("Луковый рыцарь"), shown.content.map(App::name))
     }

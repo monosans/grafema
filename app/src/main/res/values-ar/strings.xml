@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">ما هي أبجديتك؟</string>
+    <string name="intro_alphabet">اختر أبجدية</string>
     <string name="intro_alphabet_text">لكل تطبيق مكانه فيها. جرِّب أكثر من أبجدية وشاهِد كيف تتغيّر الحروف.</string>
     <string name="intro_settings">الألوان والرموز والشبكة وغيرها. تجدها في قائمة التطبيقات باسم \"%1$s\".</string>
     <string name="intro_tips">هذا كل ما تحتاج إلى معرفته</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">الأبجدية والحروف والتطبيقات المعدّلة والمخفية.</string>
     <string name="alphabet">الأبجدية</string>
     <string name="alphabet_summary">تظهر الأسماء المكتوبة بأبجديات أخرى تحت الحرف الذي يطابق نطقها. تضم القائمة لغات أسماء تطبيقاتك.</string>
-    <string name="alphabet_automatic">تلقائي (%s)</string>
     <string name="every_word">الحرف الأول من كل كلمة</string>
     <string name="every_word_summary">يظهر التطبيق تحت كل حرف تبدأ به كلماته: \"مترجم فوري\" تحت م وتحت ف أيضًا</string>
     <string name="list_layout">التطبيقات تحت الحرف</string>

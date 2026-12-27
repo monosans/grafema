@@ -114,7 +114,7 @@ class HomeActivityTest {
         ActivityScenario.launch(HomeActivity::class.java).use {
             compose.waitUntilAtLeastOneExists(hasText("Slide along the letters"), TIMEOUT)
             compose.onNodeWithContentDescription("All apps").performClick()
-            compose.waitUntilAtLeastOneExists(hasText("Which alphabet is yours?"), TIMEOUT)
+            compose.waitUntilAtLeastOneExists(hasText("Choose an alphabet"), TIMEOUT)
             compose.onNodeWithText("Atlas").assertIsDisplayed()
             compose.onNodeWithText("Next").performClick()
 
@@ -129,6 +129,8 @@ class HomeActivityTest {
             compose.waitUntilAtLeastOneExists(hasText("Later"), TIMEOUT)
             compose.onNodeWithText("Later").performClick()
             compose.waitUntilDoesNotExist(hasText("Later"), TIMEOUT)
+            // Another language of the phone changes no letters from now on.
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.language == "en" }
         }
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
             compose.waitUntilAtLeastOneExists(hasText("App list"), TIMEOUT)

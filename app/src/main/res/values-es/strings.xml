@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">¿Cuál es tu alfabeto?</string>
+    <string name="intro_alphabet">Elige un alfabeto</string>
     <string name="intro_alphabet_text">Cada aplicación encuentra su sitio en él. Prueba varios y mira cómo cambian las letras.</string>
     <string name="intro_settings">Colores, iconos, cuadrícula y más. Están en la lista de aplicaciones como «%1$s».</string>
     <string name="intro_tips">No hace falta saber más</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Alfabeto, letras y aplicaciones modificadas y ocultas.</string>
     <string name="alphabet">Alfabeto</string>
     <string name="alphabet_summary">Los nombres escritos en otros alfabetos van en la letra que oyes. La lista incluye los idiomas de los nombres de tus aplicaciones.</string>
-    <string name="alphabet_automatic">Automático (%s)</string>
     <string name="every_word">Letras de cada palabra</string>
     <string name="every_word_summary">Una aplicación aparece en cada mayúscula con la que empiezan sus palabras: Recetas Fáciles, en la R y en la F</string>
     <string name="list_layout">Aplicaciones bajo una letra</string>

@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">الفبای شما کدام است؟</string>
+    <string name="intro_alphabet">یک الفبا انتخاب کنید</string>
     <string name="intro_alphabet_text">هر برنامه جای خودش را در آن پیدا می‌کند. چند الفبا را امتحان کنید و ببینید حرف‌ها چطور تغییر می‌کنند.</string>
     <string name="intro_settings">رنگ‌ها، نمادها، شبکه و موارد دیگر. در فهرست برنامه‌ها با نام «%1$s» پیدایشان می‌کنید.</string>
     <string name="intro_tips">همین‌ها را بدانید کافی است</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">الفبا، حرف‌ها، برنامه‌های تغییریافته و پنهان.</string>
     <string name="alphabet">الفبا</string>
     <string name="alphabet_summary">نام‌هایی که به خط دیگری نوشته شده‌اند، زیر حرف هم‌صدایشان می‌آیند. زبان‌های نام برنامه‌های شما در این فهرست آمده‌اند.</string>
-    <string name="alphabet_automatic">خودکار (%s)</string>
     <string name="every_word">حرف اول همه کلمه‌ها</string>
     <string name="every_word_summary">برنامه زیر هر حرفی می‌آید که کلمه‌هایش با آن شروع می‌شوند: «نقشه شهر» هم زیر ن و هم زیر ش</string>
     <string name="list_layout">برنامه‌های زیر حرف</string>

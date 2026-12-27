@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">आपकी वर्णमाला कौनसी है?</string>
+    <string name="intro_alphabet">वर्णमाला चुनें</string>
     <string name="intro_alphabet_text">इसमें हर ऐप को अपनी जगह मिल जाती है. अलग-अलग वर्णमाला आज़माएं और देखें कि अक्षर कैसे बदलते हैं.</string>
     <string name="intro_settings">रंग, आइकॉन, ग्रिड वगैरह. ऐप की सूची में ये \"%1$s\" नाम से मिलेंगी.</string>
     <string name="intro_tips">बस इतना ही जानना काफ़ी है</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">वर्णमाला, अक्षर, बदले हुए और छिपाए गए ऐप.</string>
     <string name="alphabet">वर्णमाला</string>
     <string name="alphabet_summary">दूसरी लिपियों वाले नाम उस अक्षर में दिखते हैं जिससे उनका उच्चारण शुरू होता है. सूची में वे भाषाएं हैं जिनमें आपके ऐप के नाम हैं.</string>
-    <string name="alphabet_automatic">अपने-आप (%s)</string>
     <string name="every_word">हर शब्द का अक्षर</string>
     <string name="every_word_summary">ऐप उन सभी अक्षरों में दिखता है जिनसे उसके नाम के शब्द शुरू होते हैं: सिटी मैप, स और म दोनों में</string>
     <string name="list_layout">अक्षर के नीचे के ऐप</string>

@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">คุณใช้ตัวอักษรภาษาไหน</string>
+    <string name="intro_alphabet">เลือกตัวอักษร</string>
     <string name="intro_alphabet_text">ทุกแอปมีที่ของตัวเองในชุดตัวอักษรนั้น ลองเลือกดู แล้วตัวอักษรจะเปลี่ยนไปตามที่เลือก</string>
     <string name="intro_settings">สี ไอคอน ตาราง และอื่นๆ หาได้ในรายชื่อแอปในชื่อ \"%1$s\"</string>
     <string name="intro_tips">รู้แค่นี้ก็พอแล้ว</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">ชุดตัวอักษร ตัวอักษร แอปที่เปลี่ยนและแอปที่ซ่อนไว้</string>
     <string name="alphabet">ชุดตัวอักษร</string>
     <string name="alphabet_summary">ชื่อที่เขียนด้วยอักษรภาษาอื่นจะอยู่ใต้ตัวอักษรที่ออกเสียงเหมือนกัน รายการนี้มีเฉพาะภาษาที่ใช้ตั้งชื่อแอปของคุณ</string>
-    <string name="alphabet_automatic">อัตโนมัติ (%s)</string>
     <string name="every_word">ตัวอักษรของทุกคำ</string>
     <string name="every_word_summary">แอปจะอยู่ใต้ตัวอักษรแรกของแต่ละคำในชื่อ เช่น \"ข่าว วันนี้\" อยู่ทั้งใต้ ข และ ว</string>
     <string name="list_layout">แอปใต้ตัวอักษร</string>

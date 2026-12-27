@@ -178,8 +178,8 @@ private fun ColumnScope.RailSides(catalog: Catalog, launcher: Launcher) {
             LanguageChoices(
                 catalog = catalog,
                 chosen = second,
-                default = stringResource(R.string.alphabet_same),
-                onChoose = launcher::setSecondLanguage
+                onChoose = launcher::setSecondLanguage,
+                default = stringResource(R.string.alphabet_same)
             )
         }
     }
@@ -257,32 +257,26 @@ private fun BoxScope.EdgePreview(visible: Boolean, catalog: Catalog, preferences
     }
 }
 
-/** The languages the apps are named in, and the automatic choice between them. */
+/** The languages the apps are named in. */
 @Composable
 fun AlphabetChoices(catalog: Catalog, onChoose: (String?) -> Unit, modifier: Modifier = Modifier) {
-    val automatic = nameInText(catalog.automaticLanguage.toLanguageTag())
-    LanguageChoices(
-        catalog = catalog,
-        chosen = catalog.preferences.language,
-        default = stringResource(R.string.alphabet_automatic, automatic),
-        onChoose = onChoose,
-        modifier = modifier
-    )
+    LanguageChoices(catalog, catalog.alphabet.toLanguageTag(), onChoose, modifier)
 }
 
-/** @param default The name of the choice that stands for null. */
+/** @param default The name of the choice that stands for null, if there is one. */
 @Composable
 private fun LanguageChoices(
     catalog: Catalog,
     chosen: String?,
-    default: String,
     onChoose: (String?) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    default: String? = null
 ) {
     // The chosen language stays on the list even if its last app is gone.
     val languages =
         (catalog.languages.map(Locale::toLanguageTag) + listOfNotNull(chosen)).distinct()
-    val choices = listOf(null to default) + languages.map { it to languageName(it) }
+    val choices =
+        listOfNotNull(default?.let { null to it }) + languages.map { it to languageName(it) }
     Choices(choices, chosen, onChoose, modifier)
 }
 

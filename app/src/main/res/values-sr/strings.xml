@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Који је ваш алфабет?</string>
+    <string name="intro_alphabet">Изаберите алфабет</string>
     <string name="intro_alphabet_text">Свака апликација у њему има своје место. Испробајте разне и погледајте како се слова мењају.</string>
     <string name="intro_settings">Боје, иконе, мрежа и друго. У листи апликација потражите „%1$s“.</string>
     <string name="intro_tips">То је све што треба да знате</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Алфабет, слова, измењене и сакривене апликације.</string>
     <string name="alphabet">Алфабет</string>
     <string name="alphabet_summary">Називи на другим писмима су под словом којим почињу кад се изговоре. На листи су језици на којима су називи ваших апликација.</string>
-    <string name="alphabet_automatic">Аутоматски (%s)</string>
     <string name="every_word">Слова свих речи</string>
     <string name="every_word_summary">Апликација је под сваким великим словом којим почињу речи у њеном називу: Градски Превоз је и под Г и под П</string>
     <string name="list_layout">Апликације под словом</string>

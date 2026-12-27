@@ -211,11 +211,24 @@ class LetterIndexTest {
         val languages = languagesOf(names, locales)
         assertEquals(setOf("ru", "en", "zh"), languages.map(Locale::getLanguage).toSet())
         assertEquals("ru", languages.first().language)
-        assertEquals("ru", defaultLanguage(languages, locales).language)
+        assertEquals("ru", phoneLanguage(languages, locales).language)
+        assertEquals("en", defaultLanguage(languages).language)
         assertEquals(
             "uk",
             languagesOf(listOf("Пошта"), listOf(Locale.forLanguageTag("uk-UA"))).single().language
         )
+    }
+
+    @Test
+    fun `the default is the Latin alphabet of the phone or the English one`() {
+        fun default(names: List<String>, vararg system: String) =
+            defaultLanguage(languagesOf(names, system.map(Locale::forLanguageTag))).language
+        val names = listOf("Почта", "Погода", "Mail")
+        assertEquals("en", default(names, "ru"))
+        assertEquals("sv", default(names, "ru", "sv"))
+        assertEquals("en", default(listOf("メール", "Mail"), "ja"))
+        assertEquals("ru", default(listOf("Почта"), "ru"))
+        assertEquals("en", default(emptyList(), "ru"))
     }
 
     @Test
@@ -224,7 +237,7 @@ class LetterIndexTest {
         assertEquals(Locale.ENGLISH, languages.single())
         assertEquals(
             Locale.ENGLISH,
-            defaultLanguage(languages, listOf(Locale.forLanguageTag("ru")))
+            phoneLanguage(languages, listOf(Locale.forLanguageTag("ru")))
         )
     }
 

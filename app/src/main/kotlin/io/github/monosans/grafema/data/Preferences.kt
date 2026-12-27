@@ -17,7 +17,8 @@ import kotlinx.serialization.json.JsonNames
 /**
  * What the user has set.
  *
- * @property language BCP 47 tag of the alphabet, or null to choose it automatically.
+ * @property language BCP 47 tag of the alphabet. The introduction leaves one. Null after it stands
+ *   for the language of the phone.
  * @property everyWord Whether an app is listed under the letters of all its words.
  * @property theme Whether the colors are light or dark.
  * @property palette Where the colors come from.

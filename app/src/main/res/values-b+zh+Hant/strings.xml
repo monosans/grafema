@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">你習慣用哪種字母？</string>
+    <string name="intro_alphabet">選擇一種字母</string>
     <string name="intro_alphabet_text">不管選哪一種，每個應用程式都有自己的位置。切換看看，字母會跟著改變。</string>
     <string name="intro_settings">顏色、圖示、格狀排列等。可在應用程式清單中找到「%1$s」。</string>
     <string name="intro_tips">知道這些就夠了</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">字母表、字母、變更過的應用程式和已隱藏的應用程式。</string>
     <string name="alphabet">字母表</string>
     <string name="alphabet_summary">以其他文字書寫的名稱，會依發音歸在相近的字母下。這裡列出的是你的應用程式名稱所用的語言。</string>
-    <string name="alphabet_automatic">自動 (%s)</string>
     <string name="every_word">每個字詞的字母</string>
     <string name="every_word_summary">應用程式會列在名稱中每個字詞的第一個字母下，例如「PDF 閱讀器」會同時列在 P 和 Y 下</string>
     <string name="list_layout">字母下的應用程式</string>

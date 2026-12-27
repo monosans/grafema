@@ -3,7 +3,7 @@
     <string name="app_name">Графема</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Какой алфавит ваш?</string>
+    <string name="intro_alphabet">Выберите алфавит</string>
     <string name="intro_alphabet_text">Каждое приложение найдёт в нём своё место. Попробуйте разные и посмотрите, как меняются буквы.</string>
     <string name="intro_settings">Цвета, иконки, сетка и другое. В списке приложений они называются \"%1$s\".</string>
     <string name="intro_tips">Это всё, что нужно знать</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Алфавит, буквы, изменённые и скрытые приложения.</string>
     <string name="alphabet">Алфавит</string>
     <string name="alphabet_summary">Названия на других языках попадают под букву, с которой они звучат. В списке языки, на которых названы ваши приложения.</string>
-    <string name="alphabet_automatic">Автоматически (%s)</string>
     <string name="every_word">Буквы всех слов</string>
     <string name="every_word_summary">Приложение есть под каждой заглавной буквой, с которой начинаются его слова: АЗС Рядом и под А, и под Р</string>
     <string name="list_layout">Приложения под буквой</string>

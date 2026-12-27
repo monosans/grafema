@@ -186,7 +186,6 @@
     <string name="app_list_summary">見出しの言語、変更したアプリ、非表示のアプリ。</string>
     <string name="alphabet">見出しの言語</string>
     <string name="alphabet_summary">ほかの文字で書かれた名前は、音の近い見出しに入ります。ここには、お使いのアプリの名前に使われている言語が表示されます。</string>
-    <string name="alphabet_automatic">自動（%s）</string>
     <string name="every_word">すべての単語の見出しに表示</string>
     <string name="every_word_summary">アプリを各単語の最初の文字の見出しに表示します。たとえば「レシピ ノート」は「ら」と「な」の両方に入ります</string>
     <string name="list_layout">見出しごとのアプリ</string>

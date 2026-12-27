@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Сіздің әліпбиіңіз қайсы?</string>
+    <string name="intro_alphabet">Әліпбиді таңдаңыз</string>
     <string name="intro_alphabet_text">Онда әр қолданбаның өз орны бар. Түрлі әліпбиді таңдап, әріптердің қалай өзгеретінін көріңіз.</string>
     <string name="intro_settings">Түстер, белгішелер, тор және басқалар. Қолданбалар тізімінен \"%1$s\" деген атпен табасыз.</string>
     <string name="intro_tips">Білу керегі осы ғана</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Әліпби, әріптер, өзгертілген және жасырылған қолданбалар.</string>
     <string name="alphabet">Әліпби</string>
     <string name="alphabet_summary">Басқа жазудағы атаулар дыбысталуына сай әріптің астына түседі. Тізімде қолданбаларыңыздың атауларында кездесетін тілдер бар.</string>
-    <string name="alphabet_automatic">Автоматты (%s)</string>
     <string name="every_word">Әр сөздің әрпі</string>
     <string name="every_word_summary">Қолданба атауындағы сөздер басталатын әр бас әріптің астында тұрады: Ауа Райы А әрпінде де, Р әрпінде де бар</string>
     <string name="list_layout">Әріп астындағы қолданбалар</string>

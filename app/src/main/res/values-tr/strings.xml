@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Sizin alfabeniz hangisi?</string>
+    <string name="intro_alphabet">Bir alfabe seçin</string>
     <string name="intro_alphabet_text">Her uygulama bu alfabede yerini bulur. Birkaçını deneyin, harflerin nasıl değiştiğini görün.</string>
     <string name="intro_settings">Renkler, simgeler, ızgara ve daha fazlası. Uygulama listesinde \"%1$s\" adıyla bulabilirsiniz.</string>
     <string name="intro_tips">Bilmeniz gereken her şey bu</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Alfabe, harfler, değiştirilen ve gizli uygulamalar.</string>
     <string name="alphabet">Alfabe</string>
     <string name="alphabet_summary">Başka yazı sistemlerindeki adlar, okunuşlarına uyan harfin altında yer alır. Listede, uygulamalarınızın adlarında kullanılan diller bulunur.</string>
-    <string name="alphabet_automatic">Otomatik (%s)</string>
     <string name="every_word">Tüm kelimelerin baş harfleri</string>
     <string name="every_word_summary">Uygulama, adındaki kelimelerin başladığı her büyük harfin altında yer alır: Hava Durumu hem H hem de D altında</string>
     <string name="list_layout">Harfin altındaki uygulamalar</string>

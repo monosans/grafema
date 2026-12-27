@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Які алфавіт ваш?</string>
+    <string name="intro_alphabet">Выберыце алфавіт</string>
     <string name="intro_alphabet_text">Кожная праграма знойдзе ў ім сваё месца. Паспрабуйце розныя і паглядзіце, як мяняюцца літары.</string>
     <string name="intro_settings">Колеры, значкі, сетка і іншае. Шукайце іх у спісе праграм: \"%1$s\".</string>
     <string name="intro_tips">Гэта ўсё, што трэба ведаць</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Алфавіт, літары, змененыя і схаваныя праграмы.</string>
     <string name="alphabet">Алфавіт</string>
     <string name="alphabet_summary">Назвы, напісаныя іншым пісьмом, стаяць пад той літарай, з якой пачынаюцца на слых. У спісе ёсць мовы, на якіх названы вашы праграмы.</string>
-    <string name="alphabet_automatic">Аўтаматычна (%s)</string>
     <string name="every_word">Літары ўсіх слоў</string>
     <string name="every_word_summary">Праграма ёсць пад кожнай вялікай літарай, з якой пачынаюцца словы яе назвы: Расклад Цягнікоў і пад Р, і пад Ц</string>
     <string name="list_layout">Праграмы пад літарай</string>

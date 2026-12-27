@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Alfabet mana yang Anda pakai?</string>
+    <string name="intro_alphabet">Pilih alfabet</string>
     <string name="intro_alphabet_text">Setiap aplikasi punya tempat di dalamnya. Coba satu per satu dan lihat hurufnya berubah.</string>
     <string name="intro_settings">Warna, ikon, kisi, dan lainnya. Temukan di daftar aplikasi dengan nama \"%1$s\".</string>
     <string name="intro_tips">Itu saja yang perlu diketahui</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Alfabet, huruf, serta aplikasi yang diubah dan tersembunyi.</string>
     <string name="alphabet">Alfabet</string>
     <string name="alphabet_summary">Nama dalam aksara lain masuk ke huruf yang bunyinya sama. Daftar ini berisi bahasa yang dipakai pada nama aplikasi Anda.</string>
-    <string name="alphabet_automatic">Otomatis (%s)</string>
     <string name="every_word">Huruf dari setiap kata</string>
     <string name="every_word_summary">Aplikasi muncul di setiap huruf kapital yang mengawali kata dalam namanya: Peta Kota ada di P dan K</string>
     <string name="list_layout">Aplikasi di bawah huruf</string>

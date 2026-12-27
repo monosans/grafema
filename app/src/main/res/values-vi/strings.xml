@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Bạn dùng bảng chữ cái nào?</string>
+    <string name="intro_alphabet">Chọn bảng chữ cái</string>
     <string name="intro_alphabet_text">Ứng dụng nào cũng có chỗ trong đó. Hãy thử từng bảng và xem các chữ cái thay đổi.</string>
     <string name="intro_settings">Màu sắc, biểu tượng, lưới và nhiều mục khác. Tìm trong danh sách ứng dụng với tên \"%1$s\".</string>
     <string name="intro_tips">Bạn chỉ cần biết vậy thôi</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Bảng chữ cái, chữ cái, ứng dụng đã thay đổi và đã ẩn.</string>
     <string name="alphabet">Bảng chữ cái</string>
     <string name="alphabet_summary">Tên viết bằng hệ chữ khác sẽ nằm ở chữ cái có âm tương ứng. Danh sách gồm các ngôn ngữ có trong tên ứng dụng của bạn.</string>
-    <string name="alphabet_automatic">Tự động (%s)</string>
     <string name="every_word">Chữ cái của mọi từ</string>
     <string name="every_word_summary">Ứng dụng nằm ở mỗi chữ cái viết hoa đứng đầu các từ trong tên: Bản Đồ có ở cả B và Đ</string>
     <string name="list_layout">Ứng dụng dưới một chữ cái</string>

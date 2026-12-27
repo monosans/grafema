@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Quel est votre alphabet\u00A0?</string>
+    <string name="intro_alphabet">Choisissez un alphabet</string>
     <string name="intro_alphabet_text">Chaque appli y trouve sa place. Essayez-en plusieurs et regardez les lettres changer.</string>
     <string name="intro_settings">Couleurs, icônes, grille et plus encore. Ils sont dans la liste des applis sous «\u00A0%1$s\u00A0».</string>
     <string name="intro_tips">C\'est tout ce qu\'il faut savoir</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Alphabet, lettres, applis modifiées et masquées.</string>
     <string name="alphabet">Alphabet</string>
     <string name="alphabet_summary">Les noms écrits dans un autre alphabet sont classés sous la lettre que l\'on entend. La liste propose les langues des noms de vos applis.</string>
-    <string name="alphabet_automatic">Automatique (%s)</string>
     <string name="every_word">Lettres de chaque mot</string>
     <string name="every_word_summary">Une appli figure sous chaque majuscule qui commence un mot de son nom\u00A0: Météo Plage sous M et sous P</string>
     <string name="list_layout">Applis sous une lettre</string>

@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Коя е вашата азбука?</string>
+    <string name="intro_alphabet">Изберете азбука</string>
     <string name="intro_alphabet_text">Всяко приложение намира мястото си в нея. Изпробвайте различни и вижте как се променят буквите.</string>
     <string name="intro_settings">Цветове, икони, мрежа и още. Ще ги намерите в списъка с приложения като „%1$s“.</string>
     <string name="intro_tips">Това е всичко, което трябва да знаете</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Азбука, букви, променени и скрити приложения.</string>
     <string name="alphabet">Азбука</string>
     <string name="alphabet_summary">Имената на друга писменост са под буквата, с която започват на слух. В списъка са езиците, на които са имената на приложенията ви.</string>
-    <string name="alphabet_automatic">Автоматично (%s)</string>
     <string name="every_word">Буквите на всички думи</string>
     <string name="every_word_summary">Приложението е под всяка главна буква, с която започват думите в името му: Градски Транспорт е и под Г, и под Т</string>
     <string name="list_layout">Приложения под буква</string>

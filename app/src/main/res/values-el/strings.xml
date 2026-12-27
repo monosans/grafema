@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Ποιο είναι το αλφάβητό σας;</string>
+    <string name="intro_alphabet">Επιλέξτε αλφάβητο</string>
     <string name="intro_alphabet_text">Κάθε εφαρμογή βρίσκει τη θέση της σε αυτό. Δοκιμάστε μερικά και δείτε πώς αλλάζουν τα γράμματα.</string>
     <string name="intro_settings">Χρώματα, εικονίδια, πλέγμα και άλλα. Θα τις βρείτε στη λίστα εφαρμογών ως «%1$s».</string>
     <string name="intro_tips">Δεν χρειάζεται να ξέρετε τίποτε άλλο</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Αλφάβητο, γράμματα, αλλαγμένες και κρυφές εφαρμογές.</string>
     <string name="alphabet">Αλφάβητο</string>
     <string name="alphabet_summary">Τα ονόματα σε άλλες γραφές μπαίνουν στο γράμμα που ταιριάζει στον ήχο τους. Η λίστα έχει τις γλώσσες στις οποίες είναι τα ονόματα των εφαρμογών σας.</string>
-    <string name="alphabet_automatic">Αυτόματα (%s)</string>
     <string name="every_word">Αρχικά όλων των λέξεων</string>
     <string name="every_word_summary">Η εφαρμογή εμφανίζεται σε κάθε κεφαλαίο γράμμα με το οποίο αρχίζουν οι λέξεις της: Χάρτες Πόλης και στο Χ και στο Π</string>
     <string name="list_layout">Εφαρμογές κάτω από ένα γράμμα</string>

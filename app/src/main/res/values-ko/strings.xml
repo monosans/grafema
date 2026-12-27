@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">어떤 글자 순서가 편하세요?</string>
+    <string name="intro_alphabet">글자를 고르세요</string>
     <string name="intro_alphabet_text">무엇을 골라도 모든 앱이 제자리를 찾습니다. 하나씩 눌러 글자가 어떻게 바뀌는지 확인해 보세요.</string>
     <string name="intro_settings">색상, 아이콘, 그리드 등. 앱 목록에서 \'%1$s\'을 찾으면 됩니다.</string>
     <string name="intro_tips">이것만 알면 됩니다</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">글자 순서, 변경한 앱, 숨긴 앱.</string>
     <string name="alphabet">글자 순서</string>
     <string name="alphabet_summary">다른 문자로 된 이름은 소리가 비슷한 글자 아래에 표시됩니다. 이 목록에는 내 앱 이름에 쓰인 언어가 나옵니다.</string>
-    <string name="alphabet_automatic">자동(%s)</string>
     <string name="every_word">모든 단어의 글자에 표시</string>
     <string name="every_word_summary">앱을 각 단어의 첫 글자마다 표시합니다. 예를 들어 \'지하철 노선도\'는 ㅈ과 ㄴ에 모두 표시됩니다</string>
     <string name="list_layout">글자 아래의 앱</string>

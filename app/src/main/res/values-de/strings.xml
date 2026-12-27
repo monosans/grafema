@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Welches Alphabet ist deins?</string>
+    <string name="intro_alphabet">Wähle ein Alphabet</string>
     <string name="intro_alphabet_text">Jede App findet darin ihren Platz. Probier verschiedene aus und sieh zu, wie sich die Buchstaben ändern.</string>
     <string name="intro_settings">Farben, Symbole, Raster und mehr. Du findest sie in der App-Liste unter „%1$s“.</string>
     <string name="intro_tips">Mehr musst du nicht wissen</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Alphabet, Buchstaben, geänderte und ausgeblendete Apps.</string>
     <string name="alphabet">Alphabet</string>
     <string name="alphabet_summary">Namen in anderen Schriften stehen unter dem Buchstaben, nach dem sie klingen. Zur Auswahl stehen die Sprachen, aus denen die Namen deiner Apps kommen.</string>
-    <string name="alphabet_automatic">Automatisch (%s)</string>
     <string name="every_word">Buchstaben aller Wörter</string>
     <string name="every_word_summary">Eine App steht unter jedem Großbuchstaben, mit dem ihre Wörter beginnen: Fahrplan Berlin unter F und unter B</string>
     <string name="list_layout">Apps unter einem Buchstaben</string>

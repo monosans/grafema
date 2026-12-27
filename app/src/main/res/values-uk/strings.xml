@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Який алфавіт ваш?</string>
+    <string name="intro_alphabet">Виберіть алфавіт</string>
     <string name="intro_alphabet_text">Кожен додаток знайде в ньому своє місце. Спробуйте різні й подивіться, як змінюються літери.</string>
     <string name="intro_settings">Кольори, значки, сітка та інше. У списку додатків вони називаються \"%1$s\".</string>
     <string name="intro_tips">Це все, що потрібно знати</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">Алфавіт, літери, змінені та приховані додатки.</string>
     <string name="alphabet">Алфавіт</string>
     <string name="alphabet_summary">Назви, написані іншим письмом, стоять під тією літерою, з якої починаються на слух. У списку є мови, якими названо ваші додатки.</string>
-    <string name="alphabet_automatic">Автоматично (%s)</string>
     <string name="every_word">Літери всіх слів</string>
     <string name="every_word_summary">Додаток є під кожною великою літерою, з якої починаються слова його назви: Розклад Поїздів і під Р, і під П</string>
     <string name="list_layout">Додатки під літерою</string>

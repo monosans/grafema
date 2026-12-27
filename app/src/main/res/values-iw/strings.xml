@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">מה האלפבית שלך?</string>
+    <string name="intro_alphabet">בחירת אלפבית</string>
     <string name="intro_alphabet_text">לכל אפליקציה יש בו מקום. אפשר לנסות כמה ולראות איך האותיות משתנות.</string>
     <string name="intro_settings">צבעים, סמלים, רשת ועוד. אפשר למצוא אותן ברשימת האפליקציות בשם \"%1$s\".</string>
     <string name="intro_tips">זה כל מה שצריך לדעת</string>
@@ -186,7 +186,6 @@
     <string name="app_list_summary">האלפבית, האותיות, אפליקציות ששינית ואפליקציות מוסתרות.</string>
     <string name="alphabet">אלפבית</string>
     <string name="alphabet_summary">שמות בכתב אחר מופיעים תחת האות שמתאימה לצליל שלהם. הרשימה כוללת את השפות של שמות האפליקציות שלך.</string>
-    <string name="alphabet_automatic">אוטומטי (%s)</string>
     <string name="every_word">האות הראשונה של כל מילה</string>
     <string name="every_word_summary">האפליקציה מופיעה תחת כל אות שהמילים שלה מתחילות בה: \"מזג אוויר\" גם תחת מ\' וגם תחת א\'</string>
     <string name="list_layout">אפליקציות מתחת לאות</string>

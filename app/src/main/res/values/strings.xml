@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Which alphabet is yours?</string>
+    <string name="intro_alphabet">Choose an alphabet</string>
     <string name="intro_alphabet_text">Every app finds its place in it. Try them and see the letters change.</string>
     <string name="intro_settings">Colors, icons, the grid and more. Find them in the app list as \"%1$s\".</string>
     <string name="intro_tips">That\'s all there is to know</string>
@@ -187,7 +187,6 @@
     <string name="app_list_summary">The alphabet, letters, changed and hidden apps.</string>
     <string name="alphabet">Alphabet</string>
     <string name="alphabet_summary">Names in other scripts go under the letter they sound like. The list has the languages your apps are named in.</string>
-    <string name="alphabet_automatic">Automatic (%s)</string>
     <string name="every_word">Letters of every word</string>
     <string name="every_word_summary">An app is listed under each capital letter its words start with: City Maps under both C and M</string>
     <string name="list_layout">Apps under a letter</string>
