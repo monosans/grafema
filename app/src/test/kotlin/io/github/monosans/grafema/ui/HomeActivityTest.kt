@@ -47,10 +47,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.monosans.grafema.GrafemaApplication
-import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
-import io.github.monosans.grafema.data.EdgeWidth
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
@@ -349,16 +347,19 @@ class HomeActivityTest {
             val slider = compose.onNode(isSliderFor("Height")).performScrollTo()
             slider.performTouchInput {
                 down(center)
-                moveBy(Offset(width / 4f, 0f))
-                moveBy(Offset(width.toFloat(), 0f))
+                moveBy(Offset(-width / 4f, 0f))
+                moveBy(Offset(-width.toFloat(), 0f))
             }
             compose.waitUntilAtLeastOneExists(letters, TIMEOUT)
             assertNull(launcher.catalog.value?.preferences?.railHeight)
             slider.performTouchInput { up() }
-            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == 100 }
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == 40 }
             compose.waitUntilDoesNotExist(letters, TIMEOUT)
 
-            compose.onNodeWithText("Reset").performScrollTo().performClick()
+            compose.onAllNodesWithText("Recommended", substring = true)
+                .onFirst()
+                .performScrollTo()
+                .performClick()
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == null }
         }
     }
@@ -711,9 +712,9 @@ class HomeActivityTest {
             compose.onNodeWithText(context.getString(setupTitle)).assertExists()
             compose.onNodeWithText("Turn off the gestures").assertExists()
 
-            compose.onNodeWithText("Wide").performScrollTo().performClick()
+            compose.onNodeWithText("30 dp · Android").performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) {
-                launcher.catalog.value?.preferences?.edgeWidth == EdgeWidth.WIDE
+                launcher.catalog.value?.preferences?.edgeWidth == 30
             }
         }
     }

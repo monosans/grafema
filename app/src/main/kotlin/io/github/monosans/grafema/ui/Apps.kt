@@ -59,7 +59,6 @@ import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Icons
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.columnsOn
-import io.github.monosans.grafema.data.gridDpOn
 import io.github.monosans.grafema.data.isTablet
 
 /**
@@ -242,7 +241,7 @@ fun columnsIn(catalog: Catalog, width: Dp): Int {
 @Composable
 @ReadOnlyComposable
 fun gridIconSize(preferences: Preferences): Dp =
-    preferences.iconSize.gridDpOn(LocalConfiguration.current.isTablet).dp
+    preferences.iconSize.gridOn(LocalConfiguration.current.isTablet).dp
 
 @Composable
 @ReadOnlyComposable

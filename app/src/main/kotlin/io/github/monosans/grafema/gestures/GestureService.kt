@@ -41,7 +41,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.R
-import io.github.monosans.grafema.data.EdgeWidth
+import io.github.monosans.grafema.data.XIAOMI_EDGE
 import io.github.monosans.grafema.data.preferences
 import io.github.monosans.grafema.ui.HomeActivity
 import kotlin.concurrent.thread
@@ -85,7 +85,7 @@ class GestureService : AccessibilityService() {
     private var isShared = false
     private var lastTrace = emptyList<Float>()
     private var letters = emptySet<Edge>()
-    private var edgeWidth = EdgeWidth.NORMAL
+    private var edgeWidth = XIAOMI_EDGE
     private val recentApps get() = link.recentApps
     private var switchesApps = false
     private var showsLine = false
@@ -188,7 +188,7 @@ class GestureService : AccessibilityService() {
             }
         }
         scope.launch {
-            settings.map { it.edgeWidth }.distinctUntilChanged().collect {
+            settings.map { it.backEdge }.distinctUntilChanged().collect {
                 edgeWidth = it
                 fitStrips()
             }
@@ -580,7 +580,7 @@ class GestureService : AccessibilityService() {
                 val density = resources.displayMetrics.density
                 stripsIn(
                     surroundings,
-                    sideWidth = (edgeWidth.dp * density).toInt(),
+                    sideWidth = (edgeWidth * density).toInt(),
                     bottomHeight = (BOTTOM_HEIGHT * density).toInt()
                 )
                     // A pinned app can be left only by the gesture of the system.

@@ -33,13 +33,15 @@ import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Clock
-import io.github.monosans.grafema.data.ClockSize
 import io.github.monosans.grafema.data.ClockWeight
 import io.github.monosans.grafema.data.HomePlace
+import io.github.monosans.grafema.data.LOCK_SCREEN_CLOCK
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Widget
+import io.github.monosans.grafema.data.clockSizesOn
 import io.github.monosans.grafema.data.columnsOn
 import io.github.monosans.grafema.data.isTablet
+import io.github.monosans.grafema.data.suitedClockSize
 
 /** Everything on the home screen. */
 @Composable
@@ -159,9 +161,13 @@ private fun ColumnScope.ClockSettings(
     onChange: (Clock.() -> Clock) -> Unit
 ) {
     Header(stringResource(R.string.clock))
+    val isTablet = LocalConfiguration.current.isTablet
+    val sizes = clockSizesOn(isTablet)
+    val suited = suitedClockSize(isTablet)
+    val size = rememberSliderState(clock.size?.coerceIn(sizes) ?: suited, sizes)
     if (clock.time || clock.date) {
         HomeClock(
-            clock,
+            clock.copy(size = size.number),
             MaterialTheme.colorScheme.onSurface,
             Modifier.align(place.toAlignment()).padding(16.dp, 8.dp, 16.dp, 16.dp),
             place.toAlignment()
@@ -180,13 +186,20 @@ private fun ColumnScope.ClockSettings(
         shapes = ListItemDefaults.segmentedShapes(1, 2)
     )
     if (clock.time) {
-        val sizes =
-            listOf(
-                ClockSize.SMALL to stringResource(R.string.size_small),
-                ClockSize.MEDIUM to stringResource(R.string.size_medium),
-                ClockSize.LARGE to stringResource(R.string.size_large)
-            )
-        Segments(sizes, clock.size, { onChange { copy(size = it) } })
+        NumberSlider(
+            title = stringResource(R.string.digit_size),
+            state = size,
+            range = sizes,
+            onChoose = { chosen -> onChange { copy(size = chosen.takeIf { it != suited }) } },
+            modifier = Modifier.padding(top = 8.dp),
+            unit = " sp",
+            marks =
+                listOfNotNull(
+                    Mark(64, stringResource(R.string.mark_clock_app)),
+                    Mark(LOCK_SCREEN_CLOCK, stringResource(R.string.mark_lock_screen)),
+                    Mark(suited, stringResource(R.string.recommended)).takeIf { isTablet }
+                )
+        )
     }
     if (clock.time || clock.date) {
         val weights =

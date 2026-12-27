@@ -106,5 +106,5 @@ private val OnlyDigits = InputTransformation {
 }
 
 /** Enough for three digits and the unit. */
-private val NUMBER_WIDTH = 48.sp
+private val NUMBER_WIDTH = 56.sp
 private val PADDING = 12.dp

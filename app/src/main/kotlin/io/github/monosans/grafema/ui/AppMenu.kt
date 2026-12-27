@@ -115,8 +115,7 @@ fun AppMenu(
         footer = {
             if (it.page == AppPage.FOLDERS) {
                 FingerMenuItem(R.string.folder_new, R.drawable.ic_new_folder) {
-                    page =
-                        AppPage.NEW_FOLDER
+                    page = AppPage.NEW_FOLDER
                 }
             }
         }

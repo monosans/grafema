@@ -11,33 +11,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderState
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
@@ -48,7 +37,6 @@ import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RAIL_HEIGHTS
 import io.github.monosans.grafema.data.RailSide
 import java.util.Locale
-import kotlin.math.roundToInt
 
 /** Which letters there are, and what is listed under them. */
 @Composable
@@ -206,107 +194,40 @@ private fun RailPlaceSettings(
     modifier: Modifier = Modifier
 ) {
     val place = railPlace(preferences)
-    val isChanged = preferences.railHeight != null || preferences.railPosition != null
-    val count = if (isChanged) 3 else 2
+    val suited = railPlace(preferences.copy(railHeight = null, railPosition = null))
+    val recommended = stringResource(R.string.recommended)
     Column(modifier.padding(top = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-        Percent(
+        NumberSlider(
             title = stringResource(R.string.height),
-            summary = stringResource(R.string.rail_height_summary),
-            value = place.height,
+            state = rememberSliderState(place.height, RAIL_HEIGHTS),
             range = RAIL_HEIGHTS,
-            shape = ListItemDefaults.segmentedShapes(0, count).shape,
+            // What is recommended goes on following the screen.
+            onChoose = { height -> launcher.setRailHeight(height.takeIf { it != suited.height }) },
+            summary = stringResource(R.string.rail_height_summary),
+            marks = listOf(Mark(suited.height, recommended)),
+            shape = ListItemDefaults.segmentedShapes(0, 2).shape,
             interactions = interactions,
-            onSlide = { onPreview(preferences.copy(railHeight = it)) },
-            onChoose = launcher::setRailHeight
+            onSlide = { onPreview(preferences.copy(railHeight = it)) }
         )
-        Percent(
+        NumberSlider(
             title = stringResource(R.string.rail_position),
+            state = rememberSliderState(place.position, RAIL_POSITIONS),
+            range = RAIL_POSITIONS,
+            onChoose = { position ->
+                launcher.setRailPosition(position.takeIf { it != suited.position })
+            },
             summary = stringResource(R.string.rail_position_summary),
-            value = place.position,
-            range = 0..100,
-            shape = ListItemDefaults.segmentedShapes(1, count).shape,
+            marks = listOf(Mark(suited.position, recommended)),
+            shape = ListItemDefaults.segmentedShapes(1, 2).shape,
             interactions = interactions,
-            onSlide = { onPreview(preferences.copy(railPosition = it)) },
-            onChoose = launcher::setRailPosition,
             // Letters as high as the screen have nowhere to go.
-            enabled = place.height < RAIL_HEIGHTS.last
+            enabled = place.height < RAIL_HEIGHTS.last,
+            onSlide = { onPreview(preferences.copy(railPosition = it)) }
         )
-        if (isChanged) {
-            LinkRow(
-                title = stringResource(R.string.rail_reset),
-                summary = stringResource(R.string.rail_reset_summary),
-                shapes = ListItemDefaults.segmentedShapes(2, count),
-                onClick = {
-                    launcher.setRailHeight(null)
-                    launcher.setRailPosition(null)
-                }
-            )
-        }
     }
 }
 
-/** @param onSlide Gets every value on the way to the chosen one. */
-@Composable
-private fun Percent(
-    title: String,
-    summary: String,
-    value: Int,
-    range: IntRange,
-    shape: Shape,
-    interactions: MutableInteractionSource,
-    onSlide: (Int) -> Unit,
-    onChoose: (Int) -> Unit,
-    enabled: Boolean = true
-) {
-    val state =
-        remember(value, range) {
-            SliderState(
-                value.toFloat(),
-                trackRange = range.first.toFloat()..range.last.toFloat()
-            )
-        }
-    val focus = LocalFocusManager.current
-    Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
-        Column(Modifier.fillMaxWidth().padding(16.dp, 12.dp)) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(title)
-                    Text(
-                        summary,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-                NumberField(
-                    title = title,
-                    value = state.value.roundToInt(),
-                    range = range,
-                    unit = "%",
-                    onChoose = onChoose,
-                    // Clear of the letters that show up at the edge.
-                    modifier = Modifier.padding(end = 24.dp),
-                    enabled = enabled
-                )
-            }
-            Slider(
-                state = state,
-                onValueChange = {
-                    focus.clearFocus()
-                    state.value = it
-                    onSlide(it.roundToInt())
-                },
-                modifier =
-                    Modifier.padding(horizontal = 24.dp).semantics { contentDescription = title },
-                enabled = enabled,
-                onValueChangeFinished = { onChoose(state.value.roundToInt()) },
-                interactionSource = interactions
-            )
-        }
-    }
-}
+private val RAIL_POSITIONS = 0..100
 
 /** The letters where they will be on the home screen. */
 @Composable

@@ -26,7 +26,15 @@ class CatalogTest {
         iconPacks = emptyList(),
         icons = Icons(
             RuntimeEnvironment.getApplication(),
-            IconStyle(null, null, IconShape.SYSTEM, size = 48, drawnSize = 48, density = 160),
+            IconStyle(
+                pack = null,
+                colors = null,
+                shape = IconShape.SYSTEM,
+                size = 48,
+                gridSize = 56,
+                drawnSize = 56,
+                density = 160
+            ),
             MutableStateFlow(emptySet())
         ),
         indexOf = ::LetterIndex

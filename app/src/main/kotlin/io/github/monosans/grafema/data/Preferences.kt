@@ -49,7 +49,7 @@ import kotlinx.serialization.json.Json
  * @property hidden Keys of the apps to show nowhere.
  * @property buttonsHidden Whether the user has hidden the navigation buttons and wants them to stay so.
  * @property hidesButtons Whether to hide them from here, over and over again.
- * @property edgeWidth How far from the sides a swipe back may start.
+ * @property edgeWidth How far from the sides a swipe back may start, in dp, see [backEdge].
  * @property gestureLine Whether a line shows the bottom edge while there are no buttons.
  * @property asksInFullScreen Whether a gesture works there only when repeated.
  * @property switchesApps Whether a swipe along the bottom edge goes from one app to another.
@@ -68,7 +68,8 @@ data class Preferences(
     val black: Boolean = false,
     val iconPack: String? = null,
     val iconShape: IconShape = IconShape.SYSTEM,
-    val iconSize: IconSize = IconSize.MEDIUM,
+    @Serializable(IconSizeSerializer::class)
+    val iconSize: IconSize = IconSize(),
     val rails: Set<RailSide> = setOf(RailSide.END),
     val secondLanguage: String? = null,
     val railHeight: Int? = null,
@@ -91,7 +92,8 @@ data class Preferences(
     val hidden: Set<String> = emptySet(),
     val buttonsHidden: Boolean = false,
     val hidesButtons: Boolean = false,
-    val edgeWidth: EdgeWidth = EdgeWidth.NORMAL,
+    @Serializable(EdgeWidthSerializer::class)
+    val edgeWidth: Int? = null,
     val gestureLine: Boolean = true,
     val asksInFullScreen: Boolean = true,
     val switchesApps: Boolean = false,
@@ -102,6 +104,8 @@ data class Preferences(
 ) {
     /** The sides with letters, in order and at least one, whatever a file edited by hand says. */
     val sides: List<RailSide> get() = rails.sorted().ifEmpty { listOf(RailSide.END) }
+
+    val backEdge: Int get() = edgeWidth?.coerceIn(EDGE_WIDTHS) ?: XIAOMI_EDGE
 
     val homeWidgets: List<Widget> get() = widgets.filterNot(Widget::isAside)
 
@@ -158,36 +162,16 @@ val RAIL_HEIGHTS = 40..100
 /**
  * @property time Whether the time is on the home screen.
  * @property date Whether the date is.
+ * @property size How big the digits of the time are, in sp, or null for what suits the device.
  */
 @Serializable
 data class Clock(
     val time: Boolean = true,
     val date: Boolean = true,
-    val size: ClockSize = ClockSize.MEDIUM,
+    @Serializable(ClockSizeSerializer::class)
+    val size: Int? = null,
     val weight: ClockWeight = ClockWeight.LIGHT
 )
-
-/**
- * The medium sizes are Android's own: that of app icons in general and that on its home screen.
- *
- * @property dp The sides of an icon in a list, beside its name.
- * @property gridDp The same in a grid.
- */
-enum class IconSize(val dp: Int, val gridDp: Int) { SMALL(40, 48), MEDIUM(48, 56), LARGE(56, 64) }
-
-/**
- * [NORMAL] is what people know from Xiaomi's own gestures, [WIDE] from plain Android.
- *
- * @property dp How much of the screen catches the swipes.
- */
-enum class EdgeWidth(val dp: Int) { NARROW(12), NORMAL(18), WIDE(30) }
-
-/**
- * [MEDIUM] is the clock on the lock screen of Android, [SMALL] the one in its clock app.
- *
- * @property sp Height of the digits.
- */
-enum class ClockSize(val sp: Float) { SMALL(64f), MEDIUM(86f), LARGE(112f) }
 
 /** @property value As in fonts, where 400 is regular. */
 enum class ClockWeight(val value: Int) { LIGHT(300), MEDIUM(500), BOLD(700) }

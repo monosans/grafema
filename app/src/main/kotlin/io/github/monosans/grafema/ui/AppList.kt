@@ -123,7 +123,7 @@ private fun Letters(
             )
         }
     val rowHeight = rowHeight(catalog.icons)
-    val tileHeight = tileHeight(catalog.icons.size.dp)
+    val tileHeight = tileHeight(catalog.icons.gridSize.dp)
     val picking by animateFloatAsState(if (state.picking) 1f else 0f)
     LaunchedEffect(state, layout, state.target) { state.glide(layout) }
     // Only the sides are kept clear: rows scroll under the status and navigation bars.
@@ -178,7 +178,15 @@ private fun Letters(
                     val hold = { state.menuApp = app }
                     val cell = Modifier.weight(1f)
                     if (item.isGrid) {
-                        AppTile(app, catalog.icons, catalog.icons.size.dp, color, open, hold, cell)
+                        AppTile(
+                            app,
+                            catalog.icons,
+                            catalog.icons.gridSize.dp,
+                            color,
+                            open,
+                            hold,
+                            cell
+                        )
                     } else {
                         AppRow(app, catalog.icons, color, open, hold, cell)
                     }

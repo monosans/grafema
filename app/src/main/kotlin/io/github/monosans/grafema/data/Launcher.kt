@@ -394,7 +394,7 @@ class Launcher(private val context: Context) {
         it.copy(hidesButtons = enabled, buttonsHidden = enabled && it.buttonsHidden)
     }
 
-    fun setEdgeWidth(width: EdgeWidth) = edit { it.copy(edgeWidth = width) }
+    fun setEdgeWidth(width: Int?) = edit { it.copy(edgeWidth = width) }
 
     fun setGestureLine(shown: Boolean) = edit { it.copy(gestureLine = shown) }
 
@@ -444,15 +444,19 @@ class Launcher(private val context: Context) {
 
     private fun iconsOf(preferences: Preferences, colors: SystemColors, screen: Screen): Icons {
         val pack = preferences.iconPack
-        val size = preferences.iconSize.dpOn(screen.isTablet)
-        val gridSize = preferences.iconSize.gridDpOn(screen.isTablet)
-        val hasGrid = preferences.grid || preferences.folders.isNotEmpty()
+        val size = preferences.iconSize.listOn(screen.isTablet)
+        val gridSize = preferences.iconSize.gridOn(screen.isTablet)
+        val hasGrid =
+            preferences.grid ||
+                preferences.folders.isNotEmpty() ||
+                preferences.listLayout != ListLayoutChoice.LIST
         val style =
             IconStyle(
                 pack = pack,
                 colors = if (pack == THEMED_ICONS) colors.iconColors(preferences) else null,
                 shape = preferences.iconShape,
                 size = size,
+                gridSize = gridSize,
                 drawnSize = if (hasGrid) maxOf(size, gridSize) else size,
                 density = screen.density
             )

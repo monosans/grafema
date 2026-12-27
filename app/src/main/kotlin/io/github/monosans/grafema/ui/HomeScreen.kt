@@ -292,7 +292,7 @@ private fun listRoom(catalog: Catalog, top: Float): ListRoom {
     val window = LocalWindowInfo.current
     val bottom = window.containerSize.height - WindowInsets.navigationBars.getBottom(density)
     val height = bottom - top
-    val iconSize = catalog.icons.size.dp
+    val iconSize = catalog.icons.gridSize.dp
     val width = widthBesideLetters(catalog.preferences) - LETTER_MARGIN
     val maxGridColumns = width / minTileWidth(iconSize)
     return with(density) {
@@ -313,7 +313,7 @@ private fun rememberListLayout(items: ListItems, rail: Rect, icons: Icons): List
     val height = LocalWindowInfo.current.containerSize.height
     val bottom = height - WindowInsets.navigationBars.getBottom(density)
     val rowHeight = rowHeight(icons)
-    val tileHeight = tileHeight(icons.size.dp)
+    val tileHeight = tileHeight(icons.gridSize.dp)
     return remember(items, rail, density, height, bottom, rowHeight, tileHeight) {
         if (items.letters.isEmpty()) return@remember null
         val cells = RailCells(items.letters.size, rail.height, density)
