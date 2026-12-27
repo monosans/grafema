@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -208,14 +210,14 @@ private fun ShapeChoices(chosen: IconShape, onChoose: (IconShape) -> Unit) {
             val columns = (maxWidth / width).toInt().coerceIn(2, shapes.size)
             Column(Modifier.selectableGroup()) {
                 for (row in shapes.chunked(columns)) {
-                    Row {
+                    Row(Modifier.height(IntrinsicSize.Min)) {
                         for ((shape, name) in row) {
                             ShapeChoice(
                                 shape = shape,
                                 name = name,
                                 isChosen = shape == chosen,
                                 onChoose = { onChoose(shape) },
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1f).fillMaxHeight()
                             )
                         }
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }

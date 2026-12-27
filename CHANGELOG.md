@@ -5,6 +5,7 @@
 - The home screen can hold only widgets, as many as you like. They stand side by side or one below the other and scroll.
 - A swipe either way leads from the home screen to the widget page and back.
 - Icons have a page of their own in the settings, and you see them change while you choose.
+- Icons in the shape of the system are no longer smaller than the size you set on phones whose shape has space around it.
 - The settings of the clock are on a page of their own too.
 - "Under the clock" and "Above the apps" are gone from the settings. To move the widgets up or down, hold one of them.
 
