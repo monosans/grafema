@@ -67,6 +67,7 @@
     <string name="add_widget">ウィジェットを追加</string>
     <string name="apps">アプリ</string>
     <string name="clock">時計</string>
+    <string name="clock_summary">時刻、日付、サイズ、位置。</string>
     <string name="edit_home">この画面を編集</string>
     <string name="home_screen">ホーム画面</string>
     <string name="layout_list">リスト</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">標準</string>
     <string name="widget_gone">利用できないウィジェット</string>
     <string name="widgets">ウィジェット</string>
-    <string name="widgets_summary">ホーム画面のウィジェットを長押しすると、サイズや設定を変更できます。</string>
+    <string name="widgets_summary">ホーム画面のウィジェットを長押しすると、サイズの変更や移動ができます。</string>
     <string name="size_and_position">サイズと位置</string>
     <string name="width">幅</string>
-    <string name="under_clock">時計の下</string>
-    <string name="above_apps">アプリの上</string>
     <string name="widget_page">ウィジェットページ</string>
     <string name="to_widget_page">ウィジェットページへ移動</string>
     <string name="to_home">ホーム画面へ移動</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">画面の下端から上端まで。</string>
     <string name="recommended">おすすめ</string>
     <string name="icons">アイコン</string>
+    <string name="icons_page_summary">形、サイズ、アイコンパック、通知ドット。</string>
     <string name="icons_own">アプリのアイコン</string>
     <string name="icons_themed">テーマの色</string>
     <string name="icons_summary">アイコンパックをインストールすると、どのストアのものでもここに表示されます。</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">好きな色</string>
     <string name="no_colors">黒、白、グレー</string>
     <string name="look">外観</string>
-    <string name="look_summary">色、アイコン、通知ドット。</string>
+    <string name="look_summary">テーマと色。</string>
     <string name="black">真っ黒な背景</string>
     <string name="black_summary">ダークモードで使用します。OLED 画面では電池の節約になります。</string>
     <string name="rotate">ホーム画面を回転</string>

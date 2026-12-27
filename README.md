@@ -37,8 +37,8 @@ Most phones have apps named in more than one language, and an A–Z list splits 
 - **Hidden apps.** They stay on the phone and open from the settings.
 - **Shortcuts.** Web pages, chats and anything else your apps add to the home screen get their own letters. Each one goes on the home screen, in the list or both.
 - **Moving apps.** Right on the home screen, with plain buttons or by dragging.
-- **Widgets.** Side by side or one below the other, under the clock or right above the apps. Hold one to pull it to the size you like. If they don't all fit, swipe through them sideways.
-- **A page for widgets.** Beside the home screen, with as many as you like. It appears once you put a widget there.
+- **Widgets.** Side by side or one below the other, with or without apps. Hold one to pull it to the size you like.
+- **A page for widgets.** Swipe the home screen left or right to see it. It appears once you put a widget there and holds as many as you like.
 - **Clock.** In the size and weight you like, on the left, in the middle or on the right.
 - **Icons.** In the shape and size you like and, if you want, in the colors of the theme.
 - **Your phone's habits.** Gestures, navigation buttons, font size, the 12 or 24 hour clock and TalkBack work as set in the system. The one exception is [gestures on Xiaomi](#gestures-on-xiaomi-redmi-and-poco).

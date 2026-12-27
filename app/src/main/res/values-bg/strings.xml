@@ -67,6 +67,7 @@
     <string name="add_widget">Добавяне на приспособление</string>
     <string name="apps">Приложения</string>
     <string name="clock">Часовник</string>
+    <string name="clock_summary">Час, дата, размер и положение.</string>
     <string name="edit_home">Редактиране на този екран</string>
     <string name="home_screen">Начален екран</string>
     <string name="layout_list">Списък</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Нормален</string>
     <string name="widget_gone">Недостъпно приспособление</string>
     <string name="widgets">Приспособления</string>
-    <string name="widgets_summary">Задръжте върху приспособление на началния екран, за да промените размера или настройките му.</string>
+    <string name="widgets_summary">Задръжте върху приспособление на началния екран, за да го преоразмерите или преместите.</string>
     <string name="size_and_position">Размер и положение</string>
     <string name="width">Ширина</string>
-    <string name="under_clock">Под часовника</string>
-    <string name="above_apps">Над приложенията</string>
     <string name="widget_page">Страница с приспособления</string>
     <string name="to_widget_page">Към страницата с приспособления</string>
     <string name="to_home">Към началния екран</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">От долния край на екрана до горния.</string>
     <string name="recommended">Препоръчано</string>
     <string name="icons">Икони</string>
+    <string name="icons_page_summary">Форма, размер, пакети с икони и точки за известия.</string>
     <string name="icons_own">Иконите на самите приложения</string>
     <string name="icons_themed">В цветовете на темата</string>
     <string name="icons_summary">Тук ще се появят пакетите с икони, инсталирани от който и да е магазин.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Ваш собствен цвят</string>
     <string name="no_colors">Черно, бяло и сиво</string>
     <string name="look">Външен вид</string>
-    <string name="look_summary">Цветове, икони и точки за известия.</string>
+    <string name="look_summary">Тема и цветове.</string>
     <string name="black">Напълно черен фон</string>
     <string name="black_summary">В тъмната тема. Пести батерията при OLED екрани.</string>
     <string name="rotate">Завъртане на началния екран</string>

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -31,6 +32,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -42,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -138,14 +141,18 @@ fun Toggle(
     ) { Text(title) }
 }
 
+/** @param preview What the choices on the page come to. It stays in sight while they scroll. */
 @Composable
 fun Page(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    preview: @Composable (ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val scroll = rememberScrollState()
+    // A phone on its side has no height to spare.
+    val isLow = LocalWindowInfo.current.containerDpSize.height < LOW_WINDOW
     PageFrame(title, onBack, modifier) { padding ->
         Column(
             Modifier
@@ -153,13 +160,30 @@ fun Page(
                 .padding(padding)
                 .consumeWindowInsets(padding)
                 .padding(bottom = LINE_MARGIN)
-                .showsMore(scroll, MaterialTheme.colorScheme.onSurfaceVariant)
-                .verticalScroll(scroll)
-                .padding(pagePadding()),
-            Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-            content = content
-        )
+        ) {
+            if (preview != null && !isLow) Preview(Modifier.padding(sidePadding()), preview)
+            Column(
+                Modifier
+                    .weight(1f)
+                    .showsMore(scroll, MaterialTheme.colorScheme.onSurfaceVariant)
+                    .verticalScroll(scroll)
+                    .padding(pagePadding()),
+                Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+            ) {
+                if (preview != null && isLow) Preview(content = preview)
+                content()
+            }
+        }
     }
+}
+
+@Composable
+private fun Preview(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        modifier.fillMaxWidth().padding(bottom = 8.dp).testTag(PREVIEW),
+        MaterialTheme.shapes.large,
+        MaterialTheme.colorScheme.surfaceBright
+    ) { Column(Modifier.padding(16.dp), content = content) }
 }
 
 /** A page with more rows than are worth composing at once. */
@@ -230,7 +254,11 @@ private val margin: Dp
 
 @Composable
 @ReadOnlyComposable
-private fun pagePadding() = PaddingValues(margin + 16.dp, 0.dp, margin + 16.dp, 24.dp)
+private fun sidePadding() = PaddingValues(horizontal = margin + 16.dp)
+
+@Composable
+@ReadOnlyComposable
+private fun pagePadding() = sidePadding() + PaddingValues(bottom = 24.dp)
 
 private val MAX_PAGE = 640.dp
 
@@ -285,4 +313,6 @@ fun Note(
     Text(text, modifier.padding(16.dp, 8.dp), color, style = MaterialTheme.typography.bodyMedium)
 }
 
+/** What tests find the preview of a page by. */
+const val PREVIEW = "preview"
 private val SMALLEST_LABEL = 8.sp

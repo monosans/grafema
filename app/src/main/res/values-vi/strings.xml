@@ -67,6 +67,7 @@
     <string name="add_widget">Thêm tiện ích</string>
     <string name="apps">Ứng dụng</string>
     <string name="clock">Đồng hồ</string>
+    <string name="clock_summary">Giờ, ngày, kích thước và vị trí.</string>
     <string name="edit_home">Chỉnh sửa màn hình này</string>
     <string name="home_screen">Màn hình chính</string>
     <string name="layout_list">Danh sách</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Vừa</string>
     <string name="widget_gone">Tiện ích không dùng được</string>
     <string name="widgets">Tiện ích</string>
-    <string name="widgets_summary">Chạm và giữ một tiện ích trên màn hình chính để thay đổi kích thước hoặc chế độ cài đặt.</string>
+    <string name="widgets_summary">Chạm và giữ một tiện ích trên màn hình chính để đổi kích thước hoặc di chuyển.</string>
     <string name="size_and_position">Kích thước và vị trí</string>
     <string name="width">Chiều rộng</string>
-    <string name="under_clock">Dưới đồng hồ</string>
-    <string name="above_apps">Trên các ứng dụng</string>
     <string name="widget_page">Trang tiện ích</string>
     <string name="to_widget_page">Chuyển sang trang tiện ích</string>
     <string name="to_home">Chuyển ra màn hình chính</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Từ cạnh dưới màn hình lên cạnh trên.</string>
     <string name="recommended">Khuyên dùng</string>
     <string name="icons">Biểu tượng</string>
+    <string name="icons_page_summary">Hình dạng, kích thước, gói biểu tượng và dấu chấm thông báo.</string>
     <string name="icons_own">Biểu tượng gốc của ứng dụng</string>
     <string name="icons_themed">Theo màu của giao diện</string>
     <string name="icons_summary">Các gói biểu tượng bạn cài đặt từ bất kỳ cửa hàng nào sẽ xuất hiện ở đây.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Màu của riêng bạn</string>
     <string name="no_colors">Đen, trắng và xám</string>
     <string name="look">Diện mạo</string>
-    <string name="look_summary">Màu sắc, biểu tượng và dấu chấm thông báo.</string>
+    <string name="look_summary">Giao diện và màu sắc.</string>
     <string name="black">Nền đen tuyền</string>
     <string name="black_summary">Khi dùng giao diện tối. Giúp tiết kiệm pin trên màn hình OLED.</string>
     <string name="rotate">Xoay màn hình chính</string>

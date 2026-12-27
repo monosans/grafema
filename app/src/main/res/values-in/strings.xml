@@ -67,6 +67,7 @@
     <string name="add_widget">Tambahkan widget</string>
     <string name="apps">Aplikasi</string>
     <string name="clock">Jam</string>
+    <string name="clock_summary">Waktu, tanggal, ukuran, dan posisi.</string>
     <string name="edit_home">Edit layar ini</string>
     <string name="home_screen">Layar utama</string>
     <string name="layout_list">Daftar</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Sedang</string>
     <string name="widget_gone">Widget tidak tersedia</string>
     <string name="widgets">Widget</string>
-    <string name="widgets_summary">Sentuh lama widget di layar utama untuk mengubah ukuran atau setelannya.</string>
+    <string name="widgets_summary">Sentuh lama widget di layar utama untuk mengubah ukuran atau memindahkannya.</string>
     <string name="size_and_position">Ukuran dan posisi</string>
     <string name="width">Lebar</string>
-    <string name="under_clock">Di bawah jam</string>
-    <string name="above_apps">Di atas aplikasi</string>
     <string name="widget_page">Halaman widget</string>
     <string name="to_widget_page">Pindahkan ke halaman widget</string>
     <string name="to_home">Pindahkan ke layar utama</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Dari bagian bawah layar hingga ke atas.</string>
     <string name="recommended">Disarankan</string>
     <string name="icons">Ikon</string>
+    <string name="icons_page_summary">Bentuk, ukuran, paket ikon, dan titik notifikasi.</string>
     <string name="icons_own">Ikon asli aplikasi</string>
     <string name="icons_themed">Dengan warna tema</string>
     <string name="icons_summary">Paket ikon yang Anda instal dari toko mana pun muncul di sini.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Warna sendiri</string>
     <string name="no_colors">Hitam, putih, dan abu-abu</string>
     <string name="look">Tampilan</string>
-    <string name="look_summary">Warna, ikon, dan titik notifikasi.</string>
+    <string name="look_summary">Tema dan warna.</string>
     <string name="black">Latar belakang hitam pekat</string>
     <string name="black_summary">Dalam tema gelap. Menghemat daya di layar OLED.</string>
     <string name="rotate">Putar layar utama</string>

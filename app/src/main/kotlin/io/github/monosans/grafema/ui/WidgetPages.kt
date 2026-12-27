@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -82,9 +81,11 @@ fun WidgetPages(
         val stack =
             stackOf(rows.map { it.maxOf(heights::get) }, room = maxHeight - lack, most = most)
         val places = stack.pages.map { it.map(rows::get) }
+        val spare = maxHeight - lack - stack.height - dots
         SideEffect {
-            state.widgetRoom = most - WIDGET_GAP
-            state.widgetPages = places
+            state.homeWidgets.room = most - WIDGET_GAP
+            state.homeWidgets.places = places
+            state.hasSpareHeight = spare > WIDGET_GAP
         }
         val pager = rememberPagerState(state.widgetPage) { stack.pages.size }
         LaunchedEffect(pager) {
@@ -129,7 +130,16 @@ fun WidgetPages(
                     }
                 }
             }
-            if (stack.pages.size > 1) PageDots(pager, color)
+            if (stack.pages.size > 1) {
+                PageDots(
+                    count = stack.pages.size,
+                    color = color,
+                    distanceOf = { it - pager.currentPage - pager.currentPageOffsetFraction },
+                    onTurn = {
+                        pager.animateScrollToPage((pager.targetPage + 1) % pager.pageCount)
+                    }
+                )
+            }
         }
     }
 }
@@ -156,33 +166,31 @@ fun heightsOf(shown: List<Widget>, sizes: List<WidgetSizes>): List<Dp> =
 /**
  * A tap on them turns the page too, for those who find swiping hard.
  *
- * @param isReversed Whether the first page is the last one in the direction of reading.
+ * @param distanceOf How far a page is from its place, in pages.
  */
 @Composable
 fun PageDots(
-    pager: PagerState,
+    count: Int,
     color: Color,
-    modifier: Modifier = Modifier,
-    isReversed: Boolean = false
+    distanceOf: (Int) -> Float,
+    onTurn: suspend () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
     Spacer(
         modifier
-            .size(DOT_SPACING * pager.pageCount + DOTS_HEIGHT, DOTS_HEIGHT)
+            .size(DOT_SPACING * count + DOTS_HEIGHT, DOTS_HEIGHT)
             // The pages themselves can be turned without a finger.
             .clearAndSetSemantics {}
             .clickable(interactionSource = null, indication = null) {
-                scope.launch {
-                    pager.animateScrollToPage((pager.targetPage + 1) % pager.pageCount)
-                }
+                scope.launch { onTurn() }
             }.drawBehind {
-                val position = pager.currentPage + pager.currentPageOffsetFraction
                 val shadow = shadowFor(color)
-                for (page in 0..<pager.pageCount) {
-                    val shift = (page - (pager.pageCount - 1) / 2f) * DOT_SPACING.toPx()
-                    val goesRight = (layoutDirection == LayoutDirection.Ltr) != isReversed
-                    val middle = center + Offset(if (goesRight) shift else -shift, 0f)
-                    val distance = abs(page - position).coerceAtMost(1f)
+                for (page in 0..<count) {
+                    val shift = (page - (count - 1) / 2f) * DOT_SPACING.toPx()
+                    val isLtr = layoutDirection == LayoutDirection.Ltr
+                    val middle = center + Offset(if (isLtr) shift else -shift, 0f)
+                    val distance = abs(distanceOf(page)).coerceAtMost(1f)
                     if (shadow.blurRadius > 0f) {
                         drawCircle(
                             shadow.color.copy(alpha = 0.2f),

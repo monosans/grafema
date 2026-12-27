@@ -67,6 +67,7 @@
     <string name="add_widget">إضافة تطبيق مصغّر</string>
     <string name="apps">التطبيقات</string>
     <string name="clock">الساعة</string>
+    <string name="clock_summary">الوقت والتاريخ والحجم والموضع.</string>
     <string name="edit_home">تعديل هذه الشاشة</string>
     <string name="home_screen">الشاشة الرئيسية</string>
     <string name="layout_list">قائمة</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">متوسط</string>
     <string name="widget_gone">تطبيق مصغّر غير متاح</string>
     <string name="widgets">التطبيقات المصغّرة</string>
-    <string name="widgets_summary">انقر مع الاستمرار على تطبيق مصغّر على الشاشة الرئيسية لتغيير حجمه أو إعداداته.</string>
+    <string name="widgets_summary">انقر مع الاستمرار على تطبيق مصغّر على الشاشة الرئيسية لتغيير حجمه أو نقله.</string>
     <string name="size_and_position">الحجم والموضع</string>
     <string name="width">العرض</string>
-    <string name="under_clock">تحت الساعة</string>
-    <string name="above_apps">فوق التطبيقات</string>
     <string name="widget_page">صفحة التطبيقات المصغّرة</string>
     <string name="to_widget_page">نقل إلى صفحة التطبيقات المصغّرة</string>
     <string name="to_home">نقل إلى الشاشة الرئيسية</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">من أسفل الشاشة إلى أعلاها.</string>
     <string name="recommended">موصى به</string>
     <string name="icons">الرموز</string>
+    <string name="icons_page_summary">الشكل والحجم وحِزم الرموز ونقاط الإشعارات.</string>
     <string name="icons_own">رموز التطبيقات الأصلية</string>
     <string name="icons_themed">بألوان المظهر</string>
     <string name="icons_summary">تظهر هنا حِزم الرموز التي تثبّتها من أي متجر.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">لون من اختيارك</string>
     <string name="no_colors">أسود وأبيض ورمادي</string>
     <string name="look">الشكل</string>
-    <string name="look_summary">الألوان والرموز ونقاط الإشعارات.</string>
+    <string name="look_summary">المظهر والألوان.</string>
     <string name="black">خلفية سوداء تمامًا</string>
     <string name="black_summary">في المظهر الداكن. توفّر الطاقة على شاشات OLED.</string>
     <string name="rotate">تدوير الشاشة الرئيسية</string>

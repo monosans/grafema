@@ -67,6 +67,7 @@
     <string name="add_widget">विजेट जोड़ें</string>
     <string name="apps">ऐप</string>
     <string name="clock">घड़ी</string>
+    <string name="clock_summary">समय, तारीख, साइज़ और जगह.</string>
     <string name="edit_home">इस स्क्रीन में बदलाव करें</string>
     <string name="home_screen">होम स्क्रीन</string>
     <string name="layout_list">सूची</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">सामान्य</string>
     <string name="widget_gone">विजेट उपलब्ध नहीं है</string>
     <string name="widgets">विजेट</string>
-    <string name="widgets_summary">विजेट का साइज़ या सेटिंग बदलने के लिए, उसे होम स्क्रीन पर दबाकर रखें.</string>
+    <string name="widgets_summary">विजेट का साइज़ बदलने या उसे दूसरी जगह ले जाने के लिए, उसे होम स्क्रीन पर दबाकर रखें.</string>
     <string name="size_and_position">साइज़ और जगह</string>
     <string name="width">चौड़ाई</string>
-    <string name="under_clock">घड़ी के नीचे</string>
-    <string name="above_apps">ऐप के ऊपर</string>
     <string name="widget_page">विजेट पेज</string>
     <string name="to_widget_page">विजेट पेज पर ले जाएं</string>
     <string name="to_home">होम स्क्रीन पर ले जाएं</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">स्क्रीन के निचले किनारे से ऊपरी किनारे तक.</string>
     <string name="recommended">सुझाया गया</string>
     <string name="icons">आइकॉन</string>
+    <string name="icons_page_summary">आकार, साइज़, आइकॉन पैक और सूचनाएं बताने वाले डॉट.</string>
     <string name="icons_own">ऐप के अपने आइकॉन</string>
     <string name="icons_themed">थीम के रंगों में</string>
     <string name="icons_summary">किसी भी स्टोर से इंस्टॉल किए गए आइकॉन पैक यहां दिखेंगे.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">अपना रंग</string>
     <string name="no_colors">काला, सफ़ेद और स्लेटी</string>
     <string name="look">रंग-रूप</string>
-    <string name="look_summary">रंग, आइकॉन और सूचनाएं बताने वाले डॉट.</string>
+    <string name="look_summary">थीम और रंग.</string>
     <string name="black">पूरी तरह काला बैकग्राउंड</string>
     <string name="black_summary">गहरे रंग वाली थीम में. OLED स्क्रीन पर बैटरी बचाता है.</string>
     <string name="rotate">होम स्क्रीन घुमाएं</string>

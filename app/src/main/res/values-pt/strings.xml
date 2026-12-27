@@ -67,6 +67,7 @@
     <string name="add_widget">Adicionar um widget</string>
     <string name="apps">Apps</string>
     <string name="clock">Relógio</string>
+    <string name="clock_summary">Hora, data, tamanho e posição.</string>
     <string name="edit_home">Editar esta tela</string>
     <string name="home_screen">Tela inicial</string>
     <string name="layout_list">Lista</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Normal</string>
     <string name="widget_gone">Widget indisponível</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Mantenha um widget pressionado na tela inicial para mudar o tamanho ou as configurações dele.</string>
+    <string name="widgets_summary">Mantenha um widget pressionado na tela inicial para redimensionar ou mover.</string>
     <string name="size_and_position">Tamanho e posição</string>
     <string name="width">Largura</string>
-    <string name="under_clock">Abaixo do relógio</string>
-    <string name="above_apps">Acima dos apps</string>
     <string name="widget_page">Página de widgets</string>
     <string name="to_widget_page">Mover para a página de widgets</string>
     <string name="to_home">Mover para a tela inicial</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Da parte de baixo da tela até o topo.</string>
     <string name="recommended">Recomendado</string>
     <string name="icons">Ícones</string>
+    <string name="icons_page_summary">Formato, tamanho, pacotes de ícones e pontos de notificação.</string>
     <string name="icons_own">Ícones originais dos apps</string>
     <string name="icons_themed">Nas cores do tema</string>
     <string name="icons_summary">Os pacotes de ícones que você instalar de qualquer loja aparecem aqui.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Sua própria cor</string>
     <string name="no_colors">Preto, branco e cinza</string>
     <string name="look">Aparência</string>
-    <string name="look_summary">Cores, ícones e pontos de notificação.</string>
+    <string name="look_summary">Tema e cores.</string>
     <string name="black">Fundo totalmente preto</string>
     <string name="black_summary">No tema escuro. Economiza bateria em telas OLED.</string>
     <string name="rotate">Girar a tela inicial</string>

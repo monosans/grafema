@@ -67,6 +67,7 @@
     <string name="add_widget">Widget ekle</string>
     <string name="apps">Uygulamalar</string>
     <string name="clock">Saat</string>
+    <string name="clock_summary">Saat, tarih, boyut ve konum.</string>
     <string name="edit_home">Bu ekranı düzenle</string>
     <string name="home_screen">Ana ekran</string>
     <string name="layout_list">Liste</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Orta</string>
     <string name="widget_gone">Kullanılamayan widget</string>
     <string name="widgets">Widget\'lar</string>
-    <string name="widgets_summary">Boyutunu veya ayarlarını değiştirmek için ana ekrandaki widget\'a dokunup basılı tutun.</string>
+    <string name="widgets_summary">Yeniden boyutlandırmak veya taşımak için ana ekrandaki widget\'a dokunup basılı tutun.</string>
     <string name="size_and_position">Boyut ve konum</string>
     <string name="width">Genişlik</string>
-    <string name="under_clock">Saatin altında</string>
-    <string name="above_apps">Uygulamaların üstünde</string>
     <string name="widget_page">Widget sayfası</string>
     <string name="to_widget_page">Widget sayfasına taşı</string>
     <string name="to_home">Ana ekrana taşı</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Ekranın altından üstüne kadar.</string>
     <string name="recommended">Önerilen</string>
     <string name="icons">Simgeler</string>
+    <string name="icons_page_summary">Şekil, boyut, simge paketleri ve bildirim noktaları.</string>
     <string name="icons_own">Uygulamaların kendi simgeleri</string>
     <string name="icons_themed">Tema renklerinde</string>
     <string name="icons_summary">Herhangi bir mağazadan yüklediğiniz simge paketleri burada görünür.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Kendi renginiz</string>
     <string name="no_colors">Siyah, beyaz ve gri</string>
     <string name="look">Görünüm</string>
-    <string name="look_summary">Renkler, simgeler ve bildirim noktaları.</string>
+    <string name="look_summary">Tema ve renkler.</string>
     <string name="black">Tam siyah arka plan</string>
     <string name="black_summary">Koyu temada. OLED ekranlarda pil tasarrufu sağlar.</string>
     <string name="rotate">Ana ekranı döndür</string>

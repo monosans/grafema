@@ -67,6 +67,7 @@
     <string name="add_widget">Aggiungi un widget</string>
     <string name="apps">App</string>
     <string name="clock">Orologio</string>
+    <string name="clock_summary">Ora, data, dimensioni e posizione.</string>
     <string name="edit_home">Modifica questa schermata</string>
     <string name="home_screen">Schermata Home</string>
     <string name="layout_list">Elenco</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Normale</string>
     <string name="widget_gone">Widget non disponibile</string>
     <string name="widgets">Widget</string>
-    <string name="widgets_summary">Tieni premuto un widget nella schermata Home per cambiarne le dimensioni o le impostazioni.</string>
+    <string name="widgets_summary">Tieni premuto un widget nella schermata Home per ridimensionarlo o spostarlo.</string>
     <string name="size_and_position">Dimensioni e posizione</string>
     <string name="width">Larghezza</string>
-    <string name="under_clock">Sotto l\'orologio</string>
-    <string name="above_apps">Sopra le app</string>
     <string name="widget_page">Pagina dei widget</string>
     <string name="to_widget_page">Sposta nella pagina dei widget</string>
     <string name="to_home">Sposta nella schermata Home</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Dal bordo inferiore dello schermo a quello superiore.</string>
     <string name="recommended">Consigliato</string>
     <string name="icons">Icone</string>
+    <string name="icons_page_summary">Forma, dimensioni, pacchetti di icone e indicatori di notifica.</string>
     <string name="icons_own">Icone originali delle app</string>
     <string name="icons_themed">Con i colori del tema</string>
     <string name="icons_summary">Qui compaiono i pacchetti di icone che installi da qualsiasi store.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Un colore a scelta</string>
     <string name="no_colors">Nero, bianco e grigio</string>
     <string name="look">Aspetto</string>
-    <string name="look_summary">Colori, icone e indicatori di notifica.</string>
+    <string name="look_summary">Tema e colori.</string>
     <string name="black">Sfondo nero puro</string>
     <string name="black_summary">Con il tema scuro. Risparmia batteria sugli schermi OLED.</string>
     <string name="rotate">Ruota la schermata Home</string>

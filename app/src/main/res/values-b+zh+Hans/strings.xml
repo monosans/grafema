@@ -67,6 +67,7 @@
     <string name="add_widget">添加微件</string>
     <string name="apps">应用</string>
     <string name="clock">时钟</string>
+    <string name="clock_summary">时间、日期、大小和位置。</string>
     <string name="edit_home">编辑此屏幕</string>
     <string name="home_screen">主屏幕</string>
     <string name="layout_list">列表</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">标准</string>
     <string name="widget_gone">微件不可用</string>
     <string name="widgets">微件</string>
-    <string name="widgets_summary">在主屏幕上长按微件，可更改其大小或设置。</string>
+    <string name="widgets_summary">在主屏幕上长按微件，可调整大小或移动。</string>
     <string name="size_and_position">大小和位置</string>
     <string name="width">宽度</string>
-    <string name="under_clock">时钟下方</string>
-    <string name="above_apps">应用上方</string>
     <string name="widget_page">微件页</string>
     <string name="to_widget_page">移到微件页</string>
     <string name="to_home">移到主屏幕</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">从屏幕底部到顶部。</string>
     <string name="recommended">推荐</string>
     <string name="icons">图标</string>
+    <string name="icons_page_summary">形状、大小、图标包和通知圆点。</string>
     <string name="icons_own">应用自带图标</string>
     <string name="icons_themed">使用主题颜色</string>
     <string name="icons_summary">从任意应用商店安装的图标包都会显示在此处。</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">自选颜色</string>
     <string name="no_colors">黑、白、灰</string>
     <string name="look">外观</string>
-    <string name="look_summary">颜色、图标和通知圆点。</string>
+    <string name="look_summary">主题和颜色。</string>
     <string name="black">纯黑背景</string>
     <string name="black_summary">用于深色主题，在 OLED 屏幕上更省电。</string>
     <string name="rotate">旋转主屏幕</string>

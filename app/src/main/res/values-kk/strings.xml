@@ -67,6 +67,7 @@
     <string name="add_widget">Виджет қосу</string>
     <string name="apps">Қолданбалар</string>
     <string name="clock">Сағат</string>
+    <string name="clock_summary">Уақыт, күн, өлшемі мен орны.</string>
     <string name="edit_home">Осы экранды өзгерту</string>
     <string name="home_screen">Негізгі экран</string>
     <string name="layout_list">Тізім</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Орташа</string>
     <string name="widget_gone">Қолжетімсіз виджет</string>
     <string name="widgets">Виджеттер</string>
-    <string name="widgets_summary">Виджеттің өлшемін немесе параметрлерін өзгерту үшін оны негізгі экранда басып тұрыңыз.</string>
+    <string name="widgets_summary">Виджеттің өлшемін өзгерту немесе оны жылжыту үшін негізгі экранда басып тұрыңыз.</string>
     <string name="size_and_position">Өлшемі мен орны</string>
     <string name="width">Ені</string>
-    <string name="under_clock">Сағат астында</string>
-    <string name="above_apps">Қолданбалар үстінде</string>
     <string name="widget_page">Виджеттер беті</string>
     <string name="to_widget_page">Виджеттер бетіне жылжыту</string>
     <string name="to_home">Негізгі экранға жылжыту</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Экранның төменгі шетінен жоғарғы шетіне дейін.</string>
     <string name="recommended">Ұсынылады</string>
     <string name="icons">Белгішелер</string>
+    <string name="icons_page_summary">Пішіні, өлшемі, белгішелер жинақтары және хабарландыру белгілері.</string>
     <string name="icons_own">Қолданбалардың өз белгішелері</string>
     <string name="icons_themed">Тақырып түстерімен</string>
     <string name="icons_summary">Кез келген дүкеннен орнатқан белгішелер жинағы осы жерде шығады.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Өз түсіңіз</string>
     <string name="no_colors">Қара, ақ және сұр</string>
     <string name="look">Сыртқы түрі</string>
-    <string name="look_summary">Түстер, белгішелер және хабарландыру белгілері.</string>
+    <string name="look_summary">Тақырып пен түстер.</string>
     <string name="black">Қап-қара фон</string>
     <string name="black_summary">Қараңғы тақырыпта. OLED экрандарда заряд үнемдейді.</string>
     <string name="rotate">Негізгі экранды бұру</string>

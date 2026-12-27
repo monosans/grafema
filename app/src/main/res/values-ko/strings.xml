@@ -67,6 +67,7 @@
     <string name="add_widget">위젯 추가</string>
     <string name="apps">앱</string>
     <string name="clock">시계</string>
+    <string name="clock_summary">시간, 날짜, 크기, 위치.</string>
     <string name="edit_home">이 화면 편집</string>
     <string name="home_screen">홈 화면</string>
     <string name="layout_list">목록</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">보통</string>
     <string name="widget_gone">사용할 수 없는 위젯</string>
     <string name="widgets">위젯</string>
-    <string name="widgets_summary">홈 화면에서 위젯을 길게 터치하면 크기나 설정을 변경할 수 있습니다.</string>
+    <string name="widgets_summary">홈 화면에서 위젯을 길게 터치하면 크기를 변경하거나 옮길 수 있습니다.</string>
     <string name="size_and_position">크기 및 위치</string>
     <string name="width">너비</string>
-    <string name="under_clock">시계 아래</string>
-    <string name="above_apps">앱 위</string>
     <string name="widget_page">위젯 페이지</string>
     <string name="to_widget_page">위젯 페이지로 이동</string>
     <string name="to_home">홈 화면으로 이동</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">화면 아래쪽부터 위쪽까지.</string>
     <string name="recommended">추천</string>
     <string name="icons">아이콘</string>
+    <string name="icons_page_summary">모양, 크기, 아이콘 팩, 알림 표시 점.</string>
     <string name="icons_own">앱 기본 아이콘</string>
     <string name="icons_themed">테마 색상</string>
     <string name="icons_summary">어느 스토어에서든 아이콘 팩을 설치하면 여기에 표시됩니다.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">원하는 색상</string>
     <string name="no_colors">검은색, 흰색, 회색</string>
     <string name="look">디자인</string>
-    <string name="look_summary">색상, 아이콘, 알림 표시 점.</string>
+    <string name="look_summary">테마와 색상.</string>
     <string name="black">완전히 검은 배경</string>
     <string name="black_summary">어두운 테마에서 적용됩니다. OLED 화면에서는 배터리가 절약됩니다.</string>
     <string name="rotate">홈 화면 회전</string>

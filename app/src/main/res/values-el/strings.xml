@@ -67,6 +67,7 @@
     <string name="add_widget">Προσθήκη γραφικού στοιχείου</string>
     <string name="apps">Εφαρμογές</string>
     <string name="clock">Ρολόι</string>
+    <string name="clock_summary">Ώρα, ημερομηνία, μέγεθος και θέση.</string>
     <string name="edit_home">Επεξεργασία αυτής της οθόνης</string>
     <string name="home_screen">Αρχική οθόνη</string>
     <string name="layout_list">Λίστα</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Μεσαίο</string>
     <string name="widget_gone">Μη διαθέσιμο γραφικό στοιχείο</string>
     <string name="widgets">Γραφικά στοιχεία</string>
-    <string name="widgets_summary">Πατήστε παρατεταμένα ένα γραφικό στοιχείο στην αρχική οθόνη για να αλλάξετε το μέγεθος ή τις ρυθμίσεις του.</string>
+    <string name="widgets_summary">Πατήστε παρατεταμένα ένα γραφικό στοιχείο στην αρχική οθόνη για να αλλάξετε το μέγεθός του ή να το μετακινήσετε.</string>
     <string name="size_and_position">Μέγεθος και θέση</string>
     <string name="width">Πλάτος</string>
-    <string name="under_clock">Κάτω από το ρολόι</string>
-    <string name="above_apps">Πάνω από τις εφαρμογές</string>
     <string name="widget_page">Σελίδα γραφικών στοιχείων</string>
     <string name="to_widget_page">Μετακίνηση στη σελίδα γραφικών στοιχείων</string>
     <string name="to_home">Μετακίνηση στην αρχική οθόνη</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Από το κάτω μέρος της οθόνης έως το πάνω.</string>
     <string name="recommended">Προτείνεται</string>
     <string name="icons">Εικονίδια</string>
+    <string name="icons_page_summary">Σχήμα, μέγεθος, πακέτα εικονιδίων και κουκκίδες ειδοποίησης.</string>
     <string name="icons_own">Τα εικονίδια των εφαρμογών</string>
     <string name="icons_themed">Στα χρώματα του θέματος</string>
     <string name="icons_summary">Εδώ εμφανίζονται τα πακέτα εικονιδίων που εγκαθιστάτε από οποιοδήποτε κατάστημα.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Δικό σας χρώμα</string>
     <string name="no_colors">Μαύρο, λευκό και γκρι</string>
     <string name="look">Εμφάνιση</string>
-    <string name="look_summary">Χρώματα, εικονίδια και κουκκίδες ειδοποίησης.</string>
+    <string name="look_summary">Θέμα και χρώματα.</string>
     <string name="black">Εντελώς μαύρο φόντο</string>
     <string name="black_summary">Στο σκούρο θέμα. Εξοικονομεί μπαταρία σε οθόνες OLED.</string>
     <string name="rotate">Περιστροφή αρχικής οθόνης</string>

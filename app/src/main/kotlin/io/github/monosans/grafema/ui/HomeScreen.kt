@@ -96,7 +96,7 @@ fun HomeScreen(
     LettersKeepTheirEdges(launcher.gestures, if (hasLetters) sides else emptyList())
 
     // Going back from the home screen would only close it and open it again.
-    BackHandler(state.listOpen || state.moving != null || state.isAside || rememberIsHome()) {
+    BackHandler(state.listOpen || state.moving != null || state.pages.isAside || rememberIsHome()) {
         state.goBack()
     }
 
@@ -205,7 +205,7 @@ fun HomeScreen(
     HomeMenu(
         isOpen = state.menuOpen,
         finger = finger,
-        isAside = state.isAside,
+        isAside = state.pages.isAside,
         // Someone who keeps the private space secret finds it through the search.
         onOpenPrivateSpace = { state.privateSpaceOpen = true }.takeIf {
             catalog.shownPrivateSpace?.isSecret == false

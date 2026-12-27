@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+- The home screen can hold only widgets. They stand one below the other, as many as you like, and scroll.
+- A swipe either way leads from the home screen to the widget page and back.
+- Icons have a page of their own in the settings, and you see them change while you choose.
+- The settings of the clock are on a page of their own too.
+- "Under the clock" and "Above the apps" are gone from the settings. To move the widgets up or down, hold one of them.
+
 ## [0.2.0] - 2026-12-28
 
 - Widgets have sizes in cells, such as 2 × 2, and can stand side by side. Hold a widget and choose "Size and position" to pull its edges or tap the numbers.

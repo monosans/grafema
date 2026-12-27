@@ -67,6 +67,7 @@
     <string name="add_widget">Ajouter un widget</string>
     <string name="apps">Applis</string>
     <string name="clock">Horloge</string>
+    <string name="clock_summary">Heure, date, taille et position.</string>
     <string name="edit_home">Modifier cet écran</string>
     <string name="home_screen">Écran d\'accueil</string>
     <string name="layout_list">Liste</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Normale</string>
     <string name="widget_gone">Widget indisponible</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Maintenez le doigt sur un widget de l\'écran d\'accueil pour modifier sa taille ou ses paramètres.</string>
+    <string name="widgets_summary">Maintenez le doigt sur un widget de l\'écran d\'accueil pour le redimensionner ou le déplacer.</string>
     <string name="size_and_position">Taille et position</string>
     <string name="width">Largeur</string>
-    <string name="under_clock">Sous l\'horloge</string>
-    <string name="above_apps">Au-dessus des applis</string>
     <string name="widget_page">Page de widgets</string>
     <string name="to_widget_page">Déplacer vers la page de widgets</string>
     <string name="to_home">Déplacer vers l\'écran d\'accueil</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Du bas de l\'écran jusqu\'en haut.</string>
     <string name="recommended">Recommandé</string>
     <string name="icons">Icônes</string>
+    <string name="icons_page_summary">Forme, taille, packs d\'icônes et pastilles de notification.</string>
     <string name="icons_own">Icônes d\'origine des applis</string>
     <string name="icons_themed">Aux couleurs du thème</string>
     <string name="icons_summary">Les packs d\'icônes que vous installez, quelle que soit la boutique, apparaissent ici.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Votre propre couleur</string>
     <string name="no_colors">Noir, blanc et gris</string>
     <string name="look">Apparence</string>
-    <string name="look_summary">Couleurs, icônes et pastilles de notification.</string>
+    <string name="look_summary">Thème et couleurs.</string>
     <string name="black">Fond noir pur</string>
     <string name="black_summary">Avec le thème sombre. Économise la batterie sur les écrans OLED.</string>
     <string name="rotate">Faire pivoter l\'écran d\'accueil</string>

@@ -67,6 +67,7 @@
     <string name="add_widget">Add a widget</string>
     <string name="apps">Apps</string>
     <string name="clock">Clock</string>
+    <string name="clock_summary">Time, date, size and position.</string>
     <string name="edit_home">Edit this screen</string>
     <string name="home_screen">Home screen</string>
     <string name="layout_list">List</string>
@@ -87,12 +88,10 @@
     <string name="weight_medium">Medium</string>
     <string name="widget_gone">Unavailable widget</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Hold a widget on the home screen to change its size or settings.</string>
+    <string name="widgets_summary">Hold a widget on the home screen to resize or move it.</string>
     <string name="size_and_position">Size and position</string>
     <string name="width">Width</string>
     <string name="cells" translatable="false">%1$d × %2$d</string>
-    <string name="under_clock">Under the clock</string>
-    <string name="above_apps">Above the apps</string>
     <string name="widget_page">Widget page</string>
     <string name="to_widget_page">Move to the widget page</string>
     <string name="to_home">Move to the home screen</string>
@@ -205,6 +204,7 @@
     <string name="rail_position_summary">From the bottom of the screen to the top.</string>
     <string name="recommended">Recommended</string>
     <string name="icons">Icons</string>
+    <string name="icons_page_summary">Shape, size, icon packs and notification dots.</string>
     <string name="icons_own">Icons of the apps</string>
     <string name="icons_themed">In the colors of the theme</string>
     <string name="icons_summary">Icon packs you install from any store appear here.</string>
@@ -225,7 +225,7 @@
     <string name="own_colors">Your own color</string>
     <string name="no_colors">Black, white and gray</string>
     <string name="look">Look</string>
-    <string name="look_summary">Colors, icons and notification dots.</string>
+    <string name="look_summary">Theme and colors.</string>
     <string name="black">Pure black background</string>
     <string name="black_summary">In the dark theme. Saves power on OLED screens.</string>
     <string name="rotate">Rotate the home screen</string>

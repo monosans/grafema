@@ -54,6 +54,11 @@ fun SettingsScreen(
                 stringResource(R.string.look),
                 stringResource(R.string.look_summary)
             ) { onOpen(SettingsPage.LOOK) },
+            Section(
+                R.drawable.ic_icons,
+                stringResource(R.string.icons),
+                stringResource(R.string.icons_page_summary)
+            ) { onOpen(SettingsPage.ICONS) },
             Section(R.drawable.ic_language, stringResource(R.string.app_language)) {
                 context.openLanguages()
             }.takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU },

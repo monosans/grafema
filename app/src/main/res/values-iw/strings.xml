@@ -67,6 +67,7 @@
     <string name="add_widget">הוספת ווידג\'ט</string>
     <string name="apps">אפליקציות</string>
     <string name="clock">שעון</string>
+    <string name="clock_summary">שעה, תאריך, גודל ומיקום.</string>
     <string name="edit_home">עריכת המסך הזה</string>
     <string name="home_screen">מסך הבית</string>
     <string name="layout_list">רשימה</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">בינוני</string>
     <string name="widget_gone">ווידג\'ט לא זמין</string>
     <string name="widgets">ווידג\'טים</string>
-    <string name="widgets_summary">כדי לשנות את הגודל או את ההגדרות של ווידג\'ט, לוחצים עליו לחיצה ארוכה במסך הבית.</string>
+    <string name="widgets_summary">כדי לשנות את הגודל של ווידג\'ט או להעביר אותו, לוחצים עליו לחיצה ארוכה במסך הבית.</string>
     <string name="size_and_position">גודל ומיקום</string>
     <string name="width">רוחב</string>
-    <string name="under_clock">מתחת לשעון</string>
-    <string name="above_apps">מעל האפליקציות</string>
     <string name="widget_page">דף הווידג\'טים</string>
     <string name="to_widget_page">העברה לדף הווידג\'טים</string>
     <string name="to_home">העברה למסך הבית</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">מתחתית המסך ועד לראשו.</string>
     <string name="recommended">מומלץ</string>
     <string name="icons">סמלים</string>
+    <string name="icons_page_summary">צורה, גודל, חבילות סמלים וסימני התראות.</string>
     <string name="icons_own">הסמלים של האפליקציות</string>
     <string name="icons_themed">בצבעי העיצוב</string>
     <string name="icons_summary">חבילות סמלים שמתקינים מכל חנות יופיעו כאן.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">צבע משלך</string>
     <string name="no_colors">שחור, לבן ואפור</string>
     <string name="look">מראה</string>
-    <string name="look_summary">צבעים, סמלים וסימני התראות.</string>
+    <string name="look_summary">עיצוב וצבעים.</string>
     <string name="black">רקע שחור לגמרי</string>
     <string name="black_summary">בעיצוב הכהה. חוסך בסוללה במסכי OLED.</string>
     <string name="rotate">סיבוב מסך הבית</string>

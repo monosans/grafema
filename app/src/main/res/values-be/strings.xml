@@ -67,6 +67,7 @@
     <string name="add_widget">Дадаць віджэт</string>
     <string name="apps">Праграмы</string>
     <string name="clock">Гадзіннік</string>
+    <string name="clock_summary">Час, дата, памер і размяшчэнне.</string>
     <string name="edit_home">Змяніць гэты экран</string>
     <string name="home_screen">Галоўны экран</string>
     <string name="layout_list">Спіс</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Звычайны</string>
     <string name="widget_gone">Недаступны віджэт</string>
     <string name="widgets">Віджэты</string>
-    <string name="widgets_summary">Утрымлівайце віджэт на галоўным экране, каб змяніць яго памер або налады.</string>
+    <string name="widgets_summary">Утрымлівайце віджэт на галоўным экране, каб змяніць яго памер або перамясціць яго.</string>
     <string name="size_and_position">Памер і размяшчэнне</string>
     <string name="width">Шырыня</string>
-    <string name="under_clock">Пад гадзіннікам</string>
-    <string name="above_apps">Над праграмамі</string>
     <string name="widget_page">Старонка віджэтаў</string>
     <string name="to_widget_page">На старонку віджэтаў</string>
     <string name="to_home">На галоўны экран</string>
@@ -204,6 +203,7 @@
     <string name="rail_position_summary">Ад ніжняга краю экрана да верхняга.</string>
     <string name="recommended">Раім</string>
     <string name="icons">Значкі</string>
+    <string name="icons_page_summary">Форма, памер, наборы значкоў і апавяшчэнні.</string>
     <string name="icons_own">Значкі саміх праграм</string>
     <string name="icons_themed">У колерах тэмы</string>
     <string name="icons_summary">Тут з\'явяцца наборы значкоў, усталяваныя з якой заўгодна крамы.</string>
@@ -224,7 +224,7 @@
     <string name="own_colors">Свой колер</string>
     <string name="no_colors">Чорны, белы і шэры</string>
     <string name="look">Выгляд</string>
-    <string name="look_summary">Колеры, значкі праграм і апавяшчэнняў.</string>
+    <string name="look_summary">Тэма і колеры.</string>
     <string name="black">Цалкам чорны фон</string>
     <string name="black_summary">У цёмнай тэме. Эканоміць зарад на экранах OLED.</string>
     <string name="rotate">Паварочваць галоўны экран</string>
