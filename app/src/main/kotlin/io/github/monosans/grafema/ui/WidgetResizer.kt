@@ -59,10 +59,16 @@ import kotlin.math.roundToInt
  * buttons for those who find that hard.
  */
 @Composable
-fun WidgetResizer(catalog: Catalog, launcher: Launcher, state: HomeState, color: Color) {
+fun WidgetResizer(
+    catalog: Catalog,
+    launcher: Launcher,
+    state: HomeState,
+    color: Color,
+    modifier: Modifier = Modifier
+) {
     val open = state.menuWidget?.takeIf { state.isResizing }
     BackHandler(open != null, state::closeWidgetMenu)
-    Crossfade(open) { id ->
+    Crossfade(open, modifier) { id ->
         val widget = catalog.preferences.widgets.find { it.id == id } ?: return@Crossfade
         val sizes =
             remember(id, catalog.apps) { launcher.widgets.sizesOf(widget.id) } ?: return@Crossfade

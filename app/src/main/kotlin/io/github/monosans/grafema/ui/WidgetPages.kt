@@ -200,9 +200,13 @@ fun PageDots(
 fun columnWidth(width: Dp): Dp = (width - WIDGET_PADDING * 2 + WIDGET_GAP) / WidgetSizes.COLUMNS
 
 @Composable
-fun WidgetRow(place: HomePlace, content: @Composable RowScope.() -> Unit) {
+fun WidgetRow(
+    place: HomePlace,
+    modifier: Modifier = Modifier,
+    content: @Composable RowScope.() -> Unit
+) {
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = WIDGET_PADDING),
+        modifier.fillMaxWidth().padding(horizontal = WIDGET_PADDING),
         Arrangement.spacedBy(WIDGET_GAP, rememberGlidingAlignment(place)),
         content = content
     )
@@ -246,7 +250,7 @@ private fun WidgetContent(
     least: Dp,
     widgets: Widgets,
     state: HomeState,
-    modifier: Modifier
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val view =
