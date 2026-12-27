@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- The home screen can hold only widgets. They stand one below the other, as many as you like, and scroll.
+- The home screen can hold only widgets, as many as you like. They stand side by side or one below the other and scroll.
 - A swipe either way leads from the home screen to the widget page and back.
 - Icons have a page of their own in the settings, and you see them change while you choose.
 - The settings of the clock are on a page of their own too.

@@ -260,7 +260,6 @@ private fun HomePage(
             }
         }
     if (widgets.isNotEmpty() && catalog.favorites.isEmpty()) {
-        LaunchedEffect(state.homePresses) { state.homeWidgets.scroll.animateScrollTo(0) }
         WidgetBoard(
             catalog = catalog,
             widgets = launcher.widgets,

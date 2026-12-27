@@ -77,6 +77,19 @@ class HomePagesTest {
     }
 
     @Test
+    fun `a jump puts an end to a turn of the page`() {
+        show()
+        assertShows("Home", "Widgets")
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("pages").performTouchInput { swipeLeft() }
+        compose.mainClock.advanceTimeBy(50)
+        assertTrue(pages.scroll.isScrollInProgress)
+        compose.runOnUiThread { pages.jumpTo(0) }
+        compose.mainClock.autoAdvance = true
+        assertShows("Home", "Widgets")
+    }
+
+    @Test
     fun `the page of widgets is there as long as the user looks at it`() {
         assertTrue(pages.areTwo)
         pages.jumpTo(1)

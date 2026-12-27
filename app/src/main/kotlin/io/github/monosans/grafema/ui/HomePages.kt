@@ -42,6 +42,9 @@ class HomePages {
     /** Where the user is, in pages. The even ones are all the home screen, the odd ones widgets. */
     private var position by mutableFloatStateOf(0f)
 
+    /** How often [jumpTo] has put an end to whatever was moving. */
+    private var jumps = 0
+
     /** In pixels. */
     internal var width = 1
 
@@ -65,6 +68,7 @@ class HomePages {
 
     /** Without a way to be seen. */
     fun jumpTo(page: Int) {
+        jumps++
         position = page.toFloat()
     }
 
@@ -75,11 +79,12 @@ class HomePages {
     }
 
     internal suspend fun settleAt(end: Float, speed: Float = 0f) {
+        val before = jumps
         animate(position, end, speed, spring(stiffness = Spring.StiffnessMediumLow)) { value, _ ->
-            position = value
+            if (jumps == before) position = value
         }
         // It would lose precision far from the beginning.
-        position = end.mod(2f)
+        if (jumps == before) position = end.mod(2f)
     }
 
     /** Where a finger leaves for that lets go at this [speed], in pages. */

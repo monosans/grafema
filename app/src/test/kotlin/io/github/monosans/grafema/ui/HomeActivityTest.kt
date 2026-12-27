@@ -511,7 +511,18 @@ class HomeActivityTest {
 
             compose.onRoot().performTouchInput { swipeDown(centerY, bottom * 0.8f) }
             compose.waitForIdle()
-            assertTrue(left() > 0)
+            val left = left()
+            assertTrue(left > 0)
+
+            // The way back from the list leads to the same place.
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(inList, TIMEOUT)
+            compose.waitForIdle()
+            compose.onNode(board).assertDoesNotExist()
+            it.onActivity { home -> home.onBackPressedDispatcher.onBackPressed() }
+            compose.waitUntilDoesNotExist(inList, TIMEOUT)
+            compose.waitForIdle()
+            assertEquals(left, left())
 
             // Only as far as there is something to scroll.
             compose.onRoot().performTouchInput { swipeUp(bottom * 0.8f, top) }
