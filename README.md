@@ -62,10 +62,10 @@ Grafema needs Android 10 or later.
 <details>
 <summary>Check that the APK is genuine (optional)</summary>
 
-GitHub builds every APK from the code in this repository and signs a record of it. Check yours with the [GitHub CLI](https://cli.github.com):
+GitHub builds every APK from the code in this repository and signs a record of it. Check yours with the [GitHub CLI](https://cli.github.com), with the path to your file in place of `grafema.apk`:
 
 ```sh
-gh attestation verify <file> --repo monosans/grafema
+gh attestation verify grafema.apk --repo monosans/grafema
 ```
 
 SHA-256 of the signing certificate, for apksigner or AppVerifier:

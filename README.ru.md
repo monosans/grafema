@@ -62,10 +62,10 @@
 <details>
 <summary>Как проверить, что APK настоящий (по желанию)</summary>
 
-Каждый APK собирает GitHub из кода этого репозитория и подписывает запись об этом. Проверить свой файл можно через [GitHub CLI](https://cli.github.com):
+Каждый APK собирает GitHub из кода этого репозитория и подписывает запись об этом. Проверить свой файл можно через [GitHub CLI](https://cli.github.com), вместо `grafema.apk` подставьте путь к нему:
 
 ```sh
-gh attestation verify <file> --repo monosans/grafema
+gh attestation verify grafema.apk --repo monosans/grafema
 ```
 
 SHA-256 сертификата подписи, для apksigner или AppVerifier:
