@@ -263,6 +263,8 @@
     <string name="export_settings">Параметрлерді файлға сақтау</string>
     <string name="feedback">Мәселе туралы хабарлау немесе идея ұсыну</string>
     <string name="write_email">Электрондық хат жазу</string>
+    <string name="crash_notice">Grafema күтпеген жерден жабылды. Әзірлеушіге хабарлайсыз ба? Хатты жібермес бұрын көресіз.</string>
+    <string name="crash_ignore">Жоқ</string>
     <string name="has_notifications">Хабарландыруы бар</string>
     <string name="import_confirm">Жүктеу</string>
     <string name="import_done">Параметрлер жүктелді</string>

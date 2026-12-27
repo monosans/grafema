@@ -263,6 +263,8 @@
     <string name="export_settings">Ayarları dosyaya kaydet</string>
     <string name="feedback">Sorun bildir veya fikir öner</string>
     <string name="write_email">E-posta yaz</string>
+    <string name="crash_notice">Grafema beklenmedik şekilde kapandı. Geliştiriciye bildirilsin mi? E-postayı göndermeden önce görürsünüz.</string>
+    <string name="crash_ignore">Hayır</string>
     <string name="has_notifications">Bildirimi var</string>
     <string name="import_confirm">Yükle</string>
     <string name="import_done">Ayarlar yüklendi</string>

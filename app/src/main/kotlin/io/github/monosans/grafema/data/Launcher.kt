@@ -46,6 +46,7 @@ class Launcher(private val context: Context) {
     private val refresh = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     /** The connection to the gestures of phones that have none of their own for this app. */
+    val crashes = Crashes(context)
     val gestures = GestureLink()
 
     private val notifiedApps = MutableStateFlow(emptySet<AppOwner>())

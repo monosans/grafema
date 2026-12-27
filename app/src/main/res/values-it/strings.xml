@@ -263,6 +263,8 @@
     <string name="export_settings">Salva le impostazioni in un file</string>
     <string name="feedback">Segnala un problema o proponi un\'idea</string>
     <string name="write_email">Scrivi un\'email</string>
+    <string name="crash_notice">Grafema si è chiuso in modo imprevisto. Avvisare lo sviluppatore? Vedrai l\'email prima di inviarla.</string>
+    <string name="crash_ignore">No</string>
     <string name="has_notifications">Ha notifiche</string>
     <string name="import_confirm">Carica</string>
     <string name="import_done">Impostazioni caricate</string>

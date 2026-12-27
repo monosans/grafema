@@ -263,6 +263,8 @@
     <string name="export_settings">Захаваць налады ў файл</string>
     <string name="feedback">Паведаміць пра праблему або прапанаваць ідэю</string>
     <string name="write_email">Напісаць ліст</string>
+    <string name="crash_notice">Grafema нечакана закрылася. Паведаміць распрацоўшчыку? Вы ўбачыце ліст да адпраўкі.</string>
+    <string name="crash_ignore">Не</string>
     <string name="has_notifications">Ёсць апавяшчэнні</string>
     <string name="import_confirm">Загрузіць</string>
     <string name="import_done">Налады загружаны</string>

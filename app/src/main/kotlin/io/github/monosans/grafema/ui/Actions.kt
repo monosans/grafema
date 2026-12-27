@@ -146,10 +146,14 @@ fun Context.shareText(text: String) {
     tryStart(Intent.createChooser(message, null))
 }
 
-/** Starts a message to [address], with the versions that help to find a problem at its end. */
-fun Context.writeEmail(address: String) {
+/**
+ * Starts a message to [address], with the versions that help to find a problem at its end.
+ *
+ * @param report Comes after them.
+ */
+fun Context.writeEmail(address: String, report: String = "") {
     val phone = "Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}"
     val subject = Uri.encode("Grafema ${BuildConfig.VERSION_NAME}")
-    val body = Uri.encode("\n\n$phone")
+    val body = Uri.encode("\n\n$phone\n\n$report".trimEnd())
     tryStart(Intent(Intent.ACTION_SENDTO, "mailto:$address?subject=$subject&body=$body".toUri()))
 }

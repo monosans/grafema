@@ -263,6 +263,8 @@
     <string name="export_settings">Запазване на настройките във файл</string>
     <string name="feedback">Съобщете за проблем или предложете идея</string>
     <string name="write_email">Напишете имейл</string>
+    <string name="crash_notice">Grafema спря неочаквано. Да съобщите ли на разработчика? Ще видите писмото, преди да го изпратите.</string>
+    <string name="crash_ignore">Не</string>
     <string name="has_notifications">Има известия</string>
     <string name="import_confirm">Зареждане</string>
     <string name="import_done">Настройките са заредени</string>

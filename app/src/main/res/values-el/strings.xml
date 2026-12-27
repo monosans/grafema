@@ -263,6 +263,8 @@
     <string name="export_settings">Αποθήκευση ρυθμίσεων σε αρχείο</string>
     <string name="feedback">Αναφέρετε ένα πρόβλημα ή προτείνετε μια ιδέα</string>
     <string name="write_email">Στείλτε email</string>
+    <string name="crash_notice">Το Grafema σταμάτησε απροσδόκητα. Να ενημερωθεί ο προγραμματιστής; Θα δείτε το email πριν το στείλετε.</string>
+    <string name="crash_ignore">Όχι</string>
     <string name="has_notifications">Έχει ειδοποιήσεις</string>
     <string name="import_confirm">Φόρτωση</string>
     <string name="import_done">Οι ρυθμίσεις φορτώθηκαν</string>

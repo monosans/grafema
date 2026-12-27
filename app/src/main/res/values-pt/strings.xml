@@ -263,6 +263,8 @@
     <string name="export_settings">Salvar configurações em um arquivo</string>
     <string name="feedback">Informar um problema ou sugerir uma ideia</string>
     <string name="write_email">Escrever um e-mail</string>
+    <string name="crash_notice">O Grafema parou inesperadamente. Avisar o desenvolvedor? Você verá o e-mail antes de enviar.</string>
+    <string name="crash_ignore">Não</string>
     <string name="has_notifications">Tem notificações</string>
     <string name="import_confirm">Carregar</string>
     <string name="import_done">Configurações carregadas</string>

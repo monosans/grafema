@@ -263,6 +263,8 @@
     <string name="export_settings">सेटिंग को फ़ाइल में सेव करें</string>
     <string name="feedback">समस्या बताएं या सुझाव दें</string>
     <string name="write_email">ईमेल लिखें</string>
+    <string name="crash_notice">Grafema अचानक बंद हो गया. डेवलपर को बताएं? भेजने से पहले आप ईमेल देख सकेंगे.</string>
+    <string name="crash_ignore">नहीं</string>
     <string name="has_notifications">सूचनाएं हैं</string>
     <string name="import_confirm">लोड करें</string>
     <string name="import_done">सेटिंग लोड हो गई</string>
