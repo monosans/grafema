@@ -59,6 +59,23 @@ Grafema needs Android 10 or later.
 
 **Updates.** Grafema has no access to the internet, so it can't look for them itself. Add `https://github.com/monosans/grafema` to [Obtainium](https://obtainium.imranr.dev), or tap "Check for updates" under "About" in the settings now and then: the page opens in your browser.
 
+<details>
+<summary>Check that the APK is genuine (optional)</summary>
+
+GitHub builds every APK from the code in this repository and signs a record of it. Check yours with the [GitHub CLI](https://cli.github.com), with the path to your file in place of `grafema.apk`:
+
+```sh
+gh attestation verify grafema.apk --repo monosans/grafema
+```
+
+SHA-256 of the signing certificate, for apksigner or AppVerifier:
+
+```text
+E4:59:D5:6B:66:F3:14:C7:3B:C1:21:4D:BD:E1:B7:6A:91:F9:1B:72:08:ED:3F:54:4F:33:A4:18:B4:E1:97:61
+```
+
+</details>
+
 ## Gestures on Xiaomi, Redmi and POCO
 
 These phones turn the gestures of the system off with any home screen but their own. Grafema has its own instead: back, home and recent apps. They need Android 11 or later.
