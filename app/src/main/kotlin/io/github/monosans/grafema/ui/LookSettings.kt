@@ -255,9 +255,9 @@ private fun previewed(catalog: Catalog): List<App> =
 @Composable
 private fun IconSizes(catalog: Catalog, launcher: Launcher) {
     val isTablet = LocalConfiguration.current.isTablet
-    val size = catalog.preferences.iconSize
-    val list = rememberSliderState(size.listOn(isTablet), LIST_ICONS)
-    val grid = rememberSliderState(size.gridOn(isTablet), GRID_ICONS)
+    val sizes = catalog.preferences.iconSizes
+    val list = rememberSliderState(sizes.listOn(isTablet), LIST_ICONS)
+    val grid = rememberSliderState(sizes.gridOn(isTablet), GRID_ICONS)
     val suitedList = suitedListIcon(isTablet)
     val suitedGrid = suitedGridIcon(isTablet)
     val recommended = stringResource(R.string.recommended)
@@ -266,9 +266,7 @@ private fun IconSizes(catalog: Catalog, launcher: Launcher) {
         title = stringResource(R.string.layout_list),
         state = list,
         range = LIST_ICONS,
-        onChoose = { chosen ->
-            launcher.setIconSize(size.copy(list = chosen.takeIf { it != suitedList }))
-        },
+        onChoose = { chosen -> launcher.setListIcon(chosen.takeIf { it != suitedList }) },
         unit = " dp",
         marks =
             listOfNotNull(
@@ -292,9 +290,7 @@ private fun IconSizes(catalog: Catalog, launcher: Launcher) {
         title = stringResource(R.string.layout_grid),
         state = grid,
         range = GRID_ICONS,
-        onChoose = { chosen ->
-            launcher.setIconSize(size.copy(grid = chosen.takeIf { it != suitedGrid }))
-        },
+        onChoose = { chosen -> launcher.setGridIcon(chosen.takeIf { it != suitedGrid }) },
         unit = " dp",
         marks =
             if (isTablet) {

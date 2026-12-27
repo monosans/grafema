@@ -164,7 +164,7 @@ fun GesturesScreen(
                 title = stringResource(R.string.gestures_edge),
                 state = rememberSliderState(preferences.backEdge, EDGE_WIDTHS),
                 range = EDGE_WIDTHS,
-                onChoose = launcher::setEdgeWidth,
+                onChoose = launcher::setEdge,
                 modifier = Modifier.padding(top = 16.dp),
                 summary = stringResource(R.string.gestures_edge_text),
                 unit = " dp",

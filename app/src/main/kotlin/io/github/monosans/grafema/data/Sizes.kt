@@ -16,7 +16,7 @@ import kotlinx.serialization.json.JsonTransformingSerializer
  * @property grid Those above one.
  */
 @Serializable
-data class IconSize(val list: Int? = null, val grid: Int? = null) {
+data class IconSizes(val list: Int? = null, val grid: Int? = null) {
     fun listOn(isTablet: Boolean): Int = list?.coerceIn(LIST_ICONS) ?: suitedListIcon(isTablet)
 
     fun gridOn(isTablet: Boolean): Int = grid?.coerceIn(GRID_ICONS) ?: suitedGridIcon(isTablet)
@@ -48,21 +48,21 @@ const val XIAOMI_EDGE = 18
 /** What plain Android has. */
 const val ANDROID_EDGE = 30
 
-/** Takes the sizes out of a file, where a name may stand for both. */
-internal object IconSizeSerializer :
-    JsonTransformingSerializer<IconSize>(IconSize.serializer()) {
-    private val names = mapOf("SMALL" to IconSize(40, 48), "LARGE" to IconSize(56, 64))
+/** Reads what is under the key from before the sizes were numbers, where a name stands for both. */
+internal object IconSizesSerializer :
+    JsonTransformingSerializer<IconSizes>(IconSizes.serializer()) {
+    private val names = mapOf("SMALL" to IconSizes(40, 48), "LARGE" to IconSizes(56, 64))
 
     override fun transformDeserialize(element: JsonElement): JsonElement {
         if (element is JsonObject) return element
-        val size = names[(element as? JsonPrimitive)?.content] ?: IconSize()
+        val size = names[(element as? JsonPrimitive)?.content] ?: IconSizes()
         return JsonObject(
             mapOf("list" to JsonPrimitive(size.list), "grid" to JsonPrimitive(size.grid))
         )
     }
 }
 
-/** Takes a size out of a file, where it may go by one of the [names]. */
+/** The same for a single size that went by one of the [names]. */
 internal abstract class SizeSerializer(private val names: Map<String, Int>) :
     JsonTransformingSerializer<Int?>(Int.serializer().nullable) {
     override fun transformDeserialize(element: JsonElement): JsonElement {
@@ -71,6 +71,6 @@ internal abstract class SizeSerializer(private val names: Map<String, Int>) :
     }
 }
 
-internal object ClockSizeSerializer : SizeSerializer(mapOf("SMALL" to 64, "LARGE" to 112))
+internal object DigitsSerializer : SizeSerializer(mapOf("SMALL" to 64, "LARGE" to 112))
 
-internal object EdgeWidthSerializer : SizeSerializer(mapOf("NARROW" to 12, "WIDE" to 30))
+internal object EdgeSerializer : SizeSerializer(mapOf("NARROW" to 12, "WIDE" to 30))

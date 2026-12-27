@@ -8,9 +8,11 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.dataStore
 import java.io.InputStream
 import java.io.OutputStream
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNames
 
 /**
  * What the user has set.
@@ -23,7 +25,7 @@ import kotlinx.serialization.json.Json
  * @property black Whether the dark theme has a pure black background, which saves power on OLED.
  * @property iconPack Package of the icon pack, [THEMED_ICONS], or null for the apps' own icons.
  * @property iconShape What the apps' own icons are cut out to.
- * @property iconSize How big icons are, on the home screen and in the list.
+ * @property iconSizes How big icons are, on the home screen and in the list.
  * @property rails The sides of the screen with letters, see [sides].
  * @property secondLanguage The alphabet of the letters at the start of the screen when they are on both
  * sides, or null for the same one.
@@ -49,7 +51,7 @@ import kotlinx.serialization.json.Json
  * @property hidden Keys of the apps to show nowhere.
  * @property buttonsHidden Whether the user has hidden the navigation buttons and wants them to stay so.
  * @property hidesButtons Whether to hide them from here, over and over again.
- * @property edgeWidth How far from the sides a swipe back may start, in dp, see [backEdge].
+ * @property edge How far from the sides a swipe back may start, in dp, see [backEdge].
  * @property gestureLine Whether a line shows the bottom edge while there are no buttons.
  * @property asksInFullScreen Whether a gesture works there only when repeated.
  * @property switchesApps Whether a swipe along the bottom edge goes from one app to another.
@@ -58,6 +60,7 @@ import kotlinx.serialization.json.Json
  * @property introduced Whether the introduction has been shown.
  * @property furnished Whether the home screen has been given its first apps.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Preferences(
     val language: String? = null,
@@ -68,8 +71,9 @@ data class Preferences(
     val black: Boolean = false,
     val iconPack: String? = null,
     val iconShape: IconShape = IconShape.SYSTEM,
-    @Serializable(IconSizeSerializer::class)
-    val iconSize: IconSize = IconSize(),
+    @JsonNames("iconSize")
+    @Serializable(IconSizesSerializer::class)
+    val iconSizes: IconSizes = IconSizes(),
     val rails: Set<RailSide> = setOf(RailSide.END),
     val secondLanguage: String? = null,
     val railHeight: Int? = null,
@@ -92,8 +96,9 @@ data class Preferences(
     val hidden: Set<String> = emptySet(),
     val buttonsHidden: Boolean = false,
     val hidesButtons: Boolean = false,
-    @Serializable(EdgeWidthSerializer::class)
-    val edgeWidth: Int? = null,
+    @JsonNames("edgeWidth")
+    @Serializable(EdgeSerializer::class)
+    val edge: Int? = null,
     val gestureLine: Boolean = true,
     val asksInFullScreen: Boolean = true,
     val switchesApps: Boolean = false,
@@ -105,7 +110,7 @@ data class Preferences(
     /** The sides with letters, in order and at least one, whatever a file edited by hand says. */
     val sides: List<RailSide> get() = rails.sorted().ifEmpty { listOf(RailSide.END) }
 
-    val backEdge: Int get() = edgeWidth?.coerceIn(EDGE_WIDTHS) ?: XIAOMI_EDGE
+    val backEdge: Int get() = edge?.coerceIn(EDGE_WIDTHS) ?: XIAOMI_EDGE
 
     val homeWidgets: List<Widget> get() = widgets.filterNot(Widget::isAside)
 
@@ -162,14 +167,16 @@ val RAIL_HEIGHTS = 40..100
 /**
  * @property time Whether the time is on the home screen.
  * @property date Whether the date is.
- * @property size How big the digits of the time are, in sp, or null for what suits the device.
+ * @property digits How big the digits of the time are, in sp, or null for what suits the device.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Clock(
     val time: Boolean = true,
     val date: Boolean = true,
-    @Serializable(ClockSizeSerializer::class)
-    val size: Int? = null,
+    @JsonNames("size")
+    @Serializable(DigitsSerializer::class)
+    val digits: Int? = null,
     val weight: ClockWeight = ClockWeight.LIGHT
 )
 

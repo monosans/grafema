@@ -241,7 +241,7 @@ fun columnsIn(catalog: Catalog, width: Dp): Int {
 @Composable
 @ReadOnlyComposable
 fun gridIconSize(preferences: Preferences): Dp =
-    preferences.iconSize.gridOn(LocalConfiguration.current.isTablet).dp
+    preferences.iconSizes.gridOn(LocalConfiguration.current.isTablet).dp
 
 @Composable
 @ReadOnlyComposable

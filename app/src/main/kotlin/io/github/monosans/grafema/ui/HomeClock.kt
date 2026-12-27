@@ -41,7 +41,7 @@ fun HomeClock(
     BoxWithConstraints(modifier) {
         val density = LocalDensity.current
         val isTablet = LocalConfiguration.current.isTablet
-        val size = clock.size?.coerceIn(clockSizesOn(isTablet)) ?: suitedClockSize(isTablet)
+        val size = clock.digits?.coerceIn(clockSizesOn(isTablet)) ?: suitedClockSize(isTablet)
         // The largest size has to fit a narrow screen and a large font.
         val time = with(density) {
             minOf(

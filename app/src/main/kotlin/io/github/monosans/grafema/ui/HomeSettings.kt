@@ -164,10 +164,10 @@ private fun ColumnScope.ClockSettings(
     val isTablet = LocalConfiguration.current.isTablet
     val sizes = clockSizesOn(isTablet)
     val suited = suitedClockSize(isTablet)
-    val size = rememberSliderState(clock.size?.coerceIn(sizes) ?: suited, sizes)
+    val size = rememberSliderState(clock.digits?.coerceIn(sizes) ?: suited, sizes)
     if (clock.time || clock.date) {
         HomeClock(
-            clock.copy(size = size.number),
+            clock.copy(digits = size.number),
             MaterialTheme.colorScheme.onSurface,
             Modifier.align(place.toAlignment()).padding(16.dp, 8.dp, 16.dp, 16.dp),
             place.toAlignment()
@@ -190,7 +190,7 @@ private fun ColumnScope.ClockSettings(
             title = stringResource(R.string.digit_size),
             state = size,
             range = sizes,
-            onChoose = { chosen -> onChange { copy(size = chosen.takeIf { it != suited }) } },
+            onChoose = { chosen -> onChange { copy(digits = chosen.takeIf { it != suited }) } },
             modifier = Modifier.padding(top = 8.dp),
             unit = " sp",
             marks =

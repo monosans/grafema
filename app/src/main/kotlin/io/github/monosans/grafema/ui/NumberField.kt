@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.text.isDigitsOnly
+import kotlinx.coroutines.flow.drop
 
 /**
  * The number a slider stands at, to be typed instead.
@@ -65,7 +66,8 @@ fun NumberField(
     LaunchedEffect(isFocused, range) {
         if (!isFocused) return@LaunchedEffect
         text.edit { selectAll() }
-        snapshotFlow { "${text.text}".toIntOrNull() }.collect {
+        // A slider still on its way must not stop at the number it has now.
+        snapshotFlow { "${text.text}".toIntOrNull() }.drop(1).collect {
             if (it != null && it in range) choose(it)
         }
     }
