@@ -209,7 +209,6 @@
     <string name="icons_summary">ชุดไอคอนที่คุณติดตั้งจากสโตร์ใดก็ตามจะแสดงที่นี่</string>
     <string name="icon_shape">รูปทรงไอคอน</string>
     <string name="icon_size">ขนาดไอคอน</string>
-    <string name="mark_small_phones">โทรศัพท์จอเล็ก</string>
     <string name="shape_circle">วงกลม</string>
     <string name="shape_squircle">สี่เหลี่ยมโค้งมน</string>
     <string name="shape_square">สี่เหลี่ยมมุมมน</string>

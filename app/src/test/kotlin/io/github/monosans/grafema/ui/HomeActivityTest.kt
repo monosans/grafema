@@ -684,7 +684,7 @@ class HomeActivityTest {
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use { page ->
             compose.waitUntilAtLeastOneExists(hasText("Turn on the gestures"), TIMEOUT)
             compose.onAllNodesWithContentDescription("Done").assertCountEquals(0)
-            compose.onNodeWithText("30 dp · Android").assertDoesNotExist()
+            compose.onNodeWithText("30 dp\nAndroid").assertDoesNotExist()
             assertFalse(context.areGesturesOffered)
 
             compose.onNodeWithText("Turn on the gestures").performScrollTo().performClick()
@@ -712,7 +712,7 @@ class HomeActivityTest {
             compose.onNodeWithText(context.getString(setupTitle)).assertExists()
             compose.onNodeWithText("Turn off the gestures").assertExists()
 
-            compose.onNodeWithText("30 dp · Android").performScrollTo().performClick()
+            compose.onNodeWithText("30 dp\nAndroid").performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.edge == 30
             }

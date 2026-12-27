@@ -35,7 +35,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.text.isDigitsOnly
 import kotlinx.coroutines.flow.drop
 
@@ -59,6 +58,7 @@ fun NumberField(
     val isFocused by interactions.collectIsFocusedAsState()
     val focus = LocalFocusManager.current
     val choose by rememberUpdatedState(onChoose)
+    val style = MaterialTheme.typography.bodyLarge
     LaunchedEffect(value, isFocused) {
         // What is being typed must not change under the fingers.
         if (!isFocused) text.setTextAndPlaceCursorAtEnd("$value")
@@ -77,13 +77,16 @@ fun NumberField(
             modifier
                 .alpha(if (enabled) 1f else 0.38f)
                 .border(1.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.small)
-                .width(with(LocalDensity.current) { NUMBER_WIDTH.toDp() } + PADDING * 2)
+                .width(
+                    with(LocalDensity.current) { style.fontSize.toDp() } * NUMBER_WIDTH +
+                        PADDING * 2
+                )
                 .semantics { contentDescription = title },
         enabled = enabled,
         inputTransformation =
             InputTransformation.maxLengthReject("${range.last}".length).then(OnlyDigits),
         textStyle =
-            MaterialTheme.typography.bodyLarge.copy(
+            style.copy(
                 color = LocalContentColor.current,
                 textAlign = TextAlign.Center
             ),
@@ -107,6 +110,6 @@ private val OnlyDigits = InputTransformation {
     if (!asCharSequence().isDigitsOnly()) revertAllChanges()
 }
 
-/** Enough for three digits and the unit. */
-private val NUMBER_WIDTH = 56.sp
+/** Enough for three digits and the unit, in heights of the letters. */
+private const val NUMBER_WIDTH = 3.5f
 private val PADDING = 12.dp

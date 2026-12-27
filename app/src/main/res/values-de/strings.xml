@@ -209,7 +209,6 @@
     <string name="icons_summary">Hier erscheinen Symbolpakete, die du aus einem beliebigen Store installierst.</string>
     <string name="icon_shape">Form der Symbole</string>
     <string name="icon_size">Symbolgröße</string>
-    <string name="mark_small_phones">Kleine Handys</string>
     <string name="shape_circle">Kreis</string>
     <string name="shape_squircle">Superellipse</string>
     <string name="shape_square">Abgerundetes Quadrat</string>

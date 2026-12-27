@@ -296,11 +296,7 @@ private fun IconSizes(catalog: Catalog, launcher: Launcher) {
             if (isTablet) {
                 listOf(Mark(suitedGrid, "Android"), Mark(76, "iPad"))
             } else {
-                listOf(
-                    Mark(48, stringResource(R.string.mark_small_phones)),
-                    Mark(suitedGrid, "Android"),
-                    Mark(60, "iPhone")
-                )
+                listOf(Mark(suitedGrid, "Android"), Mark(60, "iPhone"))
             },
         shape = ListItemDefaults.segmentedShapes(1, 2).shape
     ) {

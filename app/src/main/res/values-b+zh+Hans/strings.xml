@@ -209,7 +209,6 @@
     <string name="icons_summary">从任意应用商店安装的图标包都会显示在此处。</string>
     <string name="icon_shape">图标形状</string>
     <string name="icon_size">图标大小</string>
-    <string name="mark_small_phones">小屏手机</string>
     <string name="shape_circle">圆形</string>
     <string name="shape_squircle">方圆形</string>
     <string name="shape_square">圆角方形</string>

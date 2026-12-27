@@ -4,9 +4,11 @@ import androidx.compose.animation.core.animate
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -28,6 +30,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
@@ -161,7 +164,15 @@ fun NumberSlider(
                     )
                 }
             )
-            if (enabled) Marks(marks, state.number, unit, onChoose)
+            if (enabled && marks.isNotEmpty()) {
+                Marks(
+                    marks,
+                    state.number,
+                    unit,
+                    onChoose,
+                    Modifier.padding(top = 8.dp, bottom = 4.dp)
+                )
+            }
         }
     }
 }
@@ -176,7 +187,9 @@ fun Marks(
     modifier: Modifier = Modifier
 ) {
     val focus = LocalFocusManager.current
-    FlowRow(modifier.selectableGroup(), Arrangement.spacedBy(8.dp)) {
+    val isShared = marks.size > 1
+    // Side by side however long the names are, and all as high as the one with the most lines.
+    Row(modifier.height(IntrinsicSize.Min).selectableGroup(), Arrangement.spacedBy(8.dp)) {
         for (mark in marks) {
             FilterChip(
                 selected = mark.value == value,
@@ -184,7 +197,14 @@ fun Marks(
                     focus.clearFocus()
                     onChoose(mark.value)
                 },
-                label = { Text("${mark.value}$unit · ${mark.origin}") }
+                label = {
+                    Text(
+                        "${mark.value}$unit\n${mark.origin}",
+                        Modifier.weight(1f, fill = isShared).padding(vertical = 8.dp),
+                        textAlign = TextAlign.Center
+                    )
+                },
+                modifier = Modifier.weight(1f, fill = isShared).fillMaxHeight()
             )
         }
     }
