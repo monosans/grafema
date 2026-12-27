@@ -49,7 +49,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
+import io.github.monosans.grafema.data.GRID_ICONS
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
@@ -543,6 +545,31 @@ class HomeActivityTest {
             rails[1].performClick()
             compose.waitUntilAtLeastOneExists(hasText("П") and isHeading(), TIMEOUT)
             compose.onNode(hasText("P") and isHeading()).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `large icons leave three apps side by side under a letter`() {
+        val names = listOf("Acorn", "Amber", "Atlas")
+        install(*names.toTypedArray())
+        skipIntroduction()
+        launcher.setRails(RailSide.entries.toSet())
+        launcher.setListLayout(ListLayoutChoice.GRID)
+        launcher.setGridIcon(GRID_ICONS.last)
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.run {
+                    apps.size == 3 &&
+                        icons.gridSize == GRID_ICONS.last &&
+                        preferences.sides.size == 2
+                } ?: false
+            }
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onAllNodesWithContentDescription("All apps").onFirst().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+            val tops = names.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+            assertEquals(1, tops.distinct().size)
         }
     }
 

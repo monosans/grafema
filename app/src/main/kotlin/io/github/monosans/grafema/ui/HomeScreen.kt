@@ -41,12 +41,10 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.AppFolder
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.Icons
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.RailSide
 import io.github.monosans.grafema.gestures.Edge
 import io.github.monosans.grafema.gestures.GestureLink
-import kotlin.math.ceil
 
 @Composable
 fun HomeScreen(
@@ -70,7 +68,7 @@ fun HomeScreen(
     val layouts =
         sides.associateWith { side ->
             key(side) {
-                rails[side]?.let { rememberListLayout(items.getValue(side), it, catalog.icons) }
+                rails[side]?.let { rememberListLayout(items.getValue(side), it, catalog) }
             }
         }
     val shown = state.side.takeIf { it in sides } ?: sides.last()
@@ -292,15 +290,12 @@ private fun listRoom(catalog: Catalog, top: Float): ListRoom {
     val window = LocalWindowInfo.current
     val bottom = window.containerSize.height - WindowInsets.navigationBars.getBottom(density)
     val height = bottom - top
-    val iconSize = catalog.icons.gridSize.dp
-    val width = widthBesideLetters(catalog.preferences) - LETTER_MARGIN
-    val maxGridColumns = width / minTileWidth(iconSize)
     return with(density) {
         ListRoom(
             columns = (window.containerDpSize.width / MIN_COLUMN).toInt().coerceAtLeast(1),
             rows = (height / rowHeight(catalog.icons).roundToPx()).toInt(),
-            gridColumns = ceil(maxGridColumns / ROOMY).toInt()..maxGridColumns.toInt(),
-            gridRows = (height / tileHeight(iconSize).roundToPx()).toInt(),
+            gridColumns = letterColumns(catalog.preferences),
+            gridRows = (height / tileHeight(letterIconSize(catalog)).roundToPx()).toInt(),
             layout = catalog.preferences.listLayout
         )
     }
@@ -308,12 +303,12 @@ private fun listRoom(catalog: Catalog, top: Float): ListRoom {
 
 /** Null when there is nothing to lay out. */
 @Composable
-private fun rememberListLayout(items: ListItems, rail: Rect, icons: Icons): ListLayout? {
+private fun rememberListLayout(items: ListItems, rail: Rect, catalog: Catalog): ListLayout? {
     val density = LocalDensity.current
     val height = LocalWindowInfo.current.containerSize.height
     val bottom = height - WindowInsets.navigationBars.getBottom(density)
-    val rowHeight = rowHeight(icons)
-    val tileHeight = tileHeight(icons.gridSize.dp)
+    val rowHeight = rowHeight(catalog.icons)
+    val tileHeight = tileHeight(letterIconSize(catalog))
     return remember(items, rail, density, height, bottom, rowHeight, tileHeight) {
         if (items.letters.isEmpty()) return@remember null
         val cells = RailCells(items.letters.size, rail.height, density)
@@ -356,9 +351,6 @@ private fun shareOf(value: Float, start: Float, end: Float): Float =
 
 /** Where a pulled list has taken over from the home screen, so that the two are hardly mixed. */
 private const val HANDOVER = 0.4f
-
-/** How much wider than it has to be a name gets at most. Nearly all fit into that. */
-private const val ROOMY = 1.5f
 
 /** The narrowest a column of apps gets. */
 private val MIN_COLUMN = 360.dp

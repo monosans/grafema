@@ -115,6 +115,20 @@ class ListLayoutTest {
     }
 
     @Test
+    fun `three apps stand side by side even on a narrow phone with letters on both sides`() {
+        fun columnsOn(width: Int, sides: Int) = letterColumns((width - 48 * sides - 60) / 72f)
+
+        assertEquals(3..3, columnsOn(width = 360, sides = 1))
+        assertEquals(3..3, columnsOn(width = 360, sides = 2))
+        assertEquals(3..3, columnsOn(width = 375, sides = 2))
+        assertEquals(3..4, columnsOn(width = 412, sides = 1))
+        assertEquals(6..8, columnsOn(width = 800, sides = 2))
+        // Large text leaves less.
+        assertEquals(2..2, letterColumns(2.4f))
+        assertEquals(1..1, letterColumns(0.7f))
+    }
+
+    @Test
     fun `the user can have a grid or a list under every letter`() {
         val grid = ListRoom(1, rows = 9, 3..4, gridRows = 7, ListLayoutChoice.GRID)
         assertEquals(listOf(3, 3), listOf(1, 10).map { grid.gridColumnsFor(it, most = 21) })
