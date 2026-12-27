@@ -78,10 +78,10 @@
     <string name="place_top">時計とウィジェットの位置</string>
     <string name="remove">削除</string>
     <string name="show_date">日付</string>
+    <string name="digit_size">数字の大きさ</string>
+    <string name="mark_clock_app">時計アプリ</string>
+    <string name="mark_lock_screen">ロック画面</string>
     <string name="show_time">時刻</string>
-    <string name="size_large">大</string>
-    <string name="size_medium">中</string>
-    <string name="size_small">小</string>
     <string name="weight_bold">太字</string>
     <string name="weight_light">細字</string>
     <string name="weight_medium">標準</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">ホーム画面に戻るとジェスチャーもオンに戻ります。</string>
     <string name="gestures_without_bottom">アプリから出られるように、上へのスワイプだけは残ります。</string>
     <string name="gestures_edge">「戻る」ジェスチャーの端の幅</string>
-    <string name="edge_narrow">狭い</string>
-    <string name="edge_normal">標準</string>
-    <string name="edge_wide">広い</string>
-    <string name="gestures_edge_text">ケースを付けているなら広い方が操作しやすく、狭い方はサイドメニューの邪魔になりにくくなります。「標準」は Xiaomi と同じ幅です。</string>
+    <string name="gestures_edge_text">ケースを付けているなら広い方が操作しやすく、狭い方はサイドメニューの邪魔になりにくくなります。</string>
     <string name="gestures_line">下部のバー</string>
     <string name="gestures_line_text">上にスワイプする位置を示します。ボタンを隠すと表示されます。</string>
     <string name="gestures_full_screen">全画面表示では 2 回スワイプ</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">帯が短いほど、親指がどの見出しにも届きやすくなります。</string>
     <string name="rail_position">位置</string>
     <string name="rail_position_summary">画面の下端から上端まで。</string>
-    <string name="rail_reset">リセット</string>
-    <string name="rail_reset_summary">このデバイスに合った高さと位置。</string>
+    <string name="recommended">おすすめ</string>
     <string name="icons">アイコン</string>
     <string name="icons_own">アプリのアイコン</string>
     <string name="icons_themed">テーマの色</string>

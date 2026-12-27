@@ -177,7 +177,9 @@ class Launcher(private val context: Context) {
 
     fun setIconShape(shape: IconShape) = edit { it.copy(iconShape = shape) }
 
-    fun setIconSize(size: IconSize) = edit { it.copy(iconSize = size) }
+    fun setListIcon(size: Int?) = edit { it.copy(iconSizes = it.iconSizes.copy(list = size)) }
+
+    fun setGridIcon(size: Int?) = edit { it.copy(iconSizes = it.iconSizes.copy(grid = size)) }
 
     fun setBlack(enabled: Boolean) = edit { it.copy(black = enabled) }
 
@@ -394,7 +396,7 @@ class Launcher(private val context: Context) {
         it.copy(hidesButtons = enabled, buttonsHidden = enabled && it.buttonsHidden)
     }
 
-    fun setEdgeWidth(width: EdgeWidth) = edit { it.copy(edgeWidth = width) }
+    fun setEdge(width: Int?) = edit { it.copy(edge = width) }
 
     fun setGestureLine(shown: Boolean) = edit { it.copy(gestureLine = shown) }
 
@@ -444,15 +446,19 @@ class Launcher(private val context: Context) {
 
     private fun iconsOf(preferences: Preferences, colors: SystemColors, screen: Screen): Icons {
         val pack = preferences.iconPack
-        val size = preferences.iconSize.dpOn(screen.isTablet)
-        val gridSize = preferences.iconSize.gridDpOn(screen.isTablet)
-        val hasGrid = preferences.grid || preferences.folders.isNotEmpty()
+        val size = preferences.iconSizes.listOn(screen.isTablet)
+        val gridSize = preferences.iconSizes.gridOn(screen.isTablet)
+        val hasGrid =
+            preferences.grid ||
+                preferences.folders.isNotEmpty() ||
+                preferences.listLayout != ListLayoutChoice.LIST
         val style =
             IconStyle(
                 pack = pack,
                 colors = if (pack == THEMED_ICONS) colors.iconColors(preferences) else null,
                 shape = preferences.iconShape,
                 size = size,
+                gridSize = gridSize,
                 drawnSize = if (hasGrid) maxOf(size, gridSize) else size,
                 density = screen.density
             )

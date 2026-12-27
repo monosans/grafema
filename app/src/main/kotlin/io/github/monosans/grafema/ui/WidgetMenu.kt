@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
@@ -16,10 +17,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -48,12 +51,15 @@ fun WidgetMenu(catalog: Catalog, launcher: Launcher, state: HomeState, finger: F
         val info = remember(widget.id) { launcher.widgets.infoOf(widget.id) }
         val isAside = widget.isAside
         val remove = if (isAside) R.string.remove else R.string.remove_from_home
-        FingerMenuItem(stringResource(remove)) {
+        FingerMenuItem(remove, R.drawable.ic_close) {
             launcher.removeWidget(widget)
             state.closeWidgetMenu()
         }
         if (remember(widget.id) { launcher.widgets.sizesOf(widget.id) }?.isFixed == false) {
-            FingerMenuItem(stringResource(R.string.size_and_position)) { state.isResizing = true }
+            FingerMenuItem(R.string.size_and_position, R.drawable.ic_resize) {
+                state.isResizing =
+                    true
+            }
         }
         val (neighbors, places) = placesOf(widget, catalog, state)
         val position = neighbors.indexOf(widget)
@@ -63,33 +69,50 @@ fun WidgetMenu(catalog: Catalog, launcher: Launcher, state: HomeState, finger: F
             if (other == null) {
                 // From the clock to the apps and back they all go together.
                 if (!isAside && isLow == step < 0) {
-                    FingerMenuItem(
-                        stringResource(if (isLow) R.string.move_up else R.string.move_down)
-                    ) {
+                    MoveItem(if (isLow) R.string.move_up else R.string.move_down) {
                         launcher.setWidgetsLow(!isLow)
                         state.closeWidgetMenu()
                     }
                 }
                 continue
             }
-            FingerMenuItem(stringResource(directionOf(position, step, places))) {
+            MoveItem(directionOf(position, step, places)) {
                 launcher.swapWidgets(widget, other)
                 state.closeWidgetMenu()
                 state.movedWidget = widget.id
             }
         }
-        FingerMenuItem(stringResource(if (isAside) R.string.to_home else R.string.to_widget_page)) {
+        FingerMenuItem(
+            if (isAside) R.string.to_home else R.string.to_widget_page,
+            if (isAside) R.drawable.ic_home else R.drawable.ic_widgets
+        ) {
             launcher.setAside(widget, !isAside)
             state.closeWidgetMenu()
             state.movedWidget = widget.id
         }
         if (info?.isReconfigurable == true && activity != null) {
-            FingerMenuItem(stringResource(R.string.configure)) {
+            FingerMenuItem(R.string.configure, R.drawable.ic_settings) {
                 context.tryOpen { launcher.widgets.configure(activity, widget.id, 0) }
                 state.closeWidgetMenu()
             }
         }
     }
+}
+
+@Composable
+private fun MoveItem(@StringRes direction: Int, onClick: () -> Unit) {
+    val turn =
+        when (direction) {
+            R.string.move_left -> -90f
+            R.string.move_right -> 90f
+            R.string.move_down -> 180f
+            else -> 0f
+        }
+    FingerMenuItem(
+        text = stringResource(direction),
+        icon = { Icon(painterResource(R.drawable.ic_up), null, Modifier.rotate(turn)) },
+        onClick = onClick
+    )
 }
 
 /** The widgets around [widget], itself included, and how they stand. */

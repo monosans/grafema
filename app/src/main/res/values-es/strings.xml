@@ -78,10 +78,10 @@
     <string name="place_top">Posición del reloj y los widgets</string>
     <string name="remove">Quitar</string>
     <string name="show_date">Fecha</string>
+    <string name="digit_size">Tamaño de los dígitos</string>
+    <string name="mark_clock_app">App de reloj</string>
+    <string name="mark_lock_screen">Pantalla de bloqueo</string>
     <string name="show_time">Hora</string>
-    <string name="size_large">Grande</string>
-    <string name="size_medium">Mediano</string>
-    <string name="size_small">Pequeño</string>
     <string name="weight_bold">Grueso</string>
     <string name="weight_light">Fino</string>
     <string name="weight_medium">Normal</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">Los gestos vuelven en la pantalla de inicio.</string>
     <string name="gestures_without_bottom">Solo queda el gesto hacia arriba, para que puedas salir de la aplicación.</string>
     <string name="gestures_edge">Borde para ir atrás</string>
-    <string name="edge_narrow">Estrecho</string>
-    <string name="edge_normal">Normal</string>
-    <string name="edge_wide">Ancho</string>
-    <string name="gestures_edge_text">El ancho es más cómodo con funda. El estrecho estorba menos a los menús laterales. «Normal» es como en Xiaomi.</string>
+    <string name="gestures_edge_text">El ancho es más cómodo con funda. El estrecho estorba menos a los menús laterales.</string>
     <string name="gestures_line">Línea en la parte inferior</string>
     <string name="gestures_line_text">Muestra desde dónde deslizar hacia arriba. Aparece cuando los botones están ocultos.</string>
     <string name="gestures_full_screen">Deslizar dos veces en pantalla completa</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Cuanto más corta sea la franja, más fácil le resulta al pulgar llegar a cada letra.</string>
     <string name="rail_position">Posición</string>
     <string name="rail_position_summary">Desde la parte inferior de la pantalla hasta la superior.</string>
-    <string name="rail_reset">Restablecer</string>
-    <string name="rail_reset_summary">La altura y la posición adecuadas para este dispositivo.</string>
+    <string name="recommended">Recomendado</string>
     <string name="icons">Iconos</string>
     <string name="icons_own">Iconos originales de las aplicaciones</string>
     <string name="icons_themed">Con los colores del tema</string>

@@ -78,10 +78,10 @@
     <string name="place_top">جای ساعت و ابزاره‌ها</string>
     <string name="remove">برداشتن</string>
     <string name="show_date">تاریخ</string>
+    <string name="digit_size">اندازهٔ رقم‌ها</string>
+    <string name="mark_clock_app">برنامهٔ ساعت</string>
+    <string name="mark_lock_screen">صفحهٔ قفل</string>
     <string name="show_time">زمان</string>
-    <string name="size_large">بزرگ</string>
-    <string name="size_medium">متوسط</string>
-    <string name="size_small">کوچک</string>
     <string name="weight_bold">ضخیم</string>
     <string name="weight_light">نازک</string>
     <string name="weight_medium">متوسط</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">اشاره‌ها در صفحه اصلی برمی‌گردند.</string>
     <string name="gestures_without_bottom">فقط کشیدن به بالا می‌ماند تا بتوانید از برنامه خارج شوید.</string>
     <string name="gestures_edge">لبه برای بازگشت</string>
-    <string name="edge_narrow">باریک</string>
-    <string name="edge_normal">معمولی</string>
-    <string name="edge_wide">پهن</string>
-    <string name="gestures_edge_text">با قاب گوشی، لبهٔ پهن راحت‌تر است. لبهٔ باریک کمتر مزاحم منوهای کناری می‌شود. «معمولی» مثل Xiaomi است.</string>
+    <string name="gestures_edge_text">با قاب گوشی، لبهٔ پهن راحت‌تر است. لبهٔ باریک کمتر مزاحم منوهای کناری می‌شود.</string>
     <string name="gestures_line">خط پایین صفحه</string>
     <string name="gestures_line_text">نشان می‌دهد از کجا به بالا بکشید. وقتی دکمه‌ها پنهان باشند ظاهر می‌شود.</string>
     <string name="gestures_full_screen">دو بار کشیدن در حالت تمام‌صفحه</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">هرچه نوار کوتاه‌تر باشد، شست راحت‌تر به همهٔ حرف‌ها می‌رسد.</string>
     <string name="rail_position">موقعیت</string>
     <string name="rail_position_summary">از پایین صفحه تا بالای آن.</string>
-    <string name="rail_reset">بازنشانی</string>
-    <string name="rail_reset_summary">ارتفاع و موقعیتی که برای این دستگاه مناسب است.</string>
+    <string name="recommended">پیشنهادی</string>
     <string name="icons">نمادها</string>
     <string name="icons_own">نماد خود برنامه‌ها</string>
     <string name="icons_themed">به رنگ‌های زمینه</string>

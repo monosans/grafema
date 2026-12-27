@@ -20,6 +20,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
@@ -46,11 +47,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.monosans.grafema.GrafemaApplication
-import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
-import io.github.monosans.grafema.data.EdgeWidth
+import io.github.monosans.grafema.data.GRID_ICONS
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
@@ -345,19 +346,22 @@ class HomeActivityTest {
             compose.waitUntilAtLeastOneExists(hasText("Letters at the edge"), TIMEOUT)
             val letters = hasContentDescription("All apps")
             compose.onNode(letters).assertDoesNotExist()
-            val slider = compose.onNode(hasContentDescription("Height")).performScrollTo()
+            val slider = compose.onNode(isSliderFor("Height")).performScrollTo()
             slider.performTouchInput {
                 down(center)
-                moveBy(Offset(width / 4f, 0f))
-                moveBy(Offset(width.toFloat(), 0f))
+                moveBy(Offset(-width / 4f, 0f))
+                moveBy(Offset(-width.toFloat(), 0f))
             }
             compose.waitUntilAtLeastOneExists(letters, TIMEOUT)
             assertNull(launcher.catalog.value?.preferences?.railHeight)
             slider.performTouchInput { up() }
-            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == 100 }
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == 40 }
             compose.waitUntilDoesNotExist(letters, TIMEOUT)
 
-            compose.onNodeWithText("Reset").performScrollTo().performClick()
+            compose.onAllNodesWithText("Recommended", substring = true)
+                .onFirst()
+                .performScrollTo()
+                .performClick()
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == null }
         }
     }
@@ -435,7 +439,7 @@ class HomeActivityTest {
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LOOK)).use {
             compose.waitUntilAtLeastOneExists(hasText("Your own color"), TIMEOUT)
             compose.onNodeWithText("Your own color").performScrollTo().performClick()
-            val slider = hasContentDescription("Your own color")
+            val slider = isSliderFor("Your own color")
             compose.waitUntilAtLeastOneExists(slider, TIMEOUT)
             compose.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) {
                 assertTrue(it(200f))
@@ -541,6 +545,31 @@ class HomeActivityTest {
             rails[1].performClick()
             compose.waitUntilAtLeastOneExists(hasText("П") and isHeading(), TIMEOUT)
             compose.onNode(hasText("P") and isHeading()).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `large icons leave three apps side by side under a letter`() {
+        val names = listOf("Acorn", "Amber", "Atlas")
+        install(*names.toTypedArray())
+        skipIntroduction()
+        launcher.setRails(RailSide.entries.toSet())
+        launcher.setListLayout(ListLayoutChoice.GRID)
+        launcher.setGridIcon(GRID_ICONS.last)
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.run {
+                    apps.size == 3 &&
+                        icons.gridSize == GRID_ICONS.last &&
+                        preferences.sides.size == 2
+                } ?: false
+            }
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onAllNodesWithContentDescription("All apps").onFirst().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+            val tops = names.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+            assertEquals(1, tops.distinct().size)
         }
     }
 
@@ -682,7 +711,7 @@ class HomeActivityTest {
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use { page ->
             compose.waitUntilAtLeastOneExists(hasText("Turn on the gestures"), TIMEOUT)
             compose.onAllNodesWithContentDescription("Done").assertCountEquals(0)
-            compose.onNodeWithText("Wide").assertDoesNotExist()
+            compose.onNodeWithText("30 dp\nAndroid").assertDoesNotExist()
             assertFalse(context.areGesturesOffered)
 
             compose.onNodeWithText("Turn on the gestures").performScrollTo().performClick()
@@ -710,9 +739,9 @@ class HomeActivityTest {
             compose.onNodeWithText(context.getString(setupTitle)).assertExists()
             compose.onNodeWithText("Turn off the gestures").assertExists()
 
-            compose.onNodeWithText("Wide").performScrollTo().performClick()
+            compose.onNodeWithText("30 dp\nAndroid").performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) {
-                launcher.catalog.value?.preferences?.edgeWidth == EdgeWidth.WIDE
+                launcher.catalog.value?.preferences?.edge == 30
             }
         }
     }
@@ -868,4 +897,7 @@ class HomeActivityTest {
     private companion object {
         const val TIMEOUT = 10_000L
     }
+
+    /** The number next to it has the same name. */
+    private fun isSliderFor(title: String) = hasContentDescription(title) and !hasSetTextAction()
 }

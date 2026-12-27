@@ -78,10 +78,10 @@
     <string name="place_top">Сағат пен виджеттердің орны</string>
     <string name="remove">Алып тастау</string>
     <string name="show_date">Күн</string>
+    <string name="digit_size">Цифрлар өлшемі</string>
+    <string name="mark_clock_app">Сағат қолданбасы</string>
+    <string name="mark_lock_screen">Құлып экраны</string>
     <string name="show_time">Уақыт</string>
-    <string name="size_large">Үлкен</string>
-    <string name="size_medium">Орташа</string>
-    <string name="size_small">Кіші</string>
     <string name="weight_bold">Қалың</string>
     <string name="weight_light">Жұқа</string>
     <string name="weight_medium">Орташа</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">Негізгі экранда қимылдар қайта қосылады.</string>
     <string name="gestures_without_bottom">Қолданбадан шыға алуыңыз үшін тек жоғары сырғыту қалады.</string>
     <string name="gestures_edge">Артқа қайтуға арналған шет</string>
-    <string name="edge_narrow">Тар</string>
-    <string name="edge_normal">Қалыпты</string>
-    <string name="edge_wide">Кең</string>
-    <string name="gestures_edge_text">Телефон қапта болса, кең шет ыңғайлырақ. Тар шет бүйірлік мәзірлерге аз кедергі жасайды. \"Қалыпты\" Xiaomi-дегідей.</string>
+    <string name="gestures_edge_text">Телефон қапта болса, кең шет ыңғайлырақ. Тар шет бүйірлік мәзірлерге аз кедергі жасайды.</string>
     <string name="gestures_line">Төмендегі сызық</string>
     <string name="gestures_line_text">Жоғары қарай қай жерден сырғыту керегін көрсетеді. Түймелер жасырылғанда пайда болады.</string>
     <string name="gestures_full_screen">Толық экранда екі рет сырғыту</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Жолақ неғұрлым қысқа болса, бас бармақ әр әріпке соғұрлым оңай жетеді.</string>
     <string name="rail_position">Орны</string>
     <string name="rail_position_summary">Экранның төменгі шетінен жоғарғы шетіне дейін.</string>
-    <string name="rail_reset">Бастапқы қалпына келтіру</string>
-    <string name="rail_reset_summary">Осы құрылғыға сай биіктік пен орын.</string>
+    <string name="recommended">Ұсынылады</string>
     <string name="icons">Белгішелер</string>
     <string name="icons_own">Қолданбалардың өз белгішелері</string>
     <string name="icons_themed">Тақырып түстерімен</string>

@@ -78,10 +78,10 @@
     <string name="place_top">ตำแหน่งนาฬิกาและวิดเจ็ต</string>
     <string name="remove">นำออก</string>
     <string name="show_date">วันที่</string>
+    <string name="digit_size">ขนาดตัวเลข</string>
+    <string name="mark_clock_app">แอปนาฬิกา</string>
+    <string name="mark_lock_screen">หน้าจอล็อก</string>
     <string name="show_time">เวลา</string>
-    <string name="size_large">ใหญ่</string>
-    <string name="size_medium">กลาง</string>
-    <string name="size_small">เล็ก</string>
     <string name="weight_bold">หนา</string>
     <string name="weight_light">บาง</string>
     <string name="weight_medium">ปานกลาง</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">ท่าทางสัมผัสจะกลับมาที่หน้าจอหลัก</string>
     <string name="gestures_without_bottom">เหลือเพียงการปัดขึ้น เพื่อให้ออกจากแอปได้</string>
     <string name="gestures_edge">ขอบสำหรับย้อนกลับ</string>
-    <string name="edge_narrow">แคบ</string>
-    <string name="edge_normal">ปกติ</string>
-    <string name="edge_wide">กว้าง</string>
-    <string name="gestures_edge_text">แบบกว้างสะดวกกว่าเมื่อใส่เคส แบบแคบรบกวนเมนูด้านข้างน้อยกว่า \"ปกติ\" กว้างเท่ากับของ Xiaomi</string>
+    <string name="gestures_edge_text">แบบกว้างสะดวกกว่าเมื่อใส่เคส แบบแคบรบกวนเมนูด้านข้างน้อยกว่า</string>
     <string name="gestures_line">เส้นด้านล่าง</string>
     <string name="gestures_line_text">บอกตำแหน่งที่ให้ปัดขึ้น จะแสดงเมื่อซ่อนปุ่มแล้ว</string>
     <string name="gestures_full_screen">ปัดสองครั้งเมื่อแสดงเต็มหน้าจอ</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">ยิ่งแถบสั้น นิ้วโป้งก็ยิ่งเอื้อมถึงทุกตัวอักษรได้ง่าย</string>
     <string name="rail_position">ตำแหน่ง</string>
     <string name="rail_position_summary">จากด้านล่างของหน้าจอไปจนถึงด้านบน</string>
-    <string name="rail_reset">รีเซ็ต</string>
-    <string name="rail_reset_summary">ความสูงและตำแหน่งที่เหมาะกับอุปกรณ์นี้</string>
+    <string name="recommended">แนะนำ</string>
     <string name="icons">ไอคอน</string>
     <string name="icons_own">ไอคอนของแอปเอง</string>
     <string name="icons_themed">ตามสีของธีม</string>

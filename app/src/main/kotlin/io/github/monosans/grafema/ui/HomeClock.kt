@@ -19,7 +19,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.monosans.grafema.data.Clock
+import io.github.monosans.grafema.data.clockSizesOn
 import io.github.monosans.grafema.data.isTablet
+import io.github.monosans.grafema.data.suitedClockSize
 import java.util.Locale
 
 /**
@@ -38,15 +40,16 @@ fun HomeClock(
     val context = LocalContext.current
     BoxWithConstraints(modifier) {
         val density = LocalDensity.current
-        val scale = if (LocalConfiguration.current.isTablet) TABLET_SCALE else 1f
+        val isTablet = LocalConfiguration.current.isTablet
+        val size = clock.digits?.coerceIn(clockSizesOn(isTablet)) ?: suitedClockSize(isTablet)
         // The largest size has to fit a narrow screen and a large font.
         val time = with(density) {
             minOf(
-                clock.size.sp.sp.toPx() * scale,
+                size.sp.toPx(),
                 maxWidth.toPx() / WIDEST_TIME
             )
         }
-        val date = with(density) { DATE_SIZE.sp.toPx() * scale }
+        val date = with(density) { (if (isTablet) TABLET_DATE_SIZE else DATE_SIZE).sp.toPx() }
         Column(horizontalAlignment = alignment) {
             if (clock.time) {
                 SystemClock("Hm", "hm", time, clock.weight.value, color, onHold, context::openClock)
@@ -107,9 +110,7 @@ internal fun patternOf(locale: Locale, skeleton: String): String {
 }
 
 private const val DATE_SIZE = 20
-
-/** A tablet is looked at from further away. */
-private const val TABLET_SCALE = 1.25f
+private const val TABLET_DATE_SIZE = 25
 
 /** Width of "00:00" in bold digits, in their heights. */
 private const val WIDEST_TIME = 2.8f

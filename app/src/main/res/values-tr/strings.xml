@@ -78,10 +78,10 @@
     <string name="place_top">Saat ve widget konumu</string>
     <string name="remove">Kaldır</string>
     <string name="show_date">Tarih</string>
+    <string name="digit_size">Rakam boyutu</string>
+    <string name="mark_clock_app">Saat uygulaması</string>
+    <string name="mark_lock_screen">Kilit ekranı</string>
     <string name="show_time">Saat</string>
-    <string name="size_large">Büyük</string>
-    <string name="size_medium">Orta</string>
-    <string name="size_small">Küçük</string>
     <string name="weight_bold">Kalın</string>
     <string name="weight_light">İnce</string>
     <string name="weight_medium">Orta</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">Hareketler ana ekranda geri gelir.</string>
     <string name="gestures_without_bottom">Yalnızca yukarı kaydırma kalır, böylece uygulamadan çıkabilirsiniz.</string>
     <string name="gestures_edge">Geri gitme kenarı</string>
-    <string name="edge_narrow">Dar</string>
-    <string name="edge_normal">Normal</string>
-    <string name="edge_wide">Geniş</string>
-    <string name="gestures_edge_text">Kılıflı telefonda geniş kenar daha rahattır. Dar kenar yan menülere daha az engel olur. \"Normal\" Xiaomi\'deki gibidir.</string>
+    <string name="gestures_edge_text">Kılıflı telefonda geniş kenar daha rahattır. Dar kenar yan menülere daha az engel olur.</string>
     <string name="gestures_line">Alttaki çizgi</string>
     <string name="gestures_line_text">Yukarı nereden kaydıracağınızı gösterir. Düğmeler gizlenince belirir.</string>
     <string name="gestures_full_screen">Tam ekranda iki kez kaydırma</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Şerit ne kadar kısa olursa başparmak her harfe o kadar kolay ulaşır.</string>
     <string name="rail_position">Konum</string>
     <string name="rail_position_summary">Ekranın altından üstüne kadar.</string>
-    <string name="rail_reset">Sıfırla</string>
-    <string name="rail_reset_summary">Bu cihaza uygun yükseklik ve konum.</string>
+    <string name="recommended">Önerilen</string>
     <string name="icons">Simgeler</string>
     <string name="icons_own">Uygulamaların kendi simgeleri</string>
     <string name="icons_themed">Tema renklerinde</string>

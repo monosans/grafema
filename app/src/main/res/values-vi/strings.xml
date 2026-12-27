@@ -78,10 +78,10 @@
     <string name="place_top">Vị trí đồng hồ và tiện ích</string>
     <string name="remove">Xóa</string>
     <string name="show_date">Ngày</string>
+    <string name="digit_size">Cỡ chữ số</string>
+    <string name="mark_clock_app">Ứng dụng đồng hồ</string>
+    <string name="mark_lock_screen">Màn hình khóa</string>
     <string name="show_time">Giờ</string>
-    <string name="size_large">Lớn</string>
-    <string name="size_medium">Vừa</string>
-    <string name="size_small">Nhỏ</string>
     <string name="weight_bold">Đậm</string>
     <string name="weight_light">Mảnh</string>
     <string name="weight_medium">Vừa</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">Cử chỉ sẽ bật lại ở màn hình chính.</string>
     <string name="gestures_without_bottom">Chỉ còn thao tác vuốt lên để bạn có thể thoát ứng dụng.</string>
     <string name="gestures_edge">Cạnh để quay lại</string>
-    <string name="edge_narrow">Hẹp</string>
-    <string name="edge_normal">Bình thường</string>
-    <string name="edge_wide">Rộng</string>
-    <string name="gestures_edge_text">Rộng thì dễ vuốt hơn khi dùng ốp lưng. Hẹp thì ít vướng trình đơn bên cạnh hơn. \"Bình thường\" giống như trên Xiaomi.</string>
+    <string name="gestures_edge_text">Rộng thì dễ vuốt hơn khi dùng ốp lưng. Hẹp thì ít vướng trình đơn bên cạnh hơn.</string>
     <string name="gestures_line">Thanh ở cuối màn hình</string>
     <string name="gestures_line_text">Cho biết vuốt lên từ đâu. Xuất hiện khi các nút đã ẩn.</string>
     <string name="gestures_full_screen">Vuốt hai lần khi toàn màn hình</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Dải chữ càng ngắn, ngón cái càng dễ chạm tới mọi chữ cái.</string>
     <string name="rail_position">Vị trí</string>
     <string name="rail_position_summary">Từ cạnh dưới màn hình lên cạnh trên.</string>
-    <string name="rail_reset">Đặt lại</string>
-    <string name="rail_reset_summary">Chiều cao và vị trí phù hợp với thiết bị này.</string>
+    <string name="recommended">Khuyên dùng</string>
     <string name="icons">Biểu tượng</string>
     <string name="icons_own">Biểu tượng gốc của ứng dụng</string>
     <string name="icons_themed">Theo màu của giao diện</string>

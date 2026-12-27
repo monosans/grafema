@@ -47,11 +47,13 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.monosans.grafema.R
-import io.github.monosans.grafema.data.EdgeWidth
+import io.github.monosans.grafema.data.ANDROID_EDGE
+import io.github.monosans.grafema.data.EDGE_WIDTHS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.PhoneNames
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.SettingsItem
+import io.github.monosans.grafema.data.XIAOMI_EDGE
 import io.github.monosans.grafema.gestures.areGesturesOffered
 import io.github.monosans.grafema.gestures.areGesturesOn
 import io.github.monosans.grafema.gestures.canHaveGestures
@@ -158,15 +160,16 @@ fun GesturesScreen(
             Note(stringResource(R.string.gestures_games, withoutGestures))
         }
         if (isOn) {
-            Header(stringResource(R.string.gestures_edge))
-            val widths =
-                listOf(
-                    EdgeWidth.NARROW to stringResource(R.string.edge_narrow),
-                    EdgeWidth.NORMAL to stringResource(R.string.edge_normal),
-                    EdgeWidth.WIDE to stringResource(R.string.edge_wide)
-                )
-            Segments(widths, preferences.edgeWidth, launcher::setEdgeWidth)
-            Note(stringResource(R.string.gestures_edge_text))
+            NumberSlider(
+                title = stringResource(R.string.gestures_edge),
+                state = rememberSliderState(preferences.backEdge, EDGE_WIDTHS),
+                range = EDGE_WIDTHS,
+                onChoose = launcher::setEdge,
+                modifier = Modifier.padding(top = 16.dp),
+                summary = stringResource(R.string.gestures_edge_text),
+                unit = " dp",
+                marks = listOf(Mark(XIAOMI_EDGE, "Xiaomi"), Mark(ANDROID_EDGE, "Android"))
+            )
             Toggle(
                 title = stringResource(R.string.gestures_line),
                 checked = preferences.gestureLine,

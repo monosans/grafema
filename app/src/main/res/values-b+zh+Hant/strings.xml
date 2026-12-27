@@ -78,10 +78,10 @@
     <string name="place_top">時鐘和小工具的位置</string>
     <string name="remove">移除</string>
     <string name="show_date">日期</string>
+    <string name="digit_size">數字大小</string>
+    <string name="mark_clock_app">時鐘應用程式</string>
+    <string name="mark_lock_screen">鎖定畫面</string>
     <string name="show_time">時間</string>
-    <string name="size_large">大</string>
-    <string name="size_medium">中</string>
-    <string name="size_small">小</string>
     <string name="weight_bold">粗體</string>
     <string name="weight_light">細體</string>
     <string name="weight_medium">標準</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">回到主畫面後手勢會恢復。</string>
     <string name="gestures_without_bottom">只保留向上滑動，方便你離開應用程式。</string>
     <string name="gestures_edge">返回手勢的邊緣</string>
-    <string name="edge_narrow">窄</string>
-    <string name="edge_normal">標準</string>
-    <string name="edge_wide">寬</string>
-    <string name="gestures_edge_text">裝了保護殼時，寬的比較好滑。窄的對側邊選單影響較小。「標準」與小米相同。</string>
+    <string name="gestures_edge_text">裝了保護殼時，寬的比較好滑。窄的對側邊選單影響較小。</string>
     <string name="gestures_line">底部橫線</string>
     <string name="gestures_line_text">提示從哪裡向上滑動。隱藏按鈕後才會顯示。</string>
     <string name="gestures_full_screen">全螢幕時需滑動兩次</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">字母列越短，拇指越容易碰到每個字母。</string>
     <string name="rail_position">位置</string>
     <string name="rail_position_summary">從螢幕底部到頂部。</string>
-    <string name="rail_reset">重設</string>
-    <string name="rail_reset_summary">適合此裝置的高度和位置。</string>
+    <string name="recommended">建議</string>
     <string name="icons">圖示</string>
     <string name="icons_own">應用程式原本的圖示</string>
     <string name="icons_themed">使用主題顏色</string>

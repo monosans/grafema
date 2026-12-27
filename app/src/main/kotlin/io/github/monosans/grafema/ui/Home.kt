@@ -309,6 +309,8 @@ private fun Modifier.scrollIfNeeded(color: Color, homePresses: Int): Modifier {
     )
 }
 
+private class HomeAction(val name: Int, val icon: Int, val intent: Intent)
+
 /**
  * The menu of the home screen itself.
  *
@@ -325,10 +327,26 @@ fun HomeMenu(
     val context = LocalContext.current
     val items =
         listOf(
-            R.string.wallpaper to context.wallpaperChooser(),
-            R.string.add_widget to WidgetsActivity.intent(context, isAside),
-            R.string.edit_home to SettingsActivity.intent(context, SettingsPage.HOME),
-            R.string.settings to Intent(context, SettingsActivity::class.java)
+            HomeAction(
+                R.string.wallpaper,
+                R.drawable.ic_wallpaper,
+                context.wallpaperChooser()
+            ),
+            HomeAction(
+                R.string.add_widget,
+                R.drawable.ic_widgets,
+                WidgetsActivity.intent(context, isAside)
+            ),
+            HomeAction(
+                R.string.edit_home,
+                R.drawable.ic_edit,
+                SettingsActivity.intent(context, SettingsPage.HOME)
+            ),
+            HomeAction(
+                R.string.settings,
+                R.drawable.ic_settings,
+                Intent(context, SettingsActivity::class.java)
+            )
         )
     val home = rememberHomeRole()
     val title = stringResource(R.string.home_screen)
@@ -340,20 +358,20 @@ fun HomeMenu(
         onDismiss = onDismiss,
         hasHeading = false
     ) {
-        for ((name, intent) in items) {
-            FingerMenuItem(stringResource(name)) {
+        for (item in items) {
+            FingerMenuItem(item.name, item.icon) {
                 onDismiss()
-                context.tryStart(intent)
+                context.tryStart(item.intent)
             }
         }
         if (!home.isHeld) {
-            FingerMenuItem(stringResource(R.string.set_as_default)) {
+            FingerMenuItem(R.string.set_as_default, R.drawable.ic_home) {
                 onDismiss()
                 home.request()
             }
         }
         onOpenPrivateSpace?.let {
-            FingerMenuItem(stringResource(R.string.private_space)) {
+            FingerMenuItem(R.string.private_space, R.drawable.ic_lock) {
                 onDismiss()
                 it()
             }

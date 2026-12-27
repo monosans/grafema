@@ -78,10 +78,10 @@
     <string name="place_top">시계와 위젯 위치</string>
     <string name="remove">삭제</string>
     <string name="show_date">날짜</string>
+    <string name="digit_size">숫자 크기</string>
+    <string name="mark_clock_app">시계 앱</string>
+    <string name="mark_lock_screen">잠금 화면</string>
     <string name="show_time">시간</string>
-    <string name="size_large">크게</string>
-    <string name="size_medium">보통</string>
-    <string name="size_small">작게</string>
     <string name="weight_bold">굵게</string>
     <string name="weight_light">가늘게</string>
     <string name="weight_medium">보통</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">홈 화면으로 돌아오면 제스처가 다시 켜집니다.</string>
     <string name="gestures_without_bottom">앱에서 나갈 수 있도록 위로 스와이프만 남습니다.</string>
     <string name="gestures_edge">뒤로 가기 가장자리 너비</string>
-    <string name="edge_narrow">좁게</string>
-    <string name="edge_normal">보통</string>
-    <string name="edge_wide">넓게</string>
-    <string name="gestures_edge_text">케이스를 끼웠다면 넓은 쪽이 편합니다. 좁은 쪽은 측면 메뉴를 덜 방해합니다. \'보통\'은 Xiaomi와 같은 너비입니다.</string>
+    <string name="gestures_edge_text">케이스를 끼웠다면 넓은 쪽이 편합니다. 좁은 쪽은 측면 메뉴를 덜 방해합니다.</string>
     <string name="gestures_line">하단 막대</string>
     <string name="gestures_line_text">위로 스와이프할 위치를 보여 줍니다. 버튼을 숨기면 나타납니다.</string>
     <string name="gestures_full_screen">전체 화면에서 두 번 스와이프</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">띠가 짧을수록 엄지손가락이 모든 글자에 쉽게 닿습니다.</string>
     <string name="rail_position">위치</string>
     <string name="rail_position_summary">화면 아래쪽부터 위쪽까지.</string>
-    <string name="rail_reset">재설정</string>
-    <string name="rail_reset_summary">이 기기에 맞는 높이와 위치입니다.</string>
+    <string name="recommended">추천</string>
     <string name="icons">아이콘</string>
     <string name="icons_own">앱 기본 아이콘</string>
     <string name="icons_themed">테마 색상</string>

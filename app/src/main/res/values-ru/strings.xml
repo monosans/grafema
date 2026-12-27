@@ -78,10 +78,10 @@
     <string name="place_top">Положение часов и виджетов</string>
     <string name="remove">Убрать</string>
     <string name="show_date">Дата</string>
+    <string name="digit_size">Размер цифр</string>
+    <string name="mark_clock_app">Приложение часов</string>
+    <string name="mark_lock_screen">Экран блокировки</string>
     <string name="show_time">Время</string>
-    <string name="size_large">Крупные</string>
-    <string name="size_medium">Средние</string>
-    <string name="size_small">Мелкие</string>
     <string name="weight_bold">Жирные</string>
     <string name="weight_light">Тонкие</string>
     <string name="weight_medium">Обычные</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">На главном экране жесты вернутся.</string>
     <string name="gestures_without_bottom">Останется только свайп вверх, чтобы можно было выйти из приложения.</string>
     <string name="gestures_edge">Край для жеста назад</string>
-    <string name="edge_narrow">Узкий</string>
-    <string name="edge_normal">Обычный</string>
-    <string name="edge_wide">Широкий</string>
-    <string name="gestures_edge_text">Широкий удобнее, если телефон в чехле. Узкий меньше мешает боковым меню. \"Обычный\" такой же, как у Xiaomi.</string>
+    <string name="gestures_edge_text">Широкий удобнее, если телефон в чехле. Узкий меньше мешает боковым меню.</string>
     <string name="gestures_line">Полоска внизу</string>
     <string name="gestures_line_text">Показывает, откуда проводить вверх. Появляется, когда кнопки убраны.</string>
     <string name="gestures_full_screen">Проводить дважды в полном экране</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Чем короче полоса, тем легче достать большим пальцем до любой буквы.</string>
     <string name="rail_position">Положение</string>
     <string name="rail_position_summary">От нижнего края экрана до верхнего.</string>
-    <string name="rail_reset">Сбросить</string>
-    <string name="rail_reset_summary">Высота и положение, которые подходят этому устройству.</string>
+    <string name="recommended">Советуем</string>
     <string name="icons">Иконки</string>
     <string name="icons_own">Иконки самих приложений</string>
     <string name="icons_themed">В цветах темы</string>

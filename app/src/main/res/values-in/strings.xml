@@ -78,10 +78,10 @@
     <string name="place_top">Posisi jam dan widget</string>
     <string name="remove">Hapus</string>
     <string name="show_date">Tanggal</string>
+    <string name="digit_size">Ukuran angka</string>
+    <string name="mark_clock_app">Aplikasi jam</string>
+    <string name="mark_lock_screen">Layar kunci</string>
     <string name="show_time">Waktu</string>
-    <string name="size_large">Besar</string>
-    <string name="size_medium">Sedang</string>
-    <string name="size_small">Kecil</string>
     <string name="weight_bold">Tebal</string>
     <string name="weight_light">Tipis</string>
     <string name="weight_medium">Sedang</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">Gestur aktif lagi di layar utama.</string>
     <string name="gestures_without_bottom">Hanya usap ke atas yang tetap ada, agar Anda bisa keluar dari aplikasi.</string>
     <string name="gestures_edge">Tepi untuk kembali</string>
-    <string name="edge_narrow">Sempit</string>
-    <string name="edge_normal">Normal</string>
-    <string name="edge_wide">Lebar</string>
-    <string name="gestures_edge_text">Lebar lebih nyaman jika ponsel memakai casing. Sempit lebih sedikit mengganggu menu samping. \"Normal\" sama seperti di Xiaomi.</string>
+    <string name="gestures_edge_text">Lebar lebih nyaman jika ponsel memakai casing. Sempit lebih sedikit mengganggu menu samping.</string>
     <string name="gestures_line">Garis di bagian bawah</string>
     <string name="gestures_line_text">Menunjukkan dari mana mengusap ke atas. Muncul setelah tombol disembunyikan.</string>
     <string name="gestures_full_screen">Geser dua kali di layar penuh</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Makin pendek deretannya, makin mudah ibu jari menjangkau setiap huruf.</string>
     <string name="rail_position">Posisi</string>
     <string name="rail_position_summary">Dari bagian bawah layar hingga ke atas.</string>
-    <string name="rail_reset">Setel ulang</string>
-    <string name="rail_reset_summary">Tinggi dan posisi yang cocok untuk perangkat ini.</string>
+    <string name="recommended">Disarankan</string>
     <string name="icons">Ikon</string>
     <string name="icons_own">Ikon asli aplikasi</string>
     <string name="icons_themed">Dengan warna tema</string>

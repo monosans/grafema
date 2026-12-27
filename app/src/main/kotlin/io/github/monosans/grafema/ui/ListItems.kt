@@ -3,6 +3,7 @@ package io.github.monosans.grafema.ui
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Section
+import kotlin.math.ceil
 
 /**
  * A row of apps under one letter: one app on a phone, several on a wide screen or in a grid.
@@ -76,3 +77,18 @@ data class ListRoom(
             gridColumns.firstOrNull { it > columns && count <= it * gridRows } ?: gridColumns.last
     }
 }
+
+/**
+ * How many icons may stand side by side under a letter where [fitting] names have room, a part of
+ * one included. Two save too little height, so three stand a bit closer if they have to.
+ */
+fun letterColumns(fitting: Float): IntRange {
+    val most = maxOf(fitting, minOf(3f, fitting * TIGHT)).toInt().coerceAtLeast(1)
+    return ceil(fitting / ROOMY).toInt().coerceAtLeast(3).coerceAtMost(most)..most
+}
+
+/** How much wider than it has to be a name gets at most. Nearly all fit into that. */
+private const val ROOMY = 1.5f
+
+/** What still leaves a name about nine letters on a phone. */
+private const val TIGHT = 1.2f

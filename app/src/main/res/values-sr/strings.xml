@@ -78,10 +78,10 @@
     <string name="place_top">Положај сата и виџета</string>
     <string name="remove">Уклони</string>
     <string name="show_date">Датум</string>
+    <string name="digit_size">Величина цифара</string>
+    <string name="mark_clock_app">Апликација сата</string>
+    <string name="mark_lock_screen">Закључан екран</string>
     <string name="show_time">Време</string>
-    <string name="size_large">Велики</string>
-    <string name="size_medium">Средњи</string>
-    <string name="size_small">Мали</string>
     <string name="weight_bold">Подебљан</string>
     <string name="weight_light">Танак</string>
     <string name="weight_medium">Обичан</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">На почетном екрану покрети се враћају.</string>
     <string name="gestures_without_bottom">Остаје само превлачење нагоре, да бисте могли да изађете из апликације.</string>
     <string name="gestures_edge">Ивица за враћање назад</string>
-    <string name="edge_narrow">Уска</string>
-    <string name="edge_normal">Обична</string>
-    <string name="edge_wide">Широка</string>
-    <string name="gestures_edge_text">Широка је лакша када је телефон у маски. Уска мање смета бочним менијима. „Обична“ је као код Xiaomi-ја.</string>
+    <string name="gestures_edge_text">Широка је лакша када је телефон у маски. Уска мање смета бочним менијима.</string>
     <string name="gestures_line">Линија на дну</string>
     <string name="gestures_line_text">Показује одакле да превучете нагоре. Појављује се када се дугмад сакрију.</string>
     <string name="gestures_full_screen">Двоструко превлачење у режиму целог екрана</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Што је трака краћа, то палац лакше стиже до сваког слова.</string>
     <string name="rail_position">Положај</string>
     <string name="rail_position_summary">Од дна екрана до врха.</string>
-    <string name="rail_reset">Ресетуј</string>
-    <string name="rail_reset_summary">Висина и положај који одговарају овом уређају.</string>
+    <string name="recommended">Препоручено</string>
     <string name="icons">Иконе</string>
     <string name="icons_own">Иконе самих апликација</string>
     <string name="icons_themed">У бојама теме</string>

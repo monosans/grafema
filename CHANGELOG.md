@@ -6,6 +6,11 @@
 - A narrow widget stands on the left, in the middle or on the right.
 - Widgets can stand right above the apps instead of under the clock.
 - A page just for widgets beside the home screen. Hold a widget and choose "Move to the widget page".
+- Sliders show their number, and you can type it.
+- The size of icons, the size of the clock and the edge for the back gesture are sliders with exact numbers. Buttons below them set familiar sizes, such as those of Android, an iPhone or a Xiaomi phone.
+- Icons in a list and in a grid each have a size of their own.
+- Under a letter three apps stand side by side even on a narrow phone with letters on both sides.
+- The menus of apps, widgets and the home screen have icons.
 
 ## [0.1.0] - 2026-12-27
 

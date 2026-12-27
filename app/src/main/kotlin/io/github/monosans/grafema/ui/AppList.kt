@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -123,7 +124,8 @@ private fun Letters(
             )
         }
     val rowHeight = rowHeight(catalog.icons)
-    val tileHeight = tileHeight(catalog.icons.size.dp)
+    val iconSize = letterIconSize(catalog)
+    val tileHeight = tileHeight(iconSize)
     val picking by animateFloatAsState(if (state.picking) 1f else 0f)
     LaunchedEffect(state, layout, state.target) { state.glide(layout) }
     // Only the sides are kept clear: rows scroll under the status and navigation bars.
@@ -160,15 +162,19 @@ private fun Letters(
             ) {
                 // The letter is level with the icons, which in a grid aren't in the middle.
                 val place = if (item.isGrid) Modifier.align(Alignment.Top) else Modifier
+                val height = if (item.isGrid) iconSize + TILE_GAP else rowHeight
                 val letter =
                     @Composable {
                         Box(
-                            place.size(LETTER_MARGIN, rowHeight).padding(start = LETTER_PADDING),
+                            place.size(LETTER_MARGIN, height).padding(start = LETTER_PADDING),
                             Alignment.Center
                         ) {
-                            val alpha =
-                                Modifier.graphicsLayer { if (isCovered) alpha = 1f - picking }
-                            if (item.isFirst) Initial(item.letter, alpha)
+                            // Large text may be higher than the icon.
+                            val looks =
+                                Modifier
+                                    .wrapContentHeight(unbounded = true)
+                                    .graphicsLayer { if (isCovered) alpha = 1f - picking }
+                            if (item.isFirst) Initial(item.letter, looks)
                         }
                     }
                 if (!isLetterLast) letter()
@@ -178,7 +184,15 @@ private fun Letters(
                     val hold = { state.menuApp = app }
                     val cell = Modifier.weight(1f)
                     if (item.isGrid) {
-                        AppTile(app, catalog.icons, catalog.icons.size.dp, color, open, hold, cell)
+                        AppTile(
+                            app,
+                            catalog.icons,
+                            iconSize,
+                            color,
+                            open,
+                            hold,
+                            cell
+                        )
                     } else {
                         AppRow(app, catalog.icons, color, open, hold, cell)
                     }

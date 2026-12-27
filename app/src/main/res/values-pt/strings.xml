@@ -78,10 +78,10 @@
     <string name="place_top">Posição do relógio e dos widgets</string>
     <string name="remove">Remover</string>
     <string name="show_date">Data</string>
+    <string name="digit_size">Tamanho dos dígitos</string>
+    <string name="mark_clock_app">App de relógio</string>
+    <string name="mark_lock_screen">Tela de bloqueio</string>
     <string name="show_time">Hora</string>
-    <string name="size_large">Grande</string>
-    <string name="size_medium">Médio</string>
-    <string name="size_small">Pequeno</string>
     <string name="weight_bold">Negrito</string>
     <string name="weight_light">Fino</string>
     <string name="weight_medium">Normal</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">Os gestos voltam na tela inicial.</string>
     <string name="gestures_without_bottom">Só o gesto para cima continua, para você poder sair do app.</string>
     <string name="gestures_edge">Borda para voltar</string>
-    <string name="edge_narrow">Estreita</string>
-    <string name="edge_normal">Normal</string>
-    <string name="edge_wide">Larga</string>
-    <string name="gestures_edge_text">Larga é mais fácil com capinha. Estreita atrapalha menos os menus laterais. \"Normal\" é como na Xiaomi.</string>
+    <string name="gestures_edge_text">Larga é mais fácil com capinha. Estreita atrapalha menos os menus laterais.</string>
     <string name="gestures_line">Linha na parte inferior</string>
     <string name="gestures_line_text">Mostra de onde deslizar para cima. Aparece quando os botões estão ocultos.</string>
     <string name="gestures_full_screen">Deslizar duas vezes em tela cheia</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Quanto mais curta a faixa, mais fácil o polegar alcança cada letra.</string>
     <string name="rail_position">Posição</string>
     <string name="rail_position_summary">Da parte de baixo da tela até o topo.</string>
-    <string name="rail_reset">Redefinir</string>
-    <string name="rail_reset_summary">A altura e a posição adequadas a este dispositivo.</string>
+    <string name="recommended">Recomendado</string>
     <string name="icons">Ícones</string>
     <string name="icons_own">Ícones originais dos apps</string>
     <string name="icons_themed">Nas cores do tema</string>

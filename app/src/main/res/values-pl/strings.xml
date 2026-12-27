@@ -78,10 +78,10 @@
     <string name="place_top">Położenie zegara i widżetów</string>
     <string name="remove">Usuń</string>
     <string name="show_date">Data</string>
+    <string name="digit_size">Rozmiar cyfr</string>
+    <string name="mark_clock_app">Aplikacja zegara</string>
+    <string name="mark_lock_screen">Ekran blokady</string>
     <string name="show_time">Godzina</string>
-    <string name="size_large">Duży</string>
-    <string name="size_medium">Średni</string>
-    <string name="size_small">Mały</string>
     <string name="weight_bold">Pogrubiony</string>
     <string name="weight_light">Cienki</string>
     <string name="weight_medium">Zwykły</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">Na ekranie głównym gesty wrócą.</string>
     <string name="gestures_without_bottom">Zostaje tylko przesunięcie w górę, żeby dało się wyjść z aplikacji.</string>
     <string name="gestures_edge">Krawędź do cofania</string>
-    <string name="edge_narrow">Wąska</string>
-    <string name="edge_normal">Zwykła</string>
-    <string name="edge_wide">Szeroka</string>
-    <string name="gestures_edge_text">Szeroka jest wygodniejsza, gdy telefon jest w etui. Wąska mniej przeszkadza menu bocznym. „Zwykła” jest taka jak w Xiaomi.</string>
+    <string name="gestures_edge_text">Szeroka jest wygodniejsza, gdy telefon jest w etui. Wąska mniej przeszkadza menu bocznym.</string>
     <string name="gestures_line">Linia na dole</string>
     <string name="gestures_line_text">Pokazuje, skąd przesunąć w górę. Pojawia się, gdy przyciski są ukryte.</string>
     <string name="gestures_full_screen">Dwa przesunięcia na pełnym ekranie</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Im krótszy pasek, tym łatwiej sięgnąć kciukiem do każdej litery.</string>
     <string name="rail_position">Położenie</string>
     <string name="rail_position_summary">Od dołu ekranu do góry.</string>
-    <string name="rail_reset">Resetuj</string>
-    <string name="rail_reset_summary">Wysokość i położenie odpowiednie dla tego urządzenia.</string>
+    <string name="recommended">Zalecane</string>
     <string name="icons">Ikony</string>
     <string name="icons_own">Ikony samych aplikacji</string>
     <string name="icons_themed">W kolorach motywu</string>

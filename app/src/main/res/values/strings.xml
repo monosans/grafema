@@ -78,10 +78,10 @@
     <string name="place_top">Position of the clock and widgets</string>
     <string name="remove">Remove</string>
     <string name="show_date">Date</string>
+    <string name="digit_size">Digit size</string>
+    <string name="mark_clock_app">Clock app</string>
+    <string name="mark_lock_screen">Lock screen</string>
     <string name="show_time">Time</string>
-    <string name="size_large">Large</string>
-    <string name="size_medium">Medium</string>
-    <string name="size_small">Small</string>
     <string name="weight_bold">Bold</string>
     <string name="weight_light">Light</string>
     <string name="weight_medium">Medium</string>
@@ -132,10 +132,7 @@
     <string name="gestures_without_done">The gestures come back on the home screen.</string>
     <string name="gestures_without_bottom">Only the swipe up stays, so that you can leave the app.</string>
     <string name="gestures_edge">Edge for going back</string>
-    <string name="edge_narrow">Narrow</string>
-    <string name="edge_normal">Normal</string>
-    <string name="edge_wide">Wide</string>
-    <string name="gestures_edge_text">Wide is easier with a phone case on. Narrow gets in the way of side menus less. \"Normal\" is as wide as on Xiaomi.</string>
+    <string name="gestures_edge_text">Wide is easier with a phone case on. Narrow gets in the way of side menus less.</string>
     <string name="gestures_line">Line at the bottom</string>
     <string name="gestures_line_text">Shows where to swipe up from. Appears once the buttons are hidden.</string>
     <string name="gestures_full_screen">Swipe twice in full screen</string>
@@ -206,8 +203,7 @@
     <string name="rail_height_summary">The shorter the strip, the easier a thumb reaches every letter.</string>
     <string name="rail_position">Position</string>
     <string name="rail_position_summary">From the bottom of the screen to the top.</string>
-    <string name="rail_reset">Reset</string>
-    <string name="rail_reset_summary">The height and position that suit this device.</string>
+    <string name="recommended">Recommended</string>
     <string name="icons">Icons</string>
     <string name="icons_own">Icons of the apps</string>
     <string name="icons_themed">In the colors of the theme</string>

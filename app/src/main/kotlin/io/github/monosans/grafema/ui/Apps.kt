@@ -57,9 +57,9 @@ import androidx.compose.ui.zIndex
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Icons
+import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.columnsOn
-import io.github.monosans.grafema.data.gridDpOn
 import io.github.monosans.grafema.data.isTablet
 
 /**
@@ -213,15 +213,20 @@ fun tileHeight(iconSize: Dp): Dp {
     return iconSize + NAME_GAP + name + TILE_GAP
 }
 
-/** The narrowest an icon with its name gets. Large text takes more. */
+/** The narrowest an icon with its name gets. */
 @Composable
 @ReadOnlyComposable
-fun minTileWidth(iconSize: Dp): Dp {
+fun minTileWidth(iconSize: Dp): Dp = maxOf(minNameWidth(), iconSize + TILE_GAP)
+
+/** Large text takes more. */
+@Composable
+@ReadOnlyComposable
+private fun minNameWidth(): Dp {
     val name = if (LocalConfiguration.current.isTablet) MIN_TABLET_NAME else MIN_NAME
     // Android enlarges small text more than large, so the size of the names themselves counts.
     val font = nameStyle().fontSize
     val scale = with(LocalDensity.current) { font.toDp() } / font.value.dp
-    return maxOf(name * scale, iconSize + TILE_GAP)
+    return name * scale
 }
 
 /**
@@ -239,10 +244,34 @@ fun columnsIn(catalog: Catalog, width: Dp): Int {
     return ((minOf(width, maxGrid()) - GRID_PADDING * 2) / tile).toInt().coerceAtLeast(3)
 }
 
+/** See [ListRoom.gridColumns]. */
+@Composable
+fun letterColumns(preferences: Preferences): IntRange =
+    letterColumns(lettersWidth(preferences) / minNameWidth())
+
+/**
+ * An icon in a grid under a letter. The grid is there to keep the apps within reach, so a large icon
+ * gets smaller rather than takes the place of a column. Among the rows of a list it is as large as
+ * the icons there.
+ */
+@Composable
+fun letterIconSize(catalog: Catalog): Dp {
+    val preferences = catalog.preferences
+    val isGrid = preferences.listLayout == ListLayoutChoice.GRID
+    val chosen = catalog.icons.run { if (isGrid) gridSize else size }.dp
+    val cell = lettersWidth(preferences) / letterColumns(preferences).last
+    return minOf(chosen, cell - TILE_PADDING * 2)
+}
+
+/** What a letter leaves of the width for its apps. */
+@Composable
+private fun lettersWidth(preferences: Preferences): Dp =
+    widthBesideLetters(preferences) - LETTER_MARGIN
+
 @Composable
 @ReadOnlyComposable
 fun gridIconSize(preferences: Preferences): Dp =
-    preferences.iconSize.gridDpOn(LocalConfiguration.current.isTablet).dp
+    preferences.iconSizes.gridOn(LocalConfiguration.current.isTablet).dp
 
 @Composable
 @ReadOnlyComposable
@@ -308,7 +337,7 @@ private val MAX_TABLET_GRID = 840.dp
 /** For text of the usual size. */
 private val MIN_NAME = 72.dp
 private val MIN_TABLET_NAME = 100.dp
-private val TILE_GAP = 16.dp
+val TILE_GAP = 16.dp
 private val TILE_PADDING = 4.dp
 private val NAME_GAP = 8.dp
 

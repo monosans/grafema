@@ -78,10 +78,10 @@
     <string name="place_top">Становішча гадзінніка і віджэтаў</string>
     <string name="remove">Прыбраць</string>
     <string name="show_date">Дата</string>
+    <string name="digit_size">Памер лічбаў</string>
+    <string name="mark_clock_app">Праграма гадзінніка</string>
+    <string name="mark_lock_screen">Экран блакіроўкі</string>
     <string name="show_time">Час</string>
-    <string name="size_large">Вялікі</string>
-    <string name="size_medium">Сярэдні</string>
-    <string name="size_small">Малы</string>
     <string name="weight_bold">Тлусты</string>
     <string name="weight_light">Тонкі</string>
     <string name="weight_medium">Звычайны</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">На галоўным экране жэсты вернуцца.</string>
     <string name="gestures_without_bottom">Застанецца толькі свайп уверх, каб можна было выйсці з праграмы.</string>
     <string name="gestures_edge">Край для жэсту назад</string>
-    <string name="edge_narrow">Вузкі</string>
-    <string name="edge_normal">Звычайны</string>
-    <string name="edge_wide">Шырокі</string>
-    <string name="gestures_edge_text">Шырокі зручнейшы, калі тэлефон у чахле. Вузкі менш замінае бакавым меню. \"Звычайны\" такі ж, як у Xiaomi.</string>
+    <string name="gestures_edge_text">Шырокі зручнейшы, калі тэлефон у чахле. Вузкі менш замінае бакавым меню.</string>
     <string name="gestures_line">Палоска ўнізе</string>
     <string name="gestures_line_text">Паказвае, адкуль праводзіць уверх. З\'яўляецца, калі кнопкі схаваныя.</string>
     <string name="gestures_full_screen">Праводзіць двойчы ў поўнаэкранным рэжыме</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Чым карацейшая паласа, тым лягчэй дастаць вялікім пальцам да любой літары.</string>
     <string name="rail_position">Размяшчэнне</string>
     <string name="rail_position_summary">Ад ніжняга краю экрана да верхняга.</string>
-    <string name="rail_reset">Скінуць</string>
-    <string name="rail_reset_summary">Вышыня і размяшчэнне, якія падыходзяць гэтай прыладзе.</string>
+    <string name="recommended">Раім</string>
     <string name="icons">Значкі</string>
     <string name="icons_own">Значкі саміх праграм</string>
     <string name="icons_themed">У колерах тэмы</string>

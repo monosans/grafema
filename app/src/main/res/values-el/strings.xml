@@ -78,10 +78,10 @@
     <string name="place_top">Θέση ρολογιού και γραφικών στοιχείων</string>
     <string name="remove">Κατάργηση</string>
     <string name="show_date">Ημερομηνία</string>
+    <string name="digit_size">Μέγεθος ψηφίων</string>
+    <string name="mark_clock_app">Εφαρμογή ρολογιού</string>
+    <string name="mark_lock_screen">Οθόνη κλειδώματος</string>
     <string name="show_time">Ώρα</string>
-    <string name="size_large">Μεγάλο</string>
-    <string name="size_medium">Μεσαίο</string>
-    <string name="size_small">Μικρό</string>
     <string name="weight_bold">Έντονο</string>
     <string name="weight_light">Λεπτό</string>
     <string name="weight_medium">Μεσαίο</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">Οι κινήσεις επανέρχονται στην αρχική οθόνη.</string>
     <string name="gestures_without_bottom">Μένει μόνο η κίνηση προς τα πάνω, για να μπορείτε να βγείτε από την εφαρμογή.</string>
     <string name="gestures_edge">Άκρη για επιστροφή</string>
-    <string name="edge_narrow">Στενή</string>
-    <string name="edge_normal">Κανονική</string>
-    <string name="edge_wide">Φαρδιά</string>
-    <string name="gestures_edge_text">Η φαρδιά είναι πιο βολική με θήκη. Η στενή ενοχλεί λιγότερο τα πλαϊνά μενού. Η «Κανονική» είναι όπως στα Xiaomi.</string>
+    <string name="gestures_edge_text">Η φαρδιά είναι πιο βολική με θήκη. Η στενή ενοχλεί λιγότερο τα πλαϊνά μενού.</string>
     <string name="gestures_line">Γραμμή στο κάτω μέρος</string>
     <string name="gestures_line_text">Δείχνει από πού να σύρετε προς τα πάνω. Εμφανίζεται όταν τα κουμπιά είναι κρυμμένα.</string>
     <string name="gestures_full_screen">Διπλή σάρωση σε πλήρη οθόνη</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">Όσο πιο κοντή είναι η στήλη, τόσο πιο εύκολα φτάνει ο αντίχειρας κάθε γράμμα.</string>
     <string name="rail_position">Θέση</string>
     <string name="rail_position_summary">Από το κάτω μέρος της οθόνης έως το πάνω.</string>
-    <string name="rail_reset">Επαναφορά</string>
-    <string name="rail_reset_summary">Το ύψος και η θέση που ταιριάζουν σε αυτή τη συσκευή.</string>
+    <string name="recommended">Προτείνεται</string>
     <string name="icons">Εικονίδια</string>
     <string name="icons_own">Τα εικονίδια των εφαρμογών</string>
     <string name="icons_themed">Στα χρώματα του θέματος</string>

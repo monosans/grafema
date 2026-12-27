@@ -78,10 +78,10 @@
     <string name="place_top">מיקום השעון והווידג\'טים</string>
     <string name="remove">הסרה</string>
     <string name="show_date">תאריך</string>
+    <string name="digit_size">גודל הספרות</string>
+    <string name="mark_clock_app">אפליקציית השעון</string>
+    <string name="mark_lock_screen">מסך הנעילה</string>
     <string name="show_time">שעה</string>
-    <string name="size_large">גדול</string>
-    <string name="size_medium">בינוני</string>
-    <string name="size_small">קטן</string>
     <string name="weight_bold">מודגש</string>
     <string name="weight_light">דק</string>
     <string name="weight_medium">בינוני</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">התנועות חוזרות במסך הבית.</string>
     <string name="gestures_without_bottom">נשארת רק ההחלקה למעלה, כדי שאפשר יהיה לצאת מהאפליקציה.</string>
     <string name="gestures_edge">השוליים לחזרה אחורה</string>
-    <string name="edge_narrow">צרים</string>
-    <string name="edge_normal">רגילים</string>
-    <string name="edge_wide">רחבים</string>
-    <string name="gestures_edge_text">שוליים רחבים נוחים יותר עם כיסוי לטלפון. שוליים צרים מפריעים פחות לתפריטי צד. \"רגילים\" כמו ב-Xiaomi.</string>
+    <string name="gestures_edge_text">שוליים רחבים נוחים יותר עם כיסוי לטלפון. שוליים צרים מפריעים פחות לתפריטי צד.</string>
     <string name="gestures_line">קו בתחתית</string>
     <string name="gestures_line_text">מראה מאיפה מחליקים למעלה. מופיע אחרי שהלחצנים מוסתרים.</string>
     <string name="gestures_full_screen">החלקה כפולה במסך מלא</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">ככל שהפס קצר יותר, קל יותר לאגודל להגיע לכל אות.</string>
     <string name="rail_position">מיקום</string>
     <string name="rail_position_summary">מתחתית המסך ועד לראשו.</string>
-    <string name="rail_reset">איפוס</string>
-    <string name="rail_reset_summary">הגובה והמיקום שמתאימים למכשיר הזה.</string>
+    <string name="recommended">מומלץ</string>
     <string name="icons">סמלים</string>
     <string name="icons_own">הסמלים של האפליקציות</string>
     <string name="icons_themed">בצבעי העיצוב</string>

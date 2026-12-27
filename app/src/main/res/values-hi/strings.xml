@@ -78,10 +78,10 @@
     <string name="place_top">घड़ी और विजेट की जगह</string>
     <string name="remove">हटाएं</string>
     <string name="show_date">तारीख</string>
+    <string name="digit_size">अंकों का आकार</string>
+    <string name="mark_clock_app">घड़ी ऐप</string>
+    <string name="mark_lock_screen">लॉक स्क्रीन</string>
     <string name="show_time">समय</string>
-    <string name="size_large">बड़ी</string>
-    <string name="size_medium">मध्यम</string>
-    <string name="size_small">छोटी</string>
     <string name="weight_bold">बोल्ड</string>
     <string name="weight_light">पतला</string>
     <string name="weight_medium">सामान्य</string>
@@ -131,10 +131,7 @@
     <string name="gestures_without_done">होम स्क्रीन पर जेस्चर वापस आ जाते हैं.</string>
     <string name="gestures_without_bottom">सिर्फ़ ऊपर की ओर स्वाइप बचेगा, ताकि आप ऐप से बाहर निकल सकें.</string>
     <string name="gestures_edge">पीछे जाने के लिए किनारा</string>
-    <string name="edge_narrow">पतला</string>
-    <string name="edge_normal">सामान्य</string>
-    <string name="edge_wide">चौड़ा</string>
-    <string name="gestures_edge_text">फ़ोन पर कवर हो, तो चौड़ा किनारा आसान है. पतला किनारा साइड मेन्यू में कम रुकावट डालता है. \"सामान्य\" Xiaomi जैसा ही है.</string>
+    <string name="gestures_edge_text">फ़ोन पर कवर हो, तो चौड़ा किनारा आसान है. पतला किनारा साइड मेन्यू में कम रुकावट डालता है.</string>
     <string name="gestures_line">सबसे नीचे लाइन</string>
     <string name="gestures_line_text">दिखाती है कि ऊपर की ओर कहां से स्वाइप करना है. बटन छिपने पर दिखती है.</string>
     <string name="gestures_full_screen">फ़ुल स्क्रीन में दो बार स्वाइप करना</string>
@@ -205,8 +202,7 @@
     <string name="rail_height_summary">पट्टी जितनी छोटी होगी, अंगूठा हर अक्षर तक उतनी आसानी से पहुंचेगा.</string>
     <string name="rail_position">जगह</string>
     <string name="rail_position_summary">स्क्रीन के निचले किनारे से ऊपरी किनारे तक.</string>
-    <string name="rail_reset">रीसेट करें</string>
-    <string name="rail_reset_summary">इस डिवाइस के लिए सही ऊंचाई और जगह.</string>
+    <string name="recommended">सुझाया गया</string>
     <string name="icons">आइकॉन</string>
     <string name="icons_own">ऐप के अपने आइकॉन</string>
     <string name="icons_themed">थीम के रंगों में</string>
