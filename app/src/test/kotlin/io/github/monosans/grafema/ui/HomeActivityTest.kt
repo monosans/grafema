@@ -478,7 +478,7 @@ class HomeActivityTest {
         val manager = shadowOf(AppWidgetManager.getInstance(application))
         ActivityScenario.launch(HomeActivity::class.java).use {
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
-            for (id in 1..4) {
+            fun add(id: Int) {
                 val info =
                     AppWidgetProviderInfo().apply {
                         provider = ComponentName(application, "Widget$id")
@@ -495,13 +495,17 @@ class HomeActivityTest {
                         .getOrNull(SemanticsProperties.VerticalScrollAxisRange)
                         ?.let { range -> range.maxValue() > 0 } == true
                 }
+            for (id in 1..3) add(id)
             compose.waitUntilAtLeastOneExists(board, TIMEOUT)
             fun range() = compose
                 .onNode(board)
                 .fetchSemanticsNode()
                 .config[SemanticsProperties.VerticalScrollAxisRange]
             fun left() = range().run { maxValue() - value() }
-            // Each new widget is in sight at once, the last one too.
+            // All three are there and need more than the screen.
+            compose.waitUntil(TIMEOUT) { range().maxValue() > 220 }
+            // A new one comes into sight by itself.
+            add(4)
             compose.waitUntil(TIMEOUT) { range().maxValue() > 220 * 2 && left() == 0f }
             val inList = hasText("A") and isHeading()
 
