@@ -20,7 +20,7 @@ repos:
       - id: trailing-whitespace
         exclude: ^app/src/main/res/raw/|\.bat$
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: 5cc0c4cc287dae6446dfa03319daaa93bce5568f # frozen: v1.12.1
+    rev: 05527fe28dede5f88a3d4c9e414993f33bdb1e60 # frozen: v1.12.5
     hooks:
       - id: tombi-format
   - repo: https://github.com/oxc-project/mirrors-oxfmt
