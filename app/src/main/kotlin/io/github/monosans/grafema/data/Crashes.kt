@@ -32,8 +32,9 @@ class Crashes(private val context: Context) {
 
     /** What to send, or null if there is nothing new. Reads files. */
     fun read(): String? = try {
-        val crash = if (last.exists()) last.readText() else readFreeze()
-        crash?.takeUnless { settled.exists() && it == settled.readText() }?.let(::shorten)
+        val crash = last.takeIf(File::exists)?.readText()
+        val isNews = crash != null && !(settled.exists() && crash == settled.readText())
+        (if (isNews) crash else readFreeze())?.let(::shorten)
     } catch (_: IOException) {
         null
     }

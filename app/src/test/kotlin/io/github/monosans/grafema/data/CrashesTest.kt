@@ -1,5 +1,7 @@
 package io.github.monosans.grafema.data
 
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -8,6 +10,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowActivityManager
 
 @RunWith(RobolectricTestRunner::class)
 class CrashesTest {
@@ -41,6 +45,24 @@ class CrashesTest {
     }
 
     @Test
+    fun `a freeze is news even if an old crash has come back`() {
+        val error = IllegalStateException("broken")
+        crash(error)
+        crashes.settle()
+        crash(error)
+        freeze(System.currentTimeMillis() + 60_000)
+        assertEquals("\"main\" prio=5 tid=1 Runnable", crashes.read())
+    }
+
+    @Test
+    fun `a freeze from before the last answer is no news`() {
+        freeze(System.currentTimeMillis() - 60_000)
+        assertEquals("\"main\" prio=5 tid=1 Runnable", crashes.read())
+        crashes.settle()
+        assertNull(crashes.read())
+    }
+
+    @Test
     fun `only the main thread of a frozen app is of interest`() {
         val trace =
             """
@@ -68,6 +90,19 @@ class CrashesTest {
         assertTrue(short.length < 17_000)
         assertTrue(short.startsWith("start") && short.endsWith("end"))
         assertEquals("all", Crashes.shorten("all"))
+    }
+
+    private fun freeze(time: Long) {
+        val manager =
+            RuntimeEnvironment.getApplication().getSystemService(ActivityManager::class.java)
+        shadowOf(manager).addApplicationExitInfo(
+            ShadowActivityManager.ApplicationExitInfoBuilder
+                .newBuilder()
+                .setReason(ApplicationExitInfo.REASON_ANR)
+                .setTimestamp(time)
+                .setTraceInputStream("\"main\" prio=5 tid=1 Runnable\n".byteInputStream())
+                .build()
+        )
     }
 
     private fun crash(error: Throwable, passedOn: MutableList<Throwable> = mutableListOf()) {

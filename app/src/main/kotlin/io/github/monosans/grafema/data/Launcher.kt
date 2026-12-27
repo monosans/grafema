@@ -45,8 +45,9 @@ class Launcher(private val context: Context) {
     /** Asks to read again what only the default home screen gets: the shortcuts, the private space. */
     private val refresh = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
-    /** The connection to the gestures of phones that have none of their own for this app. */
     val crashes = Crashes(context)
+
+    /** The connection to the gestures of phones that have none of their own for this app. */
     val gestures = GestureLink()
 
     private val notifiedApps = MutableStateFlow(emptySet<AppOwner>())

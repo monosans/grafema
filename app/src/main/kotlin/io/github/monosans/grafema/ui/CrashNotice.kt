@@ -31,9 +31,10 @@ import kotlinx.coroutines.withContext
 fun CrashNotice(crashes: Crashes, modifier: Modifier = Modifier) {
     var crash by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(crashes) { crash = withContext(Dispatchers.IO) { crashes.read() } }
+    // Outlives the notice, which is gone before the answer is written down.
+    val scope = rememberCoroutineScope()
     val report = crash ?: return
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val settle = {
         crash = null
         scope.launch(Dispatchers.IO) { crashes.settle() }
