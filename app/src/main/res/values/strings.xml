@@ -264,6 +264,8 @@
     <string name="export_settings">Save settings to a file</string>
     <string name="feedback">Report a problem or suggest an idea</string>
     <string name="write_email">Write an email</string>
+    <string name="crash_notice">Grafema stopped unexpectedly. Tell the developer? You\'ll see the letter before you send it.</string>
+    <string name="crash_ignore">No</string>
     <string name="has_notifications">Has notifications</string>
     <string name="import_confirm">Load</string>
     <string name="import_done">Settings loaded</string>

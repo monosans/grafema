@@ -214,6 +214,10 @@ private fun HomePage(
                 topAlignment
             ) {
                 Column(horizontalAlignment = topAlignment) {
+                    CrashNotice(
+                        launcher.crashes,
+                        Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
+                    )
                     GesturesNotice(
                         preferences = catalog.preferences,
                         state = state,

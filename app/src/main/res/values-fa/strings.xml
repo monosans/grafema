@@ -263,6 +263,8 @@
     <string name="export_settings">ذخیره تنظیمات در فایل</string>
     <string name="feedback">گزارش مشکل یا پیشنهاد ایده</string>
     <string name="write_email">فرستادن ایمیل</string>
+    <string name="crash_notice">Grafema ناگهان بسته شد. به توسعه‌دهنده خبر می‌دهید؟ پیش از فرستادن، ایمیل را می‌بینید.</string>
+    <string name="crash_ignore">نه</string>
     <string name="has_notifications">اعلان دارد</string>
     <string name="import_confirm">خواندن</string>
     <string name="import_done">تنظیمات از فایل خوانده شد</string>

@@ -263,6 +263,8 @@
     <string name="export_settings">將設定儲存成檔案</string>
     <string name="feedback">回報問題或提供建議</string>
     <string name="write_email">傳送電子郵件</string>
+    <string name="crash_notice">Grafema 意外停止。要告訴開發者嗎？傳送前您可以看到郵件內容。</string>
+    <string name="crash_ignore">不用</string>
     <string name="has_notifications">有通知</string>
     <string name="import_confirm">載入</string>
     <string name="import_done">已載入設定</string>

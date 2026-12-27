@@ -11,6 +11,7 @@
 - Icons in a list and in a grid each have a size of their own.
 - Under a letter three apps stand side by side even on a narrow phone with letters on both sides.
 - The menus of apps, widgets and the home screen have icons.
+- After a crash Grafema offers to write to the developer. You see the letter before you send it.
 
 ## [0.1.0] - 2026-12-27
 

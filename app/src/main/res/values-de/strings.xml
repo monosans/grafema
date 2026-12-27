@@ -263,6 +263,8 @@
     <string name="export_settings">Einstellungen in Datei speichern</string>
     <string name="feedback">Problem melden oder Idee vorschlagen</string>
     <string name="write_email">E-Mail schreiben</string>
+    <string name="crash_notice">Grafema wurde unerwartet beendet. Dem Entwickler schreiben? Du siehst die E-Mail, bevor du sie sendest.</string>
+    <string name="crash_ignore">Nein</string>
     <string name="has_notifications">Hat Benachrichtigungen</string>
     <string name="import_confirm">Laden</string>
     <string name="import_done">Einstellungen geladen</string>

@@ -32,6 +32,8 @@ The links to the source code, to the feedback form and to this page, "Check for 
 
 "Write an email" opens your mail app with the version of Grafema and Android and the model of your device already in the message. You see them before you send it and can delete them.
 
+If Grafema crashes or freezes, it keeps a technical record of what it was doing on the device. The record can contain the name of an app. The next time the home screen opens, Grafema asks whether you want to write to the developer. Only if you agree, it opens your mail app with the record in the message. Grafema itself sends nothing. What the mail app does with the draft, such as saving it on a server, is up to its own privacy policy. The record is not part of backups.
+
 Questions and requests: <hsyqixco@protonmail.com> or <https://github.com/monosans/grafema/issues>.
 
 Last updated on December 27, 2026.
@@ -67,6 +69,8 @@ Android 15 и новее может держать приложения в ча�
 Ссылки на исходный код, форму обратной связи и эту страницу, "Проверить обновления" и загрузка Shizuku открываются в браузере или магазине приложений, у которых своя политика конфиденциальности.
 
 "Написать письмо" открывает вашу почту, и в письме уже указаны версии Графемы и Android и модель устройства. Вы видите их до отправки и можете удалить.
+
+Если Графема закрылась с ошибкой или зависла, она сохраняет на устройстве техническую запись о том, что делала. В записи может оказаться название приложения. Когда главный экран откроется снова, Графема спросит, хотите ли вы написать разработчику. Если вы согласитесь, откроется ваша почта с этой записью в письме. Сама Графема ничего не отправляет. Что почта делает с черновиком, например сохраняет ли его на сервере, зависит от её собственной политики конфиденциальности. В резервные копии запись не попадает.
 
 Вопросы и обращения: <hsyqixco@protonmail.com> или <https://github.com/monosans/grafema/issues>.
 

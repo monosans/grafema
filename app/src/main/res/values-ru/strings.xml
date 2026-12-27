@@ -263,6 +263,8 @@
     <string name="export_settings">Сохранить настройки в файл</string>
     <string name="feedback">Сообщить о проблеме или предложить идею</string>
     <string name="write_email">Написать письмо</string>
+    <string name="crash_notice">Графема неожиданно закрылась. Сообщить разработчику? Вы увидите письмо до отправки.</string>
+    <string name="crash_ignore">Нет</string>
     <string name="has_notifications">Есть уведомления</string>
     <string name="import_confirm">Загрузить</string>
     <string name="import_done">Настройки загружены</string>

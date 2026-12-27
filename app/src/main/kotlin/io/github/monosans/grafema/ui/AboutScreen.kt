@@ -72,5 +72,5 @@ fun LicensesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 private const val FEEDBACK = "$SOURCE_CODE/issues/new/choose"
-private const val EMAIL = "hsyqixco@protonmail.com"
+const val EMAIL = "hsyqixco@protonmail.com"
 private const val PRIVACY_POLICY = "$SOURCE_CODE/blob/main/PRIVACY.md"

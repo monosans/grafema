@@ -263,6 +263,8 @@
     <string name="export_settings">Simpan setelan ke file</string>
     <string name="feedback">Laporkan masalah atau sampaikan ide</string>
     <string name="write_email">Tulis email</string>
+    <string name="crash_notice">Grafema berhenti tiba-tiba. Beri tahu pengembang? Anda akan melihat emailnya sebelum dikirim.</string>
+    <string name="crash_ignore">Tidak</string>
     <string name="has_notifications">Ada notifikasi</string>
     <string name="import_confirm">Muat</string>
     <string name="import_done">Setelan dimuat</string>

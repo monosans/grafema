@@ -263,6 +263,8 @@
     <string name="export_settings">Lưu chế độ cài đặt vào tệp</string>
     <string name="feedback">Báo lỗi hoặc góp ý</string>
     <string name="write_email">Gửi email</string>
+    <string name="crash_notice">Grafema đã dừng đột ngột. Báo cho nhà phát triển? Bạn sẽ thấy email trước khi gửi.</string>
+    <string name="crash_ignore">Không</string>
     <string name="has_notifications">Có thông báo</string>
     <string name="import_confirm">Tải</string>
     <string name="import_done">Đã tải chế độ cài đặt</string>

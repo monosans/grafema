@@ -263,6 +263,8 @@
     <string name="export_settings">שמירת ההגדרות בקובץ</string>
     <string name="feedback">דיווח על בעיה או הצעת רעיון</string>
     <string name="write_email">שליחת אימייל</string>
+    <string name="crash_notice">Grafema נסגרה באופן לא צפוי. לדווח למפתח? האימייל יוצג לפני השליחה.</string>
+    <string name="crash_ignore">לא</string>
     <string name="has_notifications">יש התראות</string>
     <string name="import_confirm">טעינה</string>
     <string name="import_done">ההגדרות נטענו</string>

@@ -263,6 +263,8 @@
     <string name="export_settings">Zapisz ustawienia w pliku</string>
     <string name="feedback">Zgłoś problem lub zaproponuj pomysł</string>
     <string name="write_email">Napisz e-mail</string>
+    <string name="crash_notice">Grafema nieoczekiwanie przestała działać. Powiadomić autora? Zobaczysz wiadomość przed wysłaniem.</string>
+    <string name="crash_ignore">Nie</string>
     <string name="has_notifications">Ma powiadomienia</string>
     <string name="import_confirm">Wczytaj</string>
     <string name="import_done">Wczytano ustawienia</string>
