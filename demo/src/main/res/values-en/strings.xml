@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The rest keep their names, as apps do that were never translated. -->
+<resources>
+    <string name="edit_note">Notepad</string>
+    <string name="photo_library">Gallery</string>
+    <string name="mic">Recorder</string>
+    <string name="sticky_note_2">Notes</string>
+    <string name="calendar_month">Calendar</string>
+    <string name="calculate">Calculator</string>
+    <string name="music_note">Music</string>
+    <string name="menu_book">Dictionary</string>
+    <string name="call">Phone</string>
+    <string name="folder">Files</string>
+    <string name="flashlight_on">Flashlight</string>
+    <string name="schedule">Clock</string>
+    <string name="steps">Steps</string>
+</resources>

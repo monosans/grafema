@@ -1,0 +1,438 @@
+package io.github.monosans.grafema.ui
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.monosans.grafema.R
+import io.github.monosans.grafema.data.App
+import io.github.monosans.grafema.data.AppFolder
+import io.github.monosans.grafema.data.AppOwner
+import io.github.monosans.grafema.data.Catalog
+import io.github.monosans.grafema.data.Icons
+import io.github.monosans.grafema.data.InstalledApp
+import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.ListLayoutChoice
+import io.github.monosans.grafema.data.PinnedShortcut
+import io.github.monosans.grafema.data.RailSide
+import kotlin.math.roundToInt
+
+@Composable
+fun AppList(
+    catalog: Catalog,
+    items: ListItems,
+    layout: ListLayout?,
+    launcher: Launcher,
+    state: HomeState,
+    onOpen: (App) -> Unit,
+    pull: ListPull,
+    modifier: Modifier = Modifier
+) {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier.fillMaxSize().background(
+            colors.surface.copy(alpha = if (catalog.preferences.black) 1f else 0.94f)
+        )
+    ) {
+        val query = state.query
+        when {
+            query != null -> Search(query, catalog, launcher, state, onOpen)
+            layout != null -> Letters(items, layout, catalog, state, onOpen, pull)
+        }
+    }
+}
+
+@Composable
+private fun Letters(
+    items: ListItems,
+    layout: ListLayout,
+    catalog: Catalog,
+    state: HomeState,
+    onOpen: (App) -> Unit,
+    pull: ListPull
+) {
+    val padding =
+        with(LocalDensity.current) {
+            edgePadding(
+                catalog.preferences,
+                top = layout.paddingTop.toDp(),
+                bottom = layout.paddingBottom.toDp()
+            )
+        }
+    val rowHeight = rowHeight(catalog.icons)
+    val tileHeight = tileHeight(catalog.icons.size.dp)
+    val picking by animateFloatAsState(if (state.picking) 1f else 0f)
+    LaunchedEffect(state, layout, state.target) { state.glide(layout) }
+    // Only the sides are kept clear: rows scroll under the status and navigation bars.
+    val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+    // The letter that comes out from under the finger would cover a part of a grid. So the one in the
+    // list stands on that side, and the other takes its place.
+    val isGrid = catalog.preferences.listLayout == ListLayoutChoice.GRID
+    val isLetterLast = isGrid && state.side == RailSide.END
+    val isCovered = isGrid || state.side == RailSide.START
+    LazyColumn(
+        Modifier
+            .fillMaxSize()
+            .nestedScroll(pull)
+            .fadeUnderStatusBar()
+            .windowInsetsPadding(sides),
+        state.list,
+        padding
+    ) {
+        items(items.items, ListItem::key, { it.isFirst to it.isGrid }) { item ->
+            Row(
+                Modifier
+                    .padding(top = if (item.isFirst) SECTION_GAP else 0.dp)
+                    .height(if (item.isGrid) tileHeight else rowHeight)
+                    .graphicsLayer {
+                        // Moving the whole list would confuse the finger that pulls it.
+                        translationY = state.shiftFrom(1f) * PULL_DISTANCE.toPx()
+                        // A finger on a letter leaves only its apps in sight.
+                        if (picking > 0f) {
+                            alpha = lerp(1f, state.visibilityOf(item.section, layout), picking)
+                        }
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                    },
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // The letter is level with the icons, which in a grid aren't in the middle.
+                val place = if (item.isGrid) Modifier.align(Alignment.Top) else Modifier
+                val letter =
+                    @Composable {
+                        Box(
+                            place.size(LETTER_MARGIN, rowHeight).padding(start = LETTER_PADDING),
+                            Alignment.Center
+                        ) {
+                            val alpha =
+                                Modifier.graphicsLayer { if (isCovered) alpha = 1f - picking }
+                            if (item.isFirst) Initial(item.letter, alpha)
+                        }
+                    }
+                if (!isLetterLast) letter()
+                for (app in item.apps) {
+                    val color = MaterialTheme.colorScheme.onSurface
+                    val open = { onOpen(app) }
+                    val hold = { state.menuApp = app }
+                    val cell = Modifier.weight(1f)
+                    if (item.isGrid) {
+                        AppTile(app, catalog.icons, catalog.icons.size.dp, color, open, hold, cell)
+                    } else {
+                        AppRow(app, catalog.icons, color, open, hold, cell)
+                    }
+                }
+                repeat(item.columns - item.apps.size) { Spacer(Modifier.weight(1f)) }
+                if (isLetterLast) letter()
+            }
+        }
+    }
+}
+
+/** Enough for the icon, the name and the initial at the font size of the system. */
+@Composable
+@ReadOnlyComposable
+fun rowHeight(icons: Icons): Dp {
+    val name = MaterialTheme.typography.titleMedium.lineHeight
+    val initial = MaterialTheme.typography.headlineLarge.lineHeight
+    return with(LocalDensity.current) {
+        maxOf(icons.size.dp, name.toDp(), initial.toDp()) + ROW_GAP
+    }
+}
+
+/** Keeps the time and the status icons readable while rows scroll behind them. */
+@Composable
+private fun Modifier.fadeUnderStatusBar(): Modifier {
+    val background = MaterialTheme.colorScheme.surface
+    val statusBar = WindowInsets.statusBars
+    return drawWithCache {
+        val height = statusBar.getTop(this) * 1.5f
+        val fade =
+            Brush.verticalGradient(0.6f to background, 1f to Color.Transparent, endY = height)
+        onDrawWithContent {
+            drawContent()
+            drawRect(fade, size = size.copy(height = height))
+        }
+    }
+}
+
+/** A letter the way a book index sets it: large, in the margin of its first entry. */
+@Composable
+private fun Initial(letter: String, modifier: Modifier = Modifier) {
+    Text(
+        letter,
+        modifier.semantics { heading() },
+        MaterialTheme.colorScheme.primary,
+        maxLines = 1,
+        style = MaterialTheme.typography.headlineLarge
+    )
+}
+
+@Composable
+private fun Search(
+    query: String,
+    catalog: Catalog,
+    launcher: Launcher,
+    state: HomeState,
+    onOpen: (App) -> Unit
+) {
+    val index by launcher.searchIndex.collectAsStateWithLifecycle()
+    val found = remember(index, query) { index?.search(query).orEmpty() }
+    val privateSpace = stringResource(R.string.private_space)
+    val asksForPrivateSpace =
+        catalog.shownPrivateSpace != null && query.trim().equals(privateSpace, ignoreCase = true)
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        // It would stay at the app it has shown first, with better ones out of sight below.
+        val list = remember(found) { LazyListState() }
+        LazyColumn(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .showsMore(list, MaterialTheme.colorScheme.onSurfaceVariant, isReversed = true),
+            list,
+            // The best match is next to the search field.
+            reverseLayout = true
+        ) {
+            if (asksForPrivateSpace) {
+                item {
+                    Text(
+                        privateSpace,
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable { state.privateSpaceOpen = true }
+                            .padding(SIDE_PADDING, 14.dp),
+                        MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+            items(found, key = App::key, contentType = { 0 }) { app ->
+                AppRow(
+                    app = app,
+                    icons = catalog.icons,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    onClick = { onOpen(app) },
+                    onLongClick = { state.menuApp = app }
+                )
+            }
+            if (found.isEmpty() && !asksForPrivateSpace && index != null && query.isNotBlank()) {
+                item {
+                    Text(
+                        stringResource(R.string.nothing_found),
+                        Modifier.padding(SIDE_PADDING),
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+        SearchField(
+            query = query,
+            isOpen = state.listOpen,
+            onQueryChange = { state.query = it },
+            onSubmit = {
+                if (asksForPrivateSpace) {
+                    state.privateSpaceOpen = true
+                } else {
+                    found.firstOrNull()?.let(onOpen)
+                }
+            },
+            onClose = state::goHome
+        )
+    }
+}
+
+@Composable
+private fun SearchField(
+    query: String,
+    isOpen: Boolean,
+    onQueryChange: (String) -> Unit,
+    onSubmit: () -> Unit,
+    onClose: () -> Unit
+) {
+    val focus = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    // The keyboard goes down along with the list.
+    LaunchedEffect(isOpen) {
+        if (isOpen) focus.requestFocus() else focusManager.clearFocus()
+    }
+    TextField(
+        value = query,
+        onValueChange = onQueryChange,
+        modifier =
+            Modifier
+                .widthIn(max = MAX_FIELD)
+                .fillMaxWidth()
+                .padding(16.dp, 8.dp)
+                .focusRequester(focus),
+        placeholder = { Text(stringResource(R.string.search)) },
+        trailingIcon = {
+            IconButton({ if (query.isEmpty()) onClose() else onQueryChange("") }) {
+                Icon(
+                    painterResource(R.drawable.ic_close),
+                    stringResource(if (query.isEmpty()) R.string.back else R.string.clear)
+                )
+            }
+        },
+        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Go),
+        keyboardActions = KeyboardActions(onGo = { onSubmit() }),
+        singleLine = true,
+        shape = CircleShape,
+        colors =
+            TextFieldDefaults.colors(
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent
+            )
+    )
+}
+
+@Composable
+fun AppRow(
+    app: App,
+    icons: Icons,
+    color: Color,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .padding(ROW_PADDING, ROW_GAP / 2),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        AppIcon(app, icons)
+        Spacer(Modifier.width(16.dp))
+        Text(
+            app.name,
+            color = color,
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
+            style = MaterialTheme.typography.titleMedium.copy(shadow = shadowFor(color))
+        )
+    }
+}
+
+@Composable
+fun AppIcon(app: App, icons: Icons, modifier: Modifier = Modifier, size: Dp = icons.size.dp) {
+    val icon by produceState(icons.cached(app.installed), icons, app.installed.iconKey) {
+        value = icons.load(app.installed)
+    }
+    val notified by icons.notified.collectAsStateWithLifecycle()
+    val hasDot = app.owners.any(notified::contains)
+    val description = stringResource(R.string.has_notifications)
+    val dot = MaterialTheme.colorScheme.notificationDot
+    Spacer(
+        modifier
+            .size(size)
+            .semantics { if (hasDot) contentDescription = description }
+            .drawBehind {
+                icon?.let {
+                    val side = this.size.width.roundToInt()
+                    drawImage(it, dstSize = IntSize(side, side))
+                }
+                if (hasDot) {
+                    // On the outline of the icon, but not beyond its square.
+                    val x = minOf(icons.corner, 1f - DOT)
+                    val isLtr = layoutDirection == LayoutDirection.Ltr
+                    val center =
+                        Offset(if (isLtr) x else 1f - x, 1f - x) * this.size.width
+                    val radius = this.size.width * DOT
+                    drawCircle(dotShadow(center, radius * DOT_SHADOW), radius * DOT_SHADOW, center)
+                    drawCircle(dot, radius, center)
+                }
+            }
+    )
+}
+
+/** Sets the dot off from an icon of the same color. */
+private fun dotShadow(center: Offset, radius: Float): Brush = Brush.radialGradient(
+    1f / DOT_SHADOW to Color.Black.copy(alpha = 0.35f),
+    1f to Color.Transparent,
+    center = center,
+    radius = radius
+)
+
+/** The apps whose notifications it stands for. */
+private val App.owners: List<AppOwner>
+    get() = when (val installed = installed) {
+        is InstalledApp -> listOf(installed.owner)
+        is PinnedShortcut -> emptyList()
+        is AppFolder -> installed.content.flatMap { it.owners }
+    }
+
+private val ROW_PADDING = 24.dp
+private val MAX_FIELD = 640.dp
+
+/** Radius of the mark on an app that has notifications, as a share of the icon. Android's own. */
+private const val DOT = 0.114f
+
+/** Radius of its shadow, as a share of its own. */
+private const val DOT_SHADOW = 1.4f
+private val ROW_GAP = 16.dp
+private val LETTER_PADDING = 12.dp
+private val LETTER_WIDTH = 48.dp
+
+/** What the letters in the list take from the width. */
+val LETTER_MARGIN = LETTER_PADDING + LETTER_WIDTH
+val SECTION_GAP = 16.dp

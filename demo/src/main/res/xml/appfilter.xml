@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The demo apps double as an icon pack. -->
+<resources>
+    <iconback img1="pack_background" />
+    <iconmask img1="pack_mask" />
+    <scale factor="0.7" />
+    <item
+        component="ComponentInfo{com.android.settings/com.android.settings.Settings}"
+        drawable="calculate" />
+</resources>

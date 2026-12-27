@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made-up apps with names in two scripts. -->
+<resources>
+    <string name="app_name">Demo apps</string>
+    <string name="map">Atlas</string>
+    <string name="local_gas_station">АЗС Рядом</string>
+    <string name="edit_note">Блокнот</string>
+    <string name="savings">Budget</string>
+    <string name="pedal_bike">Велопрокат</string>
+    <string name="partly_cloudy_day">Погода</string>
+    <string name="photo_library">Галерея</string>
+    <string name="potted_plant">Garden</string>
+    <string name="mic">Диктофон</string>
+    <string name="newspaper">Daily News</string>
+    <string name="sticky_note_2">Заметки</string>
+    <string name="timer">Zen Timer</string>
+    <string name="stadia_controller">Игры</string>
+    <string name="mail">Inbox</string>
+    <string name="calendar_month">Календарь</string>
+    <string name="photo_camera">Camera</string>
+    <string name="calculate">Калькулятор</string>
+    <string name="medication">Лекарства</string>
+    <string name="swords">Легенды</string>
+    <string name="casino">Ludo</string>
+    <string name="music_note">Музыка</string>
+    <string name="chat_bubble">Messages</string>
+    <string name="thermostat">Thermostat</string>
+    <string name="podcasts">Podcasts</string>
+    <string name="skillet">Рецепты</string>
+    <string name="radio">Radio</string>
+    <string name="menu_book">Словарь</string>
+    <string name="bedtime">Sleep Diary</string>
+    <string name="call">Телефон</string>
+    <string name="translate">Translate</string>
+    <string name="folder">Файлы</string>
+    <string name="flashlight_on">Фонарик</string>
+    <string name="bakery_dining">Пекарня</string>
+    <string name="schedule">Часы</string>
+    <string name="chess">Chess</string>
+    <string name="steps">Шаги</string>
+    <string name="shopping_cart">Shopping List</string>
+    <string name="nutrition">Ярмарка</string>
+    <string name="self_improvement">Yoga</string>
+    <string name="grid_view">3 в ряд</string>
+</resources>

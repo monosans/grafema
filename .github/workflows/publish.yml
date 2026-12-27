@@ -1,0 +1,92 @@
+name: Publish
+on:
+  push:
+    tags:
+      - v*
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  build:
+    if: ${{ github.repository_owner == 'monosans' }}
+    runs-on: ubuntu-26.04
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - run: grep -qF "versionName = \"${GITHUB_REF_NAME#v}\"" app/build.gradle.kts
+      - run: grep -qF "## [${GITHUB_REF_NAME#v}]" CHANGELOG.md
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+      # No cache: what a release is built from comes from the repositories alone.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version-file: .java-version
+      - run: base64 --decode <<< "$KEYSTORE" > "$RUNNER_TEMP/release.p12"
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+      - run: ./gradlew :app:assembleGithubRelease
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.p12
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      - run: >-
+          mv app/build/outputs/apk/github/release/app-github-release.apk
+          "grafema-${GITHUB_REF_NAME#v}.apk"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apk
+          path: grafema-*.apk
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      attestations: write # to store the attestation
+      contents: write # to create the release
+      id-token: write # to sign the attestation
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: apk
+      # Proves that this workflow built the APK.
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: grafema-*.apk
+      # The notes are the section of this version in the changelog. A rerun finds
+      # the release in place, or a draft if the upload was cut off.
+      - run: |
+          draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft || true)
+          if [ "$draft" = false ]; then exit; fi
+          if [ "$draft" = true ]; then gh release delete "$GITHUB_REF_NAME" --yes; fi
+          awk -v version="${GITHUB_REF_NAME#v}" '
+            /^## / { found = index($0, "[" version "]"); next }
+            found
+          ' CHANGELOG.md > notes.md
+          grep -q . notes.md
+          gh release create "$GITHUB_REF_NAME" grafema-*.apk --verify-tag --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+  rerun:
+    # Reruns the failed jobs up to three times, which gets past runners that
+    # never picked a job up. A job no runner picked up is `abandoned`: failure()
+    # doesn't count it and only a direct `needs` shows it, so every job is listed
+    # there. The Rerun workflow waits for this run to finish.
+    if: ${{ (failure() || contains(needs.*.result, 'abandoned')) && github.run_attempt < 4 }}
+    needs:
+      - build
+      - release
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: write # to start the Rerun workflow
+    steps:
+      - run: gh workflow run rerun.yml --ref main --field "run-id=$GITHUB_RUN_ID"
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}

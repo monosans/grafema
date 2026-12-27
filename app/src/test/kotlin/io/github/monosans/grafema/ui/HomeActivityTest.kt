@@ -1,0 +1,871 @@
+package io.github.monosans.grafema.ui
+
+import android.app.Activity
+import android.app.role.RoleManager
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.LauncherApps
+import android.net.MailTo
+import android.net.Uri
+import android.os.Build
+import android.os.Process
+import android.provider.Settings
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isOff
+import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.waitUntilExactlyOneExists
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ActivityScenario
+import androidx.test.platform.app.InstrumentationRegistry
+import io.github.monosans.grafema.GrafemaApplication
+import io.github.monosans.grafema.R
+import io.github.monosans.grafema.data.App
+import io.github.monosans.grafema.data.Customization
+import io.github.monosans.grafema.data.EdgeWidth
+import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.Placement
+import io.github.monosans.grafema.data.Preferences
+import io.github.monosans.grafema.data.RailSide
+import io.github.monosans.grafema.data.backupOf
+import io.github.monosans.grafema.data.preferences
+import io.github.monosans.grafema.gestures.CAN_OWN_SETTINGS
+import io.github.monosans.grafema.gestures.GestureService
+import io.github.monosans.grafema.gestures.areGesturesOffered
+import io.github.monosans.grafema.launcherActivity
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowRoleManager
+import org.robolectric.shadows.ShadowToast
+
+/** Goes through the screens on the oldest and a recent Android. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Config.OLDEST_SDK, Config.NEWEST_SDK])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class HomeActivityTest {
+    @get:Rule
+    val compose = createEmptyComposeRule()
+
+    /** Robolectric doesn't know by itself where the app under test came from. */
+    @Before
+    fun setInstallSource() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val context = RuntimeEnvironment.getApplication()
+        shadowOf(context.packageManager).setInstallSourceInfo(context.packageName, null, null)
+    }
+
+    /** The file with the preferences stays open from one test to the next. */
+    @Before
+    fun resetPreferences() {
+        runBlocking { RuntimeEnvironment.getApplication().preferences.updateData { Preferences() } }
+    }
+
+    @Test
+    fun `the introduction goes on by itself and shows once`() {
+        install("Atlas", "Луковый рыцарь")
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntilAtLeastOneExists(hasText("Slide along the letters"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Which alphabet is yours?"), TIMEOUT)
+            compose.onNodeWithText("Atlas").assertIsDisplayed()
+            compose.onNodeWithText("Next").performClick()
+
+            compose.waitUntilAtLeastOneExists(hasText("Hold an app"), TIMEOUT)
+            launcher.setFavorite(launcher.catalog.value!!.apps.first().key, true)
+            compose.waitUntilAtLeastOneExists(hasText("Hold an empty spot"), TIMEOUT)
+            // Next to the clock.
+            compose.onRoot().performTouchInput { longClick(Offset(width * 0.75f, height * 0.15f)) }
+            compose.waitUntilAtLeastOneExists(hasText("Edit this screen"), TIMEOUT)
+            compose.onNodeWithText("Edit this screen").performClick()
+
+            compose.waitUntilAtLeastOneExists(hasText("Later"), TIMEOUT)
+            compose.onNodeWithText("Later").performClick()
+            compose.waitUntilDoesNotExist(hasText("Later"), TIMEOUT)
+        }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
+            compose.waitUntilAtLeastOneExists(hasText("App list"), TIMEOUT)
+        }
+    }
+
+    @Test
+    fun `the introduction leaves the list together with the user`() {
+        install("Atlas")
+        ActivityScenario.launch(HomeActivity::class.java).use { home ->
+            compose.waitUntilAtLeastOneExists(hasText("Slide along the letters"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Hold an app"), TIMEOUT)
+            home.onActivity {
+                InstrumentationRegistry
+                    .getInstrumentation()
+                    .callActivityOnNewIntent(it, Intent(Intent.ACTION_MAIN))
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Hold an empty spot"), TIMEOUT)
+        }
+    }
+
+    @Test
+    fun `the letters can be stepped through`() {
+        install("Atlas", "Maps")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performSemanticsAction(
+                SemanticsActions.SetProgress
+            ) { assertTrue(it(1f)) }
+            compose.waitUntilAtLeastOneExists(hasStateDescription("M"), TIMEOUT)
+        }
+    }
+
+    @Test
+    fun `settings from a file replace the current ones only once confirmed`() {
+        skipIntroduction()
+        val file = Uri.parse("content://files/grafema.json")
+        shadowOf(RuntimeEnvironment.getApplication().contentResolver).registerInputStreamSupplier(
+            file
+        ) { backupOf(Preferences(language = "ru")).byteInputStream() }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.BACKUP)).use { settings ->
+            compose.waitUntilAtLeastOneExists(hasText("Load settings from a file"), TIMEOUT)
+            compose.onNodeWithText("Load settings from a file").performClick()
+            settings.onActivity {
+                val request = shadowOf(it).nextStartedActivityForResult
+                shadowOf(it).receiveResult(
+                    request.intent,
+                    Activity.RESULT_OK,
+                    Intent().setData(file)
+                )
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Load"), TIMEOUT)
+            assertNull(launcher.catalog.value?.preferences?.language)
+            compose.onNodeWithText("Load").performClick()
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.language == "ru" }
+        }
+    }
+
+    @Test
+    fun `a new home screen starts with the phone and stays empty once cleared`() {
+        install("Atlas", "Phone")
+        val component = launcherActivity("Phone").componentName
+        shadowOf(RuntimeEnvironment.getApplication().packageManager).run {
+            addActivityIfNotPresent(component)
+            addIntentFilterForActivity(
+                component,
+                IntentFilter(Intent.ACTION_DIAL).apply { addCategory(Intent.CATEGORY_DEFAULT) }
+            )
+        }
+        compose.waitUntil(TIMEOUT) { favorites() == listOf("Phone") }
+
+        launcher.setFavorite(launcher.catalog.value!!.favorites.single().key, false)
+        compose.waitUntil(TIMEOUT) { favorites() == emptyList<String>() }
+        val again = Launcher(RuntimeEnvironment.getApplication())
+        compose.waitUntil(TIMEOUT) { again.catalog.value != null }
+        compose.waitForIdle()
+        assertEquals(emptyList<String>(), again.catalog.value?.favorites?.map(App::name))
+    }
+
+    @Test
+    fun `the introduction can be skipped and gone back through`() {
+        install("Atlas")
+        ActivityScenario.launch(HomeActivity::class.java).use { home ->
+            compose.waitUntilAtLeastOneExists(hasText("Slide along the letters"), TIMEOUT)
+            compose.onNodeWithText("Next").performClick()
+            // One language leaves no alphabet to choose.
+            compose.waitUntilAtLeastOneExists(hasText("Hold an app"), TIMEOUT)
+            home.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.waitUntilAtLeastOneExists(hasText("Slide along the letters"), TIMEOUT)
+            compose.waitUntilDoesNotExist(hasText("Back"), TIMEOUT)
+            compose.onNodeWithText("Next").performClick()
+            compose.waitUntilExactlyOneExists(hasText("Back"), TIMEOUT)
+            // The second tap finds the card on its way out.
+            compose.mainClock.autoAdvance = false
+            compose.onNodeWithText("Back").performClick()
+            compose.mainClock.advanceTimeByFrame()
+            compose.mainClock.advanceTimeByFrame()
+            compose.onNodeWithText("Back").performClick()
+            compose.mainClock.autoAdvance = true
+            compose.waitUntilDoesNotExist(hasText("Back"), TIMEOUT)
+            compose.onNodeWithText("Slide along the letters").assertIsDisplayed()
+            compose.onNodeWithText("Left").performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.sides == listOf(RailSide.START)
+            }
+            // The letters on the right have left.
+            compose.waitUntilExactlyOneExists(hasContentDescription("All apps"), TIMEOUT)
+            for (title in listOf("Hold an app", "Hold an empty spot", "That's all")) {
+                compose.onNodeWithText("Next").performClick()
+                compose.waitUntilAtLeastOneExists(hasText(title, substring = true), TIMEOUT)
+                compose.waitUntil(TIMEOUT) {
+                    compose.onAllNodesWithText("Next").fetchSemanticsNodes().size < 2
+                }
+            }
+            compose.onNodeWithText("Set as home screen").assertIsDisplayed()
+            compose.onNodeWithText("Settings").performScrollTo().performClick()
+            assertOpened<SettingsActivity>()
+        }
+    }
+
+    @Test
+    fun `holding the clock opens the menu with the settings`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            // The time and the date, in this order.
+            val clock =
+                hasClickAction() and SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick)
+            compose.onAllNodes(clock).onFirst().performTouchInput { longClick() }
+            compose.waitUntilAtLeastOneExists(hasText("Settings"), TIMEOUT)
+            compose.onNodeWithText("Settings").performClick()
+            assertOpened<SettingsActivity>()
+        }
+    }
+
+    @Test
+    fun `its own icon is named after the settings`() {
+        val context = RuntimeEnvironment.getApplication()
+        val own = launcherActivity("Grafema", app = context.packageName)
+        shadowOf(context.getSystemService(LauncherApps::class.java))
+            .addActivity(Process.myUserHandle(), own)
+        install("Atlas")
+        compose.waitUntil(TIMEOUT) {
+            launcher.catalog.value?.apps?.map(App::name) == listOf("Atlas", "Grafema settings")
+        }
+    }
+
+    @Test
+    fun `the icon opens the home screen to try and the settings of the default one`() {
+        skipIntroduction()
+        val context = RuntimeEnvironment.getApplication()
+        val icon = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
+        ActivityScenario.launch<SettingsActivity>(icon).use {
+            assertEquals(Lifecycle.State.DESTROYED, it.state)
+            val next = shadowOf(context).nextStartedActivity
+            assertEquals(HomeActivity::class.java.name, next.component?.className)
+        }
+
+        ShadowRoleManager.addRoleHolder(
+            RoleManager.ROLE_HOME,
+            context.packageName,
+            Process.myUserHandle()
+        )
+        ActivityScenario.launch<SettingsActivity>(icon).use {
+            assertEquals(Lifecycle.State.RESUMED, it.state)
+            compose.waitUntilAtLeastOneExists(hasText("Go back to another home screen"), TIMEOUT)
+            compose.onNodeWithText(
+                "Go back to another home screen"
+            ).performScrollTo().performClick()
+            assertEquals(
+                Settings.ACTION_HOME_SETTINGS,
+                shadowOf(context).nextStartedActivity.action
+            )
+        }
+    }
+
+    @Test
+    fun `the settings lead to the introduction`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.ABOUT)).use {
+            compose.waitUntilAtLeastOneExists(hasText("How to use it"), TIMEOUT)
+            compose.onNodeWithText("How to use it").performClick()
+            val application = shadowOf(RuntimeEnvironment.getApplication())
+            compose.waitUntil(TIMEOUT) { application.peekNextStartedActivity() != null }
+            val next = application.nextStartedActivity
+            assertEquals(HomeActivity::class.java.name, next.component?.className)
+        }
+    }
+
+    @Test
+    fun `the introduction ends once this is the home screen`() {
+        install("Atlas")
+        ActivityScenario.launch(HomeActivity::class.java).use { home ->
+            for (title in listOf("Slide along", "Hold an app", "Hold an empty spot")) {
+                compose.waitUntilAtLeastOneExists(hasText(title, substring = true), TIMEOUT)
+                compose.waitUntilExactlyOneExists(hasText("Next"), TIMEOUT)
+                compose.onNodeWithText("Next").performClick()
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Set as home screen"), TIMEOUT)
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.introduced == true }
+
+            ShadowRoleManager.addRoleHolder(
+                RoleManager.ROLE_HOME,
+                RuntimeEnvironment.getApplication().packageName,
+                Process.myUserHandle()
+            )
+            home.moveToState(Lifecycle.State.STARTED)
+            home.moveToState(Lifecycle.State.RESUMED)
+            compose.waitUntilDoesNotExist(hasText("Set as home screen"), TIMEOUT)
+        }
+    }
+
+    @Test
+    fun `the letters show their new height before it is chosen`() {
+        install("Atlas", "Lucky App")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            compose.waitUntilAtLeastOneExists(hasText("Letters at the edge"), TIMEOUT)
+            val letters = hasContentDescription("All apps")
+            compose.onNode(letters).assertDoesNotExist()
+            val slider = compose.onNode(hasContentDescription("Height")).performScrollTo()
+            slider.performTouchInput {
+                down(center)
+                moveBy(Offset(width / 4f, 0f))
+                moveBy(Offset(width.toFloat(), 0f))
+            }
+            compose.waitUntilAtLeastOneExists(letters, TIMEOUT)
+            assertNull(launcher.catalog.value?.preferences?.railHeight)
+            slider.performTouchInput { up() }
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == 100 }
+            compose.waitUntilDoesNotExist(letters, TIMEOUT)
+
+            compose.onNodeWithText("Reset").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == null }
+        }
+    }
+
+    @Test
+    fun `the list is there on the way back and gone after the home button`() {
+        install("Atlas", "Lucky App")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use { home ->
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+            compose.onNodeWithText("Atlas").performClick()
+
+            home.moveToState(Lifecycle.State.CREATED)
+            home.moveToState(Lifecycle.State.RESUMED)
+            compose.onNodeWithText("Atlas").assertIsDisplayed()
+
+            home.moveToState(Lifecycle.State.CREATED)
+            home.onActivity {
+                InstrumentationRegistry
+                    .getInstrumentation()
+                    .callActivityOnNewIntent(it, Intent(Intent.ACTION_MAIN))
+            }
+            home.moveToState(Lifecycle.State.RESUMED)
+            compose.waitUntilDoesNotExist(hasText("Atlas"), TIMEOUT)
+        }
+    }
+
+    @Test
+    fun `settings stay where they were scrolled`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
+            compose.waitUntilAtLeastOneExists(hasText("About"), TIMEOUT)
+            compose.onNodeWithText("About").performScrollTo().performClick()
+            compose.onNodeWithText("App list").assertDoesNotExist()
+            compose.onNodeWithText("Privacy policy").assertExists()
+            compose.onNodeWithText("Write an email").performScrollTo().performClick()
+            val letter = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
+            assertEquals(Intent.ACTION_SENDTO, letter.action)
+            assertEquals("hsyqixco@protonmail.com", MailTo.parse(letter.dataString).to)
+            compose.onNodeWithContentDescription("Back").performClick()
+            compose.onNodeWithText("About").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `the theme can differ from that of the system`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LOOK)).use { page ->
+            compose.waitUntilAtLeastOneExists(hasText("Dark"), TIMEOUT)
+            for ((name, isLight) in listOf("Dark" to false, "Light" to true)) {
+                compose.onNodeWithText(name).performClick()
+                compose.waitUntil(TIMEOUT) {
+                    var hasDarkIcons = !isLight
+                    page.onActivity {
+                        val decor = it.window.decorView
+                        hasDarkIcons =
+                            WindowCompat
+                                .getInsetsController(it.window, decor)
+                                .isAppearanceLightStatusBars
+                    }
+                    hasDarkIcons == isLight
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `a color can be chosen`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LOOK)).use {
+            compose.waitUntilAtLeastOneExists(hasText("Your own color"), TIMEOUT)
+            compose.onNodeWithText("Your own color").performScrollTo().performClick()
+            val slider = hasContentDescription("Your own color")
+            compose.waitUntilAtLeastOneExists(slider, TIMEOUT)
+            compose.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) {
+                assertTrue(it(200f))
+            }
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.hue == 200 }
+        }
+    }
+
+    @Test
+    fun `a swipe opens the list from a full home screen and closes it again`() {
+        val names = (1..30).map { "Zoom $it" }
+        install("Atlas", *names.toTypedArray())
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == names.size + 1 }
+            for (app in launcher.catalog.value!!.apps) {
+                if (app.name in names) launcher.setFavorite(app.key, true)
+            }
+            compose.waitUntil(TIMEOUT) { favorites()?.size == names.size }
+            val inList = hasText("A") and isHeading()
+
+            // Only as far as there is something to scroll.
+            compose.onRoot().performTouchInput { swipeDown(centerY, centerY + 200f) }
+            compose.onRoot().performTouchInput { swipeUp(bottom * 0.8f, top) }
+            compose.waitForIdle()
+            compose.onNode(inList).assertDoesNotExist()
+
+            compose.onRoot().performTouchInput { swipeUp(bottom * 0.8f, centerY) }
+            compose.waitUntilAtLeastOneExists(inList, TIMEOUT)
+            compose.waitForIdle()
+            compose.onNodeWithText("Atlas").assertIsDisplayed()
+
+            compose.onRoot().performTouchInput { swipeDown(centerY, bottom * 0.8f) }
+            compose.waitUntilDoesNotExist(inList, TIMEOUT)
+
+            // Too short and too slow.
+            compose.onRoot().performTouchInput {
+                swipeUp(centerY, centerY - viewConfiguration.touchSlop * 2, 2000)
+            }
+            compose.waitForIdle()
+            compose.onNode(inList).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun `letters open the list and the search finds an app`() {
+        install("Atlas", "Lucky App", "Луковый рыцарь")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+
+            compose.onNodeWithContentDescription("Search").performClick()
+            compose.onNodeWithText("Search").performTextInput("lukov")
+            compose.waitUntilAtLeastOneExists(hasText("Луковый рыцарь"), TIMEOUT)
+            compose.onNodeWithText("Atlas").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun `buttons change the home screen`() {
+        install("Atlas", "Lucky App")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.HOME)).use {
+            compose.waitUntilAtLeastOneExists(hasText("Add apps"), TIMEOUT)
+            compose.onNodeWithText("Add apps").performScrollTo().performClick()
+            for (app in listOf("Atlas", "Lucky App")) {
+                compose.waitUntilAtLeastOneExists(hasText(app) and isOff(), TIMEOUT)
+                compose.onNodeWithText(app).performClick()
+                compose.waitUntilAtLeastOneExists(hasText(app) and isOn(), TIMEOUT)
+            }
+            compose.onNodeWithContentDescription("Back").performClick()
+
+            assertEquals(listOf("Atlas", "Lucky App"), favorites())
+            compose.onNodeWithText("Atlas").performScrollTo().performClick()
+            compose.onNodeWithContentDescription("Move down").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Lucky App", "Atlas") }
+            compose.onNodeWithText("Lucky App").performScrollTo().performClick()
+            compose.onNodeWithText("Remove from home screen").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Atlas") }
+        }
+    }
+
+    @Test
+    fun `each side has an alphabet of its own`() {
+        install("Atlas", "Погода")
+        skipIntroduction()
+        launcher.setLanguage("ru")
+        launcher.setSecondLanguage("en")
+        launcher.setRails(RailSide.entries.toSet())
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.secondSections != null }
+            compose.waitUntil(TIMEOUT) {
+                compose
+                    .onAllNodesWithContentDescription("All apps")
+                    .fetchSemanticsNodes()
+                    .size == 2
+            }
+            val rails = compose.onAllNodesWithContentDescription("All apps")
+            rails[0].performClick()
+            compose.waitUntilAtLeastOneExists(hasText("P") and isHeading(), TIMEOUT)
+            rails[1].performClick()
+            compose.waitUntilAtLeastOneExists(hasText("П") and isHeading(), TIMEOUT)
+            compose.onNode(hasText("P") and isHeading()).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun `an app on the home screen makes room for its folder`() {
+        install("Atlas", "Lucky App", "Maps")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 3 }
+            for (app in launcher.catalog.value!!.apps) {
+                launcher.setFavorite(app.key, true)
+                compose.waitUntilAtLeastOneExists(hasText(app.name), TIMEOUT)
+            }
+            compose.onNodeWithText("Atlas").performTouchInput { longClick() }
+            compose.waitUntilAtLeastOneExists(hasText("Add to a folder"), TIMEOUT)
+            compose.onNodeWithText("Add to a folder").performClick()
+            compose.onNodeWithText("New folder").performTextInput("Travel")
+            compose.onNodeWithText("Create").performScrollTo().performClick()
+
+            // The new folder opens for more apps.
+            compose.waitUntilAtLeastOneExists(hasText("Where to show the folder"), TIMEOUT)
+            compose.onNode(hasText("Maps") and isOff()).performClick()
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Travel", "Lucky App") }
+            compose.onNodeWithText("Done").performClick()
+            compose.onNodeWithText("Maps").assertIsDisplayed()
+            compose.onNodeWithText("Atlas").performClick()
+            compose.waitUntilDoesNotExist(hasText("Maps"), TIMEOUT)
+
+            // They come back to their places when the folder goes to the list, and leave again.
+            val preferences = launcher.catalog.value!!.preferences
+            val folder = preferences.folders.single()
+            assertEquals(Placement.HOME, preferences.placementOf(folder.key))
+            launcher.setPlacement(folder.key, Placement.LIST)
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Atlas", "Lucky App", "Maps") }
+            launcher.setPlacement(folder.key, Placement.HOME)
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Lucky App", "Travel") }
+            launcher.arrangeFavorites(launcher.catalog.value!!.favorites.map(App::key).reversed())
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Travel", "Lucky App") }
+            val maps = launcher.catalog.value!!.apps.single { it.name == "Maps" }
+            launcher.setFavorite(maps.key, true)
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Travel", "Lucky App", "Maps") }
+            launcher.setFavorite(maps.key, false)
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Travel", "Lucky App") }
+
+            fun width() = compose.onNodeWithText("Travel").fetchSemanticsNode().size.width
+            val inList = width()
+            launcher.setGrid(true)
+            compose.waitUntil(TIMEOUT) { width() < inList / 2 }
+            compose.onNodeWithText("Travel").performTouchInput { longClick() }
+            compose.waitUntilAtLeastOneExists(hasText("Move"), TIMEOUT)
+            compose.onNodeWithText("Move").performClick()
+            compose.waitUntilAtLeastOneExists(hasContentDescription("Move right"), TIMEOUT)
+            compose.onNodeWithContentDescription("Move right").performClick()
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Lucky App", "Travel") }
+            compose.onNodeWithText("Travel").performTouchInput {
+                down(center)
+                moveBy(Offset(-width / 2f, 0f))
+                moveBy(Offset(-width.toFloat(), 0f))
+                up()
+            }
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Travel", "Lucky App") }
+            compose.onNodeWithText("Done").performClick()
+            compose.waitUntilDoesNotExist(hasContentDescription("Move right"), TIMEOUT)
+
+            compose.onNodeWithText("Travel").performTouchInput { longClick() }
+            compose.waitUntilAtLeastOneExists(hasText("Delete folder"), TIMEOUT)
+            compose.onNodeWithText("Delete folder").performScrollTo().performClick()
+            compose.onNodeWithText("The apps stay on the phone.").assertIsDisplayed()
+            compose.onNodeWithText("Delete folder").performClick()
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Atlas", "Lucky App") }
+            assertEquals(3, launcher.catalog.value?.apps?.size)
+        }
+    }
+
+    @Test
+    fun `the menu of an app fits the place it is held at`() {
+        install("Atlas", "Maps")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 2 }
+            val atlas = launcher.catalog.value!!.apps.single { it.name == "Atlas" }
+            launcher.setFavorite(atlas.key, true)
+            launcher.setListed(atlas.key, false)
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+
+            // Nothing else leads to the name of an app that isn't in the list.
+            compose.onNodeWithText("Atlas").performTouchInput { longClick() }
+            compose.waitUntilAtLeastOneExists(hasText("Name and letters"), TIMEOUT)
+            compose.onNodeWithText("Hide").assertExists()
+
+            launcher.setListed(atlas.key, true)
+            compose.waitUntilDoesNotExist(hasText("Name and letters"), TIMEOUT)
+            compose.onNodeWithText("Hide").assertDoesNotExist()
+            compose.onNodeWithText("App info").assertExists()
+            compose.onNodeWithText("Remove from home screen").performClick()
+            compose.waitUntil(TIMEOUT) { favorites() == emptyList<String>() }
+
+            compose.onNodeWithContentDescription("Search").performClick()
+            compose.onNodeWithText("Search").performTextInput("atl")
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+            compose.onNodeWithText("Atlas").performTouchInput { longClick() }
+            compose.waitUntilAtLeastOneExists(hasText("Add to home screen"), TIMEOUT)
+            compose.onNodeWithText("Hide").assertExists()
+
+            launcher.setFavorite(atlas.key, true)
+            compose.waitUntilDoesNotExist(hasText("Add to home screen"), TIMEOUT)
+            compose.onNodeWithText("Name and letters").assertExists()
+            compose.onNodeWithText("Remove from home screen").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun `changed apps get their own names back`() {
+        install("Atlas", "Lucky App")
+        skipIntroduction()
+        launcher.customize("gone/gone#0", Customization(name = "Old friend"))
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 2 }
+            val atlas = launcher.catalog.value!!.apps.first { it.name == "Atlas" }
+            launcher.customize(atlas.key, Customization(name = "Map"))
+            compose.waitUntilAtLeastOneExists(hasText("Apps you changed"), TIMEOUT)
+            compose.onNodeWithText("Apps you changed").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Originally: Atlas"), TIMEOUT)
+            compose.onNodeWithText("Old friend").assertExists()
+
+            compose.onNodeWithText("Reset all").performClick()
+            compose.onNodeWithText("Reset").performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.customizations?.isEmpty() == true
+            }
+        }
+    }
+
+    @Test
+    @Config(sdk = [Config.NEWEST_SDK])
+    fun `the page about gestures leads through turning them on`() {
+        skipIntroduction()
+        val context = RuntimeEnvironment.getApplication()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use { page ->
+            compose.waitUntilAtLeastOneExists(hasText("Turn on the gestures"), TIMEOUT)
+            compose.onAllNodesWithContentDescription("Done").assertCountEquals(0)
+            compose.onNodeWithText("Wide").assertDoesNotExist()
+            assertFalse(context.areGesturesOffered)
+
+            compose.onNodeWithText("Turn on the gestures").performScrollTo().performClick()
+            assertTrue(context.areGesturesOffered)
+            assertEquals(
+                Settings.ACTION_ACCESSIBILITY_SETTINGS,
+                shadowOf(context).nextStartedActivity.action
+            )
+            assertEquals(
+                "Tap \"Downloaded apps\", then \"Grafema gestures\"",
+                ShadowToast.getTextOfLatestToast()
+            )
+
+            page.moveToState(Lifecycle.State.STARTED)
+            Settings.Secure.putString(
+                context.contentResolver,
+                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+                "other/.Service:${context.packageName}/${GestureService::class.java.name}"
+            )
+            page.moveToState(Lifecycle.State.RESUMED)
+            compose.onAllNodesWithContentDescription("Done").onFirst().assertExists()
+            // Nothing comes of that choice since Android 17.
+            compose.onNodeWithText("Hide the buttons").assertDoesNotExist()
+            compose.onNodeWithText("Allow the gestures").assertDoesNotExist()
+            compose.onNodeWithText(context.getString(setupTitle)).assertExists()
+            compose.onNodeWithText("Turn off the gestures").assertExists()
+
+            compose.onNodeWithText("Wide").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.edgeWidth == EdgeWidth.WIDE
+            }
+        }
+    }
+
+    @Test
+    @Config(sdk = [Config.NEWEST_SDK])
+    fun `allowing the gestures is the first step to them`() {
+        skipIntroduction()
+        val context = RuntimeEnvironment.getApplication()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use {
+            compose.waitUntilAtLeastOneExists(hasText("Allow the gestures"), TIMEOUT)
+            val allow = compose.onNodeWithText("Allow the gestures").performScrollTo()
+            val turnOn = compose.onNodeWithText("Turn on the gestures")
+            assertTrue(allow.getUnclippedBoundsInRoot().top < turnOn.getUnclippedBoundsInRoot().top)
+
+            allow.performClick()
+            assertEquals(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                shadowOf(context).nextStartedActivity.action
+            )
+        }
+    }
+
+    @Test
+    @Config(sdk = [Config.NEWEST_SDK])
+    fun `a computer can take the place of Shizuku if the right lasts`() {
+        skipIntroduction()
+        val context = RuntimeEnvironment.getApplication()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.SHIZUKU)).use {
+            compose.waitUntilAtLeastOneExists(hasText("Install Shizuku"), TIMEOUT)
+            if (!CAN_OWN_SETTINGS) {
+                compose.onNodeWithText("adb").assertDoesNotExist()
+                return
+            }
+            compose.onNodeWithText("adb").performClick()
+            compose.onNodeWithText("Install Shizuku").assertDoesNotExist()
+            compose.onNodeWithText("Download adb to the computer").performScrollTo().performClick()
+            assertEquals(
+                "https://developer.android.com/tools/releases/platform-tools",
+                sharedText()
+            )
+            compose.onNodeWithText("Run the command").performScrollTo().performClick()
+            assertEquals(
+                "./adb shell pm grant ${context.packageName} " +
+                    "android.permission.WRITE_SECURE_SETTINGS",
+                sharedText()
+            )
+        }
+    }
+
+    @Test
+    @Config(sdk = [Config.NEWEST_SDK])
+    fun `the page about Shizuku begins with installing it`() {
+        skipIntroduction()
+        val context = RuntimeEnvironment.getApplication()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use {
+            val title = context.getString(setupTitle)
+            compose.waitUntilAtLeastOneExists(hasText(title), TIMEOUT)
+            compose.onNodeWithText(title).performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Install Shizuku"), TIMEOUT)
+            compose.onNodeWithText("Start Shizuku").assertIsNotEnabled()
+            compose.onNodeWithText("Let Grafema use Shizuku").assertIsNotEnabled()
+            compose.onNodeWithText("Keep the buttons hidden").assertIsNotEnabled()
+
+            compose.onNodeWithText("Allow debugging").assertIsNotEnabled()
+
+            compose.onNodeWithText("Unlock the developer options").performScrollTo().performClick()
+            assertEquals(
+                Settings.ACTION_DEVICE_INFO_SETTINGS,
+                shadowOf(context).nextStartedActivity.action
+            )
+            compose
+                .onNodeWithText("In \"About phone\", tap \"OS version\" seven times in a row.")
+                .assertExists()
+        }
+    }
+
+    @Test
+    @Config(sdk = [35])
+    fun `older phones may hide the buttons on their own`() {
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use {
+            compose.waitUntilAtLeastOneExists(hasText("Hide the buttons"), TIMEOUT)
+            compose.onNodeWithText("Hide the buttons").assertIsNotEnabled()
+        }
+    }
+
+    @Test
+    fun `an app without gestures opens even if they can't be paused`() {
+        install("Bank")
+        compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.isNotEmpty() == true }
+        val app = launcher.catalog.value!!.apps.single()
+        launcher.setWithoutGestures(app, true)
+        fun chosen() = launcher.catalog.value?.preferences?.withoutGestures
+        compose.waitUntil(TIMEOUT) { chosen() == setOf(app.key) }
+        var isOpen = false
+        launcher.prepareFor(app) { isOpen = true }
+        assertTrue(isOpen)
+        assertEquals(false, launcher.catalog.value?.preferences?.gesturesPaused)
+    }
+
+    @Test
+    fun `keeping the buttons takes hiding them back`() {
+        fun preferences() = launcher.catalog.value?.preferences
+        runBlocking { launcher.setHidesButtons(true) }
+        launcher.setButtonsHidden(true)
+        compose.waitUntil(TIMEOUT) { preferences()?.buttonsHidden == true }
+        assertEquals(true, preferences()?.hidesButtons)
+        launcher.setButtonsHidden(false)
+        compose.waitUntil(TIMEOUT) { preferences()?.buttonsHidden == false }
+        assertEquals(false, preferences()?.hidesButtons)
+    }
+
+    /** The introduction would cover the screens if it was still on when they open. */
+    private fun skipIntroduction() {
+        runBlocking {
+            RuntimeEnvironment.getApplication().preferences.updateData {
+                it.copy(introduced = true)
+            }
+        }
+    }
+
+    /** What was last handed to the system to be sent. */
+    private inline fun <reified T : Activity> assertOpened() {
+        val next = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
+        assertEquals(T::class.java.name, next?.component?.className)
+    }
+
+    private fun sharedText(): String? {
+        val chooser = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
+        return chooser
+            .getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
+            ?.getStringExtra(Intent.EXTRA_TEXT)
+    }
+
+    private fun settings(page: SettingsPage) =
+        SettingsActivity.intent(RuntimeEnvironment.getApplication(), page)
+
+    private fun install(vararg labels: String) {
+        val launcherApps =
+            RuntimeEnvironment.getApplication().getSystemService(LauncherApps::class.java)
+        for (label in labels) {
+            shadowOf(launcherApps).addActivity(Process.myUserHandle(), launcherActivity(label))
+        }
+        shadowOf(launcherApps).notifyPackageAdded("com.example")
+    }
+
+    private val launcher
+        get() = (RuntimeEnvironment.getApplication() as GrafemaApplication).launcher
+
+    private fun favorites() = launcher.catalog.value?.favorites?.map(App::name)
+
+    private companion object {
+        const val TIMEOUT = 10_000L
+    }
+}

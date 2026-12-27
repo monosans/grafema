@@ -1,0 +1,21 @@
+name: ❓ Question
+description: Ask how to use Grafema.
+labels: ["question"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you start
+      options:
+        - label: >-
+            I read the [README](https://github.com/monosans/grafema#readme) and
+            searched the [existing
+            issues](https://github.com/monosans/grafema/issues?q=is%3Aissue).
+          required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: "What are you trying to do?"
+    validations:
+      required: true

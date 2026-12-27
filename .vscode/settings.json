@@ -1,0 +1,5 @@
+{
+  "[toml]": { "editor.defaultFormatter": "tombi-toml.tombi" },
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "search.exclude": { "**/build": true }
+}

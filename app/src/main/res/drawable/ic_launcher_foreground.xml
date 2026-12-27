@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Latin G that a Cyrillic Г is a part of. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="384"
+    android:viewportHeight="384">
+    <group
+        android:translateX="64"
+        android:translateY="64">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M190 54H86A24 24 0 0 0 62 78V202H94V86H190Z" />
+        <path
+            android:pathData="M102 202H172A24 24 0 0 0 196 178V114H128V146H164V170H102Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endColor="#FF6F5E"
+                    android:endX="120"
+                    android:endY="202"
+                    android:startColor="#FFA36B"
+                    android:startX="196"
+                    android:startY="114"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

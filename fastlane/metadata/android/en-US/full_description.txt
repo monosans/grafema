@@ -1,0 +1,22 @@
+Grafema is a home screen with one alphabet for all your apps. Slide a thumb along the letters and open any app with one hand, whatever language it is named in.
+
+You choose the alphabet, and every app goes under the letter its name sounds like. With the English alphabet both "Podcasts" and "Погода" (Russian for weather) are under P, with the Russian one both are under П.
+
+• The alphabets of the languages your apps are named in
+• Your own name and letters for any app
+• Apps under the letters of all their words: City Maps under both C and M
+• Letters where your thumb is: on the right, on the left or on both sides, each with an alphabet of its own if you like
+• Folders on the home screen and under letters
+• Hidden apps that show up nowhere but in the settings
+• Favorite apps in a list or a grid, widgets, a clock to your taste, web pages and chats on the home screen
+• Plain buttons to arrange the apps, dragging is optional
+• Search by the original name, your own, a translation or a transliteration
+• The colors of your wallpaper, one you pick or plain black and white, light, dark and pure black themes
+• Icon packs, or the apps' own icons in the shape and size you like and in the colors of the theme
+• Notification dots and the private space of Android 15, if you want them
+• Settings can be saved to a file and moved to another phone
+• System gestures and navigation buttons stay as they are. Xiaomi, Redmi and POCO allow gestures only with their own home screen, so Grafema brings its own for them
+• 26 interface languages
+• Phones, tablets and foldables
+
+Grafema has no access to the internet. One permission opens the notifications with a swipe down. The others do nothing until you turn them on: they are for the private space and, on a Xiaomi phone, for hiding the buttons and turning on the gestures. Notification dots need access to notifications. The gestures for Xiaomi, Redmi and POCO use an accessibility service (AccessibilityService API) to feel swipes at the edges of the screen and go back, home or to recent apps. It doesn't see what is on the screen, collects nothing and is off until you turn it on. No ads and no analytics. The source code is open.

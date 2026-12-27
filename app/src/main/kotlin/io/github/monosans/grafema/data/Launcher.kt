@@ -1,0 +1,465 @@
+package io.github.monosans.grafema.data
+
+import android.content.Context
+import android.net.Uri
+import io.github.monosans.grafema.gestures.GestureLink
+import io.github.monosans.grafema.gestures.canPauseGestures
+import io.github.monosans.grafema.gestures.canWriteSettings
+import io.github.monosans.grafema.gestures.pauseGestures
+import io.github.monosans.grafema.gestures.resumeGestures
+import io.github.monosans.grafema.gestures.switchButtons
+import io.github.monosans.grafema.letters.LetterIndex
+import java.io.IOException
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** The state behind every screen. It lives as long as the process. */
+class Launcher(private val context: Context) {
+    val widgets by lazy { Widgets(context) }
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /** Building an alphabet is slow, and it stays the same through most changes. */
+    private val indexes = ConcurrentHashMap<Locale, LetterIndex>()
+    private var lastIcons: Icons? = null
+
+    /** Asks to read again what only the default home screen gets: the shortcuts, the private space. */
+    private val refresh = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    /** The connection to the gestures of phones that have none of their own for this app. */
+    val gestures = GestureLink()
+
+    private val notifiedApps = MutableStateFlow(emptySet<AppOwner>())
+
+    /** The apps that have notifications, if the user lets the launcher know. */
+    val notified: StateFlow<Set<AppOwner>> = notifiedApps
+
+    fun setNotified(apps: Set<AppOwner>) {
+        notifiedApps.value = apps
+    }
+
+    private val systemColors = MutableStateFlow(SystemColors.of(context))
+
+    private val screen = MutableStateFlow(Screen.of(context))
+
+    /** Null until the apps are read for the first time. */
+    val catalog: StateFlow<Catalog?> =
+        combine(
+            installedApps(context),
+            pinnedShortcuts(context, refresh),
+            privateSpace(context, refresh),
+            context.preferences.data,
+            combine(systemColors, screen, ::Pair)
+        ) { installed, shortcuts, privateSpace, preferences, (colors, screen) ->
+            buildCatalog(
+                installed = installed.apps + shortcuts,
+                privateSpace = privateSpace,
+                preferences = preferences,
+                systemLocales = systemLocales(),
+                iconPacks = installed.iconPacks,
+                icons = iconsOf(preferences, colors, screen),
+                indexOf = { indexes.getOrPut(it) { LetterIndex(it) } }
+            )
+        }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    init {
+        scope.launch {
+            catalog.filterNotNull().collectLatest { it.icons.loadAll(it.apps) }
+        }
+        scope.launch {
+            val first = catalog.filterNotNull().first()
+            if (!first.preferences.isNew) return@launch
+            val apps = context.everydayApps(first.apps).map(App::key)
+            save { if (it.isNew) it.copy(favorites = apps, furnished = true) else it }
+        }
+    }
+
+    /** Built when the search is first opened. Reading the translated names takes a while. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val searchIndex: StateFlow<SearchIndex?> =
+        catalog
+            .filterNotNull()
+            .map { it.apps }
+            .transformLatest { apps ->
+                emit(SearchIndex(apps, otherNames))
+                otherNames = readOtherNames(apps)
+                emit(SearchIndex(apps, otherNames))
+            }.stateIn(scope, SharingStarted.Lazily, null)
+
+    /** By [Installed.iconKey], which an update of the app changes. */
+    private var otherNames = emptyMap<String, Set<String>>()
+    private var otherLocales = emptyList<Locale>()
+
+    private suspend fun readOtherNames(apps: List<App>): Map<String, Set<String>> =
+        withContext(Dispatchers.IO) {
+            val locales = (systemLocales() + Locale.ENGLISH).distinct()
+            val known = if (locales == otherLocales) otherNames else emptyMap()
+            val names =
+                apps.map(App::installed).associate {
+                    ensureActive()
+                    it.iconKey to (known[it.iconKey] ?: it.namesIn(context, locales))
+                }
+            otherLocales = locales
+            names
+        }
+
+    /**
+     * The system changes the configuration along with the wallpaper colors, the dark theme and the
+     * display size, and when a foldable opens.
+     */
+    fun onConfigurationChanged() {
+        systemColors.value = SystemColors.of(context)
+        screen.value = Screen.of(context)
+    }
+
+    /** Whether this is the default home screen, which decides about [refresh], may have changed. */
+    fun onHomeShown() {
+        refresh.tryEmit(Unit)
+        if (catalog.value?.preferences?.gesturesPaused == false) return
+        scope.launch {
+            val isPaused = context.preferences.data.first().gesturesPaused
+            if (isPaused && context.resumeGestures()) save { it.copy(gesturesPaused = false) }
+        }
+    }
+
+    /** Whether the gestures can go off for an app, which then needs the buttons to be there. */
+    val canPauseGestures: Boolean
+        get() {
+            val preferences = catalog.value?.preferences ?: return false
+            val hasButtonsThen = preferences.hidesButtons || !preferences.buttonsHidden
+            return hasButtonsThen && context.canPauseGestures
+        }
+
+    /** Calls [open], which opens [app], after turning the gestures off if the user wants it so. */
+    fun prepareFor(app: App, open: () -> Unit) {
+        val isWithout = catalog.value?.preferences?.withoutGestures.orEmpty().contains(app.key)
+        if (!isWithout || !canPauseGestures) return open()
+        scope.launch(Dispatchers.Main) {
+            pause()
+            open()
+        }
+    }
+
+    /** Turns the gestures off until the home screen shows again. */
+    fun pauseGestures() {
+        scope.launch { pause() }
+    }
+
+    private suspend fun pause() {
+        // Saved first, in case the app takes all the memory.
+        if (save { it.copy(gesturesPaused = true) }) context.pauseGestures(gestures)
+    }
+
+    fun setTheme(theme: Theme) = edit { it.copy(theme = theme) }
+
+    fun setPalette(palette: Palette) = edit { it.copy(palette = palette) }
+
+    fun setHue(hue: Int) = edit { it.copy(hue = hue) }
+
+    fun setIconShape(shape: IconShape) = edit { it.copy(iconShape = shape) }
+
+    fun setIconSize(size: IconSize) = edit { it.copy(iconSize = size) }
+
+    fun setBlack(enabled: Boolean) = edit { it.copy(black = enabled) }
+
+    fun setLanguage(language: String?) = edit { it.copy(language = language) }
+
+    fun setEveryWord(enabled: Boolean) = edit { it.copy(everyWord = enabled) }
+
+    fun setIconPack(packageName: String?) = edit { it.copy(iconPack = packageName) }
+
+    fun setSecondLanguage(language: String?) = edit { it.copy(secondLanguage = language) }
+
+    fun setRails(sides: Set<RailSide>) = edit { it.copy(rails = sides) }
+
+    fun setRailHeight(percent: Int?) = edit { it.copy(railHeight = percent) }
+
+    fun setRailPosition(percent: Int?) = edit { it.copy(railPosition = percent) }
+
+    fun setPrivateSpace(enabled: Boolean) = edit { it.copy(privateSpace = enabled) }
+
+    fun setRotate(enabled: Boolean) = edit { it.copy(rotate = enabled) }
+
+    fun setGrid(enabled: Boolean) = edit { it.copy(grid = enabled) }
+
+    fun setPlace(place: HomePlace) = edit { it.copy(place = place) }
+
+    fun setTopPlace(place: HomePlace) = edit { it.copy(topPlace = place) }
+
+    fun setColumns(count: Int?) = edit { it.copy(columns = count) }
+
+    fun setGridNames(shown: Boolean) = edit { it.copy(gridNames = shown) }
+
+    fun setListLayout(layout: ListLayoutChoice) = edit { it.copy(listLayout = layout) }
+
+    fun setClock(change: Clock.() -> Clock) = edit { it.copy(clock = it.clock.change()) }
+
+    fun setFavorite(key: String, favorite: Boolean) = edit {
+        val others = it.favorites - key
+        it.copy(
+            favorites = if (favorite) others + key else others,
+            onlyOnHome = if (favorite) it.onlyOnHome else it.onlyOnHome - key,
+            folders = it.folders.map { folder ->
+                val keeps = favorite && key in folder.apps
+                folder.copy(kept = if (keeps) folder.kept + key else folder.kept - key)
+            }
+        )
+    }
+
+    /** Takes something that is on the home screen off the list, or puts it back. */
+    fun setListed(key: String, listed: Boolean) = edit {
+        it.copy(onlyOnHome = if (listed) it.onlyOnHome - key else it.onlyOnHome + key)
+    }
+
+    fun setPlacement(key: String, placement: Placement) = edit { it.withPlacement(key, placement) }
+
+    /** Puts the apps with these [keys] in this order. Others, like those of a locked profile, stay. */
+    fun arrangeFavorites(keys: List<String>) = edit {
+        val arranged = it.favorites.intersect(keys.toSet())
+        val next = keys.filter(arranged::contains).iterator()
+        it.copy(
+            favorites = it.favorites.map { key -> if (key in arranged) next.next() else key }
+        )
+    }
+
+    fun removeShortcut(app: App, shortcut: PinnedShortcut) {
+        context.unpin(shortcut)
+        edit {
+            it.copy(
+                favorites = it.favorites - app.key,
+                onlyOnHome = it.onlyOnHome - app.key,
+                folders = it.folders.map { folder -> folder.copy(apps = folder.apps - app.key) },
+                customizations = it.customizations - app.key
+            )
+        }
+        refresh.tryEmit(Unit)
+    }
+
+    /** Puts the widget with this [id] on the home screen. */
+    fun addWidget(id: Int) {
+        val widget = Widget(id, (widgets.heightsOf(id) ?: return).initial)
+        edit { preferences ->
+            preferences.copy(widgets = preferences.widgets.filter { it.id != id } + widget)
+        }
+    }
+
+    fun removeWidget(widget: Widget) {
+        widgets.host.deleteAppWidgetId(widget.id)
+        edit { preferences ->
+            preferences.copy(widgets = preferences.widgets.filter { it.id != widget.id })
+        }
+    }
+
+    fun resizeWidget(widget: Widget, height: Int) = edit { preferences ->
+        val resized =
+            preferences.widgets.map { if (it.id == widget.id) it.copy(height = height) else it }
+        preferences.copy(widgets = resized)
+    }
+
+    /** Puts [widget] in the place of [other], and [other] in the place of [widget]. */
+    fun swapWidgets(widget: Widget, other: Widget) = edit {
+        it.copy(widgets = it.widgets.swap(widget, other))
+    }
+
+    /** Android takes the widgets away along with their apps. */
+    fun forgetGoneWidgets() {
+        scope.launch {
+            val known = widgets.host.appWidgetIds.toSet()
+            save { preferences ->
+                preferences.copy(widgets = preferences.widgets.filter { it.id in known })
+            }
+        }
+    }
+
+    /** Deletes what is left of the widgets that never made it to the home screen. */
+    fun cleanUpWidgets() {
+        scope.launch { widgets.deleteAllBut(context.preferences.data.first().widgets) }
+    }
+
+    /** Android has given the widgets from the last phone new numbers here: [ids] by the old ones. */
+    suspend fun renumberWidgets(ids: Map<Int, Int>) {
+        save { it.copy(widgets = it.widgets.renumbered(ids)) }
+    }
+
+    /** Takes [app] off every screen but the one with the hidden apps. */
+    fun setHidden(app: App, hidden: Boolean) = edit {
+        it.copy(hidden = if (hidden) it.hidden + app.key else it.hidden - app.key)
+    }
+
+    fun customize(key: String, customization: Customization) = edit {
+        // A folder has no other name to go back to.
+        val folder = it.folders.find { folder -> folder.key == key }
+        val change = if (folder == null) customization else customization.copy(name = null)
+        val customizations =
+            if (change == Customization()) {
+                it.customizations - key
+            } else {
+                it.customizations + (key to change)
+            }
+        val name = customization.name ?: folder?.name
+        it
+            .copy(customizations = customizations)
+            .withFolder(key) { copy(name = name ?: this.name) }
+    }
+
+    /** The new folder shows only where the user is, on the home screen in the place of [app]. */
+    fun createFolder(name: String, app: App, isOnHome: Boolean): Folder {
+        val folder = newFolder(name, app)
+        edit {
+            val created = it.copy(folders = it.folders + folder)
+            if (!isOnHome) return@edit created
+            val favorites =
+                it.favorites.flatMap { key ->
+                    if (key == app.key) listOf(folder.key, key) else listOf(key)
+                }
+            created.copy(favorites = favorites).withPlacement(folder.key, Placement.HOME)
+        }
+        return folder
+    }
+
+    fun setInFolder(folder: Folder, app: App, isIn: Boolean) = edit {
+        it.withFolder(folder.key) {
+            copy(apps = if (isIn) apps + app.key else apps - app.key, kept = kept - app.key)
+        }
+    }
+
+    fun setExclusive(folder: Folder, exclusive: Boolean) = edit {
+        it.withFolder(folder.key) { copy(isExclusive = exclusive) }
+    }
+
+    /** What is in the folder stays on the phone. */
+    fun deleteFolder(folder: Folder) = edit {
+        it.copy(
+            folders = it.folders.filter { other -> other.key != folder.key },
+            favorites = it.favorites - folder.key,
+            onlyOnHome = it.onlyOnHome - folder.key,
+            customizations = it.customizations - folder.key
+        )
+    }
+
+    private fun Preferences.withFolder(key: String, change: Folder.() -> Folder): Preferences =
+        copy(folders = folders.map { if (it.key == key) it.change() else it })
+
+    fun resetCustomizations() = edit { it.copy(customizations = emptyMap()) }
+
+    fun setButtonsHidden(hidden: Boolean) = edit {
+        it.copy(buttonsHidden = hidden, hidesButtons = it.hidesButtons && hidden)
+    }
+
+    /**
+     * Has the buttons stay hidden or brings them back, even if the caller doesn't wait for it.
+     * Returns what the phone has against it, if anything.
+     */
+    suspend fun setHidesButtons(enabled: Boolean): String? = scope.async {
+        // Saved first, as the service goes by it.
+        saveHidesButtons(enabled)
+        if (!context.canWriteSettings) return@async null
+        withContext(Dispatchers.IO) { context.switchButtons(enabled) }
+            ?.also { saveHidesButtons(!enabled) }
+    }.await()
+
+    private suspend fun saveHidesButtons(enabled: Boolean) = save {
+        it.copy(hidesButtons = enabled, buttonsHidden = enabled && it.buttonsHidden)
+    }
+
+    fun setEdgeWidth(width: EdgeWidth) = edit { it.copy(edgeWidth = width) }
+
+    fun setGestureLine(shown: Boolean) = edit { it.copy(gestureLine = shown) }
+
+    fun setAsksInFullScreen(asks: Boolean) = edit { it.copy(asksInFullScreen = asks) }
+
+    fun setSwitchesApps(switches: Boolean) = edit { it.copy(switchesApps = switches) }
+
+    fun setWithoutGestures(app: App, without: Boolean) = edit {
+        it.copy(
+            withoutGestures =
+                if (without) it.withoutGestures + app.key else it.withoutGestures - app.key
+        )
+    }
+
+    fun setIntroduced(introduced: Boolean) = edit { it.copy(introduced = introduced) }
+
+    suspend fun export(uri: Uri): Boolean = withContext(Dispatchers.IO) {
+        context.writeText(uri, backupOf(context.preferences.data.first()))
+    }
+
+    /** Takes over the settings from a file. */
+    suspend fun import(uri: Uri): Boolean = withContext(Dispatchers.IO) {
+        val imported = context.readText(uri)?.let(::preferencesFrom) ?: return@withContext false
+        save { imported.withStateOf(it).copy(introduced = true) }
+    }
+
+    private fun edit(change: (Preferences) -> Preferences) {
+        // Starts at once, so that changes are saved in the order they are made.
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { save(change) }
+    }
+
+    /** Whether there was space for the change. Without it the settings stay as they are. */
+    private suspend fun save(change: (Preferences) -> Preferences): Boolean = try {
+        context.preferences.updateData(change)
+        true
+    } catch (_: IOException) {
+        false
+    }
+
+    private fun <T> List<T>.swap(one: T, other: T): List<T> = map {
+        when (it) {
+            one -> other
+            other -> one
+            else -> it
+        }
+    }
+
+    private fun iconsOf(preferences: Preferences, colors: SystemColors, screen: Screen): Icons {
+        val pack = preferences.iconPack
+        val size = preferences.iconSize.dpOn(screen.isTablet)
+        val gridSize = preferences.iconSize.gridDpOn(screen.isTablet)
+        val hasGrid = preferences.grid || preferences.folders.isNotEmpty()
+        val style =
+            IconStyle(
+                pack = pack,
+                colors = if (pack == THEMED_ICONS) colors.iconColors(preferences) else null,
+                shape = preferences.iconShape,
+                size = size,
+                drawnSize = if (hasGrid) maxOf(size, gridSize) else size,
+                density = screen.density
+            )
+        return lastIcons?.takeIf { it.isCurrent(style) }
+            ?: Icons(context, style, notified).also { lastIcons = it }
+    }
+
+    private fun systemLocales(): List<Locale> {
+        val locales = context.systemLocales
+        return List(locales.size(), locales::get)
+    }
+}
+
+/** @property density In dots per inch. */
+private data class Screen(val isTablet: Boolean, val density: Int) {
+    companion object {
+        fun of(context: Context): Screen =
+            context.resources.configuration.run { Screen(isTablet, densityDpi) }
+    }
+}
+
+private val Preferences.isNew: Boolean
+    get() = !furnished && !introduced && favorites.isEmpty()

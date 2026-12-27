@@ -1,0 +1,319 @@
+package io.github.monosans.grafema.gestures
+
+import android.Manifest.permission.WRITE_SECURE_SETTINGS
+import android.accessibilityservice.AccessibilityService
+import android.app.ActivityManager
+import android.app.KeyguardManager
+import android.app.role.RoleManager
+import android.content.ComponentName
+import android.content.Intent
+import android.content.pm.LauncherApps
+import android.os.Looper
+import android.os.Process
+import android.os.SystemClock
+import android.os.UserHandle
+import android.os.UserManager
+import android.provider.Settings
+import android.view.MotionEvent
+import android.view.View
+import android.view.WindowManager
+import android.view.accessibility.AccessibilityEvent
+import androidx.core.view.isVisible
+import io.github.monosans.grafema.GrafemaApplication
+import io.github.monosans.grafema.data.Preferences
+import io.github.monosans.grafema.data.preferences
+import io.github.monosans.grafema.launcherActivity
+import io.github.monosans.grafema.ui.HomeActivity
+import java.time.Duration
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadow.api.Shadow
+import org.robolectric.shadows.ShadowRoleManager
+import org.robolectric.shadows.ShadowWindowManagerImpl
+
+@RunWith(RobolectricTestRunner::class)
+class GestureServiceTest {
+    private val controller = Robolectric.buildService(GestureService::class.java).create()
+    private val service = controller.get()
+
+    /** In the order of [Edge], and the hint and the line after them. */
+    private val windows: List<View>
+        get() = Shadow
+            .extract<ShadowWindowManagerImpl>(service.getSystemService(WindowManager::class.java))
+            .views
+
+    /** The file with them stays open from one test to the next. */
+    @Before
+    fun resetPreferences() {
+        runBlocking { service.preferences.updateData { Preferences() } }
+    }
+
+    @Before
+    fun connect() {
+        ShadowRoleManager.addRoleHolder(
+            RoleManager.ROLE_HOME,
+            service.packageName,
+            Process.myUserHandle()
+        )
+        service.onServiceConnected()
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    @After
+    fun disconnect() {
+        controller.unbind()
+        assertTrue(windows.isEmpty())
+    }
+
+    @Test
+    fun `a swipe from a side goes back`() {
+        touch(Edge.LEFT, 5f to 1000f, 100f to 1010f, 400f to 1020f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_BACK), actions)
+        assertTrue(shadowOf(service).gesturesDispatched.isEmpty())
+    }
+
+    @Test
+    fun `a swipe that returns to the edge does nothing`() {
+        touch(Edge.LEFT, 5f to 1000f, 300f to 1010f, 8f to 1010f)
+        assertEquals(emptyList<Int>(), actions)
+        assertTrue(shadowOf(service).gesturesDispatched.isEmpty())
+    }
+
+    @Test
+    fun `a swipe from the bottom goes home, and with a pause to recent apps`() {
+        touch(Edge.BOTTOM, 200f to 1000f, 200f to 800f, 200f to 500f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+
+        val start = SystemClock.uptimeMillis()
+        send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 700f)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 700f)
+        assertEquals(
+            listOf(
+                AccessibilityService.GLOBAL_ACTION_HOME,
+                AccessibilityService.GLOBAL_ACTION_RECENTS
+            ),
+            actions
+        )
+    }
+
+    @Test
+    fun `a tap on the edge reaches the app`() {
+        touch(Edge.LEFT, 5f to 1000f)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        assertEquals(emptyList<Int>(), actions)
+        assertEquals(1, shadowOf(service).gesturesDispatched.size)
+    }
+
+    @Test
+    fun `a touch next to another finger isn't repeated`() {
+        val start = SystemClock.uptimeMillis()
+        // Hears of a move although its own finger is still: another one has moved.
+        send(Edge.LEFT, MotionEvent.ACTION_DOWN, start, 5f to 1000f)
+        send(Edge.LEFT, MotionEvent.ACTION_MOVE, start, 5f to 1000f)
+        send(Edge.LEFT, MotionEvent.ACTION_UP, start, 5f to 1000f)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        assertTrue(shadowOf(service).gesturesDispatched.isEmpty())
+    }
+
+    @Test
+    fun `a finger resting on one edge leaves the others to work`() {
+        val start = SystemClock.uptimeMillis()
+        send(Edge.LEFT, MotionEvent.ACTION_DOWN, start, 5f to 1000f)
+        touch(Edge.BOTTOM, 200f to 1000f, 200f to 800f, 200f to 500f)
+        send(Edge.LEFT, MotionEvent.ACTION_UP, start, 5f to 1000f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+        assertTrue(shadowOf(service).gesturesDispatched.isEmpty())
+    }
+
+    @Test
+    fun `a touch that never ends doesn't hold the edges`() {
+        send(Edge.LEFT, MotionEvent.ACTION_DOWN, SystemClock.uptimeMillis(), 5f to 1000f)
+        ShadowRoleManager.reset()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(4))
+        assertEquals(View.GONE, windows[Edge.LEFT.ordinal].visibility)
+    }
+
+    @Test
+    fun `a pinned app keeps the bottom edge`() {
+        val activities = service.getSystemService(ActivityManager::class.java)
+        shadowOf(activities).setLockTaskModeState(ActivityManager.LOCK_TASK_MODE_PINNED)
+        touch(Edge.LEFT, 5f to 1000f)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertEquals(View.VISIBLE, windows[Edge.LEFT.ordinal].visibility)
+        assertEquals(View.GONE, windows[Edge.BOTTOM.ordinal].visibility)
+    }
+
+    @Test
+    fun `with another home screen the edges are free`() {
+        assertEquals(View.VISIBLE, windows[Edge.BOTTOM.ordinal].visibility)
+        ShadowRoleManager.reset()
+        touch(Edge.BOTTOM, 200f to 1000f)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertEquals(List(windows.size) { View.GONE }, windows.map(View::getVisibility))
+    }
+
+    @Test
+    fun `a line shows the bottom edge unless it is turned off`() {
+        val launcher = (service.application as GrafemaApplication).launcher
+        await { windows.last().isVisible }
+        launcher.setGestureLine(false)
+        await { !windows.last().isVisible }
+        launcher.setGestureLine(true)
+        await { windows.last().isVisible }
+    }
+
+    @Test
+    fun `an app without gestures keeps its edges, apart from the way out`() {
+        val preferences = Preferences(withoutGestures = setOf("com.example.game/.Main#0"))
+        runBlocking { service.preferences.updateData { preferences } }
+        install("com.example.game", "com.example.other")
+        await {
+            open("com.example.game")
+            shownEdges == setOf(Edge.BOTTOM)
+        }
+        open("com.example.other")
+        assertEquals(Edge.entries.toSet(), shownEdges)
+    }
+
+    @Test
+    fun `an app of the work profile alone is an app too`() {
+        val preferences = Preferences(withoutGestures = setOf("com.example.game/.Main#0"))
+        runBlocking { service.preferences.updateData { preferences } }
+        val work = UserHandle.getUserHandleForUid(WORK_USER * UIDS_PER_USER)
+        shadowOf(service.getSystemService(UserManager::class.java))
+            .addProfile(Process.myUserHandle().hashCode(), WORK_USER, "Work", 0)
+        shadowOf(service.getSystemService(LauncherApps::class.java))
+            .addActivity(work, launcherActivity("Report", work, "com.example.report"))
+        install("com.example.game")
+        await {
+            open("com.example.game")
+            shownEdges == setOf(Edge.BOTTOM)
+        }
+        open("com.example.keyboard")
+        assertEquals(setOf(Edge.BOTTOM), shownEdges)
+        open("com.example.report")
+        assertEquals(Edge.entries.toSet(), shownEdges)
+    }
+
+    @Test
+    fun `the lock screen has no gestures, but an app over it does`() {
+        install("com.example.camera")
+        shadowOf(service.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
+        service.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(emptySet<Edge>(), shownEdges)
+        open("com.example.camera")
+        assertEquals(Edge.entries.toSet(), shownEdges)
+        open("com.android.systemui", "android.widget.FrameLayout")
+        assertEquals(emptySet<Edge>(), shownEdges)
+        // The home screen may show for a moment under the lock screen.
+        open("com.example.camera")
+        open(service.packageName, HomeActivity::class.java.name)
+        assertEquals(emptySet<Edge>(), shownEdges)
+    }
+
+    @Test
+    fun `the settings turn it off`() {
+        val application = RuntimeEnvironment.getApplication() as GrafemaApplication
+        application.offerGestures(true)
+        assertTrue(application.areGesturesOffered)
+        application.launcher.gestures.stop.tryEmit(Unit)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(false, application.areGesturesOffered)
+    }
+
+    @Test
+    fun `without the gestures the buttons come back`() {
+        val application = service.application as GrafemaApplication
+        shadowOf(application).grantPermissions(WRITE_SECURE_SETTINGS)
+        runBlocking { application.launcher.setHidesButtons(true) }
+        application.awaitPreferences { it.hidesButtons }
+        assertTrue(application.areButtonsOff)
+        controller.unbind()
+        await { !application.areButtonsOff }
+        // Once more after the test, which must find nothing left to do.
+        service.onServiceConnected()
+    }
+
+    @Test
+    fun `the gestures pause only for apps that have the buttons then`() {
+        val application = service.application as GrafemaApplication
+        shadowOf(application).grantPermissions(WRITE_SECURE_SETTINGS)
+        application.offerGestures(true)
+        Settings.Secure.putString(
+            application.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+            application.gestureService.flattenToString()
+        )
+        val launcher = application.launcher
+        application.awaitPreferences { !it.buttonsHidden }
+        assertTrue(launcher.canPauseGestures)
+        // Hidden in the settings of the system, they would stay so.
+        launcher.setButtonsHidden(true)
+        application.awaitPreferences { it.buttonsHidden }
+        assertFalse(launcher.canPauseGestures)
+        runBlocking { launcher.setHidesButtons(true) }
+        application.awaitPreferences { it.hidesButtons }
+        assertTrue(launcher.canPauseGestures)
+    }
+
+    private fun GrafemaApplication.awaitPreferences(expected: (Preferences) -> Boolean) =
+        await { launcher.catalog.value?.preferences?.let(expected) == true }
+
+    private fun await(condition: () -> Boolean) {
+        val end = System.nanoTime() + Duration.ofSeconds(10).toNanos()
+        while (!condition()) {
+            assertTrue("Nothing has happened", System.nanoTime() < end)
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(10)
+        }
+    }
+
+    private val shownEdges
+        get() = Edge.entries.filterTo(mutableSetOf()) { windows[it.ordinal].isVisible }
+
+    private fun install(vararg apps: String) {
+        val packages = shadowOf(service.packageManager)
+        for (app in apps) packages.addActivityIfNotPresent(ComponentName(app, "$app.Main"))
+    }
+
+    private fun open(app: String, name: String = "$app.Main") {
+        val event = AccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
+        event.packageName = app
+        event.className = name
+        service.onAccessibilityEvent(event)
+    }
+
+    private val actions get() = shadowOf(service).globalActionsPerformed
+
+    private fun touch(edge: Edge, vararg points: Pair<Float, Float>) {
+        val start = SystemClock.uptimeMillis()
+        send(edge, MotionEvent.ACTION_DOWN, start, points.first())
+        for (point in points.drop(1)) send(edge, MotionEvent.ACTION_MOVE, start, point)
+        send(edge, MotionEvent.ACTION_UP, start, points.last())
+    }
+
+    private fun send(edge: Edge, action: Int, start: Long, point: Pair<Float, Float>) {
+        val now = SystemClock.uptimeMillis()
+        val event = MotionEvent.obtain(start, now, action, point.first, point.second, 0)
+        windows[edge.ordinal].dispatchTouchEvent(event)
+        event.recycle()
+    }
+
+    private companion object {
+        const val WORK_USER = 10
+        const val UIDS_PER_USER = 100_000
+    }
+}

@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+
+    <application
+        android:hasCode="true"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity
+            android:name=".DemoActivity"
+            android:exported="true">
+            <!-- Doubles as an icon pack. -->
+            <intent-filter>
+                <action android:name="org.adw.launcher.THEMES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity-alias
+            android:name=".map"
+            android:exported="true"
+            android:icon="@mipmap/map"
+            android:label="@string/map"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".local_gas_station"
+            android:exported="true"
+            android:icon="@mipmap/local_gas_station"
+            android:label="@string/local_gas_station"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".edit_note"
+            android:exported="true"
+            android:icon="@mipmap/edit_note"
+            android:label="@string/edit_note"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".savings"
+            android:exported="true"
+            android:icon="@mipmap/savings"
+            android:label="@string/savings"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".pedal_bike"
+            android:exported="true"
+            android:icon="@mipmap/pedal_bike"
+            android:label="@string/pedal_bike"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".partly_cloudy_day"
+            android:exported="true"
+            android:icon="@mipmap/partly_cloudy_day"
+            android:label="@string/partly_cloudy_day"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".photo_library"
+            android:exported="true"
+            android:icon="@mipmap/photo_library"
+            android:label="@string/photo_library"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".potted_plant"
+            android:exported="true"
+            android:icon="@mipmap/potted_plant"
+            android:label="@string/potted_plant"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".mic"
+            android:exported="true"
+            android:icon="@mipmap/mic"
+            android:label="@string/mic"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".newspaper"
+            android:exported="true"
+            android:icon="@mipmap/newspaper"
+            android:label="@string/newspaper"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".sticky_note_2"
+            android:exported="true"
+            android:icon="@mipmap/sticky_note_2"
+            android:label="@string/sticky_note_2"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".timer"
+            android:exported="true"
+            android:icon="@mipmap/timer"
+            android:label="@string/timer"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".stadia_controller"
+            android:exported="true"
+            android:icon="@mipmap/stadia_controller"
+            android:label="@string/stadia_controller"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".mail"
+            android:exported="true"
+            android:icon="@mipmap/mail"
+            android:label="@string/mail"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".calendar_month"
+            android:exported="true"
+            android:icon="@mipmap/calendar_month"
+            android:label="@string/calendar_month"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".photo_camera"
+            android:exported="true"
+            android:icon="@mipmap/photo_camera"
+            android:label="@string/photo_camera"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".calculate"
+            android:exported="true"
+            android:icon="@mipmap/calculate"
+            android:label="@string/calculate"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".medication"
+            android:exported="true"
+            android:icon="@mipmap/medication"
+            android:label="@string/medication"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".swords"
+            android:exported="true"
+            android:icon="@mipmap/swords"
+            android:label="@string/swords"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".casino"
+            android:exported="true"
+            android:icon="@mipmap/casino"
+            android:label="@string/casino"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".music_note"
+            android:exported="true"
+            android:icon="@mipmap/music_note"
+            android:label="@string/music_note"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".chat_bubble"
+            android:exported="true"
+            android:icon="@mipmap/chat_bubble"
+            android:label="@string/chat_bubble"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".thermostat"
+            android:exported="true"
+            android:icon="@mipmap/thermostat"
+            android:label="@string/thermostat"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".podcasts"
+            android:exported="true"
+            android:icon="@mipmap/podcasts"
+            android:label="@string/podcasts"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".skillet"
+            android:exported="true"
+            android:icon="@mipmap/skillet"
+            android:label="@string/skillet"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".radio"
+            android:exported="true"
+            android:icon="@mipmap/radio"
+            android:label="@string/radio"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".menu_book"
+            android:exported="true"
+            android:icon="@mipmap/menu_book"
+            android:label="@string/menu_book"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".bedtime"
+            android:exported="true"
+            android:icon="@mipmap/bedtime"
+            android:label="@string/bedtime"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".call"
+            android:exported="true"
+            android:icon="@mipmap/call"
+            android:label="@string/call"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".translate"
+            android:exported="true"
+            android:icon="@mipmap/translate"
+            android:label="@string/translate"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".folder"
+            android:exported="true"
+            android:icon="@mipmap/folder"
+            android:label="@string/folder"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".flashlight_on"
+            android:exported="true"
+            android:icon="@mipmap/flashlight_on"
+            android:label="@string/flashlight_on"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".bakery_dining"
+            android:exported="true"
+            android:icon="@mipmap/bakery_dining"
+            android:label="@string/bakery_dining"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".schedule"
+            android:exported="true"
+            android:icon="@mipmap/schedule"
+            android:label="@string/schedule"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".chess"
+            android:exported="true"
+            android:icon="@mipmap/chess"
+            android:label="@string/chess"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".steps"
+            android:exported="true"
+            android:icon="@mipmap/steps"
+            android:label="@string/steps"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".shopping_cart"
+            android:exported="true"
+            android:icon="@mipmap/shopping_cart"
+            android:label="@string/shopping_cart"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".nutrition"
+            android:exported="true"
+            android:icon="@mipmap/nutrition"
+            android:label="@string/nutrition"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".self_improvement"
+            android:exported="true"
+            android:icon="@mipmap/self_improvement"
+            android:label="@string/self_improvement"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".grid_view"
+            android:exported="true"
+            android:icon="@mipmap/grid_view"
+            android:label="@string/grid_view"
+            android:targetActivity=".DemoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

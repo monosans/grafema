@@ -1,0 +1,66 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "configMigration": true,
+  "customDatasources": {
+    "android-sdk": {
+      "defaultRegistryUrlTemplate": "https://dl.google.com/android/repository/repository2-3.xml",
+      "format": "plain",
+      "transformTemplates": [
+        "{\"releases\": $map(releases.version, function($line) {$match($line, /\"platforms;android-(\\d+\\.\\d+)\"/).{\"version\": groups[0]}})[]}"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The Android version the app is built with and made for. The oldest supported one is min-sdk, which only a person raises",
+      "managerFilePatterns": ["/^gradle/libs\\.versions\\.toml$/"],
+      "matchStrings": ["(?<depName>(?:compile|target)-sdk) = \"(?<currentValue>[\\d.]+)\"\\n"],
+      "packageNameTemplate": "android",
+      "datasourceTemplate": "custom.android-sdk",
+      "versioningTemplate": "loose"
+    }
+  ],
+  "dependencyDashboard": { "enabled": false },
+  "extends": [
+    "config:recommended",
+    ":disableRateLimiting",
+    "customManagers:githubActionsVersions",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "The hook's npm package and the mirror's tag are one oxfmt version, so they go in one pull request",
+      "matchPackageNames": ["oxfmt", "oxc-project/mirrors-oxfmt"],
+      "groupName": "oxfmt"
+    },
+    {
+      "description": "The number after the plus sign is the build of the same Java",
+      "matchPackageNames": ["java"],
+      "extractVersion": "^(?<version>\\d+)"
+    },
+    { "matchCurrentVersion": "!/^0/", "matchUpdateTypes": ["minor"], "automerge": true },
+    {
+      "description": "Patch, digest and replacement updates merge themselves once CI passes",
+      "matchUpdateTypes": ["digest", "patch", "replacement"],
+      "automerge": true
+    },
+    { "matchManagers": ["github-actions", "pre-commit"], "automerge": true },
+    {
+      "description": "Apps target whole versions",
+      "matchDepNames": ["target-sdk"],
+      "extractVersion": "^(?<version>\\d+)"
+    },
+    {
+      "description": "A new Android changes how apps behave, so it is tried on a device first. The feed has no release dates to count a cooldown from",
+      "matchDatasources": ["custom.android-sdk"],
+      "groupName": "Android",
+      "automerge": false,
+      "minimumReleaseAge": null
+    }
+  ],
+  "pre-commit": { "enabled": true },
+  "rollbackPrs": true,
+  "semanticCommits": "enabled"
+}
