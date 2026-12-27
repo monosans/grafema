@@ -64,14 +64,18 @@ fun AsidePage(
             )
         val followed = state.movedWidget ?: resized
         val top = topOf(shown.indexOfFirst { it.id == followed }, columns, rows, rowHeights)
-        val topPixels = top?.let { with(LocalDensity.current) { it.roundToPx() } }
+        val density = LocalDensity.current
+        val topPixels = top?.let { with(density) { it.roundToPx() } }
         LaunchedEffect(followed, topPixels) { topPixels?.let { scroll.animateScrollTo(it) } }
         var known by remember { mutableIntStateOf(shown.size) }
         LaunchedEffect(shown.size) {
             if (shown.size > known) {
                 // The new widget has to be there first.
                 withFrameNanos {}
-                scroll.animateScrollTo(scroll.maxValue)
+                // It comes last, but the other column may reach further down.
+                topOf(shown.lastIndex, columns, rows, rowHeights)?.let { added ->
+                    scroll.animateScrollTo(with(density) { added.roundToPx() })
+                }
             }
             known = shown.size
         }

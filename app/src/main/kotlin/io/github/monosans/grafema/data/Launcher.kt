@@ -273,8 +273,13 @@ class Launcher(private val context: Context) {
         }
     }
 
-    fun changeWidget(widget: Widget, change: Widget.() -> Widget) = edit { preferences ->
-        val changed = preferences.widgets.map { if (it.id == widget.id) it.change() else it }
+    fun changeWidget(widget: Widget, change: Widget.() -> Widget) =
+        changeWidgets(listOf(widget), change)
+
+    /** Changes all these [widgets] or none of them. */
+    fun changeWidgets(widgets: List<Widget>, change: Widget.() -> Widget) = edit { preferences ->
+        val ids = widgets.map(Widget::id)
+        val changed = preferences.widgets.map { if (it.id in ids) it.change() else it }
         preferences.copy(widgets = changed)
     }
 
@@ -285,9 +290,8 @@ class Launcher(private val context: Context) {
     }
 
     /** Puts [widget] in the place of [other], and [other] in the place of [widget]. */
-    fun swapWidgets(widget: Widget, other: Widget) = edit {
-        it.copy(widgets = it.widgets.swap(widget, other))
-    }
+    fun swapWidgets(widget: Widget, other: Widget) =
+        edit { it.withSwappedWidgets(widget.id, other.id) }
 
     /** Android takes the widgets away along with their apps. */
     fun forgetGoneWidgets() {

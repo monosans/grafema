@@ -77,12 +77,12 @@ fun WidgetResizer(
         val index = neighbors.indexOfFirst { it.id == id }
         val row = places.flatten().find { index in it }.orEmpty().filter { it in neighbors.indices }
         val columns = sizes.columnsOf(widget)
-        // Whatever is above that would change nothing.
+        val rows = sizes.rowsOf(widget)
+        // More than fits would change nothing, but one that is too high already can get lower.
         val room = if (widget.isAside) state.asideRoom else state.widgetRoom
         val rowChoices = sizes.rows.choices.run {
-            first..WidgetSizes.rowsIn(room.value).coerceIn(this)
+            first..maxOf(WidgetSizes.rowsIn(room.value), rows).coerceIn(this)
         }
-        val rows = sizes.rowsOf(widget).coerceIn(rowChoices)
         val place =
             placeOf(row, neighbors)
                 ?: if (widget.isAside) HomePlace.START else homeLayout(catalog.preferences).top
@@ -157,9 +157,7 @@ fun WidgetResizer(
                     CellChoice(R.string.height, rows, rowChoices, onRows)
                     if (!isRowFull) {
                         Choice(R.string.rail_position, placeNames(), place) { chosen ->
-                            for (other in row) {
-                                launcher.changeWidget(neighbors[other]) { copy(place = chosen) }
-                            }
+                            launcher.changeWidgets(row.map(neighbors::get)) { copy(place = chosen) }
                         }
                     }
                 }
