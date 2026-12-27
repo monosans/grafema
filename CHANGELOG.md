@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.0] - 2026-12-28
 
 - Widgets have sizes in cells, such as 2 × 2, and can stand side by side. Hold a widget and choose "Size and position" to pull its edges or tap the numbers.
 - A narrow widget stands on the left, in the middle or on the right.
