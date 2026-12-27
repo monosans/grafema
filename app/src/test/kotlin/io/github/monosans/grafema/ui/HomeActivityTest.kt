@@ -20,6 +20,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
@@ -345,7 +346,7 @@ class HomeActivityTest {
             compose.waitUntilAtLeastOneExists(hasText("Letters at the edge"), TIMEOUT)
             val letters = hasContentDescription("All apps")
             compose.onNode(letters).assertDoesNotExist()
-            val slider = compose.onNode(hasContentDescription("Height")).performScrollTo()
+            val slider = compose.onNode(isSliderFor("Height")).performScrollTo()
             slider.performTouchInput {
                 down(center)
                 moveBy(Offset(width / 4f, 0f))
@@ -435,7 +436,7 @@ class HomeActivityTest {
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LOOK)).use {
             compose.waitUntilAtLeastOneExists(hasText("Your own color"), TIMEOUT)
             compose.onNodeWithText("Your own color").performScrollTo().performClick()
-            val slider = hasContentDescription("Your own color")
+            val slider = isSliderFor("Your own color")
             compose.waitUntilAtLeastOneExists(slider, TIMEOUT)
             compose.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) {
                 assertTrue(it(200f))
@@ -868,4 +869,7 @@ class HomeActivityTest {
     private companion object {
         const val TIMEOUT = 10_000L
     }
+
+    /** The number next to it has the same name. */
+    private fun isSliderFor(title: String) = hasContentDescription(title) and !hasSetTextAction()
 }

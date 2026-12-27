@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -139,28 +140,43 @@ private fun HueSlider(hue: Int, dark: Boolean, onSlide: (Int) -> Unit, onChoose:
             Brush.horizontalGradient(if (isLtr) colors else colors.reversed())
         }
     val description = stringResource(R.string.own_colors)
-    Slider(
-        state = state,
-        onValueChange = {
-            state.value = it
-            onSlide(it.roundToInt())
-        },
-        modifier =
-            Modifier.padding(16.dp, 8.dp).semantics { contentDescription = description },
-        onValueChangeFinished = { onChoose(state.value.roundToInt()) },
-        thumb = {
-            Spacer(
-                Modifier
-                    .size(32.dp)
-                    .background(MaterialTheme.colorScheme.onSurface, CircleShape)
-                    .padding(3.dp)
-                    .background(primaryTones(state.value.roundToInt())[tone], CircleShape)
-            )
-        },
-        track = {
-            Spacer(Modifier.fillMaxWidth().height(16.dp).background(rainbow, CircleShape))
-        }
-    )
+    val focus = LocalFocusManager.current
+    Row(
+        Modifier.padding(16.dp, 8.dp),
+        Arrangement.spacedBy(16.dp),
+        Alignment.CenterVertically
+    ) {
+        Slider(
+            state = state,
+            onValueChange = {
+                focus.clearFocus()
+                state.value = it
+                onSlide(it.roundToInt())
+            },
+            modifier =
+                Modifier.weight(1f).semantics { contentDescription = description },
+            onValueChangeFinished = { onChoose(state.value.roundToInt()) },
+            thumb = {
+                Spacer(
+                    Modifier
+                        .size(32.dp)
+                        .background(MaterialTheme.colorScheme.onSurface, CircleShape)
+                        .padding(3.dp)
+                        .background(primaryTones(state.value.roundToInt())[tone], CircleShape)
+                )
+            },
+            track = {
+                Spacer(Modifier.fillMaxWidth().height(16.dp).background(rainbow, CircleShape))
+            }
+        )
+        NumberField(
+            title = description,
+            value = state.value.roundToInt(),
+            range = 0..MAX_HUE,
+            unit = "°",
+            onChoose = onChoose
+        )
+    }
 }
 
 private const val MAX_HUE = 360

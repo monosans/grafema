@@ -6,6 +6,8 @@
 - A narrow widget stands on the left, in the middle or on the right.
 - Widgets can stand right above the apps instead of under the clock.
 - A page just for widgets beside the home screen. Hold a widget and choose "Move to the widget page".
+- Sliders show their number, and you can type it.
+- The menus of apps, widgets and the home screen have icons.
 
 ## [0.1.0] - 2026-12-27
 

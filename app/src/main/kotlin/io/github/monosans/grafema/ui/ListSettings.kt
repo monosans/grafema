@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,9 +28,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -59,9 +63,18 @@ fun ListSettings(
     var preview by remember(preferences) { mutableStateOf(preferences) }
     val slider = remember { MutableInteractionSource() }
     val isSliding by slider.collectIsDraggedAsState()
+    var isTyping by remember { mutableStateOf(false) }
     Box(modifier) {
-        Contents(catalog, launcher, slider, onPreview = { preview = it }, onOpen, onBack)
-        EdgePreview(isSliding, catalog, preview)
+        Contents(
+            catalog = catalog,
+            launcher = launcher,
+            slider = slider,
+            onPreview = { preview = it },
+            onType = { isTyping = it },
+            onOpen = onOpen,
+            onBack = onBack
+        )
+        EdgePreview(isSliding || isTyping, catalog, preview)
     }
 }
 
@@ -71,6 +84,7 @@ private fun Contents(
     launcher: Launcher,
     slider: MutableInteractionSource,
     onPreview: (Preferences) -> Unit,
+    onType: (Boolean) -> Unit,
     onOpen: (SettingsPage) -> Unit,
     onBack: () -> Unit
 ) {
@@ -96,7 +110,13 @@ private fun Contents(
         Note(stringResource(R.string.list_layout_summary))
         Header(stringResource(R.string.rail))
         RailSides(catalog, launcher)
-        RailPlaceSettings(catalog.preferences, launcher, slider, onPreview)
+        RailPlaceSettings(
+            preferences = catalog.preferences,
+            launcher = launcher,
+            interactions = slider,
+            onPreview = onPreview,
+            modifier = Modifier.onFocusChanged { onType(it.hasFocus) }
+        )
     }
 }
 
@@ -182,12 +202,13 @@ private fun RailPlaceSettings(
     preferences: Preferences,
     launcher: Launcher,
     interactions: MutableInteractionSource,
-    onPreview: (Preferences) -> Unit
+    onPreview: (Preferences) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val place = railPlace(preferences)
     val isChanged = preferences.railHeight != null || preferences.railPosition != null
     val count = if (isChanged) 3 else 2
-    Column(Modifier.padding(top = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+    Column(modifier.padding(top = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         Percent(
             title = stringResource(R.string.height),
             summary = stringResource(R.string.rail_height_summary),
@@ -244,21 +265,39 @@ private fun Percent(
                 trackRange = range.first.toFloat()..range.last.toFloat()
             )
         }
+    val focus = LocalFocusManager.current
     Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
         Column(Modifier.fillMaxWidth().padding(16.dp, 12.dp)) {
-            Text(title)
-            Text(
-                summary,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(title)
+                    Text(
+                        summary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+                NumberField(
+                    title = title,
+                    value = state.value.roundToInt(),
+                    range = range,
+                    unit = "%",
+                    onChoose = onChoose,
+                    // Clear of the letters that show up at the edge.
+                    modifier = Modifier.padding(end = 24.dp),
+                    enabled = enabled
+                )
+            }
             Slider(
                 state = state,
                 onValueChange = {
+                    focus.clearFocus()
                     state.value = it
                     onSlide(it.roundToInt())
                 },
-                // Clear of the letters that show up at the edge.
                 modifier =
                     Modifier.padding(horizontal = 24.dp).semantics { contentDescription = title },
                 enabled = enabled,

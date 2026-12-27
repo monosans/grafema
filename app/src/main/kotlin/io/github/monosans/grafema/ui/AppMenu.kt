@@ -114,7 +114,10 @@ fun AppMenu(
         onDismiss = onDismiss,
         footer = {
             if (it.page == AppPage.FOLDERS) {
-                FingerMenuItem(stringResource(R.string.folder_new)) { page = AppPage.NEW_FOLDER }
+                FingerMenuItem(R.string.folder_new, R.drawable.ic_new_folder) {
+                    page =
+                        AppPage.NEW_FOLDER
+                }
             }
         }
     ) { menu ->
@@ -183,20 +186,21 @@ private fun Actions(
     val hasListActions = !isOnHome || !isListed
     if (isOnHome || !isFavorite) {
         val home = if (isFavorite) R.string.remove_from_home else R.string.add_to_home
-        FingerMenuItem(stringResource(home)) {
+        val icon = if (isFavorite) R.drawable.ic_close else R.drawable.ic_add_home
+        FingerMenuItem(home, icon) {
             launcher.setFavorite(app.key, !isFavorite)
             onDismiss()
         }
     }
     if (isOnHome && isFavorite && catalog.favorites.size > 1) {
-        FingerMenuItem(stringResource(R.string.move)) { onMove(app) }
+        FingerMenuItem(R.string.move, R.drawable.ic_move) { onMove(app) }
     }
     if (app.installed !is AppFolder) {
-        FingerMenuItem(stringResource(R.string.add_to_folder)) { onPage(AppPage.FOLDERS) }
+        FingerMenuItem(R.string.add_to_folder, R.drawable.ic_folder) { onPage(AppPage.FOLDERS) }
     }
     // A folder is what it is called, wherever it is.
     if (hasListActions || app.installed is AppFolder) {
-        FingerMenuItem(stringResource(R.string.name_and_letters)) { onPage(AppPage.NAME) }
+        FingerMenuItem(R.string.name_and_letters, R.drawable.ic_letters) { onPage(AppPage.NAME) }
     }
     when (val installed = app.installed) {
         is InstalledApp -> {
@@ -209,7 +213,7 @@ private fun Actions(
                     } else {
                         R.string.gestures_without_bottom
                     }
-                FingerMenuItem(stringResource(change)) {
+                FingerMenuItem(change, R.drawable.ic_swipe) {
                     launcher.setWithoutGestures(app, !isWithout)
                     if (!isWithout) {
                         Toast.makeText(context, withoutDone, Toast.LENGTH_LONG).show()
@@ -218,13 +222,13 @@ private fun Actions(
                 }
             }
             if (hasListActions) {
-                FingerMenuItem(stringResource(R.string.hide)) {
+                FingerMenuItem(R.string.hide, R.drawable.ic_hide) {
                     launcher.setHidden(app, true)
                     Toast.makeText(context, R.string.hide_done, Toast.LENGTH_LONG).show()
                     onDismiss()
                 }
             }
-            FingerMenuItem(stringResource(R.string.app_info)) {
+            FingerMenuItem(R.string.app_info, R.drawable.ic_info) {
                 context.openInfo(installed)
                 onDismiss()
             }
@@ -234,17 +238,22 @@ private fun Actions(
             if (isFavorite) {
                 val isKept = app.key !in catalog.preferences.onlyOnHome
                 val change = if (isKept) R.string.remove_from_list else R.string.return_to_list
-                FingerMenuItem(stringResource(change)) {
+                val icon = if (isKept) R.drawable.ic_close else R.drawable.ic_list
+                FingerMenuItem(change, icon) {
                     launcher.setListed(app.key, !isKept)
                     onDismiss()
                 }
             }
-            FingerMenuItem(stringResource(R.string.delete_shortcut)) { onPage(AppPage.DELETE) }
+            FingerMenuItem(R.string.delete_shortcut, R.drawable.ic_delete) {
+                onPage(AppPage.DELETE)
+            }
         }
 
         is AppFolder -> {
-            FingerMenuItem(stringResource(R.string.edit_folder)) { onEditFolder(installed.folder) }
-            FingerMenuItem(stringResource(R.string.delete_folder)) { onPage(AppPage.DELETE) }
+            FingerMenuItem(R.string.edit_folder, R.drawable.ic_edit) {
+                onEditFolder(installed.folder)
+            }
+            FingerMenuItem(R.string.delete_folder, R.drawable.ic_delete) { onPage(AppPage.DELETE) }
         }
     }
 }
