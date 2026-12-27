@@ -72,8 +72,8 @@
     <string name="home_screen">Layar utama</string>
     <string name="layout_list">Daftar</string>
     <string name="layout_grid">Kisi</string>
+    <string name="layout_mixed">Campuran</string>
     <string name="columns">Aplikasi per baris</string>
-    <string name="columns_auto">Otomatis</string>
     <string name="grid_names">Nama di bawah ikon</string>
     <string name="place_center">Tengah</string>
     <string name="place_top">Posisi jam dan widget</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Huruf dari setiap kata</string>
     <string name="every_word_summary">Aplikasi muncul di setiap huruf kapital yang mengawali kata dalam namanya: Peta Kota ada di P dan K</string>
     <string name="list_layout">Aplikasi di bawah huruf</string>
-    <string name="list_layout_summary">Berlaku juga di folder. \"Otomatis\" berupa daftar, dan kisi saat aplikasi banyak.</string>
+    <string name="list_layout_summary">Berlaku juga di folder. \"Campuran\" berupa daftar, dan kisi saat aplikasi banyak.</string>
     <string name="rail">Huruf di tepi layar</string>
     <string name="rail_left">Kiri</string>
     <string name="rail_right">Kanan</string>
     <string name="rail_both">Keduanya</string>
     <string name="alphabet_left">Alfabet di kiri</string>
     <string name="alphabet_right">Alfabet di kanan</string>
-    <string name="alphabet_same">Sama</string>
     <string name="rail_height_summary">Makin pendek deretannya, makin mudah ibu jari menjangkau setiap huruf.</string>
     <string name="rail_position">Posisi</string>
     <string name="rail_position_summary">Dari bagian bawah layar hingga ke atas.</string>

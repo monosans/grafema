@@ -72,8 +72,8 @@
     <string name="home_screen">Schermata Home</string>
     <string name="layout_list">Elenco</string>
     <string name="layout_grid">Griglia</string>
+    <string name="layout_mixed">Misto</string>
     <string name="columns">App per riga</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Nomi sotto le icone</string>
     <string name="place_center">Al centro</string>
     <string name="place_top">Posizione dell\'orologio e dei widget</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Lettere di ogni parola</string>
     <string name="every_word_summary">Un\'app compare sotto ogni maiuscola con cui iniziano le sue parole: Ricette Facili sia sotto la R sia sotto la F</string>
     <string name="list_layout">App sotto una lettera</string>
-    <string name="list_layout_summary">Vale anche nelle cartelle. \"Auto\" è un elenco, e una griglia quando le app sono tante.</string>
+    <string name="list_layout_summary">Vale anche nelle cartelle. \"Misto\" è un elenco, e una griglia quando le app sono tante.</string>
     <string name="rail">Lettere sul bordo</string>
     <string name="rail_left">A sinistra</string>
     <string name="rail_right">A destra</string>
     <string name="rail_both">Entrambi</string>
     <string name="alphabet_left">Alfabeto a sinistra</string>
     <string name="alphabet_right">Alfabeto a destra</string>
-    <string name="alphabet_same">Lo stesso</string>
     <string name="rail_height_summary">Più la striscia è corta, più è facile raggiungere ogni lettera con il pollice.</string>
     <string name="rail_position">Posizione</string>
     <string name="rail_position_summary">Dal bordo inferiore dello schermo a quello superiore.</string>

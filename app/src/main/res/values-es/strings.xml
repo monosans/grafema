@@ -72,8 +72,8 @@
     <string name="home_screen">Pantalla de inicio</string>
     <string name="layout_list">Lista</string>
     <string name="layout_grid">Cuadrícula</string>
+    <string name="layout_mixed">Mixto</string>
     <string name="columns">Aplicaciones por fila</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Nombres bajo los iconos</string>
     <string name="place_center">Centro</string>
     <string name="place_top">Posición del reloj y los widgets</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Letras de cada palabra</string>
     <string name="every_word_summary">Una aplicación aparece en cada mayúscula con la que empiezan sus palabras: Recetas Fáciles, en la R y en la F</string>
     <string name="list_layout">Aplicaciones bajo una letra</string>
-    <string name="list_layout_summary">También en las carpetas. «Auto» es una lista, y una cuadrícula cuando hay muchas aplicaciones.</string>
+    <string name="list_layout_summary">También en las carpetas. «Mixto» es una lista, y una cuadrícula cuando hay muchas aplicaciones.</string>
     <string name="rail">Letras en el borde</string>
     <string name="rail_left">Izquierda</string>
     <string name="rail_right">Derecha</string>
     <string name="rail_both">Ambos lados</string>
     <string name="alphabet_left">Alfabeto de la izquierda</string>
     <string name="alphabet_right">Alfabeto de la derecha</string>
-    <string name="alphabet_same">El mismo</string>
     <string name="rail_height_summary">Cuanto más corta sea la franja, más fácil le resulta al pulgar llegar a cada letra.</string>
     <string name="rail_position">Posición</string>
     <string name="rail_position_summary">Desde la parte inferior de la pantalla hasta la superior.</string>

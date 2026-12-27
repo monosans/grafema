@@ -72,8 +72,8 @@
     <string name="home_screen">होम स्क्रीन</string>
     <string name="layout_list">सूची</string>
     <string name="layout_grid">ग्रिड</string>
+    <string name="layout_mixed">मिला-जुला</string>
     <string name="columns">एक लाइन में ऐप</string>
-    <string name="columns_auto">ऑटो</string>
     <string name="grid_names">आइकॉन के नीचे नाम</string>
     <string name="place_center">बीच में</string>
     <string name="place_top">घड़ी और विजेट की जगह</string>
@@ -189,14 +189,13 @@
     <string name="every_word">हर शब्द का अक्षर</string>
     <string name="every_word_summary">ऐप उन सभी अक्षरों में दिखता है जिनसे उसके नाम के शब्द शुरू होते हैं: सिटी मैप, स और म दोनों में</string>
     <string name="list_layout">अक्षर के नीचे के ऐप</string>
-    <string name="list_layout_summary">फ़ोल्डर में भी लागू. \"ऑटो\" में सूची रहती है और ज़्यादा ऐप होने पर ग्रिड.</string>
+    <string name="list_layout_summary">फ़ोल्डर में भी लागू. \"मिला-जुला\" में सूची रहती है और ज़्यादा ऐप होने पर ग्रिड.</string>
     <string name="rail">किनारे के अक्षर</string>
     <string name="rail_left">बाईं ओर</string>
     <string name="rail_right">दाईं ओर</string>
     <string name="rail_both">दोनों ओर</string>
     <string name="alphabet_left">बाईं ओर की वर्णमाला</string>
     <string name="alphabet_right">दाईं ओर की वर्णमाला</string>
-    <string name="alphabet_same">वही</string>
     <string name="rail_height_summary">पट्टी जितनी छोटी होगी, अंगूठा हर अक्षर तक उतनी आसानी से पहुंचेगा.</string>
     <string name="rail_position">जगह</string>
     <string name="rail_position_summary">स्क्रीन के निचले किनारे से ऊपरी किनारे तक.</string>

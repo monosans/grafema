@@ -72,8 +72,8 @@
     <string name="home_screen">Αρχική οθόνη</string>
     <string name="layout_list">Λίστα</string>
     <string name="layout_grid">Πλέγμα</string>
+    <string name="layout_mixed">Μικτή</string>
     <string name="columns">Εφαρμογές ανά σειρά</string>
-    <string name="columns_auto">Αυτόματα</string>
     <string name="grid_names">Ονόματα κάτω από τα εικονίδια</string>
     <string name="place_center">Κέντρο</string>
     <string name="place_top">Θέση ρολογιού και γραφικών στοιχείων</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Αρχικά όλων των λέξεων</string>
     <string name="every_word_summary">Η εφαρμογή εμφανίζεται σε κάθε κεφαλαίο γράμμα με το οποίο αρχίζουν οι λέξεις της: Χάρτες Πόλης και στο Χ και στο Π</string>
     <string name="list_layout">Εφαρμογές κάτω από ένα γράμμα</string>
-    <string name="list_layout_summary">Ισχύει και στους φακέλους. Το «Αυτόματα» είναι λίστα και, όταν οι εφαρμογές είναι πολλές, πλέγμα.</string>
+    <string name="list_layout_summary">Ισχύει και στους φακέλους. Το «Μικτή» είναι λίστα και, όταν οι εφαρμογές είναι πολλές, πλέγμα.</string>
     <string name="rail">Γράμματα στην άκρη της οθόνης</string>
     <string name="rail_left">Αριστερά</string>
     <string name="rail_right">Δεξιά</string>
     <string name="rail_both">Και τα δύο</string>
     <string name="alphabet_left">Αλφάβητο αριστερά</string>
     <string name="alphabet_right">Αλφάβητο δεξιά</string>
-    <string name="alphabet_same">Το ίδιο</string>
     <string name="rail_height_summary">Όσο πιο κοντή είναι η στήλη, τόσο πιο εύκολα φτάνει ο αντίχειρας κάθε γράμμα.</string>
     <string name="rail_position">Θέση</string>
     <string name="rail_position_summary">Από το κάτω μέρος της οθόνης έως το πάνω.</string>

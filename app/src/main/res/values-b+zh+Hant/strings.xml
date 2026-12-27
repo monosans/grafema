@@ -72,8 +72,8 @@
     <string name="home_screen">主畫面</string>
     <string name="layout_list">清單</string>
     <string name="layout_grid">格狀</string>
+    <string name="layout_mixed">混合</string>
     <string name="columns">每列應用程式數</string>
-    <string name="columns_auto">自動</string>
     <string name="grid_names">圖示下顯示名稱</string>
     <string name="place_center">置中</string>
     <string name="place_top">時鐘和小工具的位置</string>
@@ -189,14 +189,13 @@
     <string name="every_word">每個字詞的字母</string>
     <string name="every_word_summary">應用程式會列在名稱中每個字詞的第一個字母下，例如「PDF 閱讀器」會同時列在 P 和 Y 下</string>
     <string name="list_layout">字母下的應用程式</string>
-    <string name="list_layout_summary">也用於資料夾。「自動」為清單，應用程式多時變為格狀。</string>
+    <string name="list_layout_summary">也用於資料夾。「混合」為清單，應用程式多時變為格狀。</string>
     <string name="rail">螢幕邊緣的字母</string>
     <string name="rail_left">左側</string>
     <string name="rail_right">右側</string>
     <string name="rail_both">兩側</string>
     <string name="alphabet_left">左側字母表</string>
     <string name="alphabet_right">右側字母表</string>
-    <string name="alphabet_same">相同</string>
     <string name="rail_height_summary">字母列越短，拇指越容易碰到每個字母。</string>
     <string name="rail_position">位置</string>
     <string name="rail_position_summary">從螢幕底部到頂部。</string>

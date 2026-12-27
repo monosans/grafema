@@ -72,8 +72,8 @@
     <string name="home_screen">Ana ekran</string>
     <string name="layout_list">Liste</string>
     <string name="layout_grid">Izgara</string>
+    <string name="layout_mixed">Karma</string>
     <string name="columns">Satırdaki uygulamalar</string>
-    <string name="columns_auto">Oto</string>
     <string name="grid_names">Simgelerin altında adlar</string>
     <string name="place_center">Ortada</string>
     <string name="place_top">Saat ve widget konumu</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Tüm kelimelerin baş harfleri</string>
     <string name="every_word_summary">Uygulama, adındaki kelimelerin başladığı her büyük harfin altında yer alır: Hava Durumu hem H hem de D altında</string>
     <string name="list_layout">Harfin altındaki uygulamalar</string>
-    <string name="list_layout_summary">Klasörlerde de geçerli. \"Oto\" bir listedir, uygulama çoksa ızgara olur.</string>
+    <string name="list_layout_summary">Klasörlerde de geçerli. \"Karma\" bir listedir, uygulama çoksa ızgara olur.</string>
     <string name="rail">Kenardaki harfler</string>
     <string name="rail_left">Solda</string>
     <string name="rail_right">Sağda</string>
     <string name="rail_both">İki yanda</string>
     <string name="alphabet_left">Soldaki alfabe</string>
     <string name="alphabet_right">Sağdaki alfabe</string>
-    <string name="alphabet_same">Aynısı</string>
     <string name="rail_height_summary">Şerit ne kadar kısa olursa başparmak her harfe o kadar kolay ulaşır.</string>
     <string name="rail_position">Konum</string>
     <string name="rail_position_summary">Ekranın altından üstüne kadar.</string>

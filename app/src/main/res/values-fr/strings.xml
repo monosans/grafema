@@ -72,8 +72,8 @@
     <string name="home_screen">Écran d\'accueil</string>
     <string name="layout_list">Liste</string>
     <string name="layout_grid">Grille</string>
+    <string name="layout_mixed">Mixte</string>
     <string name="columns">Applis par ligne</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Noms sous les icônes</string>
     <string name="place_center">Au centre</string>
     <string name="place_top">Position de l\'horloge et des widgets</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Lettres de chaque mot</string>
     <string name="every_word_summary">Une appli figure sous chaque majuscule qui commence un mot de son nom\u00A0: Météo Plage sous M et sous P</string>
     <string name="list_layout">Applis sous une lettre</string>
-    <string name="list_layout_summary">Vaut aussi pour les dossiers. «\u00A0Auto\u00A0» affiche une liste, ou une grille quand il y a beaucoup d\'applis.</string>
+    <string name="list_layout_summary">Vaut aussi pour les dossiers. «\u00A0Mixte\u00A0» affiche une liste, ou une grille quand il y a beaucoup d\'applis.</string>
     <string name="rail">Lettres au bord de l\'écran</string>
     <string name="rail_left">À gauche</string>
     <string name="rail_right">À droite</string>
     <string name="rail_both">Les deux</string>
     <string name="alphabet_left">Alphabet de gauche</string>
     <string name="alphabet_right">Alphabet de droite</string>
-    <string name="alphabet_same">Le même</string>
     <string name="rail_height_summary">Plus la bande est courte, plus le pouce atteint facilement chaque lettre.</string>
     <string name="rail_position">Position</string>
     <string name="rail_position_summary">Du bas de l\'écran jusqu\'en haut.</string>

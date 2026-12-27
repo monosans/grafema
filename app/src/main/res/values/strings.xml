@@ -72,8 +72,8 @@
     <string name="home_screen">Home screen</string>
     <string name="layout_list">List</string>
     <string name="layout_grid">Grid</string>
+    <string name="layout_mixed">Mixed</string>
     <string name="columns">Apps in a row</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Names under the icons</string>
     <string name="place_center">Center</string>
     <string name="place_top">Position of the clock and widgets</string>
@@ -190,14 +190,13 @@
     <string name="every_word">Letters of every word</string>
     <string name="every_word_summary">An app is listed under each capital letter its words start with: City Maps under both C and M</string>
     <string name="list_layout">Apps under a letter</string>
-    <string name="list_layout_summary">Works in folders too. Auto is a list, and a grid where there are many apps.</string>
+    <string name="list_layout_summary">Works in folders too. Mixed is a list, and a grid where there are many apps.</string>
     <string name="rail">Letters at the edge</string>
     <string name="rail_left">Left</string>
     <string name="rail_right">Right</string>
     <string name="rail_both">Both</string>
     <string name="alphabet_left">Alphabet on the left</string>
     <string name="alphabet_right">Alphabet on the right</string>
-    <string name="alphabet_same">The same</string>
     <string name="rail_height_summary">The shorter the strip, the easier a thumb reaches every letter.</string>
     <string name="rail_position">Position</string>
     <string name="rail_position_summary">From the bottom of the screen to the top.</string>

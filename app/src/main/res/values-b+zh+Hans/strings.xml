@@ -72,8 +72,8 @@
     <string name="home_screen">主屏幕</string>
     <string name="layout_list">列表</string>
     <string name="layout_grid">网格</string>
+    <string name="layout_mixed">混合</string>
     <string name="columns">每行应用数</string>
-    <string name="columns_auto">自动</string>
     <string name="grid_names">图标下显示名称</string>
     <string name="place_center">居中</string>
     <string name="place_top">时钟和微件的位置</string>
@@ -189,14 +189,13 @@
     <string name="every_word">每个词的字母</string>
     <string name="every_word_summary">应用会列在名称中每个词的首字母下，例如“PDF 阅读器”同时列在 P 和 Y 下</string>
     <string name="list_layout">字母下的应用</string>
-    <string name="list_layout_summary">也用于文件夹。“自动”为列表，应用多时变为网格。</string>
+    <string name="list_layout_summary">也用于文件夹。“混合”为列表，应用多时变为网格。</string>
     <string name="rail">屏幕边缘的字母</string>
     <string name="rail_left">左侧</string>
     <string name="rail_right">右侧</string>
     <string name="rail_both">两侧</string>
     <string name="alphabet_left">左侧字母表</string>
     <string name="alphabet_right">右侧字母表</string>
-    <string name="alphabet_same">相同</string>
     <string name="rail_height_summary">字母条越短，拇指越容易够到每个字母。</string>
     <string name="rail_position">位置</string>
     <string name="rail_position_summary">从屏幕底部到顶部。</string>

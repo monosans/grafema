@@ -72,8 +72,8 @@
     <string name="home_screen">Startbildschirm</string>
     <string name="layout_list">Liste</string>
     <string name="layout_grid">Raster</string>
+    <string name="layout_mixed">Gemischt</string>
     <string name="columns">Apps pro Reihe</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Namen unter den Symbolen</string>
     <string name="place_center">Mitte</string>
     <string name="place_top">Position von Uhr und Widgets</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Buchstaben aller Wörter</string>
     <string name="every_word_summary">Eine App steht unter jedem Großbuchstaben, mit dem ihre Wörter beginnen: Fahrplan Berlin unter F und unter B</string>
     <string name="list_layout">Apps unter einem Buchstaben</string>
-    <string name="list_layout_summary">Gilt auch in Ordnern. „Auto“ ist eine Liste und bei vielen Apps ein Raster.</string>
+    <string name="list_layout_summary">Gilt auch in Ordnern. „Gemischt“ ist eine Liste und bei vielen Apps ein Raster.</string>
     <string name="rail">Buchstaben am Rand</string>
     <string name="rail_left">Links</string>
     <string name="rail_right">Rechts</string>
     <string name="rail_both">Beide</string>
     <string name="alphabet_left">Alphabet links</string>
     <string name="alphabet_right">Alphabet rechts</string>
-    <string name="alphabet_same">Dasselbe</string>
     <string name="rail_height_summary">Je kürzer die Leiste, desto leichter erreicht der Daumen jeden Buchstaben.</string>
     <string name="rail_position">Position</string>
     <string name="rail_position_summary">Vom unteren Bildschirmrand bis zum oberen.</string>

@@ -83,10 +83,13 @@ fun HomeSettings(
         if (catalog.preferences.grid) {
             Header(stringResource(R.string.columns))
             val range = columnsOn(isTablet = !isPhone)
+            val width = homeAppsWidth(catalog.preferences)
+            val suited = suitedColumns(catalog.preferences, width).coerceIn(range)
             Segments(
-                listOf(null to stringResource(R.string.columns_auto)) + range.map { it to "$it" },
-                catalog.preferences.columns?.coerceIn(range),
-                launcher::setColumns
+                range.map { it to "$it" },
+                catalog.preferences.columns?.coerceIn(range) ?: suited,
+                // What suits the screen goes on following it.
+                { columns -> launcher.setColumns(columns.takeIf { it != suited }) }
             )
             Toggle(
                 title = stringResource(R.string.grid_names),

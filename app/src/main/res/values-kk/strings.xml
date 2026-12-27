@@ -72,8 +72,8 @@
     <string name="home_screen">Негізгі экран</string>
     <string name="layout_list">Тізім</string>
     <string name="layout_grid">Тор</string>
+    <string name="layout_mixed">Аралас</string>
     <string name="columns">Қатардағы қолданбалар</string>
-    <string name="columns_auto">Авто</string>
     <string name="grid_names">Белгішелер астындағы атаулар</string>
     <string name="place_center">Ортада</string>
     <string name="place_top">Сағат пен виджеттердің орны</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Әр сөздің әрпі</string>
     <string name="every_word_summary">Қолданба атауындағы сөздер басталатын әр бас әріптің астында тұрады: Ауа Райы А әрпінде де, Р әрпінде де бар</string>
     <string name="list_layout">Әріп астындағы қолданбалар</string>
-    <string name="list_layout_summary">Қалталарда да жұмыс істейді. \"Авто\" – тізім, ал қолданба көп болса, тор.</string>
+    <string name="list_layout_summary">Қалталарда да жұмыс істейді. \"Аралас\" – тізім, ал қолданба көп болса, тор.</string>
     <string name="rail">Экран шетіндегі әріптер</string>
     <string name="rail_left">Сол жақта</string>
     <string name="rail_right">Оң жақта</string>
     <string name="rail_both">Екі жақта</string>
     <string name="alphabet_left">Сол жақтағы әліпби</string>
     <string name="alphabet_right">Оң жақтағы әліпби</string>
-    <string name="alphabet_same">Дәл сондай</string>
     <string name="rail_height_summary">Жолақ неғұрлым қысқа болса, бас бармақ әр әріпке соғұрлым оңай жетеді.</string>
     <string name="rail_position">Орны</string>
     <string name="rail_position_summary">Экранның төменгі шетінен жоғарғы шетіне дейін.</string>

@@ -72,8 +72,8 @@
     <string name="home_screen">ホーム画面</string>
     <string name="layout_list">リスト</string>
     <string name="layout_grid">グリッド</string>
+    <string name="layout_mixed">混合</string>
     <string name="columns">1 行のアプリ数</string>
-    <string name="columns_auto">自動</string>
     <string name="grid_names">アイコンの下に名前</string>
     <string name="place_center">中央</string>
     <string name="place_top">時計とウィジェットの位置</string>
@@ -189,14 +189,13 @@
     <string name="every_word">すべての単語の見出しに表示</string>
     <string name="every_word_summary">アプリを各単語の最初の文字の見出しに表示します。たとえば「レシピ ノート」は「ら」と「な」の両方に入ります</string>
     <string name="list_layout">見出しごとのアプリ</string>
-    <string name="list_layout_summary">フォルダの中でも有効です。「自動」はリストで、アプリが多いときはグリッドになります。</string>
+    <string name="list_layout_summary">フォルダの中でも有効です。「混合」はリストで、アプリが多いときはグリッドになります。</string>
     <string name="rail">画面端の見出し</string>
     <string name="rail_left">左</string>
     <string name="rail_right">右</string>
     <string name="rail_both">両側</string>
     <string name="alphabet_left">左の見出しの言語</string>
     <string name="alphabet_right">右の見出しの言語</string>
-    <string name="alphabet_same">同じ</string>
     <string name="rail_height_summary">帯が短いほど、親指がどの見出しにも届きやすくなります。</string>
     <string name="rail_position">位置</string>
     <string name="rail_position_summary">画面の下端から上端まで。</string>

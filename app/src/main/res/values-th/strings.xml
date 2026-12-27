@@ -72,8 +72,8 @@
     <string name="home_screen">หน้าจอหลัก</string>
     <string name="layout_list">รายการ</string>
     <string name="layout_grid">ตาราง</string>
+    <string name="layout_mixed">ผสม</string>
     <string name="columns">จำนวนแอปต่อแถว</string>
-    <string name="columns_auto">อัตโนมัติ</string>
     <string name="grid_names">ชื่อใต้ไอคอน</string>
     <string name="place_center">ตรงกลาง</string>
     <string name="place_top">ตำแหน่งนาฬิกาและวิดเจ็ต</string>
@@ -189,14 +189,13 @@
     <string name="every_word">ตัวอักษรของทุกคำ</string>
     <string name="every_word_summary">แอปจะอยู่ใต้ตัวอักษรแรกของแต่ละคำในชื่อ เช่น \"ข่าว วันนี้\" อยู่ทั้งใต้ ข และ ว</string>
     <string name="list_layout">แอปใต้ตัวอักษร</string>
-    <string name="list_layout_summary">ใช้กับโฟลเดอร์ด้วย \"อัตโนมัติ\" คือรายการ และเป็นตารางเมื่อมีแอปมาก</string>
+    <string name="list_layout_summary">ใช้กับโฟลเดอร์ด้วย \"ผสม\" คือรายการ และเป็นตารางเมื่อมีแอปมาก</string>
     <string name="rail">ตัวอักษรที่ขอบจอ</string>
     <string name="rail_left">ซ้าย</string>
     <string name="rail_right">ขวา</string>
     <string name="rail_both">ทั้งสองด้าน</string>
     <string name="alphabet_left">ตัวอักษรด้านซ้าย</string>
     <string name="alphabet_right">ตัวอักษรด้านขวา</string>
-    <string name="alphabet_same">เหมือนกัน</string>
     <string name="rail_height_summary">ยิ่งแถบสั้น นิ้วโป้งก็ยิ่งเอื้อมถึงทุกตัวอักษรได้ง่าย</string>
     <string name="rail_position">ตำแหน่ง</string>
     <string name="rail_position_summary">จากด้านล่างของหน้าจอไปจนถึงด้านบน</string>

@@ -238,8 +238,13 @@ private fun minNameWidth(): Dp {
 fun columnsIn(catalog: Catalog, width: Dp): Int {
     val preferences = catalog.preferences
     if (!preferences.grid) return 1
-    val isTablet = LocalConfiguration.current.isTablet
-    preferences.columns?.let { return it.coerceIn(columnsOn(isTablet)) }
+    val range = columnsOn(LocalConfiguration.current.isTablet)
+    return preferences.columns?.coerceIn(range) ?: suitedColumns(preferences, width)
+}
+
+@Composable
+@ReadOnlyComposable
+fun suitedColumns(preferences: Preferences, width: Dp): Int {
     val tile = minTileWidth(gridIconSize(preferences))
     return ((minOf(width, maxGrid()) - GRID_PADDING * 2) / tile).toInt().coerceAtLeast(3)
 }

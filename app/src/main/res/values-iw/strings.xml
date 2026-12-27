@@ -72,8 +72,8 @@
     <string name="home_screen">מסך הבית</string>
     <string name="layout_list">רשימה</string>
     <string name="layout_grid">רשת</string>
+    <string name="layout_mixed">משולב</string>
     <string name="columns">אפליקציות בשורה</string>
-    <string name="columns_auto">אוטומטי</string>
     <string name="grid_names">שמות מתחת לסמלים</string>
     <string name="place_center">במרכז</string>
     <string name="place_top">מיקום השעון והווידג\'טים</string>
@@ -189,14 +189,13 @@
     <string name="every_word">האות הראשונה של כל מילה</string>
     <string name="every_word_summary">האפליקציה מופיעה תחת כל אות שהמילים שלה מתחילות בה: \"מזג אוויר\" גם תחת מ\' וגם תחת א\'</string>
     <string name="list_layout">אפליקציות מתחת לאות</string>
-    <string name="list_layout_summary">תקף גם בתיקיות. \"אוטומטי\" הוא רשימה, ורשת כשיש הרבה אפליקציות.</string>
+    <string name="list_layout_summary">תקף גם בתיקיות. \"משולב\" הוא רשימה, ורשת כשיש הרבה אפליקציות.</string>
     <string name="rail">האותיות בקצה המסך</string>
     <string name="rail_left">שמאל</string>
     <string name="rail_right">ימין</string>
     <string name="rail_both">שני הצדדים</string>
     <string name="alphabet_left">האלפבית בצד שמאל</string>
     <string name="alphabet_right">האלפבית בצד ימין</string>
-    <string name="alphabet_same">אותו אלפבית</string>
     <string name="rail_height_summary">ככל שהפס קצר יותר, קל יותר לאגודל להגיע לכל אות.</string>
     <string name="rail_position">מיקום</string>
     <string name="rail_position_summary">מתחתית המסך ועד לראשו.</string>

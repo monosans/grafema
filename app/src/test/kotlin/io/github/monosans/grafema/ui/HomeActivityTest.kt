@@ -32,6 +32,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -634,6 +635,24 @@ class HomeActivityTest {
             rails[1].performClick()
             compose.waitUntilAtLeastOneExists(hasText("П") and isHeading(), TIMEOUT)
             compose.onNode(hasText("P") and isHeading()).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `the grid shows how many apps are in a row before one chooses`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setGrid(true)
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.HOME)).use {
+            fun columns() = launcher.catalog.value?.preferences?.columns
+            compose.waitUntilAtLeastOneExists(hasText("4") and isSelected(), TIMEOUT)
+            compose.onNodeWithText("5").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("5") and isSelected(), TIMEOUT)
+            assertEquals(5, columns())
+            compose.onNodeWithText("4").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("4") and isSelected(), TIMEOUT)
+            assertNull(columns())
         }
     }
 

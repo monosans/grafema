@@ -72,8 +72,8 @@
     <string name="home_screen">Màn hình chính</string>
     <string name="layout_list">Danh sách</string>
     <string name="layout_grid">Lưới</string>
+    <string name="layout_mixed">Kết hợp</string>
     <string name="columns">Số ứng dụng mỗi hàng</string>
-    <string name="columns_auto">Tự động</string>
     <string name="grid_names">Tên dưới biểu tượng</string>
     <string name="place_center">Giữa</string>
     <string name="place_top">Vị trí đồng hồ và tiện ích</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Chữ cái của mọi từ</string>
     <string name="every_word_summary">Ứng dụng nằm ở mỗi chữ cái viết hoa đứng đầu các từ trong tên: Bản Đồ có ở cả B và Đ</string>
     <string name="list_layout">Ứng dụng dưới một chữ cái</string>
-    <string name="list_layout_summary">Áp dụng cả trong thư mục. \"Tự động\" là danh sách, và là lưới khi có nhiều ứng dụng.</string>
+    <string name="list_layout_summary">Áp dụng cả trong thư mục. \"Kết hợp\" là danh sách, và là lưới khi có nhiều ứng dụng.</string>
     <string name="rail">Chữ cái ở cạnh màn hình</string>
     <string name="rail_left">Bên trái</string>
     <string name="rail_right">Bên phải</string>
     <string name="rail_both">Cả hai bên</string>
     <string name="alphabet_left">Bảng chữ cái bên trái</string>
     <string name="alphabet_right">Bảng chữ cái bên phải</string>
-    <string name="alphabet_same">Giống nhau</string>
     <string name="rail_height_summary">Dải chữ càng ngắn, ngón cái càng dễ chạm tới mọi chữ cái.</string>
     <string name="rail_position">Vị trí</string>
     <string name="rail_position_summary">Từ cạnh dưới màn hình lên cạnh trên.</string>

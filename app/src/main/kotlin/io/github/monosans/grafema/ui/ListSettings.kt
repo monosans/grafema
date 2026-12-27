@@ -91,7 +91,7 @@ private fun Contents(
         val layouts =
             listOf(
                 ListLayoutChoice.LIST to stringResource(R.string.layout_list),
-                ListLayoutChoice.AUTO to stringResource(R.string.columns_auto),
+                ListLayoutChoice.AUTO to stringResource(R.string.layout_mixed),
                 ListLayoutChoice.GRID to stringResource(R.string.layout_grid)
             )
         Segments(layouts, catalog.preferences.listLayout, launcher::setListLayout)
@@ -175,11 +175,12 @@ private fun ColumnScope.RailSides(catalog: Catalog, launcher: Launcher) {
     AnimatedVisibility(sides.size > 1 && (catalog.languages.size > 1 || second != null)) {
         Column {
             Header(stringResource(if (isLtr) R.string.alphabet_left else R.string.alphabet_right))
+            val first = catalog.alphabet.toLanguageTag()
             LanguageChoices(
                 catalog = catalog,
-                chosen = second,
-                onChoose = launcher::setSecondLanguage,
-                default = stringResource(R.string.alphabet_same)
+                chosen = second ?: first,
+                // The same as on the other side goes on following it.
+                onChoose = { tag -> launcher.setSecondLanguage(tag.takeIf { it != first }) }
             )
         }
     }
@@ -259,25 +260,20 @@ private fun BoxScope.EdgePreview(visible: Boolean, catalog: Catalog, preferences
 
 /** The languages the apps are named in. */
 @Composable
-fun AlphabetChoices(catalog: Catalog, onChoose: (String?) -> Unit, modifier: Modifier = Modifier) {
+fun AlphabetChoices(catalog: Catalog, onChoose: (String) -> Unit, modifier: Modifier = Modifier) {
     LanguageChoices(catalog, catalog.alphabet.toLanguageTag(), onChoose, modifier)
 }
 
-/** @param default The name of the choice that stands for null, if there is one. */
 @Composable
 private fun LanguageChoices(
     catalog: Catalog,
-    chosen: String?,
-    onChoose: (String?) -> Unit,
-    modifier: Modifier = Modifier,
-    default: String? = null
+    chosen: String,
+    onChoose: (String) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     // The chosen language stays on the list even if its last app is gone.
-    val languages =
-        (catalog.languages.map(Locale::toLanguageTag) + listOfNotNull(chosen)).distinct()
-    val choices =
-        listOfNotNull(default?.let { null to it }) + languages.map { it to languageName(it) }
-    Choices(choices, chosen, onChoose, modifier)
+    val languages = (catalog.languages.map(Locale::toLanguageTag) + chosen).distinct()
+    Choices(languages.map { it to languageName(it) }, chosen, onChoose, modifier)
 }
 
 @Composable

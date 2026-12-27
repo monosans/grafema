@@ -72,8 +72,8 @@
     <string name="home_screen">صفحه اصلی</string>
     <string name="layout_list">فهرست</string>
     <string name="layout_grid">شبکه</string>
+    <string name="layout_mixed">ترکیبی</string>
     <string name="columns">برنامه‌ها در هر ردیف</string>
-    <string name="columns_auto">خودکار</string>
     <string name="grid_names">نام زیر نمادها</string>
     <string name="place_center">وسط</string>
     <string name="place_top">جای ساعت و ابزاره‌ها</string>
@@ -189,14 +189,13 @@
     <string name="every_word">حرف اول همه کلمه‌ها</string>
     <string name="every_word_summary">برنامه زیر هر حرفی می‌آید که کلمه‌هایش با آن شروع می‌شوند: «نقشه شهر» هم زیر ن و هم زیر ش</string>
     <string name="list_layout">برنامه‌های زیر حرف</string>
-    <string name="list_layout_summary">در پوشه‌ها هم کار می‌کند. «خودکار» یعنی فهرست، و وقتی برنامه‌ها زیاد باشند شبکه.</string>
+    <string name="list_layout_summary">در پوشه‌ها هم کار می‌کند. «ترکیبی» یعنی فهرست، و وقتی برنامه‌ها زیاد باشند شبکه.</string>
     <string name="rail">حرف‌های کنار صفحه</string>
     <string name="rail_left">چپ</string>
     <string name="rail_right">راست</string>
     <string name="rail_both">هر دو</string>
     <string name="alphabet_left">الفبای سمت چپ</string>
     <string name="alphabet_right">الفبای سمت راست</string>
-    <string name="alphabet_same">همان</string>
     <string name="rail_height_summary">هرچه نوار کوتاه‌تر باشد، شست راحت‌تر به همهٔ حرف‌ها می‌رسد.</string>
     <string name="rail_position">موقعیت</string>
     <string name="rail_position_summary">از پایین صفحه تا بالای آن.</string>

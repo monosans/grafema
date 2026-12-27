@@ -72,8 +72,8 @@
     <string name="home_screen">Галоўны экран</string>
     <string name="layout_list">Спіс</string>
     <string name="layout_grid">Сетка</string>
+    <string name="layout_mixed">Змешана</string>
     <string name="columns">Праграм у радзе</string>
-    <string name="columns_auto">Аўта</string>
     <string name="grid_names">Назвы пад значкамі</string>
     <string name="place_center">Па цэнтры</string>
     <string name="place_top">Становішча гадзінніка і віджэтаў</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Літары ўсіх слоў</string>
     <string name="every_word_summary">Праграма ёсць пад кожнай вялікай літарай, з якой пачынаюцца словы яе назвы: Расклад Цягнікоў і пад Р, і пад Ц</string>
     <string name="list_layout">Праграмы пад літарай</string>
-    <string name="list_layout_summary">Працуе і ў папках. \"Аўта\" – гэта спіс, а калі праграм шмат, то сетка.</string>
+    <string name="list_layout_summary">Працуе і ў папках. \"Змешана\" – гэта спіс, а калі праграм шмат, то сетка.</string>
     <string name="rail">Літары каля краю экрана</string>
     <string name="rail_left">Злева</string>
     <string name="rail_right">Справа</string>
     <string name="rail_both">З абодвух бакоў</string>
     <string name="alphabet_left">Алфавіт злева</string>
     <string name="alphabet_right">Алфавіт справа</string>
-    <string name="alphabet_same">Той жа</string>
     <string name="rail_height_summary">Чым карацейшая паласа, тым лягчэй дастаць вялікім пальцам да любой літары.</string>
     <string name="rail_position">Размяшчэнне</string>
     <string name="rail_position_summary">Ад ніжняга краю экрана да верхняга.</string>

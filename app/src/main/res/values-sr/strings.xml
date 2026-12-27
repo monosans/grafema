@@ -72,8 +72,8 @@
     <string name="home_screen">Почетни екран</string>
     <string name="layout_list">Листа</string>
     <string name="layout_grid">Мрежа</string>
+    <string name="layout_mixed">Мешовито</string>
     <string name="columns">Апликација у реду</string>
-    <string name="columns_auto">Ауто</string>
     <string name="grid_names">Називи испод икона</string>
     <string name="place_center">У средини</string>
     <string name="place_top">Положај сата и виџета</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Слова свих речи</string>
     <string name="every_word_summary">Апликација је под сваким великим словом којим почињу речи у њеном називу: Градски Превоз је и под Г и под П</string>
     <string name="list_layout">Апликације под словом</string>
-    <string name="list_layout_summary">Важи и у фасциклама. „Ауто“ је листа, а кад је апликација много, мрежа.</string>
+    <string name="list_layout_summary">Важи и у фасциклама. „Мешовито“ је листа, а кад је апликација много, мрежа.</string>
     <string name="rail">Слова уз ивицу екрана</string>
     <string name="rail_left">Лево</string>
     <string name="rail_right">Десно</string>
     <string name="rail_both">Обе стране</string>
     <string name="alphabet_left">Алфабет лево</string>
     <string name="alphabet_right">Алфабет десно</string>
-    <string name="alphabet_same">Исти</string>
     <string name="rail_height_summary">Што је трака краћа, то палац лакше стиже до сваког слова.</string>
     <string name="rail_position">Положај</string>
     <string name="rail_position_summary">Од дна екрана до врха.</string>

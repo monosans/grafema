@@ -72,8 +72,8 @@
     <string name="home_screen">Начален екран</string>
     <string name="layout_list">Списък</string>
     <string name="layout_grid">Мрежа</string>
+    <string name="layout_mixed">Смесено</string>
     <string name="columns">Приложения на ред</string>
-    <string name="columns_auto">Авто</string>
     <string name="grid_names">Имена под иконите</string>
     <string name="place_center">В центъра</string>
     <string name="place_top">Положение на часовника и приспособленията</string>
@@ -189,14 +189,13 @@
     <string name="every_word">Буквите на всички думи</string>
     <string name="every_word_summary">Приложението е под всяка главна буква, с която започват думите в името му: Градски Транспорт е и под Г, и под Т</string>
     <string name="list_layout">Приложения под буква</string>
-    <string name="list_layout_summary">Важи и за папките. „Авто“ е списък, а при много приложения – мрежа.</string>
+    <string name="list_layout_summary">Важи и за папките. „Смесено“ е списък, а при много приложения – мрежа.</string>
     <string name="rail">Букви в края на екрана</string>
     <string name="rail_left">Отляво</string>
     <string name="rail_right">Отдясно</string>
     <string name="rail_both">От двете страни</string>
     <string name="alphabet_left">Азбука отляво</string>
     <string name="alphabet_right">Азбука отдясно</string>
-    <string name="alphabet_same">Същата</string>
     <string name="rail_height_summary">Колкото по-къса е лентата, толкова по-лесно палецът стига до всяка буква.</string>
     <string name="rail_position">Положение</string>
     <string name="rail_position_summary">От долния край на екрана до горния.</string>
