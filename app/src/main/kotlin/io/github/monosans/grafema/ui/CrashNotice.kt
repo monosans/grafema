@@ -53,8 +53,7 @@ fun CrashNotice(crashes: Crashes, modifier: Modifier = Modifier) {
             Row(Modifier.align(Alignment.End)) {
                 TextButton(settle) { Text(stringResource(R.string.crash_ignore)) }
                 TextButton({
-                    context.writeEmail(EMAIL, report)
-                    settle()
+                    if (context.writeEmail(EMAIL, report)) settle()
                 }) { Text(stringResource(R.string.write_email)) }
             }
         }

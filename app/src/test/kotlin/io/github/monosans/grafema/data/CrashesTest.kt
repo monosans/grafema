@@ -92,6 +92,17 @@ class CrashesTest {
         assertEquals("all", Crashes.shorten("all"))
     }
 
+    @Test
+    fun `an answer about a freeze doesn't bring an old crash back`() {
+        val error = IllegalStateException("broken")
+        crash(error)
+        crashes.settle()
+        freeze(System.currentTimeMillis() + 60_000)
+        crashes.settle()
+        crash(error)
+        assertTrue("IllegalStateException" !in crashes.read().orEmpty())
+    }
+
     private fun freeze(time: Long) {
         val manager =
             RuntimeEnvironment.getApplication().getSystemService(ActivityManager::class.java)

@@ -45,8 +45,8 @@ class Crashes(private val context: Context) {
             if (last.exists()) {
                 last.copyTo(settled, overwrite = true)
                 last.delete()
-            } else {
-                settled.writeText("")
+            } else if (!settled.createNewFile()) {
+                settled.setLastModified(System.currentTimeMillis())
             }
         } catch (_: IOException) {
             // Then it asks once more.

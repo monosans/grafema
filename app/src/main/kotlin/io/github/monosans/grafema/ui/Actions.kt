@@ -87,10 +87,15 @@ fun Context.openClock() {
     if (clock == null) showCannotOpen() else tryStart(clock)
 }
 
-/** The app may be gone or off limits by the time it is tapped. */
-inline fun Context.tryOpen(open: () -> Unit) {
+/**
+ * The app may be gone or off limits by the time it is tapped.
+ *
+ * @return Whether it has opened.
+ */
+inline fun Context.tryOpen(open: () -> Unit): Boolean {
     try {
         open()
+        return true
     } catch (_: ActivityNotFoundException) {
         showCannotOpen()
     } catch (_: IllegalStateException) {
@@ -99,6 +104,7 @@ inline fun Context.tryOpen(open: () -> Unit) {
     } catch (_: SecurityException) {
         showCannotOpen()
     }
+    return false
 }
 
 @PublishedApi
@@ -150,10 +156,12 @@ fun Context.shareText(text: String) {
  * Starts a message to [address], with the versions that help to find a problem at its end.
  *
  * @param report Comes after them.
+ * @return Whether there is an app for it.
  */
-fun Context.writeEmail(address: String, report: String = "") {
+fun Context.writeEmail(address: String, report: String = ""): Boolean {
     val phone = "Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}"
     val subject = Uri.encode("Grafema ${BuildConfig.VERSION_NAME}")
     val body = Uri.encode("\n\n$phone\n\n$report".trimEnd())
-    tryStart(Intent(Intent.ACTION_SENDTO, "mailto:$address?subject=$subject&body=$body".toUri()))
+    val letter = "mailto:$address?subject=$subject&body=$body".toUri()
+    return tryStart(Intent(Intent.ACTION_SENDTO, letter))
 }
