@@ -42,7 +42,9 @@ import kotlinx.serialization.json.Json
  * @property place Where the apps on the home screen of a tablet stand, or null for what suits it.
  * @property topPlace The same for the clock and the widgets, on a phone as well.
  * @property folders The folders for apps, on the home screen or not.
- * @property widgets Widgets on the home screen, in order.
+ * @property widgets Widgets on the home screen and the page beside it, in order.
+ * @property widgetsLow Whether those on the home screen stand above the apps instead of under the
+ * clock.
  * @property customizations Changes to single apps by their keys.
  * @property hidden Keys of the apps to show nowhere.
  * @property buttonsHidden Whether the user has hidden the navigation buttons and wants them to stay so.
@@ -84,6 +86,7 @@ data class Preferences(
     val onlyOnHome: Set<String> = emptySet(),
     val folders: List<Folder> = emptyList(),
     val widgets: List<Widget> = emptyList(),
+    val widgetsLow: Boolean = false,
     val customizations: Map<String, Customization> = emptyMap(),
     val hidden: Set<String> = emptySet(),
     val buttonsHidden: Boolean = false,
@@ -99,6 +102,10 @@ data class Preferences(
 ) {
     /** The sides with letters, in order and at least one, whatever a file edited by hand says. */
     val sides: List<RailSide> get() = rails.sorted().ifEmpty { listOf(RailSide.END) }
+
+    val homeWidgets: List<Widget> get() = widgets.filterNot(Widget::isAside)
+
+    val asideWidgets: List<Widget> get() = widgets.filter(Widget::isAside)
 
     fun placementOf(key: String): Placement = when (key) {
         !in favorites -> Placement.LIST
@@ -116,6 +123,21 @@ data class Preferences(
             },
         onlyOnHome = if (placement == Placement.HOME) onlyOnHome + key else onlyOnHome - key
     )
+
+    /** Puts the widgets with these ids in each other's place unless they are on different pages. */
+    fun withSwappedWidgets(one: Int, other: Int): Preferences {
+        val pair = widgets.filter { it.id == one || it.id == other }
+        if (pair.size != 2 || pair[0].isAside != pair[1].isAside) return this
+        val swapped =
+            widgets.map {
+                when (it) {
+                    pair[0] -> pair[1]
+                    pair[1] -> pair[0]
+                    else -> it
+                }
+            }
+        return copy(widgets = swapped)
+    }
 }
 
 /** With [AUTO] a grid takes over where a list would be too long for a thumb. */

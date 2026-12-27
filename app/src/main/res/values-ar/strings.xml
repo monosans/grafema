@@ -87,7 +87,15 @@
     <string name="weight_medium">متوسط</string>
     <string name="widget_gone">تطبيق مصغّر غير متاح</string>
     <string name="widgets">التطبيقات المصغّرة</string>
-    <string name="widgets_summary">انقر مع الاستمرار على تطبيق مصغّر على الشاشة الرئيسية لتغيير ارتفاعه أو إعداداته.</string>
+    <string name="widgets_summary">انقر مع الاستمرار على تطبيق مصغّر على الشاشة الرئيسية لتغيير حجمه أو إعداداته.</string>
+    <string name="size_and_position">الحجم والموضع</string>
+    <string name="width">العرض</string>
+    <string name="under_clock">تحت الساعة</string>
+    <string name="above_apps">فوق التطبيقات</string>
+    <string name="widget_page">صفحة التطبيقات المصغّرة</string>
+    <string name="to_widget_page">نقل إلى صفحة التطبيقات المصغّرة</string>
+    <string name="to_home">نقل إلى الشاشة الرئيسية</string>
+    <string name="widget_page_summary">صفحة مخصّصة للتطبيقات المصغّرة فقط. لفتحها، مرّر سريعًا إلى الجانب على الشاشة الرئيسية.</string>
     <string name="add_to_both">على الشاشة الرئيسية وفي القائمة</string>
     <string name="add_only_to_home">على الشاشة الرئيسية فقط</string>
     <string name="add_to_list">في القائمة فقط</string>

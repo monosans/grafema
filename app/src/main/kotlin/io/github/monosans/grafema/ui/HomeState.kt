@@ -2,7 +2,9 @@ package io.github.monosans.grafema.ui
 
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -10,6 +12,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.RailSide
@@ -80,8 +83,22 @@ class HomeState {
     /** Whether the menu of the home screen is open. */
     var menuOpen by mutableStateOf(false)
 
-    /** How often the home button was pressed on the home screen itself. */
+    /** How often the user went back to the start of the home screen from another part of it. */
     var homePresses by mutableIntStateOf(0)
+        private set
+
+    /** Whether there are widgets on the page beside the home screen. */
+    var hasAside by mutableStateOf(false)
+
+    /** The home screen and the page beside it. That one is there until it is out of sight. */
+    val pager: PagerState = PagerState { if (hasAside || isLeavingAside) 2 else 1 }
+
+    private val isLeavingAside get() = isAside || pager.isScrollInProgress
+
+    /** Whether the user has turned to the page beside the home screen. */
+    val isAside get() = pager.currentPage > 0
+
+    val asideScroll = ScrollState(0)
 
     /** The key of the app on the home screen that is being moved. */
     var moving by mutableStateOf<String?>(null)
@@ -96,20 +113,26 @@ class HomeState {
     var menuWidget by mutableStateOf<Int?>(null)
         private set
 
-    /** Whether the user is choosing the height of that widget instead. */
+    /** Whether the user is choosing the size of that widget instead. */
     var isResizing by mutableStateOf(false)
 
     /** The number of the widget that has just changed places, to be followed there. */
     var movedWidget by mutableStateOf<Int?>(null)
 
-    /** The height of the open widget in dp once the user has changed it. */
-    var widgetHeight by mutableStateOf<Int?>(null)
+    /** Where the widget is whose menu is open. */
+    var widgetBounds by mutableStateOf<Rect?>(null)
 
     /** How high a widget can be before the apps have too little space left. */
     var widgetRoom by mutableStateOf(0.dp)
 
-    /** The indexes of the widgets on each page. */
-    var widgetPages by mutableStateOf(emptyList<List<Int>>())
+    /** How the widgets on the home screen stand. */
+    var widgetPages by mutableStateOf<WidgetPlaces>(emptyList())
+
+    /** As much as fits on the screen beside the home screen. */
+    var asideRoom by mutableStateOf(0.dp)
+
+    /** How the widgets there stand, in columns instead of pages. */
+    var asideColumns by mutableStateOf<WidgetPlaces>(emptyList())
 
     /** Whether the private space is open. */
     var privateSpaceOpen by mutableStateOf(false)
@@ -224,7 +247,7 @@ class HomeState {
     fun sectionInSight(layout: ListLayout): Int = target ?: layout.sectionAt(scroll(layout))
 
     fun openWidgetMenu(id: Int) {
-        widgetHeight = null
+        widgetBounds = null
         isResizing = false
         movedWidget = null
         menuWidget = id
@@ -267,8 +290,20 @@ class HomeState {
         listOpen = false
     }
 
+    /** What the home button does. */
+    fun startOver(animated: Boolean) {
+        // Nobody sees the page turn behind the list or another app.
+        if (!animated || openness > 0f) pager.requestScrollToPage(0)
+        goHome(animated)
+        if (animated) homePresses++
+    }
+
     fun goBack() {
-        if (query != null && isSearchOverList) query = null else goHome()
+        when {
+            query != null && isSearchOverList -> query = null
+            isAside && !listOpen -> homePresses++
+            else -> goHome()
+        }
     }
 
     /** How much of [section] shows while a finger picks a letter: all of it once it gets there. */

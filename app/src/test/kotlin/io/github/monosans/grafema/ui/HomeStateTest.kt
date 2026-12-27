@@ -58,6 +58,37 @@ class HomeStateTest {
         assertEquals(0f, state.openness)
     }
 
+    @Test
+    fun `the page beside the home screen is there as long as the user looks at it`() {
+        assertEquals(1, state.pager.pageCount)
+        state.hasAside = true
+        assertEquals(2, state.pager.pageCount)
+        state.pager.requestScrollToPage(1)
+        state.hasAside = false
+        assertEquals(2, state.pager.pageCount)
+    }
+
+    @Test
+    fun `back leads from there to the home screen and not to another app`() {
+        state.hasAside = true
+        state.pager.requestScrollToPage(1)
+        state.goBack()
+        assertEquals(1, state.homePresses)
+    }
+
+    @Test
+    fun `the home button turns the page at once where nobody sees it`() {
+        state.hasAside = true
+        state.pager.requestScrollToPage(1)
+        open()
+        state.goHome()
+        assertTrue(state.isAside)
+        state.openSearch()
+        settle()
+        state.startOver(animated = true)
+        assertFalse(state.isAside)
+    }
+
     private fun open() {
         state.openList(0, layout, RailSide.END)
         settle()

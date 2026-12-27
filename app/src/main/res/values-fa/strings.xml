@@ -87,7 +87,15 @@
     <string name="weight_medium">متوسط</string>
     <string name="widget_gone">ابزاره دردسترس نیست</string>
     <string name="widgets">ابزاره‌ها</string>
-    <string name="widgets_summary">برای تغییر ارتفاع یا تنظیمات ابزاره، آن را در صفحه اصلی لمس کنید و نگه دارید.</string>
+    <string name="widgets_summary">برای تغییر اندازه یا تنظیمات ابزاره، آن را در صفحه اصلی لمس کنید و نگه دارید.</string>
+    <string name="size_and_position">اندازه و موقعیت</string>
+    <string name="width">عرض</string>
+    <string name="under_clock">زیر ساعت</string>
+    <string name="above_apps">بالای برنامه‌ها</string>
+    <string name="widget_page">صفحه ابزاره‌ها</string>
+    <string name="to_widget_page">انتقال به صفحه ابزاره‌ها</string>
+    <string name="to_home">انتقال به صفحه اصلی</string>
+    <string name="widget_page_summary">صفحه‌ای فقط برای ابزاره‌ها. برای باز کردن آن، در صفحه اصلی به کنار بکشید.</string>
     <string name="add_to_both">در صفحهٔ اصلی و در فهرست</string>
     <string name="add_only_to_home">فقط در صفحهٔ اصلی</string>
     <string name="add_to_list">فقط در فهرست</string>

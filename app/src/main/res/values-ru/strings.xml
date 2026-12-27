@@ -87,7 +87,15 @@
     <string name="weight_medium">Обычные</string>
     <string name="widget_gone">Недоступный виджет</string>
     <string name="widgets">Виджеты</string>
-    <string name="widgets_summary">Удерживайте виджет на главном экране, чтобы изменить его высоту или настройки.</string>
+    <string name="widgets_summary">Удерживайте виджет на главном экране, чтобы изменить его размер или настройки.</string>
+    <string name="size_and_position">Размер и положение</string>
+    <string name="width">Ширина</string>
+    <string name="under_clock">Под часами</string>
+    <string name="above_apps">Над приложениями</string>
+    <string name="widget_page">Страница виджетов</string>
+    <string name="to_widget_page">На страницу виджетов</string>
+    <string name="to_home">На главный экран</string>
+    <string name="widget_page_summary">Отдельная страница только для виджетов. Чтобы открыть её, смахните вбок на главном экране.</string>
     <string name="add_to_both">На главный экран и в список</string>
     <string name="add_only_to_home">Только на главный экран</string>
     <string name="add_to_list">Только в список</string>

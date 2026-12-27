@@ -55,8 +55,7 @@ class HomeActivity : ComponentActivity() {
     /** The home button or gesture. Going back from an app only starts the activity again. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        state.goHome(animated = !isReturning)
-        if (!isReturning) state.homePresses++
+        state.startOver(animated = !isReturning)
     }
 }
 

@@ -1,6 +1,7 @@
 package io.github.monosans.grafema.ui
 
 import android.content.Intent
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,6 +9,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides.Companion.Horizontal
+import androidx.compose.foundation.layout.WindowInsetsSides.Companion.Vertical
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -16,14 +19,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -44,8 +53,9 @@ import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.isTablet
+import kotlin.math.abs
 
-/** The clock and the widgets at the top, the apps at the bottom, where a thumb reaches them. */
+/** The home screen and, if the user has put widgets there, the page beside it. */
 @Composable
 fun Home(
     catalog: Catalog,
@@ -60,6 +70,18 @@ fun Home(
     val mover = rememberMover(catalog, launcher, state.moving) { state.moving = it }
     // The app that was being moved is gone.
     LaunchedEffect(mover == null) { if (mover == null) state.moving = null }
+    val preferences = catalog.preferences
+    val hasAside = preferences.asideWidgets.isNotEmpty()
+    SideEffect { state.hasAside = hasAside }
+    val pager = state.pager
+    val movedAside = preferences.widgets.find { it.id == state.movedWidget }?.isAside
+    LaunchedEffect(state.movedWidget, movedAside) {
+        if (movedAside != null) pager.animateScrollToPage(if (movedAside) 1 else 0)
+    }
+    val firstPresses = remember { state.homePresses }
+    LaunchedEffect(state.homePresses, hasAside) {
+        if (state.homePresses != firstPresses || !hasAside) pager.animateScrollToPage(0)
+    }
     Box(
         modifier
             .fillMaxSize()
@@ -72,64 +94,126 @@ fun Home(
                 if (mover == null) detectTapGestures(onLongPress = { state.menuOpen = true })
             }.pullsList(pull)
     ) {
-        val widgets = catalog.preferences.widgets
-        val layout = homeLayout(catalog.preferences)
-        val isTablet = LocalConfiguration.current.isTablet
-        val topAlignment = rememberGlidingAlignment(layout.top)
-        val appsAlignment = rememberGlidingAlignment(layout.apps)
-        val centering = if (layout.isSideBySide) Modifier else Modifier.padding(edges.centering)
-        val isTopCentered = layout.top == HomePlace.CENTER
-        val favorites =
-            @Composable { modifier: Modifier ->
-                Column(
-                    modifier.fillMaxWidth().padding(bottom = BOTTOM_PADDING),
-                    horizontalAlignment = appsAlignment
-                ) {
-                    // A grid takes nearly all of the width.
-                    val isCentered =
-                        isTablet &&
-                            layout.apps == HomePlace.CENTER &&
-                            !catalog.preferences.grid
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                            .scrollIfNeeded(color, state.homePresses)
-                            .graphicsLayer {
-                                // They go up with the finger, as if they had more to scroll.
-                                translationY = state.shiftFrom(0f) * PULL_DISTANCE.toPx()
-                            }
-                            .then(if (isCentered) centering else Modifier),
-                        Arrangement.Bottom,
-                        appsAlignment
-                    ) {
-                        Apps(
-                            apps = mover?.apps ?: catalog.favorites,
-                            catalog = catalog,
-                            color = color,
-                            onOpen = onOpen,
-                            onMenu = { state.menuApp = it },
-                            mover = mover
-                        )
-                    }
-                    mover?.let {
-                        MovePanel(
-                            mover = it,
-                            columns = columnsIn(catalog, homeAppsWidth(catalog.preferences)),
-                            onDone = { state.moving = null },
-                            modifier = Modifier.widthIn(
-                                max = MAX_ROW
-                            ).padding(12.dp, 8.dp, 12.dp, 0.dp)
-                        )
-                    }
+        Column(Modifier.fillMaxSize().windowInsetsPadding(screenInsets.only(Vertical))) {
+            val hasPages = pager.pageCount > 1
+            if (hasPages) {
+                PageDots(pager, color, Modifier.align(CenterHorizontally), isReversed = true)
+            }
+            HorizontalPager(
+                state = pager,
+                modifier = Modifier.weight(1f),
+                // Its widgets take too long to make while a finger turns the page.
+                beyondViewportPageCount = 1,
+                // One page would still take a finger that goes up a little aslant.
+                userScrollEnabled = hasPages && mover == null,
+                // Where phones have what is there to look at, away from everything to open.
+                reverseLayout = true
+            ) { page ->
+                val area =
+                    Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            // On its way it goes under the letters.
+                            alpha = 1f - abs(pager.getOffsetDistanceInPages(page)).coerceAtMost(1f)
+                        }.windowInsetsPadding(screenInsets.only(Horizontal))
+                        .padding(edges.padding)
+                if (page == 0) {
+                    HomePage(
+                        catalog = catalog,
+                        launcher = launcher,
+                        state = state,
+                        edges = edges,
+                        color = color,
+                        onOpen = onOpen,
+                        mover = mover,
+                        clockSpace = if (hasPages) CLOCK_SPACE - DOTS_HEIGHT else CLOCK_SPACE,
+                        modifier = area
+                    )
+                } else {
+                    AsidePage(catalog, launcher.widgets, state, color, area.goesUp(state))
                 }
             }
-        val top =
-            @Composable { modifier: Modifier, lack: Dp ->
+        }
+    }
+}
+
+/** They go up with the finger that opens the list, as if they had more to scroll. */
+private fun Modifier.goesUp(state: HomeState) = graphicsLayer {
+    translationY = state.shiftFrom(0f) * PULL_DISTANCE.toPx()
+}
+
+/** The clock and the widgets at the top, the apps at the bottom, where a thumb reaches them. */
+@Composable
+private fun HomePage(
+    catalog: Catalog,
+    launcher: Launcher,
+    state: HomeState,
+    edges: LetterEdges,
+    color: Color,
+    onOpen: (App) -> Unit,
+    mover: Mover?,
+    clockSpace: Dp,
+    modifier: Modifier = Modifier
+) {
+    val widgets = catalog.preferences.homeWidgets
+    val layout = homeLayout(catalog.preferences)
+    val isTablet = LocalConfiguration.current.isTablet
+    val topAlignment = rememberGlidingAlignment(layout.top)
+    val appsAlignment = rememberGlidingAlignment(layout.apps)
+    val centering = if (layout.isSideBySide) Modifier else Modifier.padding(edges.centering)
+    val isTopCentered = layout.top == HomePlace.CENTER
+    val favorites =
+        @Composable { modifier: Modifier ->
+            Column(
+                modifier.fillMaxWidth().padding(bottom = BOTTOM_PADDING),
+                horizontalAlignment = appsAlignment
+            ) {
+                // A grid takes nearly all of the width.
+                val isCentered =
+                    isTablet &&
+                        layout.apps == HomePlace.CENTER &&
+                        !catalog.preferences.grid
                 Column(
-                    modifier.then(if (isTopCentered && isTablet) centering else Modifier),
-                    horizontalAlignment = topAlignment
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .scrollIfNeeded(color, state.homePresses)
+                        .goesUp(state)
+                        .then(if (isCentered) centering else Modifier),
+                    Arrangement.Bottom,
+                    appsAlignment
                 ) {
+                    Apps(
+                        apps = mover?.apps ?: catalog.favorites,
+                        catalog = catalog,
+                        color = color,
+                        onOpen = onOpen,
+                        onMenu = { state.menuApp = it },
+                        mover = mover
+                    )
+                }
+                mover?.let {
+                    MovePanel(
+                        mover = it,
+                        columns = columnsIn(catalog, homeAppsWidth(catalog.preferences)),
+                        onDone = { state.moving = null },
+                        modifier = Modifier.widthIn(
+                            max = MAX_ROW
+                        ).padding(12.dp, 8.dp, 12.dp, 0.dp)
+                    )
+                }
+            }
+        }
+    // How far the widgets are on the way from the clock to the apps.
+    val lowness by animateFloatAsState(if (catalog.preferences.widgetsLow) 1f else 0f)
+    val top =
+        @Composable { modifier: Modifier, lack: Dp ->
+            Column(
+                modifier.then(if (isTopCentered && isTablet) centering else Modifier),
+                Arrangement.SpaceBetween,
+                topAlignment
+            ) {
+                Column(horizontalAlignment = topAlignment) {
                     GesturesNotice(
                         preferences = catalog.preferences,
                         state = state,
@@ -142,48 +226,49 @@ fun Home(
                         // The widgets of a phone need all of the width.
                         modifier =
                             (if (isTopCentered && !isTablet) centering else Modifier)
-                                .padding(SIDE_PADDING, 32.dp, SIDE_PADDING, 24.dp),
+                                .padding(SIDE_PADDING, clockSpace, SIDE_PADDING, 24.dp),
                         alignment = topAlignment,
                         // A full screen may have no other spot to hold.
                         onHold = { state.menuOpen = true }.takeIf { mover == null }
                     )
-                    // The arrows need their space.
-                    if (mover == null) {
-                        WidgetPages(
-                            catalog = catalog,
-                            widgets = launcher.widgets,
-                            state = state,
-                            color = color,
-                            lack = lack,
-                            modifier = Modifier.weight(1f, fill = false)
-                        )
-                    }
+                }
+                // The arrows need their space.
+                if (mover == null) {
+                    WidgetPages(
+                        catalog = catalog,
+                        widgets = launcher.widgets,
+                        state = state,
+                        color = color,
+                        place = layout.top,
+                        lack = lack,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
                 }
             }
-        val area =
-            Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(screenInsets)
-                .padding(edges.padding)
+        }
+    BoxWithConstraints(modifier) {
+        val height = maxHeight
         if (layout.isSideBySide) {
-            Row(area) {
+            Row {
                 if (layout.appsComeFirst) favorites(Modifier.weight(1f).fillMaxHeight())
                 // Next to a clock alone the apps can come closer.
                 val fill = widgets.isNotEmpty() || layout.top != HomePlace.START
-                top(Modifier.weight(1f, fill).fillMaxHeight(), 0.dp)
+                top(Modifier.weight(1f, fill).heightIn(min = height * lowness), 0.dp)
                 if (!layout.appsComeFirst) favorites(Modifier.weight(1f).fillMaxHeight())
             }
         } else {
-            BoxWithConstraints(area) {
-                val height = maxHeight
-                val count = catalog.favorites.size.coerceAtLeast(2)
-                val rows = appsHeight(count, catalog, maxWidth) + BOTTOM_PADDING
-                // However high the widgets are, that much is left for the apps: two rows on a phone.
-                val least = minOf(rows, height * 0.3f)
-                Column {
-                    top(Modifier.fillMaxWidth().heightIn(max = height - least), rows - least)
-                    favorites(Modifier.weight(1f))
-                }
+            val count = catalog.favorites.size.coerceAtLeast(2)
+            val rows = appsHeight(count, catalog, maxWidth) + BOTTOM_PADDING
+            // However high the widgets are, that much is left for the apps: two rows on a phone.
+            val least = minOf(rows, height * 0.3f)
+            Column {
+                val most = height - least
+                val free = (height - rows).coerceIn(0.dp, most)
+                top(
+                    Modifier.fillMaxWidth().heightIn(min = free * lowness, max = most),
+                    rows - least
+                )
+                favorites(Modifier.weight(1f))
             }
         }
     }
@@ -224,11 +309,16 @@ private fun Modifier.scrollIfNeeded(color: Color, homePresses: Int): Modifier {
     )
 }
 
-/** The menu of the home screen itself. */
+/**
+ * The menu of the home screen itself.
+ *
+ * @param isAside Whether it is open on the page beside it.
+ */
 @Composable
 fun HomeMenu(
     isOpen: Boolean,
     finger: Finger,
+    isAside: Boolean,
     onOpenPrivateSpace: (() -> Unit)?,
     onDismiss: () -> Unit
 ) {
@@ -236,7 +326,7 @@ fun HomeMenu(
     val items =
         listOf(
             R.string.wallpaper to context.wallpaperChooser(),
-            R.string.add_widget to Intent(context, WidgetsActivity::class.java),
+            R.string.add_widget to WidgetsActivity.intent(context, isAside),
             R.string.edit_home to SettingsActivity.intent(context, SettingsPage.HOME),
             R.string.settings to Intent(context, SettingsActivity::class.java)
         )
@@ -273,3 +363,6 @@ fun HomeMenu(
 
 val MAX_ROW = 420.dp
 private val BOTTOM_PADDING = 16.dp
+
+/** Above the clock. */
+private val CLOCK_SPACE = 32.dp

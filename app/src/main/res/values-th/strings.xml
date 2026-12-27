@@ -87,7 +87,15 @@
     <string name="weight_medium">ปานกลาง</string>
     <string name="widget_gone">วิดเจ็ตไม่พร้อมใช้งาน</string>
     <string name="widgets">วิดเจ็ต</string>
-    <string name="widgets_summary">แตะวิดเจ็ตบนหน้าจอหลักค้างไว้เพื่อเปลี่ยนความสูงหรือการตั้งค่า</string>
+    <string name="widgets_summary">แตะวิดเจ็ตบนหน้าจอหลักค้างไว้เพื่อเปลี่ยนขนาดหรือการตั้งค่า</string>
+    <string name="size_and_position">ขนาดและตำแหน่ง</string>
+    <string name="width">ความกว้าง</string>
+    <string name="under_clock">ใต้นาฬิกา</string>
+    <string name="above_apps">เหนือแอป</string>
+    <string name="widget_page">หน้าวิดเจ็ต</string>
+    <string name="to_widget_page">ย้ายไปที่หน้าวิดเจ็ต</string>
+    <string name="to_home">ย้ายไปที่หน้าจอหลัก</string>
+    <string name="widget_page_summary">หน้าสำหรับวิดเจ็ตโดยเฉพาะ ปัดไปด้านข้างบนหน้าจอหลักเพื่อเปิด</string>
     <string name="add_to_both">บนหน้าจอหลักและในรายชื่อแอป</string>
     <string name="add_only_to_home">บนหน้าจอหลักเท่านั้น</string>
     <string name="add_to_list">เฉพาะในรายชื่อแอป</string>

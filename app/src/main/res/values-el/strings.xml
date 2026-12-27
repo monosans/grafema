@@ -87,7 +87,15 @@
     <string name="weight_medium">Μεσαίο</string>
     <string name="widget_gone">Μη διαθέσιμο γραφικό στοιχείο</string>
     <string name="widgets">Γραφικά στοιχεία</string>
-    <string name="widgets_summary">Πατήστε παρατεταμένα ένα γραφικό στοιχείο στην αρχική οθόνη για να αλλάξετε το ύψος ή τις ρυθμίσεις του.</string>
+    <string name="widgets_summary">Πατήστε παρατεταμένα ένα γραφικό στοιχείο στην αρχική οθόνη για να αλλάξετε το μέγεθος ή τις ρυθμίσεις του.</string>
+    <string name="size_and_position">Μέγεθος και θέση</string>
+    <string name="width">Πλάτος</string>
+    <string name="under_clock">Κάτω από το ρολόι</string>
+    <string name="above_apps">Πάνω από τις εφαρμογές</string>
+    <string name="widget_page">Σελίδα γραφικών στοιχείων</string>
+    <string name="to_widget_page">Μετακίνηση στη σελίδα γραφικών στοιχείων</string>
+    <string name="to_home">Μετακίνηση στην αρχική οθόνη</string>
+    <string name="widget_page_summary">Μια σελίδα μόνο για γραφικά στοιχεία. Για να την ανοίξετε, σύρετε στο πλάι στην αρχική οθόνη.</string>
     <string name="add_to_both">Στην αρχική οθόνη και στη λίστα</string>
     <string name="add_only_to_home">Μόνο στην αρχική οθόνη</string>
     <string name="add_to_list">Μόνο στη λίστα</string>

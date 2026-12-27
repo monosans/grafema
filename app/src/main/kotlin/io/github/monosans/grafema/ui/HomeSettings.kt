@@ -1,6 +1,5 @@
 package io.github.monosans.grafema.ui
 
-import android.content.Intent
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +37,7 @@ import io.github.monosans.grafema.data.ClockSize
 import io.github.monosans.grafema.data.ClockWeight
 import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.columnsOn
 import io.github.monosans.grafema.data.isTablet
 
@@ -113,19 +113,20 @@ private fun ColumnScope.PlaceChoices(
     place: HomePlace,
     onChoose: (HomePlace) -> Unit
 ) {
+    Header(title)
+    Segments(placeNames(), place, onChoose)
+}
+
+/** In the order they are on the screen. */
+@Composable
+fun placeNames(): List<Pair<HomePlace, String>> {
     val left = stringResource(R.string.rail_left)
     val right = stringResource(R.string.rail_right)
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-    Header(title)
-    Segments(
-        // In the order they are on the screen.
-        listOf(
-            HomePlace.START to if (isLtr) left else right,
-            HomePlace.CENTER to stringResource(R.string.place_center),
-            HomePlace.END to if (isLtr) right else left
-        ),
-        place,
-        onChoose
+    return listOf(
+        HomePlace.START to if (isLtr) left else right,
+        HomePlace.CENTER to stringResource(R.string.place_center),
+        HomePlace.END to if (isLtr) right else left
     )
 }
 
@@ -244,9 +245,26 @@ private fun ColumnScope.AppsOnHome(catalog: Catalog, launcher: Launcher) {
 
 @Composable
 private fun ColumnScope.WidgetSettings(catalog: Catalog, launcher: Launcher) {
-    val context = LocalContext.current
-    val widgets = catalog.preferences.widgets
+    val preferences = catalog.preferences
     Header(stringResource(R.string.widgets))
+    WidgetRows(preferences.homeWidgets, launcher, isAside = false)
+    if (preferences.homeWidgets.isNotEmpty()) {
+        val heights =
+            listOf(
+                false to stringResource(R.string.under_clock),
+                true to stringResource(R.string.above_apps)
+            )
+        Segments(heights, preferences.widgetsLow, launcher::setWidgetsLow)
+    }
+    if (preferences.widgets.isNotEmpty()) Note(stringResource(R.string.widgets_summary))
+    Header(stringResource(R.string.widget_page))
+    WidgetRows(preferences.asideWidgets, launcher, isAside = true)
+    Note(stringResource(R.string.widget_page_summary))
+}
+
+@Composable
+private fun WidgetRows(widgets: List<Widget>, launcher: Launcher, isAside: Boolean) {
+    val context = LocalContext.current
     widgets.forEachIndexed { index, widget ->
         val name =
             remember(widget.id) {
@@ -263,9 +281,8 @@ private fun ColumnScope.WidgetSettings(catalog: Catalog, launcher: Launcher) {
     LinkRow(
         title = stringResource(R.string.add_widget),
         shapes = ListItemDefaults.segmentedShapes(widgets.size, widgets.size + 1),
-        onClick = { context.tryStart(Intent(context, WidgetsActivity::class.java)) }
+        onClick = { context.tryStart(WidgetsActivity.intent(context, isAside)) }
     )
-    if (widgets.isNotEmpty()) Note(stringResource(R.string.widgets_summary))
 }
 
 /**

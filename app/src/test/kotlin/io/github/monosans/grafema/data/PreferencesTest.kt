@@ -23,4 +23,17 @@ class PreferencesTest {
             read("""{"customizations":{"a":{"letters":{"ru":["Я"]},"new":1}}}""")
         )
     }
+
+    @Test
+    fun `widgets change places only on the same page`() {
+        val (one, other, aside) =
+            listOf(Widget(1, 102), Widget(2, 220), Widget(3, 102, isAside = true))
+        val preferences = Preferences(widgets = listOf(one, aside, other))
+        assertEquals(
+            listOf(other, aside, one),
+            preferences.withSwappedWidgets(one.id, other.id).widgets
+        )
+        assertEquals(preferences, preferences.withSwappedWidgets(one.id, aside.id))
+        assertEquals(preferences, preferences.withSwappedWidgets(one.id, 4))
+    }
 }

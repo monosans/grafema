@@ -16,10 +16,21 @@ import kotlinx.serialization.Serializable
 
 /**
  * @property id The number the system knows the widget by.
- * @property height In dp. The width is that of the screen.
+ * @property height In dp, that of whole rows.
+ * @property columns How many of the four it takes. Next to a narrow one there is space for others.
+ * @property place Where it stands if it has such a row for itself, or null for where the clock does.
+ * @property isAside Whether it is on the page beside the home screen.
  */
 @Serializable
-data class Widget(val id: Int, val height: Int)
+data class Widget(
+    val id: Int,
+    val height: Int,
+    val columns: Int = WidgetSizes.COLUMNS,
+    val place: HomePlace? = null,
+    val isAside: Boolean = false
+) {
+    val rows: Int get() = WidgetSizes.rowsFor(height.toFloat())
+}
 
 /** @param ids The new numbers by the old ones. Others may be taken by now. */
 fun List<Widget>.renumbered(ids: Map<Int, Int>): List<Widget> = mapNotNull { widget ->
@@ -99,7 +110,7 @@ class Widgets(private val context: Context) {
     }
 
     /** Null as with [infoOf]. */
-    fun heightsOf(id: Int): WidgetHeights? = infoOf(id)?.let { WidgetHeights.of(it, context) }
+    fun sizesOf(id: Int): WidgetSizes? = infoOf(id)?.let { WidgetSizes.of(it, context) }
 
     private class Host(context: Context) : AppWidgetHost(context, HOST_ID) {
         override fun onCreateView(

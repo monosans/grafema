@@ -2,8 +2,11 @@ package io.github.monosans.grafema.ui
 
 import android.view.ViewGroup
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,17 +30,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.monosans.grafema.data.Catalog
+import io.github.monosans.grafema.data.CellRange
+import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.WidgetFrame
+import io.github.monosans.grafema.data.WidgetSizes
 import io.github.monosans.grafema.data.Widgets
 import kotlin.math.abs
 import kotlinx.coroutines.launch
@@ -46,6 +56,7 @@ import kotlinx.coroutines.launch
  * The widgets, one below the other as long as the apps have enough space left. Otherwise they go on
  * pages to swipe through sideways, so that nothing but the apps ever scrolls up and down.
  *
+ * @param place Where one that is narrower than the screen stands.
  * @param lack How much of the height open to the widgets the apps would need as well.
  */
 @Composable
@@ -54,28 +65,26 @@ fun WidgetPages(
     widgets: Widgets,
     state: HomeState,
     color: Color,
+    place: HomePlace,
     lack: Dp,
     modifier: Modifier = Modifier
 ) {
-    val shown = catalog.preferences.widgets
+    val shown = catalog.preferences.homeWidgets
     if (shown.isEmpty()) return
-    val limits =
-        remember(shown.map(Widget::id), catalog.apps) {
-            shown.map { widgets.heightsOf(it.id)?.range ?: it.height..it.height }
-        }
+    val sizes = rememberSizes(shown, widgets, catalog)
     BoxWithConstraints(modifier.widthIn(max = MAX_ROW).fillMaxWidth()) {
         if (maxHeight < LEAST_ROOM) return@BoxWithConstraints
-        val heights =
-            shown.mapIndexed { index, widget ->
-                val chosen = state.widgetHeight?.takeIf { widget.id == state.menuWidget }
-                (chosen ?: widget.height).coerceIn(limits[index]).dp + WIDGET_GAP
-            }
-        val dots = if (shown.size > 1) DOTS_HEIGHT else 0.dp
+        val width = maxWidth
+        val heights = heightsOf(shown, sizes)
+        val rows = rowsOf(shown, sizes)
+        val dots = if (rows.size > 1) DOTS_HEIGHT else 0.dp
         val most = (maxHeight - dots).coerceAtLeast(WIDGET_GAP)
-        val stack = stackOf(heights, room = maxHeight - lack, most = most)
+        val stack =
+            stackOf(rows.map { it.maxOf(heights::get) }, room = maxHeight - lack, most = most)
+        val places = stack.pages.map { it.map(rows::get) }
         SideEffect {
             state.widgetRoom = most - WIDGET_GAP
-            state.widgetPages = stack.pages
+            state.widgetPages = places
         }
         val pager = rememberPagerState(state.widgetPage) { stack.pages.size }
         LaunchedEffect(pager) {
@@ -87,8 +96,8 @@ fun WidgetPages(
             if (shown.size > known) pager.animateScrollToPage(stack.pages.lastIndex)
             known = shown.size
         }
-        val menuPage = stack.pages.indexOfFirst { page ->
-            page.any { shown[it].id == (state.menuWidget ?: state.movedWidget) }
+        val menuPage = places.indexOfFirst { page ->
+            page.flatten().any { shown[it].id == (state.menuWidget ?: state.movedWidget) }
         }
         LaunchedEffect(menuPage) {
             // A widget that gets higher or changes places may have to go on another page.
@@ -103,12 +112,19 @@ fun WidgetPages(
                 userScrollEnabled = stack.pages.size > 1
             ) { page ->
                 Column(Modifier.fillMaxWidth().height(stack.height)) {
-                    for (index in stack.pages[page]) {
-                        val widget = shown[index]
-                        val height = minOf(heights[index], stack.height)
-                        // The system may have changed the widget along with its app.
-                        key(widget.id, catalog.apps) {
-                            WidgetItem(widget, height, limits[index].first.dp, widgets, state)
+                    for (row in places[page]) {
+                        WidgetRow(placeOf(row, shown) ?: place) {
+                            for (index in row) {
+                                WidgetItem(
+                                    widget = shown[index],
+                                    width = width,
+                                    height = minOf(heights[index], stack.height),
+                                    sizes = sizes[index],
+                                    catalog = catalog,
+                                    widgets = widgets,
+                                    state = state
+                                )
+                            }
                         }
                     }
                 }
@@ -118,12 +134,40 @@ fun WidgetPages(
     }
 }
 
-/** A tap on them turns the page too, for those who find swiping hard. */
+/** Of a widget that is gone only the size it had is known. */
 @Composable
-private fun PageDots(pager: PagerState, color: Color) {
+fun rememberSizes(shown: List<Widget>, widgets: Widgets, catalog: Catalog): List<WidgetSizes> =
+    remember(shown.map(Widget::id), catalog.apps) {
+        shown.map {
+            widgets.sizesOf(it.id)
+                ?: WidgetSizes(
+                    CellRange(it.columns, it.columns..it.columns),
+                    CellRange(it.rows, it.rows..it.rows)
+                )
+        }
+    }
+
+/** How high the widgets [shown] are, each with the space around it. */
+fun heightsOf(shown: List<Widget>, sizes: List<WidgetSizes>): List<Dp> =
+    shown.zip(sizes) { widget, size ->
+        WidgetSizes.heightOf(size.rowsOf(widget)).dp + WIDGET_GAP
+    }
+
+/**
+ * A tap on them turns the page too, for those who find swiping hard.
+ *
+ * @param isReversed Whether the first page is the last one in the direction of reading.
+ */
+@Composable
+fun PageDots(
+    pager: PagerState,
+    color: Color,
+    modifier: Modifier = Modifier,
+    isReversed: Boolean = false
+) {
     val scope = rememberCoroutineScope()
     Spacer(
-        Modifier
+        modifier
             .size(DOT_SPACING * pager.pageCount + DOTS_HEIGHT, DOTS_HEIGHT)
             // The pages themselves can be turned without a finger.
             .clearAndSetSemantics {}
@@ -136,8 +180,8 @@ private fun PageDots(pager: PagerState, color: Color) {
                 val shadow = shadowFor(color)
                 for (page in 0..<pager.pageCount) {
                     val shift = (page - (pager.pageCount - 1) / 2f) * DOT_SPACING.toPx()
-                    val isLtr = layoutDirection == LayoutDirection.Ltr
-                    val middle = center + Offset(if (isLtr) shift else -shift, 0f)
+                    val goesRight = (layoutDirection == LayoutDirection.Ltr) != isReversed
+                    val middle = center + Offset(if (goesRight) shift else -shift, 0f)
                     val distance = abs(page - position).coerceAtMost(1f)
                     if (shadow.blurRadius > 0f) {
                         drawCircle(
@@ -152,16 +196,67 @@ private fun PageDots(pager: PagerState, color: Color) {
     )
 }
 
-/** @param least The height it needs. With less it is shown smaller. */
+/** How far apart two columns are where a whole row has this [width]. */
+fun columnWidth(width: Dp): Dp = (width - WIDGET_PADDING * 2 + WIDGET_GAP) / WidgetSizes.COLUMNS
+
 @Composable
-private fun WidgetItem(widget: Widget, height: Dp, least: Dp, widgets: Widgets, state: HomeState) {
+fun WidgetRow(
+    place: HomePlace,
+    modifier: Modifier = Modifier,
+    content: @Composable RowScope.() -> Unit
+) {
+    Row(
+        modifier.fillMaxWidth().padding(horizontal = WIDGET_PADDING),
+        Arrangement.spacedBy(WIDGET_GAP, rememberGlidingAlignment(place)),
+        content = content
+    )
+}
+
+/**
+ * @param width That of a whole row.
+ * @param height With less than the [sizes] allow it is shown smaller.
+ */
+@Composable
+fun WidgetItem(
+    widget: Widget,
+    width: Dp,
+    height: Dp,
+    sizes: WidgetSizes,
+    catalog: Catalog,
+    widgets: Widgets,
+    state: HomeState
+) {
+    val least = WidgetSizes.heightOf(sizes.rows.choices.first).dp
+    val modifier =
+        Modifier
+            .padding(vertical = WIDGET_GAP / 2)
+            .size(columnWidth(width) * sizes.columnsOf(widget) - WIDGET_GAP, height - WIDGET_GAP)
+            .then(
+                if (widget.id == state.menuWidget) {
+                    Modifier.onGloballyPositioned {
+                        state.widgetBounds = Rect(it.positionInRoot(), it.size.toSize())
+                    }
+                } else {
+                    Modifier
+                }
+            )
+    // The system may have changed the widget along with its app.
+    key(widget.id, catalog.apps) { WidgetContent(widget.id, least, widgets, state, modifier) }
+}
+
+@Composable
+private fun WidgetContent(
+    id: Int,
+    least: Dp,
+    widgets: Widgets,
+    state: HomeState,
+    modifier: Modifier = Modifier
+) {
     val context = LocalContext.current
     val view =
         remember {
-            state.widgetViews[widget.id]
-                ?: widgets
-                    .createView(context, widget.id)
-                    ?.also { state.widgetViews[widget.id] = it }
+            state.widgetViews[id]
+                ?: widgets.createView(context, id)?.also { state.widgetViews[id] = it }
         } ?: return
     val leastPixels = with(LocalDensity.current) { least.roundToPx() }
     AndroidView(
@@ -169,25 +264,43 @@ private fun WidgetItem(widget: Widget, height: Dp, least: Dp, widgets: Widgets, 
             (view.parent as? ViewGroup)?.removeView(view)
             WidgetFrame(it).apply { addView(view) }
         },
-        modifier =
-            Modifier
-                .padding(horizontal = WIDGET_PADDING, vertical = WIDGET_GAP / 2)
-                .fillMaxWidth()
-                .height(height - WIDGET_GAP)
+        modifier = modifier
     ) {
         it.least = leastPixels
-        view.onHold = { state.openWidgetMenu(widget.id) }
+        view.onHold = { state.openWidgetMenu(id) }
     }
 }
 
+/** The indexes of the widgets in each row of each page or column. */
+typealias WidgetPlaces = List<List<List<Int>>>
+
+/** Fills each row with as many of the [widgets] as fit, in their order. */
+fun rowsOf(widgets: List<Widget>, sizes: List<WidgetSizes>): List<List<Int>> {
+    val rows = mutableListOf<MutableList<Int>>()
+    var left = 0
+    widgets.zip(sizes) { widget, size -> size.columnsOf(widget) }.forEachIndexed { index, columns ->
+        if (columns > left) {
+            rows += mutableListOf<Int>()
+            left = WidgetSizes.COLUMNS
+        }
+        rows.last() += index
+        left -= columns
+    }
+    return rows
+}
+
+/** Where a [row] that isn't full stands, or null if the user hasn't chosen that. */
+fun placeOf(row: List<Int>, widgets: List<Widget>): HomePlace? =
+    row.firstNotNullOfOrNull { widgets[it].place }
+
 /**
- * @property pages The indexes of the widgets on each page.
+ * @property pages The indexes of the rows on each page.
  * @property height That of every page.
  */
 data class WidgetStack(val pages: List<List<Int>>, val height: Dp)
 
 /**
- * Puts widgets of these [heights] on one page if they fit into the [room], and otherwise on as many
+ * Puts rows of these [heights] on one page if they fit into the [room], and otherwise on as many
  * as it takes. The highest one then sets the height, but none gets more than [most].
  */
 fun stackOf(heights: List<Dp>, room: Dp, most: Dp): WidgetStack {
@@ -207,7 +320,8 @@ fun stackOf(heights: List<Dp>, room: Dp, most: Dp): WidgetStack {
     return WidgetStack(pages, height)
 }
 
-private val WIDGET_GAP = 8.dp
+/** Between two widgets. */
+val WIDGET_GAP = 8.dp
 
 /** With less there is no point in showing any widgets. */
 private val LEAST_ROOM = 64.dp
@@ -217,4 +331,4 @@ private val WIDGET_PADDING = 16.dp
 
 private val DOT = 3.dp
 private val DOT_SPACING = 14.dp
-private val DOTS_HEIGHT = 24.dp
+val DOTS_HEIGHT = 24.dp
