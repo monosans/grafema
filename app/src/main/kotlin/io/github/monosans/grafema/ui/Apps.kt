@@ -337,7 +337,7 @@ private val MAX_TABLET_GRID = 840.dp
 /** For text of the usual size. */
 private val MIN_NAME = 72.dp
 private val MIN_TABLET_NAME = 100.dp
-private val TILE_GAP = 16.dp
+val TILE_GAP = 16.dp
 private val TILE_PADDING = 4.dp
 private val NAME_GAP = 8.dp
 

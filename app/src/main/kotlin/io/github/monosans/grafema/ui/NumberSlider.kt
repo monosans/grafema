@@ -55,7 +55,14 @@ fun rememberSliderState(value: Int, range: IntRange): SliderState {
         }
     LaunchedEffect(state, value) {
         if (state.number != value) {
-            animate(state.value, value.toFloat()) { now, _ -> state.value = now }
+            var last = state.value
+            animate(last, value.toFloat()) { now, _ ->
+                // Any other value is from a finger, which goes first.
+                if (state.value == last) {
+                    state.value = now
+                    last = state.value
+                }
+            }
         }
     }
     return state
