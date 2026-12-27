@@ -205,6 +205,8 @@ class Launcher(private val context: Context) {
 
     fun setTopPlace(place: HomePlace) = edit { it.copy(topPlace = place) }
 
+    fun setWidgetsLow(low: Boolean) = edit { it.copy(widgetsLow = low) }
+
     fun setColumns(count: Int?) = edit { it.copy(columns = count) }
 
     fun setGridNames(shown: Boolean) = edit { it.copy(gridNames = shown) }
@@ -254,9 +256,11 @@ class Launcher(private val context: Context) {
         refresh.tryEmit(Unit)
     }
 
-    /** Puts the widget with this [id] on the home screen. */
-    fun addWidget(id: Int) {
-        val widget = Widget(id, (widgets.heightsOf(id) ?: return).initial)
+    /** Puts the widget with this [id] on the home screen or the page beside it. */
+    fun addWidget(id: Int, isAside: Boolean = false) {
+        val (columns, rows) = widgets.sizesOf(id) ?: return
+        val height = WidgetSizes.heightOf(rows.initial)
+        val widget = Widget(id, height, columns.initial, isAside = isAside)
         edit { preferences ->
             preferences.copy(widgets = preferences.widgets.filter { it.id != id } + widget)
         }
@@ -269,10 +273,15 @@ class Launcher(private val context: Context) {
         }
     }
 
-    fun resizeWidget(widget: Widget, height: Int) = edit { preferences ->
-        val resized =
-            preferences.widgets.map { if (it.id == widget.id) it.copy(height = height) else it }
-        preferences.copy(widgets = resized)
+    fun changeWidget(widget: Widget, change: Widget.() -> Widget) = edit { preferences ->
+        val changed = preferences.widgets.map { if (it.id == widget.id) it.change() else it }
+        preferences.copy(widgets = changed)
+    }
+
+    /** Takes [widget] from the home screen to the page beside it or back. It comes last there. */
+    fun setAside(widget: Widget, isAside: Boolean) = edit { preferences ->
+        val (moved, others) = preferences.widgets.partition { it.id == widget.id }
+        preferences.copy(widgets = others + moved.map { it.copy(isAside = isAside) })
     }
 
     /** Puts [widget] in the place of [other], and [other] in the place of [widget]. */

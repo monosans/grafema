@@ -87,7 +87,15 @@
     <string name="weight_medium">בינוני</string>
     <string name="widget_gone">ווידג\'ט לא זמין</string>
     <string name="widgets">ווידג\'טים</string>
-    <string name="widgets_summary">כדי לשנות את הגובה או את ההגדרות של ווידג\'ט, לוחצים עליו לחיצה ארוכה במסך הבית.</string>
+    <string name="widgets_summary">כדי לשנות את הגודל או את ההגדרות של ווידג\'ט, לוחצים עליו לחיצה ארוכה במסך הבית.</string>
+    <string name="size_and_position">גודל ומיקום</string>
+    <string name="width">רוחב</string>
+    <string name="under_clock">מתחת לשעון</string>
+    <string name="above_apps">מעל האפליקציות</string>
+    <string name="widget_page">דף הווידג\'טים</string>
+    <string name="to_widget_page">העברה לדף הווידג\'טים</string>
+    <string name="to_home">העברה למסך הבית</string>
+    <string name="widget_page_summary">דף שמיועד רק לווידג\'טים. כדי לפתוח אותו, מחליקים הצידה במסך הבית.</string>
     <string name="add_to_both">במסך הבית וברשימה</string>
     <string name="add_only_to_home">רק במסך הבית</string>
     <string name="add_to_list">רק ברשימה</string>

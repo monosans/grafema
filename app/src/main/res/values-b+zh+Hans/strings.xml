@@ -87,7 +87,15 @@
     <string name="weight_medium">标准</string>
     <string name="widget_gone">微件不可用</string>
     <string name="widgets">微件</string>
-    <string name="widgets_summary">在主屏幕上长按微件，可更改其高度或设置。</string>
+    <string name="widgets_summary">在主屏幕上长按微件，可更改其大小或设置。</string>
+    <string name="size_and_position">大小和位置</string>
+    <string name="width">宽度</string>
+    <string name="under_clock">时钟下方</string>
+    <string name="above_apps">应用上方</string>
+    <string name="widget_page">微件页</string>
+    <string name="to_widget_page">移到微件页</string>
+    <string name="to_home">移到主屏幕</string>
+    <string name="widget_page_summary">专门放微件的页面。在主屏幕上横向滑动即可打开。</string>
     <string name="add_to_both">添加到主屏幕和列表</string>
     <string name="add_only_to_home">仅添加到主屏幕</string>
     <string name="add_to_list">仅添加到列表</string>

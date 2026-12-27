@@ -87,7 +87,15 @@
     <string name="weight_medium">標準</string>
     <string name="widget_gone">無法使用的小工具</string>
     <string name="widgets">小工具</string>
-    <string name="widgets_summary">在主畫面上長按小工具，即可變更高度或設定。</string>
+    <string name="widgets_summary">在主畫面上長按小工具，即可變更大小或設定。</string>
+    <string name="size_and_position">大小和位置</string>
+    <string name="width">寬度</string>
+    <string name="under_clock">時鐘下方</string>
+    <string name="above_apps">應用程式上方</string>
+    <string name="widget_page">小工具頁面</string>
+    <string name="to_widget_page">移到小工具頁面</string>
+    <string name="to_home">移到主畫面</string>
+    <string name="widget_page_summary">專門放小工具的頁面。在主畫面上橫向滑動即可開啟。</string>
     <string name="add_to_both">加到主畫面和清單</string>
     <string name="add_only_to_home">只加到主畫面</string>
     <string name="add_to_list">只加入清單</string>

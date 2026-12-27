@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Widgets have sizes in cells, such as 2 × 2, and can stand side by side. Hold a widget and choose "Size and position" to pull its edges or tap the numbers.
+- A narrow widget stands on the left, in the middle or on the right.
+- Widgets can stand right above the apps instead of under the clock.
+- A page just for widgets beside the home screen. Hold a widget and choose "Move to the widget page".
+
 ## [0.1.0] - 2026-12-27
 
 The first release.

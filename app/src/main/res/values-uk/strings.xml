@@ -87,7 +87,15 @@
     <string name="weight_medium">Звичайний</string>
     <string name="widget_gone">Недоступний віджет</string>
     <string name="widgets">Віджети</string>
-    <string name="widgets_summary">Утримуйте віджет на головному екрані, щоб змінити його висоту або налаштування.</string>
+    <string name="widgets_summary">Утримуйте віджет на головному екрані, щоб змінити його розмір або налаштування.</string>
+    <string name="size_and_position">Розмір і положення</string>
+    <string name="width">Ширина</string>
+    <string name="under_clock">Під годинником</string>
+    <string name="above_apps">Над додатками</string>
+    <string name="widget_page">Сторінка віджетів</string>
+    <string name="to_widget_page">На сторінку віджетів</string>
+    <string name="to_home">На головний екран</string>
+    <string name="widget_page_summary">Окрема сторінка лише для віджетів. Щоб відкрити її, проведіть убік на головному екрані.</string>
     <string name="add_to_both">На головний екран і в список</string>
     <string name="add_only_to_home">Лише на головний екран</string>
     <string name="add_to_list">Лише в список</string>

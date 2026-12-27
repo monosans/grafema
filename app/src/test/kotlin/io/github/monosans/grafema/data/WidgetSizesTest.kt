@@ -8,17 +8,27 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
 @RunWith(RobolectricTestRunner::class)
-class WidgetHeightsTest {
+class WidgetSizesTest {
     @Test
-    fun `heights are rounded up to the rows of Android's own home screen`() {
+    fun `sizes are rounded up to the cells of Android's own home screen`() {
+        val widths = listOf(40f, 110f, 130f, 180f, 276f, 600f)
+        assertEquals(listOf(1, 2, 2, 3, 4, 4), widths.map(WidgetSizes::columnsFor))
         val heights = listOf(0f, 40f, 102f, 103f, 110f, 220f, 221f)
-        assertEquals(listOf(1, 1, 1, 2, 2, 2, 3), heights.map(WidgetHeights::rowsFor))
-        assertEquals(WidgetHeights(220, 102..338), WidgetHeights(least = 1, initial = 2, most = 3))
+        assertEquals(listOf(1, 1, 1, 2, 2, 2, 3), heights.map(WidgetSizes::rowsFor))
     }
 
     @Test
-    fun `the height at first is always among the choices`() {
-        assertEquals(WidgetHeights(220, 220..220), WidgetHeights(least = 3, initial = 2, most = 1))
+    fun `heights are those of whole rows`() {
+        assertEquals(listOf(102, 220, 338), listOf(1, 2, 3).map(WidgetSizes::heightOf))
+        assertEquals(listOf(0, 1, 1, 2), listOf(101f, 102f, 219f, 220f).map(WidgetSizes::rowsIn))
+        assertEquals(2, Widget(1, height = 171).rows)
+    }
+
+    @Test
+    fun `the size at first is always among the choices`() {
+        assertEquals(CellRange(2, 1..4), CellRange.of(2, least = 1, most = 4, canChange = true))
+        assertEquals(CellRange(2, 2..2), CellRange.of(2, least = 3, most = 1, canChange = true))
+        assertEquals(CellRange(2, 2..2), CellRange.of(2, least = 1, most = 4, canChange = false))
     }
 
     @Test

@@ -87,7 +87,15 @@
     <string name="weight_medium">Орташа</string>
     <string name="widget_gone">Қолжетімсіз виджет</string>
     <string name="widgets">Виджеттер</string>
-    <string name="widgets_summary">Виджеттің биіктігін немесе параметрлерін өзгерту үшін оны негізгі экранда басып тұрыңыз.</string>
+    <string name="widgets_summary">Виджеттің өлшемін немесе параметрлерін өзгерту үшін оны негізгі экранда басып тұрыңыз.</string>
+    <string name="size_and_position">Өлшемі мен орны</string>
+    <string name="width">Ені</string>
+    <string name="under_clock">Сағат астында</string>
+    <string name="above_apps">Қолданбалар үстінде</string>
+    <string name="widget_page">Виджеттер беті</string>
+    <string name="to_widget_page">Виджеттер бетіне жылжыту</string>
+    <string name="to_home">Негізгі экранға жылжыту</string>
+    <string name="widget_page_summary">Тек виджеттерге арналған бөлек бет. Оны ашу үшін негізгі экранда бүйірге сырғытыңыз.</string>
     <string name="add_to_both">Негізгі экранға және тізімге</string>
     <string name="add_only_to_home">Тек негізгі экранға</string>
     <string name="add_to_list">Тек тізімге</string>

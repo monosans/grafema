@@ -87,7 +87,15 @@
     <string name="weight_medium">सामान्य</string>
     <string name="widget_gone">विजेट उपलब्ध नहीं है</string>
     <string name="widgets">विजेट</string>
-    <string name="widgets_summary">विजेट की ऊंचाई या सेटिंग बदलने के लिए, उसे होम स्क्रीन पर दबाकर रखें.</string>
+    <string name="widgets_summary">विजेट का साइज़ या सेटिंग बदलने के लिए, उसे होम स्क्रीन पर दबाकर रखें.</string>
+    <string name="size_and_position">साइज़ और जगह</string>
+    <string name="width">चौड़ाई</string>
+    <string name="under_clock">घड़ी के नीचे</string>
+    <string name="above_apps">ऐप के ऊपर</string>
+    <string name="widget_page">विजेट पेज</string>
+    <string name="to_widget_page">विजेट पेज पर ले जाएं</string>
+    <string name="to_home">होम स्क्रीन पर ले जाएं</string>
+    <string name="widget_page_summary">सिर्फ़ विजेट के लिए एक अलग पेज. इसे खोलने के लिए, होम स्क्रीन पर बगल की ओर स्वाइप करें.</string>
     <string name="add_to_both">होम स्क्रीन और सूची में</string>
     <string name="add_only_to_home">सिर्फ़ होम स्क्रीन पर</string>
     <string name="add_to_list">सिर्फ़ सूची में</string>

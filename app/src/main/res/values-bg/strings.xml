@@ -87,7 +87,15 @@
     <string name="weight_medium">Нормален</string>
     <string name="widget_gone">Недостъпно приспособление</string>
     <string name="widgets">Приспособления</string>
-    <string name="widgets_summary">Задръжте върху приспособление на началния екран, за да промените височината или настройките му.</string>
+    <string name="widgets_summary">Задръжте върху приспособление на началния екран, за да промените размера или настройките му.</string>
+    <string name="size_and_position">Размер и положение</string>
+    <string name="width">Ширина</string>
+    <string name="under_clock">Под часовника</string>
+    <string name="above_apps">Над приложенията</string>
+    <string name="widget_page">Страница с приспособления</string>
+    <string name="to_widget_page">Към страницата с приспособления</string>
+    <string name="to_home">Към началния екран</string>
+    <string name="widget_page_summary">Отделна страница само за приспособления. За да я отворите, плъзнете настрани на началния екран.</string>
     <string name="add_to_both">На началния екран и в списъка</string>
     <string name="add_only_to_home">Само на началния екран</string>
     <string name="add_to_list">Само в списъка</string>

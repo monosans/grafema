@@ -87,7 +87,15 @@
     <string name="weight_medium">Vừa</string>
     <string name="widget_gone">Tiện ích không dùng được</string>
     <string name="widgets">Tiện ích</string>
-    <string name="widgets_summary">Chạm và giữ một tiện ích trên màn hình chính để thay đổi chiều cao hoặc chế độ cài đặt.</string>
+    <string name="widgets_summary">Chạm và giữ một tiện ích trên màn hình chính để thay đổi kích thước hoặc chế độ cài đặt.</string>
+    <string name="size_and_position">Kích thước và vị trí</string>
+    <string name="width">Chiều rộng</string>
+    <string name="under_clock">Dưới đồng hồ</string>
+    <string name="above_apps">Trên các ứng dụng</string>
+    <string name="widget_page">Trang tiện ích</string>
+    <string name="to_widget_page">Chuyển sang trang tiện ích</string>
+    <string name="to_home">Chuyển ra màn hình chính</string>
+    <string name="widget_page_summary">Trang chỉ dành cho tiện ích. Để mở, hãy vuốt sang bên trên màn hình chính.</string>
     <string name="add_to_both">Trên màn hình chính và trong danh sách</string>
     <string name="add_only_to_home">Chỉ trên màn hình chính</string>
     <string name="add_to_list">Chỉ trong danh sách</string>

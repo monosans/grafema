@@ -87,7 +87,15 @@
     <string name="weight_medium">標準</string>
     <string name="widget_gone">利用できないウィジェット</string>
     <string name="widgets">ウィジェット</string>
-    <string name="widgets_summary">ホーム画面のウィジェットを長押しすると、高さや設定を変更できます。</string>
+    <string name="widgets_summary">ホーム画面のウィジェットを長押しすると、サイズや設定を変更できます。</string>
+    <string name="size_and_position">サイズと位置</string>
+    <string name="width">幅</string>
+    <string name="under_clock">時計の下</string>
+    <string name="above_apps">アプリの上</string>
+    <string name="widget_page">ウィジェットページ</string>
+    <string name="to_widget_page">ウィジェットページへ移動</string>
+    <string name="to_home">ホーム画面へ移動</string>
+    <string name="widget_page_summary">ウィジェット専用のページです。ホーム画面で横にスワイプすると開きます。</string>
     <string name="add_to_both">ホーム画面と一覧に追加</string>
     <string name="add_only_to_home">ホーム画面にのみ追加</string>
     <string name="add_to_list">一覧にのみ追加</string>

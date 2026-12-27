@@ -44,7 +44,7 @@ fun homeLayout(preferences: Preferences): HomeLayout = homeLayout(
 fun homeLayout(preferences: Preferences, window: DpSize, isTablet: Boolean): HomeLayout {
     val isWide = window.width > window.height
     val isLow = window.height < TABLET_WIDTH_DP.dp
-    val hasWidgets = preferences.widgets.isNotEmpty()
+    val hasWidgets = preferences.homeWidgets.isNotEmpty()
     val isAtEnd = isTablet && preferences.sides == listOf(RailSide.START)
     val away = if (isAtEnd) HomePlace.END else HomePlace.START
     val opposite = if (isAtEnd) HomePlace.START else HomePlace.END

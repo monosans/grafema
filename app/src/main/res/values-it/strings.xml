@@ -87,7 +87,15 @@
     <string name="weight_medium">Normale</string>
     <string name="widget_gone">Widget non disponibile</string>
     <string name="widgets">Widget</string>
-    <string name="widgets_summary">Tieni premuto un widget nella schermata Home per cambiarne l\'altezza o le impostazioni.</string>
+    <string name="widgets_summary">Tieni premuto un widget nella schermata Home per cambiarne le dimensioni o le impostazioni.</string>
+    <string name="size_and_position">Dimensioni e posizione</string>
+    <string name="width">Larghezza</string>
+    <string name="under_clock">Sotto l\'orologio</string>
+    <string name="above_apps">Sopra le app</string>
+    <string name="widget_page">Pagina dei widget</string>
+    <string name="to_widget_page">Sposta nella pagina dei widget</string>
+    <string name="to_home">Sposta nella schermata Home</string>
+    <string name="widget_page_summary">Una pagina solo per i widget. Per aprirla, scorri di lato nella schermata Home.</string>
     <string name="add_to_both">Nella schermata Home e nell\'elenco</string>
     <string name="add_only_to_home">Solo nella schermata Home</string>
     <string name="add_to_list">Solo nell\'elenco</string>

@@ -87,7 +87,15 @@
     <string name="weight_medium">Orta</string>
     <string name="widget_gone">Kullanılamayan widget</string>
     <string name="widgets">Widget\'lar</string>
-    <string name="widgets_summary">Yüksekliğini veya ayarlarını değiştirmek için ana ekrandaki widget\'a dokunup basılı tutun.</string>
+    <string name="widgets_summary">Boyutunu veya ayarlarını değiştirmek için ana ekrandaki widget\'a dokunup basılı tutun.</string>
+    <string name="size_and_position">Boyut ve konum</string>
+    <string name="width">Genişlik</string>
+    <string name="under_clock">Saatin altında</string>
+    <string name="above_apps">Uygulamaların üstünde</string>
+    <string name="widget_page">Widget sayfası</string>
+    <string name="to_widget_page">Widget sayfasına taşı</string>
+    <string name="to_home">Ana ekrana taşı</string>
+    <string name="widget_page_summary">Yalnızca widget\'lar için ayrı bir sayfa. Açmak için ana ekranda yana kaydırın.</string>
     <string name="add_to_both">Ana ekranda ve listede</string>
     <string name="add_only_to_home">Yalnızca ana ekranda</string>
     <string name="add_to_list">Yalnızca listede</string>

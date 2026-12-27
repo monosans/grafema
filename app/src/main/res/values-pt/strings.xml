@@ -87,7 +87,15 @@
     <string name="weight_medium">Normal</string>
     <string name="widget_gone">Widget indisponível</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Mantenha um widget pressionado na tela inicial para mudar a altura ou as configurações dele.</string>
+    <string name="widgets_summary">Mantenha um widget pressionado na tela inicial para mudar o tamanho ou as configurações dele.</string>
+    <string name="size_and_position">Tamanho e posição</string>
+    <string name="width">Largura</string>
+    <string name="under_clock">Abaixo do relógio</string>
+    <string name="above_apps">Acima dos apps</string>
+    <string name="widget_page">Página de widgets</string>
+    <string name="to_widget_page">Mover para a página de widgets</string>
+    <string name="to_home">Mover para a tela inicial</string>
+    <string name="widget_page_summary">Uma página só para widgets. Para abrir, deslize para o lado na tela inicial.</string>
     <string name="add_to_both">Na tela inicial e na lista</string>
     <string name="add_only_to_home">Só na tela inicial</string>
     <string name="add_to_list">Só na lista</string>

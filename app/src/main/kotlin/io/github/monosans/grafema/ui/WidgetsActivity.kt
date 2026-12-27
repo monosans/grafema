@@ -16,6 +16,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -30,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -46,7 +48,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.WidgetFrame
-import io.github.monosans.grafema.data.WidgetHeights
+import io.github.monosans.grafema.data.WidgetSizes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -109,7 +111,7 @@ class WidgetsActivity : ComponentActivity() {
     }
 
     private fun finishAdding() {
-        launcher.addWidget(permission.release())
+        launcher.addWidget(permission.release(), intent.getBooleanExtra(IS_ASIDE, false))
         finish()
     }
 
@@ -122,10 +124,15 @@ class WidgetsActivity : ComponentActivity() {
         packageName
     }
 
-    private companion object {
-        const val CONFIGURE = 1
+    companion object {
+        private const val CONFIGURE = 1
+        private const val IS_ASIDE = "aside"
 
-        val AppWidgetProviderInfo.canSkipConfiguration: Boolean
+        /** @param isAside Whether the widget is for the page beside the home screen. */
+        fun intent(context: Context, isAside: Boolean): Intent =
+            Intent(context, WidgetsActivity::class.java).putExtra(IS_ASIDE, isAside)
+
+        private val AppWidgetProviderInfo.canSkipConfiguration: Boolean
             get() =
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
                     widgetFeatures and
@@ -174,9 +181,22 @@ private fun WidgetsScreen(
 fun WidgetPreview(info: AppWidgetProviderInfo, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     Column(modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-        Text(info.loadLabel(context.packageManager), style = MaterialTheme.typography.titleMedium)
+        val sizes = remember(info) { WidgetSizes.of(info, context) }
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp)) {
+            Text(
+                info.loadLabel(context.packageManager),
+                Modifier.weight(1f).alignByBaseline(),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                cellsText(sizes.columns.initial, sizes.rows.initial),
+                Modifier.alignByBaseline(),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.previewLayout != 0) {
-            LayoutPreview(info)
+            LayoutPreview(info, sizes)
         } else {
             val image by produceState<ImageBitmap?>(null, info) {
                 value = withContext(Dispatchers.IO) { context.previewOf(info) }
@@ -189,8 +209,9 @@ fun WidgetPreview(info: AppWidgetProviderInfo, modifier: Modifier = Modifier) {
 /** The widget itself with made-up data, as wide and as high as on the home screen or smaller. */
 @RequiresApi(Build.VERSION_CODES.S)
 @Composable
-private fun LayoutPreview(info: AppWidgetProviderInfo) {
-    val height = WidgetHeights.of(info, LocalContext.current).initial.dp
+private fun LayoutPreview(info: AppWidgetProviderInfo, sizes: WidgetSizes) {
+    val height = WidgetSizes.heightOf(sizes.rows.initial).dp
+    val share = sizes.columns.initial / WidgetSizes.COLUMNS.toFloat()
     val pixels = with(LocalDensity.current) { height.roundToPx() }
     AndroidView(
         factory = { context ->
@@ -207,7 +228,7 @@ private fun LayoutPreview(info: AppWidgetProviderInfo) {
                 addView(view)
             }
         },
-        modifier = Modifier.fillMaxWidth().height(minOf(height, PREVIEW_HEIGHT))
+        modifier = Modifier.fillMaxWidth(share).height(minOf(height, PREVIEW_HEIGHT))
     )
 }
 

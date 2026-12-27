@@ -87,7 +87,15 @@
     <string name="weight_medium">Sedang</string>
     <string name="widget_gone">Widget tidak tersedia</string>
     <string name="widgets">Widget</string>
-    <string name="widgets_summary">Sentuh lama widget di layar utama untuk mengubah tinggi atau setelannya.</string>
+    <string name="widgets_summary">Sentuh lama widget di layar utama untuk mengubah ukuran atau setelannya.</string>
+    <string name="size_and_position">Ukuran dan posisi</string>
+    <string name="width">Lebar</string>
+    <string name="under_clock">Di bawah jam</string>
+    <string name="above_apps">Di atas aplikasi</string>
+    <string name="widget_page">Halaman widget</string>
+    <string name="to_widget_page">Pindahkan ke halaman widget</string>
+    <string name="to_home">Pindahkan ke layar utama</string>
+    <string name="widget_page_summary">Halaman khusus untuk widget. Geser ke samping di layar utama untuk membukanya.</string>
     <string name="add_to_both">Di layar utama dan di daftar</string>
     <string name="add_only_to_home">Hanya di layar utama</string>
     <string name="add_to_list">Hanya di daftar</string>

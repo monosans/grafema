@@ -87,7 +87,15 @@
     <string name="weight_medium">Звычайны</string>
     <string name="widget_gone">Недаступны віджэт</string>
     <string name="widgets">Віджэты</string>
-    <string name="widgets_summary">Утрымлівайце віджэт на галоўным экране, каб змяніць яго вышыню або налады.</string>
+    <string name="widgets_summary">Утрымлівайце віджэт на галоўным экране, каб змяніць яго памер або налады.</string>
+    <string name="size_and_position">Памер і размяшчэнне</string>
+    <string name="width">Шырыня</string>
+    <string name="under_clock">Пад гадзіннікам</string>
+    <string name="above_apps">Над праграмамі</string>
+    <string name="widget_page">Старонка віджэтаў</string>
+    <string name="to_widget_page">На старонку віджэтаў</string>
+    <string name="to_home">На галоўны экран</string>
+    <string name="widget_page_summary">Асобная старонка толькі для віджэтаў. Каб адкрыць яе, правядзіце ўбок на галоўным экране.</string>
     <string name="add_to_both">На галоўны экран і ў спіс</string>
     <string name="add_only_to_home">Толькі на галоўны экран</string>
     <string name="add_to_list">Толькі ў спіс</string>

@@ -8,10 +8,14 @@ import android.util.SizeF
 import android.view.GestureDetector
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.AbsListView
 import android.widget.FrameLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.children
+import androidx.core.view.descendants
 import kotlin.math.roundToInt
 
 /** A widget that can also be held to open its menu. */
@@ -51,6 +55,13 @@ class WidgetView(context: Context) : AppWidgetHostView(context) {
             onHold()
             true
         }
+    }
+
+    /** Hands on what a list in the widget has no use for, so that it doesn't stop the page. */
+    override fun onViewAdded(child: View) {
+        super.onViewAdded(child)
+        val views = sequenceOf(child) + (child as? ViewGroup)?.descendants.orEmpty()
+        views.filterIsInstance<AbsListView>().forEach { it.isNestedScrollingEnabled = true }
     }
 
     override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {

@@ -98,7 +98,9 @@ fun HomeScreen(
     LettersKeepTheirEdges(launcher.gestures, if (hasLetters) sides else emptyList())
 
     // Going back from the home screen would only close it and open it again.
-    BackHandler(state.listOpen || state.moving != null || rememberIsHome()) { state.goBack() }
+    BackHandler(state.listOpen || state.moving != null || state.isAside || rememberIsHome()) {
+        state.goBack()
+    }
 
     // The list stays as it is for the way back from the app.
     val open = { app: App ->
@@ -186,6 +188,7 @@ fun HomeScreen(
             }
         }
         OpenedFolder(catalog, launcher, state, finger, open)
+        WidgetResizer(catalog, launcher, state, onWallpaper)
     }
     AppMenu(
         app = state.menuApp,
@@ -204,6 +207,7 @@ fun HomeScreen(
     HomeMenu(
         isOpen = state.menuOpen,
         finger = finger,
+        isAside = state.isAside,
         // Someone who keeps the private space secret finds it through the search.
         onOpenPrivateSpace = { state.privateSpaceOpen = true }.takeIf {
             catalog.shownPrivateSpace?.isSecret == false

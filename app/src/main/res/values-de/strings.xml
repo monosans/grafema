@@ -87,7 +87,15 @@
     <string name="weight_medium">Normal</string>
     <string name="widget_gone">Widget nicht verfügbar</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Halte ein Widget auf dem Startbildschirm gedrückt, um seine Höhe oder Einstellungen zu ändern.</string>
+    <string name="widgets_summary">Halte ein Widget auf dem Startbildschirm gedrückt, um seine Größe oder Einstellungen zu ändern.</string>
+    <string name="size_and_position">Größe und Position</string>
+    <string name="width">Breite</string>
+    <string name="under_clock">Unter der Uhr</string>
+    <string name="above_apps">Über den Apps</string>
+    <string name="widget_page">Widget-Seite</string>
+    <string name="to_widget_page">Auf die Widget-Seite</string>
+    <string name="to_home">Auf den Startbildschirm</string>
+    <string name="widget_page_summary">Eine eigene Seite nur für Widgets. Wische auf dem Startbildschirm zur Seite, um sie zu öffnen.</string>
     <string name="add_to_both">Auf den Startbildschirm und in die Liste</string>
     <string name="add_only_to_home">Nur auf den Startbildschirm</string>
     <string name="add_to_list">Nur in die Liste</string>

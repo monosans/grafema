@@ -87,7 +87,15 @@
     <string name="weight_medium">Zwykły</string>
     <string name="widget_gone">Niedostępny widżet</string>
     <string name="widgets">Widżety</string>
-    <string name="widgets_summary">Przytrzymaj widżet na ekranie głównym, aby zmienić jego wysokość lub ustawienia.</string>
+    <string name="widgets_summary">Przytrzymaj widżet na ekranie głównym, aby zmienić jego rozmiar lub ustawienia.</string>
+    <string name="size_and_position">Rozmiar i położenie</string>
+    <string name="width">Szerokość</string>
+    <string name="under_clock">Pod zegarem</string>
+    <string name="above_apps">Nad aplikacjami</string>
+    <string name="widget_page">Strona widżetów</string>
+    <string name="to_widget_page">Przenieś na stronę widżetów</string>
+    <string name="to_home">Przenieś na ekran główny</string>
+    <string name="widget_page_summary">Osobna strona tylko na widżety. Aby ją otworzyć, przesuń w bok na ekranie głównym.</string>
     <string name="add_to_both">Na ekranie głównym i na liście</string>
     <string name="add_only_to_home">Tylko na ekranie głównym</string>
     <string name="add_to_list">Tylko na liście</string>
