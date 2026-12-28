@@ -52,7 +52,7 @@
     <string name="in_folders">폴더: %s</string>
     <string name="delete_folder">폴더 삭제</string>
     <string name="delete_folder_summary">앱은 휴대전화에 그대로 남습니다.</string>
-    <string name="name_and_letters">이름 및 글자</string>
+    <string name="name_and_letters">아이콘, 이름 및 글자</string>
     <string name="hide">숨기기</string>
     <string name="hide_done">숨겼습니다. 설정에서 다시 표시할 수 있습니다.</string>
     <string name="app_info">앱 정보</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">모양, 크기, 아이콘 팩, 알림 표시 점.</string>
     <string name="icons_own">앱 기본 아이콘</string>
     <string name="icons_themed">테마 색상</string>
+    <string name="icons_covered">아이콘이 있는 앱: %2$d개 중 %1$d개</string>
+    <string name="icons_added">추가: %d</string>
+    <string name="icons_more_packs">아이콘이 없는 앱에는</string>
+    <string name="icons_more_packs_summary">아이콘이 있는 첫 번째 팩에서 가져옵니다. 원하는 순서대로 누르세요.</string>
     <string name="icons_summary">어느 스토어에서든 아이콘 팩을 설치하면 여기에 표시됩니다.</string>
+    <string name="icon">아이콘</string>
+    <string name="icon_like_others">다른 앱과 같게</string>
+    <string name="icon_of_app">앱 기본</string>
+    <string name="icon_more">팩의 모든 아이콘</string>
+    <string name="icon_picture">사진</string>
+    <string name="icon_changed">직접 고른 아이콘 사용</string>
+    <string name="icons_changed_count">아이콘을 따로 지정한 앱: %d개</string>
+    <string name="icons_single">앱 하나의 아이콘만 바꾸려면 앱을 길게 터치하고 ‘%s’를 탭하세요.</string>
     <string name="icon_shape">아이콘 모양</string>
     <string name="icon_size">아이콘 크기</string>
     <string name="icons_row">홈 화면 한 줄의 앱 수: %d</string>
@@ -266,6 +278,8 @@
     <string name="close">닫기</string>
     <string name="all_changes">GitHub에서 모든 변경사항 보기</string>
     <string name="news_whats_new">이제 업데이트 후 설정에서 무엇이 바뀌었는지 보여 줍니다.</string>
+    <string name="news_own_icons">앱마다 다른 아이콘을 쓸 수 있습니다. 앱을 길게 누르고 아이콘 팩이나 내 사진에서 고르세요.</string>
+    <string name="news_icon_packs">아이콘 팩을 여러 개 함께 쓸 수 있습니다. 첫 번째 팩에 없는 아이콘은 다음 팩에서 가져옵니다.</string>
     <string name="news_moving">홈 화면에서 앱이나 위젯을 길게 누른 채 원하는 곳으로 끌어 놓으세요. 목록에 있는 앱도 같은 방법으로 홈 화면에 가져올 수 있습니다.</string>
     <string name="news_preview_size">설정의 미리보기 옆 막대를 끌어 크기를 바꿀 수 있습니다.</string>
     <string name="news_sideways_letters">휴대전화를 가로로 들었을 때도 글자의 높이와 위치를 따로 정할 수 있습니다.</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">위젯은 다른 휴대전화에서 다시 추가해야 합니다.</string>
     <string name="cancel">취소</string>
     <string name="changed_apps">변경한 앱</string>
-    <string name="changed_apps_count">이름이나 글자를 바꾼 앱: %d개</string>
-    <string name="changed_apps_summary">다른 앱을 변경하려면 목록에서 앱을 길게 터치하고 \'이름 및 글자\'를 탭하세요.</string>
+    <string name="changed_apps_count">아이콘, 이름이나 글자를 바꾼 앱: %d개</string>
+    <string name="changed_apps_summary">다른 앱을 변경하려면 목록에서 앱을 길게 터치하고 \'아이콘, 이름 및 글자\'를 탭하세요.</string>
     <string name="hidden_apps">숨긴 앱</string>
     <string name="hidden_apps_count">목록, 홈 화면, 검색에 없는 앱: %d개</string>
     <string name="hidden_apps_summary">앱을 탭하면 열립니다. 다른 앱을 숨기려면 목록에서 앱을 길게 터치하고 \'숨기기\'를 탭하세요.</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">설치되지 않음</string>
     <string name="original_name">원래 이름: %s</string>
     <string name="reset_all">모두 초기화</string>
-    <string name="reset_all_summary">모든 앱의 이름이 원래대로 돌아가고 글자는 다시 자동으로 선택됩니다.</string>
+    <string name="reset_all_summary">모든 앱의 이름과 아이콘이 원래대로 돌아가고 글자는 다시 자동으로 선택됩니다.</string>
     <string name="reset_all_title">모든 앱을 초기화할까요?</string>
 </resources>

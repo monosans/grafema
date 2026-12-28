@@ -43,7 +43,7 @@ import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Customization
 import io.github.monosans.grafema.data.Launcher
 
-/** The name of an app and the letters it is under. */
+/** The icon and the name of an app and the letters it is under. */
 @Composable
 fun AppSheet(
     app: App,
@@ -86,25 +86,31 @@ fun NewFolderSheet(
     ) { Text(stringResource(R.string.folder_create)) }
 }
 
-/** For what needs the keyboard or more space than there is next to the finger. */
+/**
+ * For what needs the keyboard or more space than there is next to the finger.
+ *
+ * @param isScrollable Whether all of the [content] scrolls together.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun FullSheet(
+fun FullSheet(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    isScrollable: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val sheet =
         rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     val scroll = rememberScrollState()
     ModalBottomSheet(onDismiss, modifier, sheet) {
-        Column(
-            Modifier
-                .showsMore(scroll, MaterialTheme.colorScheme.onSurfaceVariant)
-                .verticalScroll(scroll)
-                .padding(bottom = 16.dp),
-            content = content
-        )
+        val color = MaterialTheme.colorScheme.onSurfaceVariant
+        val scrolling =
+            if (isScrollable) {
+                Modifier.showsMore(scroll, color).verticalScroll(scroll).padding(bottom = 16.dp)
+            } else {
+                Modifier
+            }
+        Column(scrolling, content = content)
     }
 }
 
@@ -115,6 +121,10 @@ private fun AppEditor(app: App, catalog: Catalog, onSave: (Customization) -> Uni
     var chosen by rememberSaveable {
         mutableStateOf(catalog.preferences.customizations[app.key]?.letters.orEmpty())
     }
+    var icon by rememberSaveable(stateSaver = IconChoiceSaver) {
+        mutableStateOf(catalog.preferences.customizations[app.key]?.icon)
+    }
+    var isLookingForIcon by rememberSaveable { mutableStateOf(false) }
     val shownName = name.trim().ifEmpty { original }
     val letters =
         remember(shownName, chosen, catalog) {
@@ -125,6 +135,14 @@ private fun AppEditor(app: App, catalog: Catalog, onSave: (Customization) -> Uni
         Modifier.padding(horizontal = SIDE_PADDING),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        Text(stringResource(R.string.icon), style = MaterialTheme.typography.titleMedium)
+        IconChoices(
+            app = app,
+            catalog = catalog,
+            chosen = icon,
+            onChoose = { icon = it },
+            onMore = { isLookingForIcon = true }
+        )
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
@@ -177,12 +195,24 @@ private fun AppEditor(app: App, catalog: Catalog, onSave: (Customization) -> Uni
                 onClick = {
                     name = original
                     chosen = emptyMap()
+                    icon = null
                 },
-                enabled = shownName != original || chosen.isNotEmpty()
+                enabled = shownName != original || chosen.isNotEmpty() || icon != null
             ) { Text(stringResource(R.string.reset)) }
             Button({
-                onSave(Customization(shownName.takeIf { it != original }, chosen))
+                onSave(Customization(shownName.takeIf { it != original }, chosen, icon))
             }) { Text(stringResource(R.string.save)) }
         }
+    }
+    if (isLookingForIcon) {
+        IconSheet(
+            app = app,
+            catalog = catalog,
+            onChoose = {
+                icon = it
+                isLookingForIcon = false
+            },
+            onDismiss = { isLookingForIcon = false }
+        )
     }
 }

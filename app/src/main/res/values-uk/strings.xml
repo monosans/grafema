@@ -52,7 +52,7 @@
     <string name="in_folders">У папках: %s</string>
     <string name="delete_folder">Видалити папку</string>
     <string name="delete_folder_summary">Додатки залишаться на телефоні.</string>
-    <string name="name_and_letters">Назва й літери</string>
+    <string name="name_and_letters">Значок, назва й літери</string>
     <string name="hide">Приховати</string>
     <string name="hide_done">Приховано. Повернути можна в налаштуваннях.</string>
     <string name="app_info">Про додаток</string>
@@ -66,7 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Додати додатки</string>
-    <string name="home_apps">Застосунки на головному екрані</string>
+    <string name="home_apps">Додатки на головному екрані</string>
     <string name="add_widget">Додати віджет</string>
     <string name="apps">Додатки</string>
     <string name="clock">Годинник</string>
@@ -80,7 +80,7 @@
     <string name="row_icons">Щоб поміститися, значки зменшуються з %1$d до %2$d dp.</string>
     <string name="row_names">Назви обрізаються раніше.</string>
     <string name="row_names_off">Нижче їх можна вимкнути.</string>
-    <string name="row_scrolls">Літера, під якою найбільше застосунків, не поміститься повністю. Решту доведеться гортати.</string>
+    <string name="row_scrolls">Літера, під якою найбільше додатків, не поміститься повністю. Решту доведеться гортати.</string>
     <string name="held_upright">Вертикально</string>
     <string name="held_sideways">Горизонтально</string>
     <string name="grid_names">Назви під значками</string>
@@ -196,7 +196,7 @@
     <string name="shizuku_name_manual">Вручну</string>
     <string name="done">Готово</string>
     <string name="app_list">Список додатків</string>
-    <string name="app_list_summary">Ряди, вирівнювання, змінені й приховані застосунки.</string>
+    <string name="app_list_summary">Ряди, вирівнювання, змінені й приховані додатки.</string>
     <string name="letters_summary">Абетка, а також бік, висота й положення літер.</string>
     <string name="alphabet">Алфавіт</string>
     <string name="alphabet_summary">Назви, написані іншим письмом, стоять під тією літерою, з якої починаються на слух. У списку є мови, якими названо ваші додатки.</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">Форма, розмір, набори значків і сповіщення.</string>
     <string name="icons_own">Значки самих додатків</string>
     <string name="icons_themed">У кольорах теми</string>
+    <string name="icons_covered">Додатків зі значком: %1$d із %2$d</string>
+    <string name="icons_added">Додасть: %d</string>
+    <string name="icons_more_packs">Для додатків без значка в ньому</string>
+    <string name="icons_more_packs_summary">Значок береться з першого набору, де він є. Натискайте на них у потрібному порядку.</string>
     <string name="icons_summary">Тут з\'являться набори значків, установлені з будь-якого магазину.</string>
+    <string name="icon">Значок</string>
+    <string name="icon_like_others">Як в інших</string>
+    <string name="icon_of_app">Самого додатка</string>
+    <string name="icon_more">Усі значки з наборів</string>
+    <string name="icon_picture">Зображення</string>
+    <string name="icon_changed">З вибраним вами значком</string>
+    <string name="icons_changed_count">З окремим значком: %d</string>
+    <string name="icons_single">Щоб змінити значок одного додатка, утримуйте його й натисніть \"%s\".</string>
     <string name="icon_shape">Форма значків</string>
     <string name="icon_size">Розмір значків</string>
     <string name="icons_row">У ряду на головному екрані: %d</string>
@@ -266,17 +278,19 @@
     <string name="close">Закрити</string>
     <string name="all_changes">Усі зміни на GitHub</string>
     <string name="news_whats_new">Після оновлення налаштування тепер показують, що змінилося.</string>
-    <string name="news_moving">Утримуйте застосунок або віджет на головному екрані й одразу тягніть на нове місце. Так само можна перетягнути на головний екран застосунок зі списку.</string>
+    <string name="news_own_icons">Будь-якому додатку можна дати інший значок: утримуйте його й виберіть із набору або своє зображення.</string>
+    <string name="news_icon_packs">Можна ввімкнути кілька наборів значків одразу: чого немає в першому, береться з наступного.</string>
+    <string name="news_moving">Утримуйте додаток або віджет на головному екрані й одразу тягніть на нове місце. Так само можна перетягнути на головний екран додаток зі списку.</string>
     <string name="news_preview_size">Потягніть за смужку біля перегляду в налаштуваннях, щоб збільшити або зменшити його.</string>
     <string name="news_sideways_letters">Літери на горизонтальному екрані телефону тепер теж мають власні висоту й положення.</string>
     <string name="news_previews">Налаштування одразу показують маленьку копію екрана, який ви змінюєте.</string>
     <string name="news_sideways">Налаштування для горизонтального екрана видно ще до ввімкнення повороту. Рекомендовані значення позначено зірочкою.</string>
-    <string name="news_mixed">У змішаному списку застосунків іконки рядків і сітки тепер стоять на одній лінії та однакового розміру.</string>
-    <string name="news_list_side">Якщо список застосунків стоїть праворуч, іконки в ньому тепер ідуть рівною колонкою.</string>
-    <string name="news_list_rows">У списку застосунків можна вибрати, скільки їх у ряду та до якого краю вони притиснуті.</string>
+    <string name="news_mixed">У змішаному списку додатків значки рядків і сітки тепер стоять на одній лінії та однакового розміру.</string>
+    <string name="news_list_side">Якщо список додатків стоїть праворуч, значки в ньому тепер ідуть рівною колонкою.</string>
+    <string name="news_list_rows">У списку додатків можна вибрати, скільки їх у ряду та до якого краю вони притиснуті.</string>
     <string name="news_widget_moves">Віджети плавно переїжджають на нове місце, куди б ви їх не пересували.</string>
     <string name="news_widget_pages">Віджети зайняли кілька сторінок? Утримуйте віджет, щоб перенести його на наступну або попередню.</string>
-    <string name="news_only_widgets">На головному екрані можуть бути лише віджети, без застосунків.</string>
+    <string name="news_only_widgets">На головному екрані можуть бути лише віджети, без додатків.</string>
     <string name="news_icons">Значки всюди одного розміру, і в налаштуваннях для них є окрема сторінка.</string>
     <string name="news_limits">Налаштування пропонують лише те, що вміщується на ваш екран, і підказують, що обмежує решту.</string>
     <string name="source_code">Вихідний код на GitHub</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">Віджети на іншому телефоні доведеться додати знову.</string>
     <string name="cancel">Скасувати</string>
     <string name="changed_apps">Змінені додатки</string>
-    <string name="changed_apps_count">Зі зміненою назвою або літерами: %d</string>
-    <string name="changed_apps_summary">Щоб змінити інший додаток, утримуйте його в списку й натисніть \"Назва й літери\".</string>
+    <string name="changed_apps_count">Зі зміненим значком, назвою або літерами: %d</string>
+    <string name="changed_apps_summary">Щоб змінити інший додаток, утримуйте його в списку й натисніть \"Значок, назва й літери\".</string>
     <string name="hidden_apps">Приховані додатки</string>
     <string name="hidden_apps_count">Їх немає ні в списку, ні на головному екрані, ні в пошуку: %d</string>
     <string name="hidden_apps_summary">Натисніть на додаток, щоб відкрити його. Щоб приховати інший, утримуйте його в списку й натисніть \"Приховати\".</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">Не встановлено</string>
     <string name="original_name">Початкова назва: %s</string>
     <string name="reset_all">Скинути все</string>
-    <string name="reset_all_summary">До всіх додатків повернуться їхні назви й автоматичні літери.</string>
+    <string name="reset_all_summary">До всіх додатків повернуться їхні назви, звичайні значки й автоматичні літери.</string>
     <string name="reset_all_title">Скинути всі додатки?</string>
 </resources>

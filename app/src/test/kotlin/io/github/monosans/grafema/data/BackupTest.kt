@@ -13,11 +13,15 @@ class BackupTest {
                 everyWord = false,
                 favorites = listOf("a/a#0"),
                 widgets = listOf(Widget(7, 120)),
-                customizations = mapOf("a/a#0" to Customization("Карта", mapOf("ru" to setOf("К"))))
+                customizations =
+                    mapOf(
+                        "a/a#0" to Customization("Карта", mapOf("ru" to setOf("К"))),
+                        "b/b#0" to Customization(icon = IconChoice(picture = "AAAA"))
+                    )
             )
         assertEquals(
             preferences.copy(widgets = emptyList()),
-            preferencesFrom(backupOf(preferences))
+            read(backupOf(preferences))
         )
     }
 
@@ -31,7 +35,7 @@ class BackupTest {
                 gesturesPaused = true,
                 seenVersion = 3
             )
-        assertEquals(Preferences(), preferencesFrom(backupOf(state)))
+        assertEquals(Preferences(), read(backupOf(state)))
         assertEquals(state.copy(language = "ru"), Preferences(language = "ru").withStateOf(state))
     }
 
@@ -45,7 +49,34 @@ class BackupTest {
             )
         assertEquals(
             Preferences(favorites = listOf("a/a#0"), folders = listOf(folder)),
-            preferencesFrom(backupOf(edited))
+            read(backupOf(edited))
+        )
+    }
+
+    @Test
+    fun `a backup with many pictures comes back whole`() {
+        val picture = "A".repeat(100_000)
+        val customizations =
+            (1..100).associate { "a/$it#0" to Customization(icon = IconChoice(picture = picture)) }
+        val preferences = Preferences(customizations = customizations)
+        assertEquals(preferences, read(backupOf(preferences)))
+    }
+
+    @Test
+    fun `what is too much for an icon is left out`() {
+        val large = Customization("Maps", icon = IconChoice(picture = "A".repeat(1_000_000)))
+        val edited =
+            Preferences(
+                iconPack = "a",
+                moreIconPacks = listOf("b", "b"),
+                customizations = mapOf("a/a#0" to large)
+            )
+        assertEquals(
+            edited.copy(
+                moreIconPacks = listOf("b"),
+                customizations = mapOf("a/a#0" to Customization("Maps"))
+            ),
+            read(backupOf(edited))
         )
     }
 
@@ -60,7 +91,9 @@ class BackupTest {
             """{"grafema":1}""",
             """{"grafema":2,"preferences":{}}"""
         )) {
-            assertNull(text, preferencesFrom(text))
+            assertNull(text, read(text))
         }
     }
+
+    private fun read(backup: String) = preferencesFrom(backup.byteInputStream())
 }

@@ -52,7 +52,7 @@
     <string name="in_folders">In folders: %s</string>
     <string name="delete_folder">Delete folder</string>
     <string name="delete_folder_summary">The apps stay on the phone.</string>
-    <string name="name_and_letters">Name and letters</string>
+    <string name="name_and_letters">Icon, name and letters</string>
     <string name="hide">Hide</string>
     <string name="hide_done">Hidden. You can bring it back in the settings.</string>
     <string name="app_info">App info</string>
@@ -227,7 +227,19 @@
     <string name="icons_page_summary">Shape, size, icon packs and notification dots.</string>
     <string name="icons_own">Icons of the apps</string>
     <string name="icons_themed">In the colors of the theme</string>
+    <string name="icons_covered">Apps with an icon: %1$d of %2$d</string>
+    <string name="icons_added">Adds: %d</string>
+    <string name="icons_more_packs">For apps without an icon there</string>
+    <string name="icons_more_packs_summary">The icon comes from the first of them that has it. Tap them in the order you want.</string>
     <string name="icons_summary">Icon packs you install from any store appear here.</string>
+    <string name="icon">Icon</string>
+    <string name="icon_like_others">Like the others</string>
+    <string name="icon_of_app">Of the app</string>
+    <string name="icon_more">All icons in packs</string>
+    <string name="icon_picture">Picture</string>
+    <string name="icon_changed">With an icon of your choice</string>
+    <string name="icons_changed_count">With an icon of their own: %d</string>
+    <string name="icons_single">To change the icon of a single app, hold the app and tap \"%s\".</string>
     <string name="icon_shape">Icon shape</string>
     <string name="icon_size">Icon size</string>
     <string name="icons_row">In a row on the home screen: %d</string>
@@ -267,6 +279,8 @@
     <string name="close">Close</string>
     <string name="all_changes">All changes on GitHub</string>
     <string name="news_whats_new">After an update, the settings now show what has changed.</string>
+    <string name="news_own_icons">Give any app another icon: hold it and choose one from an icon pack or a picture of yours.</string>
+    <string name="news_icon_packs">Use several icon packs at once: what the first lacks comes from the next.</string>
     <string name="news_moving">Hold an app or a widget on the home screen and drag it where you want it. An app from the list can go there the same way.</string>
     <string name="news_preview_size">Pull the bar at the preview in the settings to make it larger or smaller.</string>
     <string name="news_sideways_letters">The letters have their own height and position on a phone held sideways too.</string>
@@ -289,8 +303,8 @@
     <string name="backup_widgets">Widgets have to be added anew on the other phone.</string>
     <string name="cancel">Cancel</string>
     <string name="changed_apps">Apps you changed</string>
-    <string name="changed_apps_count">With a name or letters of your own: %d</string>
-    <string name="changed_apps_summary">To change another app, hold it in the list and tap \"Name and letters\".</string>
+    <string name="changed_apps_count">With an icon, a name or letters of your own: %d</string>
+    <string name="changed_apps_summary">To change another app, hold it in the list and tap \"Icon, name and letters\".</string>
     <string name="hidden_apps">Hidden apps</string>
     <string name="hidden_apps_count">Not in the list, on the home screen or in the search: %d</string>
     <string name="hidden_apps_summary">Tap an app to open it. To hide another one, hold it in the list and tap \"Hide\".</string>
@@ -319,6 +333,6 @@
     <string name="not_installed">Not installed</string>
     <string name="original_name">Originally: %s</string>
     <string name="reset_all">Reset all</string>
-    <string name="reset_all_summary">All apps get their own names and automatic letters back.</string>
+    <string name="reset_all_summary">All apps get their own names, the usual icons and automatic letters back.</string>
     <string name="reset_all_title">Reset all apps?</string>
 </resources>

@@ -52,7 +52,7 @@
     <string name="in_folders">Di folder: %s</string>
     <string name="delete_folder">Hapus folder</string>
     <string name="delete_folder_summary">Aplikasi tetap ada di ponsel.</string>
-    <string name="name_and_letters">Nama dan huruf</string>
+    <string name="name_and_letters">Ikon, nama, dan huruf</string>
     <string name="hide">Sembunyikan</string>
     <string name="hide_done">Disembunyikan. Anda dapat memunculkannya lagi di setelan.</string>
     <string name="app_info">Info aplikasi</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">Bentuk, ukuran, paket ikon, dan titik notifikasi.</string>
     <string name="icons_own">Ikon asli aplikasi</string>
     <string name="icons_themed">Dengan warna tema</string>
+    <string name="icons_covered">Aplikasi dengan ikon: %1$d dari %2$d</string>
+    <string name="icons_added">Menambah: %d</string>
+    <string name="icons_more_packs">Untuk aplikasi tanpa ikon di sana</string>
+    <string name="icons_more_packs_summary">Ikon diambil dari paket pertama yang memilikinya. Ketuk sesuai urutan yang Anda inginkan.</string>
     <string name="icons_summary">Paket ikon yang Anda instal dari toko mana pun muncul di sini.</string>
+    <string name="icon">Ikon</string>
+    <string name="icon_like_others">Seperti yang lain</string>
+    <string name="icon_of_app">Milik aplikasi</string>
+    <string name="icon_more">Semua ikon dari paket</string>
+    <string name="icon_picture">Gambar</string>
+    <string name="icon_changed">Dengan ikon pilihan Anda</string>
+    <string name="icons_changed_count">Dengan ikon sendiri: %d</string>
+    <string name="icons_single">Untuk mengubah ikon satu aplikasi saja, sentuh lama aplikasi itu, lalu ketuk \"%s\".</string>
     <string name="icon_shape">Bentuk ikon</string>
     <string name="icon_size">Ukuran ikon</string>
     <string name="icons_row">Per baris di layar utama: %d</string>
@@ -266,6 +278,8 @@
     <string name="close">Tutup</string>
     <string name="all_changes">Semua perubahan di GitHub</string>
     <string name="news_whats_new">Setelah pembaruan, setelan kini menampilkan apa yang berubah.</string>
+    <string name="news_own_icons">Beri aplikasi mana pun ikon lain: tahan aplikasinya, lalu pilih dari paket ikon atau gambar Anda sendiri.</string>
+    <string name="news_icon_packs">Gunakan beberapa paket ikon sekaligus: yang tidak ada di paket pertama diambil dari berikutnya.</string>
     <string name="news_moving">Tahan aplikasi atau widget di layar utama lalu seret ke tempat yang Anda mau. Aplikasi dari daftar juga bisa dibawa ke sana dengan cara yang sama.</string>
     <string name="news_preview_size">Tarik garis di dekat pratinjau di setelan untuk memperbesar atau memperkecilnya.</string>
     <string name="news_sideways_letters">Huruf kini punya tinggi dan posisi sendiri juga saat ponsel dipegang mendatar.</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">Widget harus ditambahkan lagi di ponsel lain.</string>
     <string name="cancel">Batal</string>
     <string name="changed_apps">Aplikasi yang Anda ubah</string>
-    <string name="changed_apps_count">Dengan nama atau huruf pilihan Anda: %d</string>
-    <string name="changed_apps_summary">Untuk mengubah aplikasi lain, sentuh lama aplikasi itu di daftar, lalu ketuk \"Nama dan huruf\".</string>
+    <string name="changed_apps_count">Dengan ikon, nama, atau huruf pilihan Anda: %d</string>
+    <string name="changed_apps_summary">Untuk mengubah aplikasi lain, sentuh lama aplikasi itu di daftar, lalu ketuk \"Ikon, nama, dan huruf\".</string>
     <string name="hidden_apps">Aplikasi tersembunyi</string>
     <string name="hidden_apps_count">Tidak ada di daftar, layar utama, dan penelusuran: %d</string>
     <string name="hidden_apps_summary">Ketuk aplikasi untuk membukanya. Untuk menyembunyikan aplikasi lain, sentuh lama aplikasi itu di daftar, lalu ketuk \"Sembunyikan\".</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">Tidak diinstal</string>
     <string name="original_name">Nama asli: %s</string>
     <string name="reset_all">Reset semua</string>
-    <string name="reset_all_summary">Semua aplikasi kembali ke nama aslinya dan huruf otomatis.</string>
+    <string name="reset_all_summary">Semua aplikasi kembali ke nama aslinya, ikon biasa, dan huruf otomatis.</string>
     <string name="reset_all_title">Reset semua aplikasi?</string>
 </resources>

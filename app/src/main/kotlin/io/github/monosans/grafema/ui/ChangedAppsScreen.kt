@@ -23,7 +23,7 @@ import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Customization
 import io.github.monosans.grafema.data.Launcher
 
-/** The apps with a name or letters of the user's own, the removed apps included. */
+/** The apps with an icon, a name or letters of the user's own, the removed apps included. */
 @Composable
 fun ChangedAppsScreen(
     catalog: Catalog,
@@ -104,6 +104,7 @@ private fun ChangedApp(
                         index.letters.filter(letters::contains).joinToString()
                     }.filter(String::isNotEmpty)
             listOfNotNull(
+                stringResource(R.string.icon_changed).takeIf { customization?.icon != null },
                 stringResource(R.string.original_name, app.installed.label)
                     .takeIf { customization?.name != null },
                 if (letters.isEmpty()) {

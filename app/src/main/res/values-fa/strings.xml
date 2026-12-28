@@ -52,7 +52,7 @@
     <string name="in_folders">در پوشه‌ها: %s</string>
     <string name="delete_folder">حذف پوشه</string>
     <string name="delete_folder_summary">برنامه‌ها در تلفن می‌مانند.</string>
-    <string name="name_and_letters">نام و حرف‌ها</string>
+    <string name="name_and_letters">نماد، نام و حرف‌ها</string>
     <string name="hide">پنهان کردن</string>
     <string name="hide_done">پنهان شد. می‌توانید آن را از تنظیمات برگردانید.</string>
     <string name="app_info">اطلاعات برنامه</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">شکل، اندازه، بسته‌های نماد و نقطه‌های اعلان.</string>
     <string name="icons_own">نماد خود برنامه‌ها</string>
     <string name="icons_themed">به رنگ‌های زمینه</string>
+    <string name="icons_covered">برنامه‌های دارای نماد: %1$d از %2$d</string>
+    <string name="icons_added">اضافه می‌کند: %d</string>
+    <string name="icons_more_packs">برای برنامه‌هایی که آنجا نماد ندارند</string>
+    <string name="icons_more_packs_summary">نماد از اولین بسته‌ای می‌آید که آن را دارد. به ترتیب دلخواه روی آنها بزنید.</string>
     <string name="icons_summary">بسته‌های نمادی که از هر فروشگاهی نصب کنید، اینجا نشان داده می‌شوند.</string>
+    <string name="icon">نماد</string>
+    <string name="icon_like_others">مثل بقیه</string>
+    <string name="icon_of_app">خود برنامه</string>
+    <string name="icon_more">همه نمادهای بسته‌ها</string>
+    <string name="icon_picture">تصویر</string>
+    <string name="icon_changed">با نماد دلخواه شما</string>
+    <string name="icons_changed_count">با نماد جداگانه: %d</string>
+    <string name="icons_single">برای تغییر نماد یک برنامه، آن را لمس کنید و نگه دارید، سپس روی «%s» تک‌ضرب بزنید.</string>
     <string name="icon_shape">شکل نمادها</string>
     <string name="icon_size">اندازهٔ نمادها</string>
     <string name="icons_row">در هر ردیف صفحه اصلی: %d</string>
@@ -266,6 +278,8 @@
     <string name="close">بستن</string>
     <string name="all_changes">همه تغییرات در GitHub</string>
     <string name="news_whats_new">پس از به‌روزرسانی، تنظیمات اکنون نشان می‌دهد چه چیزی تغییر کرده است.</string>
+    <string name="news_own_icons">به هر برنامه نماد دیگری بدهید: آن را نگه دارید و از یک بسته نماد یا تصویرهای خودتان انتخاب کنید.</string>
+    <string name="news_icon_packs">از چند بسته نماد با هم استفاده کنید: آنچه اولی ندارد از بعدی می‌آید.</string>
     <string name="news_moving">برنامه یا ابزاره‌ای را در صفحه اصلی نگه دارید و به هر جا که می‌خواهید بکشید. برنامه‌های فهرست را هم می‌توانید همین‌طور به آنجا بکشید.</string>
     <string name="news_preview_size">نوار کنار پیش‌نمایش در تنظیمات را بکشید تا بزرگ‌تر یا کوچک‌تر شود.</string>
     <string name="news_sideways_letters">حروف در حالت افقی گوشی هم ارتفاع و جای خود را دارند.</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">ابزاره‌ها را باید در تلفن دیگر دوباره اضافه کنید.</string>
     <string name="cancel">لغو</string>
     <string name="changed_apps">برنامه‌هایی که تغییر داده‌اید</string>
-    <string name="changed_apps_count">با نام یا حرف‌های دلخواه: %d</string>
-    <string name="changed_apps_summary">برای تغییر برنامه‌ای دیگر، آن را در فهرست لمس کنید و نگه دارید، سپس روی «نام و حرف‌ها» تک‌ضرب بزنید.</string>
+    <string name="changed_apps_count">با نماد، نام یا حرف‌های دلخواه: %d</string>
+    <string name="changed_apps_summary">برای تغییر برنامه‌ای دیگر، آن را در فهرست لمس کنید و نگه دارید، سپس روی «نماد، نام و حرف‌ها» تک‌ضرب بزنید.</string>
     <string name="hidden_apps">برنامه‌های پنهان</string>
     <string name="hidden_apps_count">نه در فهرست، نه در صفحهٔ اصلی و نه در جستجو: %d</string>
     <string name="hidden_apps_summary">برای باز کردن برنامه، روی آن تک‌ضرب بزنید. برای پنهان کردن برنامه‌ای دیگر، آن را در فهرست لمس کنید و نگه دارید، سپس روی «پنهان کردن» تک‌ضرب بزنید.</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">نصب نشده است</string>
     <string name="original_name">نام اصلی: %s</string>
     <string name="reset_all">بازنشانی همه</string>
-    <string name="reset_all_summary">همه برنامه‌ها به نام اصلی و حرف‌های خودکارشان برمی‌گردند.</string>
+    <string name="reset_all_summary">همه برنامه‌ها به نام اصلی، نماد معمول و حرف‌های خودکارشان برمی‌گردند.</string>
     <string name="reset_all_title">همه برنامه‌ها بازنشانی شوند؟</string>
 </resources>

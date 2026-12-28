@@ -52,7 +52,7 @@
     <string name="in_folders">Klasörlerde: %s</string>
     <string name="delete_folder">Klasörü sil</string>
     <string name="delete_folder_summary">Uygulamalar telefonda kalır.</string>
-    <string name="name_and_letters">Ad ve harfler</string>
+    <string name="name_and_letters">Simge, ad ve harfler</string>
     <string name="hide">Gizle</string>
     <string name="hide_done">Gizlendi. Ayarlardan geri getirebilirsiniz.</string>
     <string name="app_info">Uygulama bilgileri</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">Şekil, boyut, simge paketleri ve bildirim noktaları.</string>
     <string name="icons_own">Uygulamaların kendi simgeleri</string>
     <string name="icons_themed">Tema renklerinde</string>
+    <string name="icons_covered">Simgesi olan uygulamalar: %1$d/%2$d</string>
+    <string name="icons_added">Ekler: %d</string>
+    <string name="icons_more_packs">Orada simgesi olmayan uygulamalar için</string>
+    <string name="icons_more_packs_summary">Simge, onu içeren ilk paketten gelir. İstediğiniz sırayla dokunun.</string>
     <string name="icons_summary">Herhangi bir mağazadan yüklediğiniz simge paketleri burada görünür.</string>
+    <string name="icon">Simge</string>
+    <string name="icon_like_others">Diğerleri gibi</string>
+    <string name="icon_of_app">Uygulamanın kendisi</string>
+    <string name="icon_more">Paketlerdeki tüm simgeler</string>
+    <string name="icon_picture">Resim</string>
+    <string name="icon_changed">Sizin seçtiğiniz simgeyle</string>
+    <string name="icons_changed_count">Ayrı simgesi olanlar: %d</string>
+    <string name="icons_single">Tek bir uygulamanın simgesini değiştirmek için uygulamaya dokunup basılı tutun, ardından \"%s\" seçeneğine dokunun.</string>
     <string name="icon_shape">Simge şekli</string>
     <string name="icon_size">Simge boyutu</string>
     <string name="icons_row">Ana ekranda bir satırda: %d</string>
@@ -266,6 +278,8 @@
     <string name="close">Kapat</string>
     <string name="all_changes">GitHub\'daki tüm değişiklikler</string>
     <string name="news_whats_new">Ayarlar artık her güncellemeden sonra nelerin değiştiğini gösteriyor.</string>
+    <string name="news_own_icons">İstediğiniz uygulamaya başka bir simge verin: basılı tutun ve bir simge paketinden ya da kendi resimlerinizden seçin.</string>
+    <string name="news_icon_packs">Birden çok simge paketini birlikte kullanın: ilkinde olmayan, sonrakinden gelir.</string>
     <string name="news_moving">Ana ekrandaki bir uygulamayı veya widget’ı basılı tutup istediğiniz yere sürükleyin. Listedeki bir uygulamayı da aynı şekilde oraya taşıyabilirsiniz.</string>
     <string name="news_preview_size">Ayarlardaki önizlemeyi büyütmek veya küçültmek için yanındaki çubuğu çekin.</string>
     <string name="news_sideways_letters">Telefon yatayken de harflerin kendi yüksekliği ve konumu var.</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">Widget\'ları diğer telefonda yeniden eklemeniz gerekir.</string>
     <string name="cancel">İptal</string>
     <string name="changed_apps">Değiştirdiğiniz uygulamalar</string>
-    <string name="changed_apps_count">Özel ad veya harf verilenler: %d</string>
-    <string name="changed_apps_summary">Başka bir uygulamayı değiştirmek için listede uygulamaya dokunup basılı tutun, ardından \"Ad ve harfler\" seçeneğine dokunun.</string>
+    <string name="changed_apps_count">Özel simge, ad veya harf verilenler: %d</string>
+    <string name="changed_apps_summary">Başka bir uygulamayı değiştirmek için listede uygulamaya dokunup basılı tutun, ardından \"Simge, ad ve harfler\" seçeneğine dokunun.</string>
     <string name="hidden_apps">Gizli uygulamalar</string>
     <string name="hidden_apps_count">Listede, ana ekranda ve aramada olmayanlar: %d</string>
     <string name="hidden_apps_summary">Açmak için uygulamaya dokunun. Başka bir uygulamayı gizlemek için listede uygulamaya dokunup basılı tutun, ardından \"Gizle\" seçeneğine dokunun.</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">Yüklü değil</string>
     <string name="original_name">Asıl adı: %s</string>
     <string name="reset_all">Tümünü sıfırla</string>
-    <string name="reset_all_summary">Tüm uygulamalar kendi adlarına ve otomatik harflerine döner.</string>
+    <string name="reset_all_summary">Tüm uygulamalar kendi adlarına, olağan simgelerine ve otomatik harflerine döner.</string>
     <string name="reset_all_title">Tüm uygulamalar sıfırlansın mı?</string>
 </resources>

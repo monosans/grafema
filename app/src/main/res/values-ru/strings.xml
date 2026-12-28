@@ -52,7 +52,7 @@
     <string name="in_folders">В папках: %s</string>
     <string name="delete_folder">Удалить папку</string>
     <string name="delete_folder_summary">Приложения останутся на телефоне.</string>
-    <string name="name_and_letters">Название и буквы</string>
+    <string name="name_and_letters">Иконка, название и буквы</string>
     <string name="hide">Скрыть</string>
     <string name="hide_done">Скрыто. Вернуть можно в настройках.</string>
     <string name="app_info">О приложении</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">Форма, размер, наборы иконок и значки уведомлений.</string>
     <string name="icons_own">Иконки самих приложений</string>
     <string name="icons_themed">В цветах темы</string>
+    <string name="icons_covered">Приложений с иконкой: %1$d из %2$d</string>
+    <string name="icons_added">Добавит: %d</string>
+    <string name="icons_more_packs">Если там нет иконки</string>
+    <string name="icons_more_packs_summary">Иконка берётся из первого набора, где она есть. Нажимайте на них в нужном порядке.</string>
     <string name="icons_summary">Здесь появятся наборы иконок, установленные из любого магазина.</string>
+    <string name="icon">Иконка</string>
+    <string name="icon_like_others">Как у всех</string>
+    <string name="icon_of_app">Самого приложения</string>
+    <string name="icon_more">Все иконки из наборов</string>
+    <string name="icon_picture">Картинка</string>
+    <string name="icon_changed">С выбранной вами иконкой</string>
+    <string name="icons_changed_count">Со своей иконкой: %d</string>
+    <string name="icons_single">Чтобы сменить иконку одному приложению, удерживайте его и нажмите \"%s\".</string>
     <string name="icon_shape">Форма иконок</string>
     <string name="icon_size">Размер иконок</string>
     <string name="icons_row">В ряду на главном экране: %d</string>
@@ -266,6 +278,8 @@
     <string name="close">Закрыть</string>
     <string name="all_changes">Все изменения на GitHub</string>
     <string name="news_whats_new">После обновления настройки теперь показывают, что изменилось.</string>
+    <string name="news_own_icons">Любому приложению можно дать другую иконку: удерживайте его и выберите из набора или свою картинку.</string>
+    <string name="news_icon_packs">Можно включить несколько наборов иконок сразу: чего нет в первом, берётся из следующего.</string>
     <string name="news_moving">Удерживайте приложение или виджет на главном экране и сразу тяните на новое место. Так же можно перетащить на главный экран приложение из списка.</string>
     <string name="news_preview_size">Потяните за полоску у превью в настройках, чтобы сделать его больше или меньше.</string>
     <string name="news_sideways_letters">У букв на горизонтальном экране телефона теперь тоже свои высота и положение.</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">Виджеты на другом телефоне придётся добавить заново.</string>
     <string name="cancel">Отмена</string>
     <string name="changed_apps">Изменённые приложения</string>
-    <string name="changed_apps_count">Со своим названием или буквами: %d</string>
-    <string name="changed_apps_summary">Чтобы изменить другое приложение, удерживайте его в списке и нажмите \"Название и буквы\".</string>
+    <string name="changed_apps_count">Со своей иконкой, названием или буквами: %d</string>
+    <string name="changed_apps_summary">Чтобы изменить другое приложение, удерживайте его в списке и нажмите \"Иконка, название и буквы\".</string>
     <string name="hidden_apps">Скрытые приложения</string>
     <string name="hidden_apps_count">Их нет ни в списке, ни на главном экране, ни в поиске: %d</string>
     <string name="hidden_apps_summary">Нажмите на приложение, чтобы открыть его. Чтобы скрыть другое, удерживайте его в списке и нажмите \"Скрыть\".</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">Не установлено</string>
     <string name="original_name">Исходное название: %s</string>
     <string name="reset_all">Сбросить все</string>
-    <string name="reset_all_summary">Ко всем приложениям вернутся их названия и автоматические буквы.</string>
+    <string name="reset_all_summary">Ко всем приложениям вернутся их названия, обычные иконки и автоматические буквы.</string>
     <string name="reset_all_title">Сбросить все приложения?</string>
 </resources>

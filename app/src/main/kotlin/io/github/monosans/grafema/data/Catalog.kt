@@ -7,9 +7,17 @@ import io.github.monosans.grafema.letters.phoneLanguage
 import io.github.monosans.grafema.letters.wordsOf
 import java.util.Locale
 
-/** An app, a shortcut or a folder the way the user sees it, with their own name for it if they gave one. */
-class App(val installed: Installed, val name: String) {
+/**
+ * An app, a shortcut or a folder the way the user sees it, with their own name for it if they gave
+ * one.
+ *
+ * @property icon The one they have chosen for it, if any.
+ */
+class App(val installed: Installed, val name: String, val icon: IconChoice? = null) {
     val key: String get() = installed.key
+
+    /** Changes whenever the icon may have changed. */
+    val iconKey: Any = icon?.let { installed.iconKey to it } ?: installed.iconKey
 }
 
 class Section(val letter: String, val apps: List<App>)
@@ -103,14 +111,19 @@ fun buildCatalog(
     val (hidden, visible) =
         index
             .sort(
-                installed.map { App(it, preferences.customizations[it.key]?.name ?: it.label) },
+                installed.map {
+                    val customization = preferences.customizations[it.key]
+                    App(it, customization?.name ?: it.label, customization?.icon)
+                },
                 App::name
             )
             .partition { it.key in preferences.hidden }
     val folders = preferences.folders.map { folder ->
         AppFolder(folder, visible.filter { it.key in folder.apps })
     }
-    val apps = index.sort(visible + folders.map { App(it, it.label) }, App::name)
+    val shownFolders =
+        folders.map { App(it, it.label, preferences.customizations[it.key]?.icon) }
+    val apps = index.sort(visible + shownFolders, App::name)
     val byKey = apps.associateBy(App::key)
     val offHome =
         preferences.folders

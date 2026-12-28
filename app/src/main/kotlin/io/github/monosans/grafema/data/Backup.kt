@@ -2,11 +2,12 @@ package io.github.monosans.grafema.data
 
 import android.content.Context
 import android.net.Uri
-import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
 
 /** @property grafema Version of the format. It also tells the file from any other JSON. */
 @Serializable
@@ -35,17 +36,27 @@ fun Preferences.withGesturesOf(other: Preferences): Preferences = copy(
     gesturesPaused = other.gesturesPaused
 )
 
-/** The settings saved in [backup], or null if it is something else or from a later format. */
-fun preferencesFrom(backup: String): Preferences? = try {
+/**
+ * The settings saved in [backup], or null if it is something else or from a later format. A file of
+ * another kind, however large, is only read up to where it stops looking like one.
+ */
+@OptIn(ExperimentalSerializationApi::class)
+fun preferencesFrom(backup: InputStream): Preferences? = try {
     backupJson
-        .decodeFromString<Backup>(backup)
+        .decodeFromStream<Backup>(backup)
         .takeIf { it.grafema == FORMAT }
         ?.preferences
         // Someone may have edited the file, and nothing can be in a list twice. A folder with the
-        // key of an app would be.
+        // key of an app would be. A picture that is no icon would be too much for the screens.
         ?.run {
             copy(
                 favorites = favorites.distinct(),
+                moreIconPacks = moreIconPacks.distinct(),
+                customizations =
+                    customizations.mapValues { (_, change) ->
+                        val length = change.icon?.picture?.length ?: 0
+                        if (length > LONGEST_PICTURE) change.copy(icon = null) else change
+                    },
                 folders = folders.filter { it.key.startsWith(FOLDER_KEY) }.distinctBy(Folder::key)
             )
         }
@@ -64,25 +75,13 @@ fun Context.writeText(uri: Uri, text: String): Boolean = try {
     false
 }
 
-/** The beginning of the file the user has picked, enough for any backup, or null. */
-fun Context.readText(uri: Uri): String? = try {
-    contentResolver.openInputStream(uri)?.use { it.readAtMost(MAX_SIZE).decodeToString() }
+/** What [parse] makes of the file the user has picked, or null if it can't be read. */
+fun <T> Context.read(uri: Uri, parse: (InputStream) -> T?): T? = try {
+    contentResolver.openInputStream(uri)?.use(parse)
 } catch (_: IOException) {
     null
 } catch (_: RuntimeException) {
     null
 }
 
-private fun InputStream.readAtMost(size: Int): ByteArray {
-    val bytes = ByteArrayOutputStream()
-    val chunk = ByteArray(DEFAULT_BUFFER_SIZE)
-    while (bytes.size() < size) {
-        val count = read(chunk)
-        if (count < 0) break
-        bytes.write(chunk, 0, count)
-    }
-    return bytes.toByteArray()
-}
-
 private const val FORMAT = 1
-private const val MAX_SIZE = 4 shl 20

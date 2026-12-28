@@ -5,7 +5,9 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -19,8 +21,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,6 +33,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -54,6 +60,7 @@ import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.ICON_SIZES
 import io.github.monosans.grafema.data.IconShape
+import io.github.monosans.grafema.data.InstalledApp
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.NotificationDots
@@ -72,6 +79,7 @@ import io.github.monosans.grafema.gestures.mayBeRestricted
 fun IconSettings(
     catalog: Catalog,
     launcher: Launcher,
+    onOpenChanged: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -84,6 +92,7 @@ fun IconSettings(
         preview = { PreviewCard { IconPreview(catalog, size.number.dp) } }
     ) {
         IconPacks(catalog, launcher)
+        OwnIcons(catalog, onOpenChanged)
         IconSize(catalog, launcher, size)
         Dots()
     }
@@ -113,18 +122,108 @@ private fun IconPacks(catalog: Catalog, launcher: Launcher) {
             if (hasThemedIcons) add(THEMED_ICONS to stringResource(R.string.icons_themed))
             catalog.iconPacks.mapTo(this) { it.packageName to it.label }
         }
-    // A pack that has been removed leaves the apps with their own icons.
-    val chosen = catalog.preferences.iconPack?.takeIf { pack -> packs.any { it.first == pack } }
+    // Some may have been removed.
+    val sources =
+        catalog.preferences.iconSources.filter { pack -> packs.any { it.first == pack } }
+    val chosen = sources.firstOrNull()
+    val apps = catalog.apps.mapNotNull { it.installed as? InstalledApp }
+    // An empty line until it is counted, or the rows would jump.
+    val covered by
+        produceState(
+            emptyMap<String, Set<String>>(),
+            catalog.iconPacks,
+            apps.map(InstalledApp::iconKey)
+        ) {
+            for ((pack) in packs) value += pack to catalog.icons.coveredBy(pack, apps)
+        }
     Choices(
         listOf(null to stringResource(R.string.icons_own)) + packs,
         chosen,
-        launcher::setIconPack
+        launcher::setIconPack,
+        summaries =
+            packs.associate { (pack) ->
+                val count = covered[pack]?.size
+                val text = count?.let { stringResource(R.string.icons_covered, it, apps.size) }
+                pack to text.orEmpty()
+            }
     )
     Note(stringResource(R.string.icons_summary))
+    if (chosen != null && packs.size > 1) {
+        MorePacks(packs.filter { it.first != chosen }, sources, covered, launcher::setMoreIconPack)
+    }
     // Icon packs have shapes of their own.
     if (chosen == null || chosen == THEMED_ICONS) {
         ShapeChoices(catalog.preferences.iconShape, launcher::setIconShape)
     }
+}
+
+/** Where icons come from that the first of the [sources] lacks. */
+@Composable
+private fun MorePacks(
+    packs: List<Pair<String, String>>,
+    sources: List<String>,
+    covered: Map<String, Set<String>>,
+    onChoose: (String, Boolean) -> Unit
+) {
+    Header(stringResource(R.string.icons_more_packs))
+    Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        packs.forEachIndexed { index, (pack, label) ->
+            val place = sources.indexOf(pack)
+            val before = if (place < 0) sources else sources.take(place)
+            val missing = before.fold(covered[pack]) { left, other ->
+                covered[other]?.let { left?.minus(it) }
+            }
+            SegmentedListItem(
+                checked = place >= 0,
+                onCheckedChange = { onChoose(pack, it) },
+                shapes = ListItemDefaults.segmentedShapes(index, packs.size),
+                leadingContent = { PlaceMark(place) },
+                supportingContent = {
+                    val count = missing?.size
+                    Text(count?.let { stringResource(R.string.icons_added, it) }.orEmpty())
+                },
+                colors = itemColors()
+            ) { Text(label) }
+        }
+    }
+    Note(stringResource(R.string.icons_more_packs_summary))
+}
+
+/** @param place Which one it is, from 0, or less than that if it isn't in use. */
+@Composable
+private fun PlaceMark(place: Int) {
+    val colors = MaterialTheme.colorScheme
+    val isUsed = place >= 0
+    Box(
+        Modifier
+            .size(24.dp)
+            .background(if (isUsed) colors.primary else Color.Transparent, CircleShape)
+            .border(2.dp, if (isUsed) colors.primary else colors.onSurfaceVariant, CircleShape),
+        Alignment.Center
+    ) {
+        if (isUsed) {
+            Text(
+                "${place + 1}",
+                color = colors.onPrimary,
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
+    }
+}
+
+/** Leads to the apps that don't go by these settings. */
+@Composable
+private fun OwnIcons(catalog: Catalog, onOpenChanged: () -> Unit) {
+    val count = catalog.preferences.customizations.values.count { it.icon != null }
+    if (count > 0) {
+        LinkRow(
+            title = stringResource(R.string.changed_apps),
+            onClick = onOpenChanged,
+            modifier = Modifier.padding(top = 24.dp),
+            summary = stringResource(R.string.icons_changed_count, count)
+        )
+    }
+    Note(stringResource(R.string.icons_single, stringResource(R.string.name_and_letters)))
 }
 
 @Composable

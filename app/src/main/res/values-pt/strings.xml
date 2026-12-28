@@ -52,7 +52,7 @@
     <string name="in_folders">Nas pastas: %s</string>
     <string name="delete_folder">Excluir pasta</string>
     <string name="delete_folder_summary">Os apps continuam no celular.</string>
-    <string name="name_and_letters">Nome e letras</string>
+    <string name="name_and_letters">Ícone, nome e letras</string>
     <string name="hide">Ocultar</string>
     <string name="hide_done">App oculto. Você pode mostrá-lo de novo nas configurações.</string>
     <string name="app_info">Informações do app</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">Formato, tamanho, pacotes de ícones e pontos de notificação.</string>
     <string name="icons_own">Ícones originais dos apps</string>
     <string name="icons_themed">Nas cores do tema</string>
+    <string name="icons_covered">Apps com ícone: %1$d de %2$d</string>
+    <string name="icons_added">Acrescenta: %d</string>
+    <string name="icons_more_packs">Para apps sem ícone ali</string>
+    <string name="icons_more_packs_summary">O ícone vem do primeiro pacote que o tem. Toque neles na ordem que quiser.</string>
     <string name="icons_summary">Os pacotes de ícones que você instalar de qualquer loja aparecem aqui.</string>
+    <string name="icon">Ícone</string>
+    <string name="icon_like_others">Como os outros</string>
+    <string name="icon_of_app">Do app</string>
+    <string name="icon_more">Todos os ícones dos pacotes</string>
+    <string name="icon_picture">Imagem</string>
+    <string name="icon_changed">Com um ícone escolhido por você</string>
+    <string name="icons_changed_count">Com ícone próprio: %d</string>
+    <string name="icons_single">Para mudar o ícone de um só app, mantenha-o pressionado e toque em \"%s\".</string>
     <string name="icon_shape">Formato dos ícones</string>
     <string name="icon_size">Tamanho dos ícones</string>
     <string name="icons_row">Por linha na tela inicial: %d</string>
@@ -266,6 +278,8 @@
     <string name="close">Fechar</string>
     <string name="all_changes">Todas as mudanças no GitHub</string>
     <string name="news_whats_new">Depois de uma atualização, as configurações agora mostram o que mudou.</string>
+    <string name="news_own_icons">Dê outro ícone a qualquer app: mantenha-o pressionado e escolha de um pacote de ícones ou uma imagem sua.</string>
+    <string name="news_icon_packs">Use vários pacotes de ícones ao mesmo tempo: o que falta no primeiro vem do próximo.</string>
     <string name="news_moving">Segure um app ou widget na tela inicial e arraste para onde quiser. Um app da lista também pode ir para lá do mesmo jeito.</string>
     <string name="news_preview_size">Puxe a barra perto da prévia nas configurações para aumentar ou diminuir o tamanho dela.</string>
     <string name="news_sideways_letters">As letras também têm altura e posição próprias com o celular na horizontal.</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">No outro celular, você vai precisar adicionar os widgets de novo.</string>
     <string name="cancel">Cancelar</string>
     <string name="changed_apps">Apps modificados</string>
-    <string name="changed_apps_count">Com nome ou letras personalizados: %d</string>
-    <string name="changed_apps_summary">Para mudar outro app, mantenha-o pressionado na lista e toque em \"Nome e letras\".</string>
+    <string name="changed_apps_count">Com ícone, nome ou letras personalizados: %d</string>
+    <string name="changed_apps_summary">Para mudar outro app, mantenha-o pressionado na lista e toque em \"Ícone, nome e letras\".</string>
     <string name="hidden_apps">Apps ocultos</string>
     <string name="hidden_apps_count">Fora da lista, da tela inicial e da pesquisa: %d</string>
     <string name="hidden_apps_summary">Toque em um app para abrir. Para ocultar outro, mantenha-o pressionado na lista e toque em \"Ocultar\".</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">Não instalado</string>
     <string name="original_name">Nome original: %s</string>
     <string name="reset_all">Redefinir tudo</string>
-    <string name="reset_all_summary">Todos os apps voltam a ter o nome original e as letras automáticas.</string>
+    <string name="reset_all_summary">Todos os apps voltam a ter o nome original, o ícone de sempre e as letras automáticas.</string>
     <string name="reset_all_title">Redefinir todos os apps?</string>
 </resources>

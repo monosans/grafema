@@ -52,7 +52,7 @@
     <string name="in_folders">所在文件夹：%s</string>
     <string name="delete_folder">删除文件夹</string>
     <string name="delete_folder_summary">应用仍会保留在手机上。</string>
-    <string name="name_and_letters">名称和字母</string>
+    <string name="name_and_letters">图标、名称和字母</string>
     <string name="hide">隐藏</string>
     <string name="hide_done">已隐藏。您可以在设置中恢复显示。</string>
     <string name="app_info">应用信息</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">形状、大小、图标包和通知圆点。</string>
     <string name="icons_own">应用自带图标</string>
     <string name="icons_themed">使用主题颜色</string>
+    <string name="icons_covered">有图标的应用：%1$d/%2$d</string>
+    <string name="icons_added">可补充：%d</string>
+    <string name="icons_more_packs">其中没有图标的应用</string>
+    <string name="icons_more_packs_summary">图标取自第一个包含它的图标包。请按您想要的顺序点按。</string>
     <string name="icons_summary">从任意应用商店安装的图标包都会显示在此处。</string>
+    <string name="icon">图标</string>
+    <string name="icon_like_others">与其他应用一致</string>
+    <string name="icon_of_app">应用自带</string>
+    <string name="icon_more">图标包中的全部图标</string>
+    <string name="icon_picture">图片</string>
+    <string name="icon_changed">使用您选择的图标</string>
+    <string name="icons_changed_count">使用单独图标的应用：%d</string>
+    <string name="icons_single">要更改单个应用的图标，请长按该应用，然后点按“%s”。</string>
     <string name="icon_shape">图标形状</string>
     <string name="icon_size">图标大小</string>
     <string name="icons_row">主屏幕每行应用数：%d</string>
@@ -266,6 +278,8 @@
     <string name="close">关闭</string>
     <string name="all_changes">GitHub 上的全部更改</string>
     <string name="news_whats_new">更新后，设置里会显示有哪些变化。</string>
+    <string name="news_own_icons">可以为任意应用更换图标：长按应用，从图标包中选择，或使用自己的图片。</string>
+    <string name="news_icon_packs">可同时使用多个图标包：第一个缺少的图标取自下一个。</string>
     <string name="news_moving">在主屏幕上按住应用或微件，直接拖到想要的位置。列表中的应用也可以这样拖到主屏幕。</string>
     <string name="news_preview_size">拖动设置中预览旁的横条，可以放大或缩小预览。</string>
     <string name="news_sideways_letters">手机横放时，字母也有单独的高度和位置。</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">在另一部手机上需要重新添加微件。</string>
     <string name="cancel">取消</string>
     <string name="changed_apps">您更改过的应用</string>
-    <string name="changed_apps_count">自定义了名称或字母的应用：%d</string>
-    <string name="changed_apps_summary">要更改其他应用，请在列表中长按该应用，然后点按“名称和字母”。</string>
+    <string name="changed_apps_count">自定义了图标、名称或字母的应用：%d</string>
+    <string name="changed_apps_summary">要更改其他应用，请在列表中长按该应用，然后点按“图标、名称和字母”。</string>
     <string name="hidden_apps">已隐藏的应用</string>
     <string name="hidden_apps_count">不在列表、主屏幕和搜索中显示的应用：%d</string>
     <string name="hidden_apps_summary">点按应用即可打开。要隐藏其他应用，请在列表中长按该应用，然后点按“隐藏”。</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">未安装</string>
     <string name="original_name">原名称：%s</string>
     <string name="reset_all">全部重置</string>
-    <string name="reset_all_summary">所有应用都将恢复原名称，并重新自动选择字母。</string>
+    <string name="reset_all_summary">所有应用都将恢复原名称和常规图标，并重新自动选择字母。</string>
     <string name="reset_all_title">要重置所有应用吗？</string>
 </resources>

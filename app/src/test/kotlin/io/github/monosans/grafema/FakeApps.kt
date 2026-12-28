@@ -18,7 +18,7 @@ import org.robolectric.annotation.Implements
 
 fun fakeApp(label: String): InstalledApp {
     val info = launcherActivity(label)
-    return InstalledApp(info.componentName.flattenToShortString(), label, info)
+    return InstalledApp(info.componentName.flattenToShortString(), label, info, isOnly = true)
 }
 
 fun launcherActivity(

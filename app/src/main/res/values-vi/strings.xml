@@ -52,7 +52,7 @@
     <string name="in_folders">Trong thư mục: %s</string>
     <string name="delete_folder">Xóa thư mục</string>
     <string name="delete_folder_summary">Các ứng dụng vẫn ở trên điện thoại.</string>
-    <string name="name_and_letters">Tên và chữ cái</string>
+    <string name="name_and_letters">Biểu tượng, tên và chữ cái</string>
     <string name="hide">Ẩn</string>
     <string name="hide_done">Đã ẩn. Bạn có thể hiện lại trong phần cài đặt.</string>
     <string name="app_info">Thông tin ứng dụng</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">Hình dạng, kích thước, gói biểu tượng và dấu chấm thông báo.</string>
     <string name="icons_own">Biểu tượng gốc của ứng dụng</string>
     <string name="icons_themed">Theo màu của giao diện</string>
+    <string name="icons_covered">Ứng dụng có biểu tượng: %1$d/%2$d</string>
+    <string name="icons_added">Thêm: %d</string>
+    <string name="icons_more_packs">Cho ứng dụng không có biểu tượng ở đó</string>
+    <string name="icons_more_packs_summary">Biểu tượng lấy từ gói đầu tiên có nó. Nhấn theo thứ tự bạn muốn.</string>
     <string name="icons_summary">Các gói biểu tượng bạn cài đặt từ bất kỳ cửa hàng nào sẽ xuất hiện ở đây.</string>
+    <string name="icon">Biểu tượng</string>
+    <string name="icon_like_others">Như các ứng dụng khác</string>
+    <string name="icon_of_app">Của ứng dụng</string>
+    <string name="icon_more">Mọi biểu tượng trong các gói</string>
+    <string name="icon_picture">Hình ảnh</string>
+    <string name="icon_changed">Có biểu tượng do bạn chọn</string>
+    <string name="icons_changed_count">Có biểu tượng riêng: %d</string>
+    <string name="icons_single">Để đổi biểu tượng của một ứng dụng, hãy chạm và giữ ứng dụng đó rồi nhấn vào \"%s\".</string>
     <string name="icon_shape">Hình dạng biểu tượng</string>
     <string name="icon_size">Kích thước biểu tượng</string>
     <string name="icons_row">Mỗi hàng trên màn hình chính: %d</string>
@@ -266,6 +278,8 @@
     <string name="close">Đóng</string>
     <string name="all_changes">Mọi thay đổi trên GitHub</string>
     <string name="news_whats_new">Sau khi cập nhật, phần cài đặt nay cho biết có gì thay đổi.</string>
+    <string name="news_own_icons">Đổi biểu tượng cho bất kỳ ứng dụng nào: nhấn giữ ứng dụng rồi chọn từ gói biểu tượng hoặc ảnh của bạn.</string>
+    <string name="news_icon_packs">Dùng nhiều gói biểu tượng cùng lúc: thiếu ở gói đầu thì lấy từ gói tiếp theo.</string>
     <string name="news_moving">Giữ một ứng dụng hoặc tiện ích trên màn hình chính rồi kéo đến nơi bạn muốn. Ứng dụng trong danh sách cũng có thể kéo ra đó theo cách tương tự.</string>
     <string name="news_preview_size">Kéo thanh cạnh bản xem trước trong phần cài đặt để phóng to hoặc thu nhỏ.</string>
     <string name="news_sideways_letters">Các chữ cái cũng có chiều cao và vị trí riêng khi điện thoại nằm ngang.</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">Bạn sẽ phải thêm lại các tiện ích trên điện thoại kia.</string>
     <string name="cancel">Hủy</string>
     <string name="changed_apps">Ứng dụng bạn đã thay đổi</string>
-    <string name="changed_apps_count">Có tên hoặc chữ cái do bạn đặt: %d</string>
-    <string name="changed_apps_summary">Để thay đổi ứng dụng khác, hãy chạm và giữ ứng dụng đó trong danh sách rồi nhấn vào \"Tên và chữ cái\".</string>
+    <string name="changed_apps_count">Có biểu tượng, tên hoặc chữ cái do bạn chọn: %d</string>
+    <string name="changed_apps_summary">Để thay đổi ứng dụng khác, hãy chạm và giữ ứng dụng đó trong danh sách rồi nhấn vào \"Biểu tượng, tên và chữ cái\".</string>
     <string name="hidden_apps">Ứng dụng đã ẩn</string>
     <string name="hidden_apps_count">Không có trong danh sách, màn hình chính và kết quả tìm kiếm: %d</string>
     <string name="hidden_apps_summary">Nhấn vào ứng dụng để mở. Để ẩn ứng dụng khác, hãy chạm và giữ ứng dụng đó trong danh sách rồi nhấn vào \"Ẩn\".</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">Chưa cài đặt</string>
     <string name="original_name">Tên gốc: %s</string>
     <string name="reset_all">Đặt lại tất cả</string>
-    <string name="reset_all_summary">Mọi ứng dụng sẽ trở về tên gốc và chữ cái được chọn tự động.</string>
+    <string name="reset_all_summary">Mọi ứng dụng sẽ trở về tên gốc, biểu tượng thông thường và chữ cái được chọn tự động.</string>
     <string name="reset_all_title">Đặt lại tất cả ứng dụng?</string>
 </resources>

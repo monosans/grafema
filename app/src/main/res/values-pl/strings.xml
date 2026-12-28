@@ -52,7 +52,7 @@
     <string name="in_folders">W folderach: %s</string>
     <string name="delete_folder">Usuń folder</string>
     <string name="delete_folder_summary">Aplikacje pozostaną na telefonie.</string>
-    <string name="name_and_letters">Nazwa i litery</string>
+    <string name="name_and_letters">Ikona, nazwa i litery</string>
     <string name="hide">Ukryj</string>
     <string name="hide_done">Ukryto. Możesz przywrócić w ustawieniach.</string>
     <string name="app_info">Informacje o aplikacji</string>
@@ -226,7 +226,19 @@
     <string name="icons_page_summary">Kształt, rozmiar, pakiety ikon i kropki powiadomień.</string>
     <string name="icons_own">Ikony samych aplikacji</string>
     <string name="icons_themed">W kolorach motywu</string>
+    <string name="icons_covered">Aplikacje z ikoną: %1$d z %2$d</string>
+    <string name="icons_added">Doda: %d</string>
+    <string name="icons_more_packs">Dla aplikacji bez ikony w tym miejscu</string>
+    <string name="icons_more_packs_summary">Ikona pochodzi z pierwszego pakietu, który ją ma. Dotykaj ich w wybranej kolejności.</string>
     <string name="icons_summary">Tutaj pojawią się pakiety ikon zainstalowane z dowolnego sklepu.</string>
+    <string name="icon">Ikona</string>
+    <string name="icon_like_others">Jak pozostałe</string>
+    <string name="icon_of_app">Samej aplikacji</string>
+    <string name="icon_more">Wszystkie ikony z pakietów</string>
+    <string name="icon_picture">Obraz</string>
+    <string name="icon_changed">Z ikoną wybraną przez Ciebie</string>
+    <string name="icons_changed_count">Z osobną ikoną: %d</string>
+    <string name="icons_single">Aby zmienić ikonę jednej aplikacji, przytrzymaj ją i kliknij „%s”.</string>
     <string name="icon_shape">Kształt ikon</string>
     <string name="icon_size">Rozmiar ikon</string>
     <string name="icons_row">W rzędzie na ekranie głównym: %d</string>
@@ -266,6 +278,8 @@
     <string name="close">Zamknij</string>
     <string name="all_changes">Wszystkie zmiany na GitHubie</string>
     <string name="news_whats_new">Po aktualizacji ustawienia pokazują teraz, co się zmieniło.</string>
+    <string name="news_own_icons">Każda aplikacja może mieć inną ikonę: przytrzymaj ją i wybierz ikonę z pakietu albo własny obraz.</string>
+    <string name="news_icon_packs">Używaj kilku pakietów ikon naraz: czego brakuje w pierwszym, pochodzi z następnego.</string>
     <string name="news_moving">Przytrzymaj aplikację lub widżet na ekranie głównym i przeciągnij tam, gdzie chcesz. Tak samo możesz przenieść na ekran główny aplikację z listy.</string>
     <string name="news_preview_size">Pociągnij pasek przy podglądzie w ustawieniach, aby go powiększyć lub zmniejszyć.</string>
     <string name="news_sideways_letters">Litery mają teraz własną wysokość i położenie także na telefonie trzymanym poziomo.</string>
@@ -288,8 +302,8 @@
     <string name="backup_widgets">Widżety trzeba dodać na innym telefonie od nowa.</string>
     <string name="cancel">Anuluj</string>
     <string name="changed_apps">Zmienione aplikacje</string>
-    <string name="changed_apps_count">Ze zmienioną nazwą lub literami: %d</string>
-    <string name="changed_apps_summary">Aby zmienić inną aplikację, przytrzymaj ją na liście i kliknij „Nazwa i litery”.</string>
+    <string name="changed_apps_count">Ze zmienioną ikoną, nazwą lub literami: %d</string>
+    <string name="changed_apps_summary">Aby zmienić inną aplikację, przytrzymaj ją na liście i kliknij „Ikona, nazwa i litery”.</string>
     <string name="hidden_apps">Ukryte aplikacje</string>
     <string name="hidden_apps_count">Nie ma ich na liście, ekranie głównym ani w wyszukiwaniu: %d</string>
     <string name="hidden_apps_summary">Kliknij aplikację, aby ją otworzyć. Aby ukryć inną, przytrzymaj ją na liście i kliknij „Ukryj”.</string>
@@ -318,6 +332,6 @@
     <string name="not_installed">Niezainstalowana</string>
     <string name="original_name">Pierwotna nazwa: %s</string>
     <string name="reset_all">Resetuj wszystkie</string>
-    <string name="reset_all_summary">Wszystkie aplikacje odzyskają swoje nazwy i automatyczne litery.</string>
+    <string name="reset_all_summary">Wszystkie aplikacje odzyskają swoje nazwy, zwykłe ikony i automatyczne litery.</string>
     <string name="reset_all_title">Zresetować wszystkie aplikacje?</string>
 </resources>

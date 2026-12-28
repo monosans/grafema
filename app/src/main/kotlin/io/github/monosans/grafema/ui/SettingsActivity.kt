@@ -139,7 +139,13 @@ class SettingsActivity : ComponentActivity() {
                         SettingsPage.LOOK ->
                             LookSettings(catalog, launcher, back)
 
-                        SettingsPage.ICONS -> IconSettings(catalog, launcher, back)
+                        SettingsPage.ICONS ->
+                            IconSettings(
+                                catalog = catalog,
+                                launcher = launcher,
+                                onOpenChanged = { open(SettingsPage.CHANGED_APPS) },
+                                onBack = back
+                            )
 
                         SettingsPage.BACKUP -> BackupSettings(launcher, back)
 

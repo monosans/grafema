@@ -25,6 +25,7 @@ import kotlinx.serialization.json.JsonNames
  * @property hue The hue of [Palette.OWN], see [Tones].
  * @property black Whether the dark theme has a pure black background, which saves power on OLED.
  * @property iconPack Package of the icon pack, [THEMED_ICONS], or null for the apps' own icons.
+ * @property moreIconPacks Where the icons come from that [iconPack] lacks, see [iconSources].
  * @property iconShape What the apps' own icons are cut out to.
  * @property icon How big icons are, in dp, see [iconOn]. Null for what suits the device.
  * @property rails The sides of the screen with letters, see [sides].
@@ -76,6 +77,7 @@ data class Preferences(
     val hue: Int = LOGO_HUE,
     val black: Boolean = false,
     val iconPack: String? = null,
+    val moreIconPacks: List<String> = emptyList(),
     val iconShape: IconShape = IconShape.SYSTEM,
     @JsonNames("iconSizes", "iconSize")
     @Serializable(IconSerializer::class)
@@ -146,6 +148,20 @@ data class Preferences(
             listColumns = fit.listColumns,
             listGridColumns = fit.listGridColumns
         )
+    }
+
+    /** An icon comes from the first of them that has it, and otherwise from the app itself. */
+    val iconSources: List<String>
+        get() = iconPack?.let { (listOf(it) + moreIconPacks).distinct() }.orEmpty()
+
+    /** The others stay, and without a [pack] they wait for the next one. */
+    fun withIconPack(pack: String?): Preferences =
+        copy(iconPack = pack, moreIconPacks = moreIconPacks.filter { it != pack })
+
+    /** Makes [pack] the last of the [iconSources] or takes it off them. */
+    fun withMoreIconPack(pack: String, isUsed: Boolean): Preferences {
+        val others = moreIconPacks - pack
+        return copy(moreIconPacks = if (isUsed) others + pack else others)
     }
 
     val homeWidgets: List<Widget> get() = widgets.filterNot(Widget::isAside)
@@ -277,9 +293,14 @@ enum class Palette {
  * @property name Replaces the app's own name unless null.
  * @property letters Those chosen instead of the automatic ones, by the language of the alphabet they
  * are from, the last chosen at the end. An empty set takes the app off the list.
+ * @property icon Shows instead of the one that the chosen icon pack has.
  */
 @Serializable
-data class Customization(val name: String? = null, val letters: ChosenLetters = emptyMap())
+data class Customization(
+    val name: String? = null,
+    val letters: ChosenLetters = emptyMap(),
+    val icon: IconChoice? = null
+)
 
 typealias ChosenLetters = Map<String, Set<String>>
 

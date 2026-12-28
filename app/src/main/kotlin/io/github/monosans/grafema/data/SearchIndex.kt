@@ -14,7 +14,7 @@ import java.util.Locale
  * Finds apps by any of their names: the one on the screen, the original one and [otherNames], each
  * as it is and in Latin letters. So "tatneft" finds Татнефть, and "camera" finds Камера.
  */
-class SearchIndex(apps: List<App>, otherNames: Map<String, Set<String>>) {
+class SearchIndex(apps: List<App>, otherNames: Map<Any, Set<String>>) {
     private val entries =
         apps.map { app ->
             val names =
