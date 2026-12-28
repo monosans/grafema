@@ -2,7 +2,6 @@ package io.github.monosans.grafema.ui
 
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.provider.Settings
 import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics

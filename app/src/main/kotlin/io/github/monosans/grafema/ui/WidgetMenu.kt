@@ -2,39 +2,22 @@ package io.github.monosans.grafema.ui
 
 import android.appwidget.AppWidgetProviderInfo
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.systemGestureExclusion
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetProperties
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Widget
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
 /**
  * What the menu shows until it is gone, even if the widget is already on its way.
