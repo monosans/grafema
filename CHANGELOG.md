@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.6.0] - 2026-12-28
 
 - Hold an app or a widget on the home screen and drag it to its new place right away. The menu still opens if you let go without moving.
 - Hold an app in the list and drag it to the home screen, straight to the place you want.
