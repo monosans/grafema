@@ -259,6 +259,7 @@
     <string name="close">Zamknij</string>
     <string name="all_changes">Wszystkie zmiany na GitHubie</string>
     <string name="news_whats_new">Po aktualizacji ustawienia pokazują teraz, co się zmieniło.</string>
+    <string name="news_list_side">Jeśli lista aplikacji stoi po prawej, jej ikony są teraz w równej linii.</string>
     <string name="news_list_rows">Wybierz, ile aplikacji jest w rzędzie na liście i po której stronie stoją.</string>
     <string name="news_widget_moves">Widżety płynnie przesuwają się na nowe miejsce, w którąkolwiek stronę je przenosisz.</string>
     <string name="news_widget_pages">Widżety zajmują kilka stron? Przytrzymaj jeden, aby przenieść go na następną lub poprzednią.</string>

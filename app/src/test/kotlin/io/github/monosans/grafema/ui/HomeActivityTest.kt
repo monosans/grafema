@@ -66,7 +66,6 @@ import io.github.monosans.grafema.data.ICON_SIZES
 import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
-import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
@@ -353,6 +352,8 @@ class HomeActivityTest {
     @Test
     fun `the introduction leaves the news to one who has been here before`() {
         install("Atlas")
+        // Windows can't replace the file while it is being read.
+        compose.waitUntil(TIMEOUT) { launcher.catalog.value != null }
         launcher.setIntroduced(true)
         compose.waitUntil(TIMEOUT) { stored().seenVersion == BuildConfig.VERSION_CODE }
         runBlocking {
@@ -527,10 +528,31 @@ class HomeActivityTest {
             // The four stay together instead of spreading over the whole width.
             assertEquals(150f, (middleOf("Amber") - middleOf("Acorn")).value, 1f)
             assertTrue(middleOf("Aurora") < 200.dp)
-            launcher.setListPlace(Place.END)
+            launcher.setListSide(RailSide.END)
             // The last one is next to the letters.
             compose.waitUntil(TIMEOUT) { middleOf("Aurora") > 1050.dp }
             assertFourInARow()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp")
+    fun `icons on the right side of a list come after the names, next to the letters`() {
+        install("Atlas", "Aurora")
+        skipIntroduction()
+        launcher.setListLayout(ListLayoutChoice.LIST)
+        launcher.setListSide(RailSide.END)
+        launcher.setFit(isSideways = true) { copy(listColumns = 2) }
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Aurora"), TIMEOUT)
+
+            fun nameOf(app: String) =
+                compose.onNodeWithText(app, useUnmergedTree = true).getUnclippedBoundsInRoot()
+            // What is left of the width beside the letters is an icon and the space around it.
+            assertEquals(1172f - 24 - 60 - 16, nameOf("Aurora").right.value, 1f)
+            assertEquals(420f, (nameOf("Aurora").right - nameOf("Atlas").right).value, 1f)
         }
     }
 

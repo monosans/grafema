@@ -259,6 +259,7 @@
     <string name="close">關閉</string>
     <string name="all_changes">GitHub 上的所有變更</string>
     <string name="news_whats_new">更新後，設定中會顯示有哪些變化。</string>
+    <string name="news_list_side">如果應用程式清單靠右，圖示現在會對齊成一欄。</string>
     <string name="news_list_rows">可以選擇應用程式清單中每列的應用程式數量，以及靠哪一側。</string>
     <string name="news_widget_moves">無論往哪個方向移動，小工具都會平順地滑到新位置。</string>
     <string name="news_widget_pages">小工具佔了好幾頁？長按其中一個即可移到下一頁或上一頁。</string>

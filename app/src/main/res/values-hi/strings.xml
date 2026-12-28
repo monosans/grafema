@@ -259,6 +259,7 @@
     <string name="close">बंद करें</string>
     <string name="all_changes">GitHub पर सभी बदलाव</string>
     <string name="news_whats_new">अपडेट के बाद अब सेटिंग में दिखता है कि क्या बदला है।</string>
+    <string name="news_list_side">अगर आपकी ऐप्लिकेशन सूची दाईं ओर है, तो उसके आइकॉन अब एक सीध में हैं।</string>
     <string name="news_list_rows">चुनें कि सूची की एक पंक्ति में कितने ऐप्लिकेशन हों और वे किस तरफ़ रहें।</string>
     <string name="news_widget_moves">विजेट को किसी भी दिशा में ले जाएं, वह सरककर अपनी नई जगह पहुंचता है।</string>
     <string name="news_widget_pages">विजेट कई पेजों पर हैं? किसी एक को दबाकर रखें और उसे अगले या पिछले पेज पर ले जाएं।</string>

@@ -259,6 +259,7 @@
     <string name="close">Tutup</string>
     <string name="all_changes">Semua perubahan di GitHub</string>
     <string name="news_whats_new">Setelah pembaruan, setelan kini menampilkan apa yang berubah.</string>
+    <string name="news_list_side">Jika daftar aplikasi Anda di sebelah kanan, ikonnya kini sejajar.</string>
     <string name="news_list_rows">Pilih jumlah aplikasi per baris di daftar aplikasi dan di sisi mana letaknya.</string>
     <string name="news_widget_moves">Widget meluncur ke tempat barunya ke arah mana pun Anda memindahkannya.</string>
     <string name="news_widget_pages">Widget Anda memakan beberapa halaman? Tahan salah satunya untuk memindahkannya ke halaman berikutnya atau sebelumnya.</string>

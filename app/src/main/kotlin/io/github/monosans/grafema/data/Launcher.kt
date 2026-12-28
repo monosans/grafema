@@ -214,7 +214,7 @@ class Launcher(private val context: Context) {
 
     fun setListLayout(layout: ListLayoutChoice) = edit { it.copy(listLayout = layout) }
 
-    fun setListPlace(place: Place) = edit { it.copy(listPlace = place) }
+    fun setListSide(side: RailSide) = edit { it.copy(listSide = side) }
 
     fun setClock(change: Clock.() -> Clock) = edit { it.copy(clock = it.clock.change()) }
 

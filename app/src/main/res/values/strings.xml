@@ -260,6 +260,7 @@
     <string name="close">Close</string>
     <string name="all_changes">All changes on GitHub</string>
     <string name="news_whats_new">After an update, the settings now show what has changed.</string>
+    <string name="news_list_side">If your app list stands on the right, its icons are now in line.</string>
     <string name="news_list_rows">Choose how many apps are in a row in the app list, and which side they stand on.</string>
     <string name="news_widget_moves">Widgets glide to their new place whichever way you move them.</string>
     <string name="news_widget_pages">Do your widgets take several pages? Hold one to move it to the next or previous page.</string>

@@ -259,6 +259,7 @@
     <string name="close">닫기</string>
     <string name="all_changes">GitHub에서 모든 변경사항 보기</string>
     <string name="news_whats_new">이제 업데이트 후 설정에서 무엇이 바뀌었는지 보여 줍니다.</string>
+    <string name="news_list_side">앱 목록이 오른쪽에 있으면 이제 아이콘이 나란히 맞춰집니다.</string>
     <string name="news_list_rows">앱 목록에서 한 줄의 앱 수와 앱이 붙는 쪽을 고를 수 있습니다.</string>
     <string name="news_widget_moves">위젯을 어느 방향으로 옮겨도 새 위치로 부드럽게 미끄러집니다.</string>
     <string name="news_widget_pages">위젯이 여러 페이지에 있나요? 위젯을 길게 눌러 다음 또는 이전 페이지로 옮기세요.</string>

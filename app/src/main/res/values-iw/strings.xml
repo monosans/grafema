@@ -259,6 +259,7 @@
     <string name="close">סגירה</string>
     <string name="all_changes">כל השינויים ב-GitHub</string>
     <string name="news_whats_new">אחרי עדכון, ההגדרות מציגות עכשיו מה השתנה.</string>
+    <string name="news_list_side">אם רשימת האפליקציות עומדת בצד שמאל, הסמלים שלה מיושרים עכשיו בקו אחד.</string>
     <string name="news_list_rows">אפשר לבחור כמה אפליקציות יהיו בשורה ברשימה ולאיזה צד הן ייצמדו.</string>
     <string name="news_widget_moves">ווידג\'טים מחליקים למקומם החדש לכל כיוון שמזיזים אותם.</string>
     <string name="news_widget_pages">הווידג\'טים תופסים כמה דפים? אפשר ללחוץ לחיצה ארוכה על אחד מהם ולהעביר אותו לדף הבא או הקודם.</string>

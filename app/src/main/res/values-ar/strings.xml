@@ -259,6 +259,7 @@
     <string name="close">إغلاق</string>
     <string name="all_changes">جميع التغييرات على GitHub</string>
     <string name="news_whats_new">بعد كل تحديث تعرض الإعدادات الآن ما الذي تغيّر.</string>
+    <string name="news_list_side">إذا كانت قائمة التطبيقات على اليسار، فأيقوناتها الآن على خط واحد.</string>
     <string name="news_list_rows">اختر عدد التطبيقات في الصف في قائمة التطبيقات والجانب الذي تقف عليه.</string>
     <string name="news_widget_moves">تنزلق التطبيقات المصغّرة إلى مكانها الجديد في أي اتجاه تنقلها.</string>
     <string name="news_widget_pages">هل تشغل التطبيقات المصغّرة عدة صفحات؟ انقر مع الاستمرار على أحدها لنقله إلى الصفحة التالية أو السابقة.</string>
