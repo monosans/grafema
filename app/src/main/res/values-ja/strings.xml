@@ -52,7 +52,7 @@
     <string name="in_folders">フォルダ: %s</string>
     <string name="delete_folder">フォルダを削除</string>
     <string name="delete_folder_summary">アプリはスマートフォンに残ります。</string>
-    <string name="name_and_letters">名前と見出し</string>
+    <string name="name_and_letters">アイコン、名前、見出し</string>
     <string name="hide">非表示</string>
     <string name="hide_done">非表示にしました。設定で元に戻せます。</string>
     <string name="app_info">アプリ情報</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">アプリのアイコン</string>
     <string name="icons_themed">テーマの色</string>
     <string name="icons_summary">アイコンパックをインストールすると、どのストアのものでもここに表示されます。</string>
+    <string name="icon">アイコン</string>
+    <string name="icon_like_others">ほかと同じ</string>
+    <string name="icon_of_app">アプリのもの</string>
+    <string name="icon_more">パックのすべてのアイコン</string>
+    <string name="icon_picture">画像</string>
+    <string name="icon_changed">選んだアイコンを使用</string>
+    <string name="icons_changed_count">個別のアイコンを使うアプリ: %d</string>
+    <string name="icons_single">1つのアプリだけアイコンを変えるには、アプリを長押しして「%s」をタップします。</string>
     <string name="icon_shape">アイコンの形</string>
     <string name="icon_size">アイコンのサイズ</string>
     <string name="icons_row">ホーム画面の 1 行のアプリ数：%d</string>
@@ -266,6 +274,7 @@
     <string name="close">閉じる</string>
     <string name="all_changes">GitHub ですべての変更を見る</string>
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
+    <string name="news_own_icons">アプリごとにアイコンを変えられます。長押しして、アイコンパックか自分の画像から選んでください。</string>
     <string name="news_moving">ホーム画面のアプリやウィジェットを長押しして、そのまま好きな場所へドラッグできます。一覧のアプリも同じようにホーム画面へ運べます。</string>
     <string name="news_preview_size">設定のプレビューの横にあるバーを引くと、大きさを変えられます。</string>
     <string name="news_sideways_letters">スマートフォンを横にしたときも、文字の高さと位置を別に設定できます。</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">移行先のスマートフォンではウィジェットを追加し直す必要があります。</string>
     <string name="cancel">キャンセル</string>
     <string name="changed_apps">変更したアプリ</string>
-    <string name="changed_apps_count">名前や見出しを変更したアプリ: %d</string>
-    <string name="changed_apps_summary">ほかのアプリを変更するには、一覧でアプリを長押しして「名前と見出し」をタップします。</string>
+    <string name="changed_apps_count">アイコン、名前、見出しを変更したアプリ: %d</string>
+    <string name="changed_apps_summary">ほかのアプリを変更するには、一覧でアプリを長押しして「アイコン、名前、見出し」をタップします。</string>
     <string name="hidden_apps">非表示のアプリ</string>
     <string name="hidden_apps_count">一覧、ホーム画面、検索に表示しないアプリ: %d</string>
     <string name="hidden_apps_summary">アプリをタップすると開きます。ほかのアプリを非表示にするには、一覧でアプリを長押しして「非表示」をタップします。</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">未インストール</string>
     <string name="original_name">元の名前: %s</string>
     <string name="reset_all">すべてリセット</string>
-    <string name="reset_all_summary">すべてのアプリの名前が元に戻り、見出しは自動選択になります。</string>
+    <string name="reset_all_summary">すべてのアプリの名前とアイコンが元に戻り、見出しは自動選択になります。</string>
     <string name="reset_all_title">すべてのアプリをリセットしますか？</string>
 </resources>

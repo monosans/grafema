@@ -52,7 +52,7 @@
     <string name="in_folders">In Ordnern: %s</string>
     <string name="delete_folder">Ordner löschen</string>
     <string name="delete_folder_summary">Die Apps bleiben auf dem Smartphone.</string>
-    <string name="name_and_letters">Name und Buchstaben</string>
+    <string name="name_and_letters">Symbol, Name und Buchstaben</string>
     <string name="hide">Ausblenden</string>
     <string name="hide_done">Ausgeblendet. In den Einstellungen kannst du die App zurückholen.</string>
     <string name="app_info">App-Info</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">Originalsymbole der Apps</string>
     <string name="icons_themed">In den Farben des Designs</string>
     <string name="icons_summary">Hier erscheinen Symbolpakete, die du aus einem beliebigen Store installierst.</string>
+    <string name="icon">Symbol</string>
+    <string name="icon_like_others">Wie die anderen</string>
+    <string name="icon_of_app">Der App selbst</string>
+    <string name="icon_more">Alle Symbole der Pakete</string>
+    <string name="icon_picture">Bild</string>
+    <string name="icon_changed">Mit einem Symbol deiner Wahl</string>
+    <string name="icons_changed_count">Mit eigenem Symbol: %d</string>
+    <string name="icons_single">Um das Symbol einer einzelnen App zu ändern, halte die App gedrückt und tippe auf „%s“.</string>
     <string name="icon_shape">Form der Symbole</string>
     <string name="icon_size">Symbolgröße</string>
     <string name="icons_row">In einer Reihe auf dem Startbildschirm: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">Schließen</string>
     <string name="all_changes">Alle Änderungen auf GitHub</string>
     <string name="news_whats_new">Nach einem Update zeigen die Einstellungen jetzt, was sich geändert hat.</string>
+    <string name="news_own_icons">Gib jeder App ein anderes Symbol: Halte sie gedrückt und wähle eins aus einem Symbolpaket oder ein eigenes Bild.</string>
     <string name="news_moving">Halte eine App oder ein Widget auf dem Startbildschirm und zieh es dorthin, wo du es haben willst. Genauso kommt eine App aus der Liste auf den Startbildschirm.</string>
     <string name="news_preview_size">Zieh an der Leiste bei der Vorschau in den Einstellungen, um sie größer oder kleiner zu machen.</string>
     <string name="news_sideways_letters">Auch im Querformat haben die Buchstaben auf dem Handy jetzt eine eigene Höhe und Position.</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">Widgets musst du auf dem anderen Smartphone neu hinzufügen.</string>
     <string name="cancel">Abbrechen</string>
     <string name="changed_apps">Geänderte Apps</string>
-    <string name="changed_apps_count">Mit eigenem Namen oder eigenen Buchstaben: %d</string>
-    <string name="changed_apps_summary">Um eine weitere App zu ändern, halte sie in der Liste gedrückt und tippe auf „Name und Buchstaben“.</string>
+    <string name="changed_apps_count">Mit eigenem Symbol, Namen oder eigenen Buchstaben: %d</string>
+    <string name="changed_apps_summary">Um eine weitere App zu ändern, halte sie in der Liste gedrückt und tippe auf „Symbol, Name und Buchstaben“.</string>
     <string name="hidden_apps">Ausgeblendete Apps</string>
     <string name="hidden_apps_count">Weder in der Liste noch auf dem Startbildschirm oder in der Suche: %d</string>
     <string name="hidden_apps_summary">Tippe auf eine App, um sie zu öffnen. Um eine weitere auszublenden, halte sie in der Liste gedrückt und tippe auf „Ausblenden“.</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">Nicht installiert</string>
     <string name="original_name">Ursprünglich: %s</string>
     <string name="reset_all">Alle zurücksetzen</string>
-    <string name="reset_all_summary">Alle Apps bekommen wieder ihren eigenen Namen und automatische Buchstaben.</string>
+    <string name="reset_all_summary">Alle Apps bekommen wieder ihren eigenen Namen, das übliche Symbol und automatische Buchstaben.</string>
     <string name="reset_all_title">Alle Apps zurücksetzen?</string>
 </resources>

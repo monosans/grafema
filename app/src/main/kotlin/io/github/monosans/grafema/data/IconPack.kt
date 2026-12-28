@@ -43,41 +43,39 @@ class IconPack private constructor(
     private val packageName: String,
     private val resources: Resources
 ) {
-    private val drawables = HashMap<String, String>()
-    private val backgrounds = mutableListOf<String>()
-    private val masks = mutableListOf<String>()
-    private val overlays = mutableListOf<String>()
-    private var scale = 1f
+    private val filter by lazy { AppFilter().also { read("appfilter", it::add) } }
 
-    init {
-        try {
-            read(parser())
-        } catch (_: XmlPullParserException) {
-            // A broken file still gives the icons listed before the mistake.
-        } catch (_: IOException) {
-            // A pack without the file has no icons to give.
-        } catch (_: Resources.NotFoundException) {
-            // Neither does one whose file can't be read.
+    /** The names of everything in it that can be chosen, in the order of the pack. */
+    val icons: List<String> by lazy {
+        val listed = mutableListOf<String>()
+        read("drawable") { parser ->
+            if (parser.name == "item") {
+                parser.getAttributeValue(null, "drawable")?.let(listed::add)
+            }
         }
+        (listed + filter.drawables.values).distinct()
     }
+
+    /** The name of the icon the pack has for [component], or null. */
+    fun nameFor(component: ComponentName): String? = filter.drawables[component.flattenToString()]
 
     /** The icon the pack has for [component], or null. */
     fun iconFor(component: ComponentName, density: Int): Drawable? =
-        drawables[component.flattenToString()]?.let { drawable(it, density) }
+        nameFor(component)?.let { drawable(it, density) }
 
     /** Dresses [icon], which belongs to an app the pack doesn't know, to match the others. */
     fun dress(icon: Bitmap, component: ComponentName, density: Int): Bitmap {
-        val background = backgrounds.pick(component)?.let { drawable(it, density) }
-        val mask = masks.pick(component)?.let { drawable(it, density) }
-        val overlay = overlays.pick(component)?.let { drawable(it, density) }
+        val background = filter.backgrounds.pick(component)?.let { drawable(it, density) }
+        val mask = filter.masks.pick(component)?.let { drawable(it, density) }
+        val overlay = filter.overlays.pick(component)?.let { drawable(it, density) }
         if (background == null && mask == null && overlay == null) return icon
 
         val size = icon.width
-        val margin = size * (1 - scale) / 2
+        val margin = size * (1 - filter.scale) / 2
         val content =
             createBitmap(size, size).applyCanvas {
                 translate(margin, margin)
-                scale(scale, scale)
+                scale(filter.scale, filter.scale)
                 drawBitmap(icon, 0f, 0f, Paint(Paint.FILTER_BITMAP_FLAG))
                 setMatrix(null)
                 // Masks are opaque where the icon has to be cut away.
@@ -95,7 +93,8 @@ class IconPack private constructor(
     private fun List<String>.pick(component: ComponentName): String? =
         if (isEmpty()) null else this[component.hashCode().mod(size)]
 
-    private fun drawable(name: String, density: Int): Drawable? {
+    /** The one called [name], or null if it is gone. */
+    fun drawable(name: String, density: Int): Drawable? {
         val id = identifier(name, "drawable").takeIf { it != 0 } ?: identifier(name, "mipmap")
         if (id == 0) return null
         return try {
@@ -110,35 +109,67 @@ class IconPack private constructor(
     private fun identifier(name: String, type: String): Int =
         resources.getIdentifier(name, type, packageName)
 
-    private fun parser(): XmlPullParser {
-        val id = identifier("appfilter", "xml")
-        if (id != 0) return resources.getXml(id)
-        return XmlPullParserFactory.newInstance().newPullParser().apply {
-            setInput(resources.assets.open("appfilter.xml"), null)
+    /** Hands every tag in the [file] of the pack to [onTag]. */
+    private fun read(file: String, onTag: (XmlPullParser) -> Unit) {
+        try {
+            val parser = parserOf(file)
+            while (parser.next() != XmlPullParser.END_DOCUMENT) {
+                if (parser.eventType == XmlPullParser.START_TAG) onTag(parser)
+            }
+        } catch (_: XmlPullParserException) {
+            // A broken file still gives what comes before the mistake.
+        } catch (_: IOException) {
+            // The pack doesn't have the file.
+        } catch (_: Resources.NotFoundException) {
+            // The file can't be read.
         }
     }
 
-    private fun read(parser: XmlPullParser) {
-        while (parser.next() != XmlPullParser.END_DOCUMENT) {
-            if (parser.eventType != XmlPullParser.START_TAG) continue
-            when (parser.name) {
-                "item" -> {
-                    val drawable = parser.getAttributeValue(null, "drawable") ?: continue
-                    componentIn(parser.getAttributeValue(null, "component"))
-                        ?.let { drawables.putIfAbsent(it, drawable) }
-                }
+    private fun parserOf(file: String): XmlPullParser {
+        val id = identifier(file, "xml")
+        if (id != 0) return resources.getXml(id)
+        return XmlPullParserFactory.newInstance().newPullParser().apply {
+            setInput(resources.assets.open("$file.xml"), null)
+        }
+    }
 
-                "iconback" -> backgrounds += parser.attributes()
+    companion object {
+        fun load(context: Context, packageName: String): IconPack? = try {
+            IconPack(packageName, context.packageManager.getResourcesForApplication(packageName))
+        } catch (_: PackageManager.NameNotFoundException) {
+            null
+        }
+    }
+}
 
-                "iconmask" -> masks += parser.attributes()
+/** What `appfilter.xml` says. */
+private class AppFilter {
+    /** Their names by the component of the app. */
+    val drawables = LinkedHashMap<String, String>()
+    val backgrounds = mutableListOf<String>()
+    val masks = mutableListOf<String>()
+    val overlays = mutableListOf<String>()
+    var scale = 1f
+        private set
 
-                "iconupon" -> overlays += parser.attributes()
-
-                "scale" ->
-                    parser.getAttributeValue(null, "factor")?.toFloatOrNull()?.let {
-                        scale = it.coerceIn(0.1f, 1f)
-                    }
+    fun add(tag: XmlPullParser) {
+        when (tag.name) {
+            "item" -> {
+                val drawable = tag.getAttributeValue(null, "drawable") ?: return
+                componentIn(tag.getAttributeValue(null, "component"))
+                    ?.let { drawables.putIfAbsent(it, drawable) }
             }
+
+            "iconback" -> backgrounds += tag.attributes()
+
+            "iconmask" -> masks += tag.attributes()
+
+            "iconupon" -> overlays += tag.attributes()
+
+            "scale" ->
+                tag.getAttributeValue(null, "factor")?.toFloatOrNull()?.let {
+                    scale = it.coerceIn(0.1f, 1f)
+                }
         }
     }
 
@@ -150,14 +181,6 @@ class IconPack private constructor(
 
     private fun XmlPullParser.attributes(): List<String> =
         List(attributeCount) { getAttributeValue(it) }
-
-    companion object {
-        fun load(context: Context, packageName: String): IconPack? = try {
-            IconPack(packageName, context.packageManager.getResourcesForApplication(packageName))
-        } catch (_: PackageManager.NameNotFoundException) {
-            null
-        }
-    }
 }
 
 /** The manifest lists the same actions in `queries`. */

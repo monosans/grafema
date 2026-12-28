@@ -74,6 +74,7 @@ import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
 import io.github.monosans.grafema.data.ICON_SIZES
+import io.github.monosans.grafema.data.IconChoice
 import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
@@ -1342,14 +1343,14 @@ class HomeActivityTest {
             launcher.setListed(atlas.key, false)
             compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
 
-            // Nothing else leads to the name of an app that isn't in the list.
+            // Nothing else leads to hiding an app that isn't in the list.
             compose.onNodeWithText("Atlas").performTouchInput { longClick() }
-            compose.waitUntilAtLeastOneExists(hasText("Name and letters"), TIMEOUT)
+            compose.waitUntilAtLeastOneExists(hasText("Icon, name and letters"), TIMEOUT)
             compose.onNodeWithText("Hide").assertExists()
 
             launcher.setListed(atlas.key, true)
-            compose.waitUntilDoesNotExist(hasText("Name and letters"), TIMEOUT)
-            compose.onNodeWithText("Hide").assertDoesNotExist()
+            compose.waitUntilDoesNotExist(hasText("Hide"), TIMEOUT)
+            compose.onNodeWithText("Icon, name and letters").assertExists()
             compose.onNodeWithText("App info").assertExists()
             compose.onNodeWithText("Remove from home screen").performClick()
             compose.waitUntil(TIMEOUT) { favorites() == emptyList<String>() }
@@ -1363,7 +1364,7 @@ class HomeActivityTest {
 
             launcher.setFavorite(atlas.key, true)
             compose.waitUntilDoesNotExist(hasText("Add to home screen"), TIMEOUT)
-            compose.onNodeWithText("Name and letters").assertExists()
+            compose.onNodeWithText("Icon, name and letters").assertExists()
             compose.onNodeWithText("Remove from home screen").assertDoesNotExist()
         }
     }
@@ -1384,6 +1385,25 @@ class HomeActivityTest {
 
             compose.onNodeWithText("Reset all").performClick()
             compose.onNodeWithText("Reset").performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.customizations?.isEmpty() == true
+            }
+        }
+    }
+
+    @Test
+    fun `an icon of its own is taken back in the settings`() {
+        install("Atlas", "Lucky App")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.ICONS)).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 2 }
+            compose.onNodeWithText("Apps you changed").assertDoesNotExist()
+            val atlas = launcher.catalog.value!!.apps.first { it.name == "Atlas" }
+            launcher.customize(atlas.key, Customization(icon = IconChoice("gone", "atlas")))
+            compose.waitUntilAtLeastOneExists(hasText("Apps you changed"), TIMEOUT)
+            compose.onNodeWithText("Apps you changed").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+            compose.onNodeWithContentDescription("Reset").performClick()
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.customizations?.isEmpty() == true
             }

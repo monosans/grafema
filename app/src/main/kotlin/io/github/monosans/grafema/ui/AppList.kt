@@ -452,8 +452,8 @@ fun rowWidth(iconSize: Dp, name: Dp): Dp = ROW_PADDING * 2 + iconSize + ICON_GAP
 
 @Composable
 fun AppIcon(app: App, icons: Icons, modifier: Modifier = Modifier, size: Dp = icons.size.dp) {
-    val icon by produceState(icons.cached(app.installed), icons, app.installed.iconKey) {
-        value = icons.load(app.installed)
+    val icon by produceState(icons.cached(app), icons, app.iconKey) {
+        value = icons.load(app)
     }
     val notified by icons.notified.collectAsStateWithLifecycle()
     val hasDot = app.owners.any(notified::contains)

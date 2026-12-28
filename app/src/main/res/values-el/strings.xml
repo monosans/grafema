@@ -52,7 +52,7 @@
     <string name="in_folders">Σε φακέλους: %s</string>
     <string name="delete_folder">Διαγραφή φακέλου</string>
     <string name="delete_folder_summary">Οι εφαρμογές παραμένουν στο τηλέφωνο.</string>
-    <string name="name_and_letters">Όνομα και γράμματα</string>
+    <string name="name_and_letters">Εικονίδιο, όνομα και γράμματα</string>
     <string name="hide">Απόκρυψη</string>
     <string name="hide_done">Αποκρύφτηκε. Μπορείτε να την επαναφέρετε στις ρυθμίσεις.</string>
     <string name="app_info">Πληροφορίες εφαρμογής</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">Τα εικονίδια των εφαρμογών</string>
     <string name="icons_themed">Στα χρώματα του θέματος</string>
     <string name="icons_summary">Εδώ εμφανίζονται τα πακέτα εικονιδίων που εγκαθιστάτε από οποιοδήποτε κατάστημα.</string>
+    <string name="icon">Εικονίδιο</string>
+    <string name="icon_like_others">Όπως οι άλλες</string>
+    <string name="icon_of_app">Της εφαρμογής</string>
+    <string name="icon_more">Όλα τα εικονίδια των πακέτων</string>
+    <string name="icon_picture">Εικόνα</string>
+    <string name="icon_changed">Με εικονίδιο της επιλογής σας</string>
+    <string name="icons_changed_count">Με ξεχωριστό εικονίδιο: %d</string>
+    <string name="icons_single">Για να αλλάξετε το εικονίδιο μίας μόνο εφαρμογής, πατήστε την παρατεταμένα και μετά πατήστε «%s».</string>
     <string name="icon_shape">Σχήμα εικονιδίων</string>
     <string name="icon_size">Μέγεθος εικονιδίων</string>
     <string name="icons_row">Ανά σειρά στην αρχική οθόνη: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">Κλείσιμο</string>
     <string name="all_changes">Όλες οι αλλαγές στο GitHub</string>
     <string name="news_whats_new">Μετά από μια ενημέρωση, οι ρυθμίσεις δείχνουν πλέον τι άλλαξε.</string>
+    <string name="news_own_icons">Δώστε σε κάθε εφαρμογή άλλο εικονίδιο: κρατήστε την πατημένη και επιλέξτε από ένα πακέτο εικονιδίων ή μια δική σας εικόνα.</string>
     <string name="news_moving">Κρατήστε πατημένη μια εφαρμογή ή ένα γραφικό στοιχείο στην αρχική οθόνη και σύρετε όπου θέλετε. Με τον ίδιο τρόπο φέρνετε εκεί και μια εφαρμογή από τη λίστα.</string>
     <string name="news_preview_size">Τραβήξτε τη γραμμή δίπλα στην προεπισκόπηση στις ρυθμίσεις για να τη μεγαλώσετε ή να τη μικρύνετε.</string>
     <string name="news_sideways_letters">Τα γράμματα έχουν δικό τους ύψος και θέση και με το τηλέφωνο οριζόντια.</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">Στο άλλο τηλέφωνο θα χρειαστεί να προσθέσετε ξανά τα γραφικά στοιχεία.</string>
     <string name="cancel">Ακύρωση</string>
     <string name="changed_apps">Εφαρμογές που αλλάξατε</string>
-    <string name="changed_apps_count">Με δικό σας όνομα ή γράμματα: %d</string>
-    <string name="changed_apps_summary">Για να αλλάξετε άλλη εφαρμογή, πατήστε την παρατεταμένα στη λίστα και μετά πατήστε «Όνομα και γράμματα».</string>
+    <string name="changed_apps_count">Με δικό σας εικονίδιο, όνομα ή γράμματα: %d</string>
+    <string name="changed_apps_summary">Για να αλλάξετε άλλη εφαρμογή, πατήστε την παρατεταμένα στη λίστα και μετά πατήστε «Εικονίδιο, όνομα και γράμματα».</string>
     <string name="hidden_apps">Κρυφές εφαρμογές</string>
     <string name="hidden_apps_count">Εκτός λίστας, αρχικής οθόνης και αναζήτησης: %d</string>
     <string name="hidden_apps_summary">Πατήστε μια εφαρμογή για να ανοίξει. Για να κρύψετε άλλη, πατήστε την παρατεταμένα στη λίστα και μετά πατήστε «Απόκρυψη».</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">Δεν έχει εγκατασταθεί</string>
     <string name="original_name">Αρχικό όνομα: %s</string>
     <string name="reset_all">Επαναφορά όλων</string>
-    <string name="reset_all_summary">Όλες οι εφαρμογές παίρνουν πίσω τα ονόματά τους και τα αυτόματα γράμματα.</string>
+    <string name="reset_all_summary">Όλες οι εφαρμογές παίρνουν πίσω τα ονόματά τους, τα συνηθισμένα εικονίδια και τα αυτόματα γράμματα.</string>
     <string name="reset_all_title">Επαναφορά όλων των εφαρμογών;</string>
 </resources>

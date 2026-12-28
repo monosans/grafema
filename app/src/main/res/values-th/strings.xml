@@ -52,7 +52,7 @@
     <string name="in_folders">ในโฟลเดอร์: %s</string>
     <string name="delete_folder">ลบโฟลเดอร์</string>
     <string name="delete_folder_summary">แอปจะยังอยู่ในโทรศัพท์</string>
-    <string name="name_and_letters">ชื่อและตัวอักษร</string>
+    <string name="name_and_letters">ไอคอน ชื่อ และตัวอักษร</string>
     <string name="hide">ซ่อน</string>
     <string name="hide_done">ซ่อนแล้ว คุณนำกลับมาได้ในการตั้งค่า</string>
     <string name="app_info">ข้อมูลแอป</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">ไอคอนของแอปเอง</string>
     <string name="icons_themed">ตามสีของธีม</string>
     <string name="icons_summary">ชุดไอคอนที่คุณติดตั้งจากสโตร์ใดก็ตามจะแสดงที่นี่</string>
+    <string name="icon">ไอคอน</string>
+    <string name="icon_like_others">เหมือนแอปอื่น</string>
+    <string name="icon_of_app">ของแอปเอง</string>
+    <string name="icon_more">ไอคอนทั้งหมดในชุด</string>
+    <string name="icon_picture">รูปภาพ</string>
+    <string name="icon_changed">ใช้ไอคอนที่คุณเลือก</string>
+    <string name="icons_changed_count">แอปที่มีไอคอนเฉพาะ: %d</string>
+    <string name="icons_single">หากต้องการเปลี่ยนไอคอนของแอปเดียว ให้แตะแอปนั้นค้างไว้ แล้วแตะ \"%s\"</string>
     <string name="icon_shape">รูปทรงไอคอน</string>
     <string name="icon_size">ขนาดไอคอน</string>
     <string name="icons_row">ต่อแถวบนหน้าจอหลัก: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">ปิด</string>
     <string name="all_changes">การเปลี่ยนแปลงทั้งหมดบน GitHub</string>
     <string name="news_whats_new">หลังอัปเดต การตั้งค่าจะแสดงว่ามีอะไรเปลี่ยนไป</string>
+    <string name="news_own_icons">เปลี่ยนไอคอนของแอปใดก็ได้: กดแอปค้างไว้ แล้วเลือกจากชุดไอคอนหรือรูปภาพของคุณ</string>
     <string name="news_moving">แตะแอปหรือวิดเจ็ตบนหน้าจอหลักค้างไว้แล้วลากไปยังที่ที่ต้องการ แอปจากรายการก็ลากมาไว้ที่หน้าจอหลักได้แบบเดียวกัน</string>
     <string name="news_preview_size">ดึงแถบข้างตัวอย่างในการตั้งค่าเพื่อขยายหรือย่อตัวอย่าง</string>
     <string name="news_sideways_letters">ตัวอักษรมีความสูงและตำแหน่งของตัวเองเมื่อถือโทรศัพท์แนวนอนด้วย</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">คุณต้องเพิ่มวิดเจ็ตใหม่ในโทรศัพท์อีกเครื่อง</string>
     <string name="cancel">ยกเลิก</string>
     <string name="changed_apps">แอปที่คุณเปลี่ยน</string>
-    <string name="changed_apps_count">แอปที่คุณตั้งชื่อหรือเลือกตัวอักษรเอง: %d</string>
-    <string name="changed_apps_summary">หากต้องการเปลี่ยนแอปอื่น ให้แตะแอปนั้นในรายชื่อค้างไว้ แล้วแตะ \"ชื่อและตัวอักษร\"</string>
+    <string name="changed_apps_count">แอปที่คุณเลือกไอคอน ตั้งชื่อ หรือเลือกตัวอักษรเอง: %d</string>
+    <string name="changed_apps_summary">หากต้องการเปลี่ยนแอปอื่น ให้แตะแอปนั้นในรายชื่อค้างไว้ แล้วแตะ \"ไอคอน ชื่อ และตัวอักษร\"</string>
     <string name="hidden_apps">แอปที่ซ่อนไว้</string>
     <string name="hidden_apps_count">ไม่อยู่ในรายชื่อ หน้าจอหลัก และการค้นหา: %d</string>
     <string name="hidden_apps_summary">แตะแอปเพื่อเปิด หากต้องการซ่อนแอปอื่น ให้แตะแอปนั้นในรายชื่อค้างไว้ แล้วแตะ \"ซ่อน\"</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">ไม่ได้ติดตั้ง</string>
     <string name="original_name">ชื่อเดิม: %s</string>
     <string name="reset_all">รีเซ็ตทั้งหมด</string>
-    <string name="reset_all_summary">ทุกแอปจะกลับไปใช้ชื่อเดิมและตัวอักษรที่เลือกให้อัตโนมัติ</string>
+    <string name="reset_all_summary">ทุกแอปจะกลับไปใช้ชื่อเดิม ไอคอนปกติ และตัวอักษรที่เลือกให้อัตโนมัติ</string>
     <string name="reset_all_title">รีเซ็ตแอปทั้งหมดไหม</string>
 </resources>

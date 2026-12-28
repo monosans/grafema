@@ -52,7 +52,7 @@
     <string name="in_folders">इन फ़ोल्डर में: %s</string>
     <string name="delete_folder">फ़ोल्डर मिटाएं</string>
     <string name="delete_folder_summary">ऐप फ़ोन पर बने रहेंगे.</string>
-    <string name="name_and_letters">नाम और अक्षर</string>
+    <string name="name_and_letters">आइकॉन, नाम और अक्षर</string>
     <string name="hide">छिपाएं</string>
     <string name="hide_done">छिपा दिया गया. इसे सेटिंग में जाकर वापस लाया जा सकता है.</string>
     <string name="app_info">ऐप्लिकेशन की जानकारी</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">ऐप के अपने आइकॉन</string>
     <string name="icons_themed">थीम के रंगों में</string>
     <string name="icons_summary">किसी भी स्टोर से इंस्टॉल किए गए आइकॉन पैक यहां दिखेंगे.</string>
+    <string name="icon">आइकॉन</string>
+    <string name="icon_like_others">बाकी ऐप जैसा</string>
+    <string name="icon_of_app">ऐप का अपना</string>
+    <string name="icon_more">पैक के सभी आइकॉन</string>
+    <string name="icon_picture">तस्वीर</string>
+    <string name="icon_changed">आपके चुने आइकॉन के साथ</string>
+    <string name="icons_changed_count">अलग आइकॉन वाले: %d</string>
+    <string name="icons_single">किसी एक ऐप का आइकॉन बदलने के लिए, उसे दबाकर रखें और \"%s\" पर टैप करें.</string>
     <string name="icon_shape">आइकॉन का आकार</string>
     <string name="icon_size">आइकॉन का साइज़</string>
     <string name="icons_row">होम स्क्रीन पर एक लाइन में: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">बंद करें</string>
     <string name="all_changes">GitHub पर सभी बदलाव</string>
     <string name="news_whats_new">अपडेट के बाद अब सेटिंग में दिखता है कि क्या बदला है।</string>
+    <string name="news_own_icons">किसी भी ऐप को दूसरा आइकॉन दें: उसे दबाकर रखें और आइकॉन पैक से या अपनी कोई तस्वीर चुनें।</string>
     <string name="news_moving">होम स्क्रीन पर किसी ऐप या विजेट को दबाकर रखें और जहाँ चाहें वहाँ खींचें। सूची का ऐप भी इसी तरह होम स्क्रीन पर लाया जा सकता है।</string>
     <string name="news_preview_size">सेटिंग में प्रीव्यू के पास की पट्टी खींचकर उसे बड़ा या छोटा करें।</string>
     <string name="news_sideways_letters">फ़ोन आड़ा होने पर भी अब अक्षरों की अपनी ऊँचाई और जगह है।</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">दूसरे फ़ोन पर विजेट फिर से जोड़ने होंगे.</string>
     <string name="cancel">रद्द करें</string>
     <string name="changed_apps">आपके बदले हुए ऐप</string>
-    <string name="changed_apps_count">जिनका नाम या अक्षर आपने चुना है: %d</string>
-    <string name="changed_apps_summary">किसी और ऐप में बदलाव करने के लिए, उसे सूची में दबाकर रखें और \"नाम और अक्षर\" पर टैप करें.</string>
+    <string name="changed_apps_count">जिनका आइकॉन, नाम या अक्षर आपने चुना है: %d</string>
+    <string name="changed_apps_summary">किसी और ऐप में बदलाव करने के लिए, उसे सूची में दबाकर रखें और \"आइकॉन, नाम और अक्षर\" पर टैप करें.</string>
     <string name="hidden_apps">छिपाए गए ऐप</string>
     <string name="hidden_apps_count">जो सूची, होम स्क्रीन और खोज में नहीं हैं: %d</string>
     <string name="hidden_apps_summary">ऐप खोलने के लिए उस पर टैप करें. किसी और ऐप को छिपाने के लिए, उसे सूची में दबाकर रखें और \"छिपाएं\" पर टैप करें.</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">इंस्टॉल नहीं है</string>
     <string name="original_name">असली नाम: %s</string>
     <string name="reset_all">सभी रीसेट करें</string>
-    <string name="reset_all_summary">सभी ऐप के असली नाम और अपने-आप चुने गए अक्षर वापस आ जाएंगे.</string>
+    <string name="reset_all_summary">सभी ऐप के असली नाम, सामान्य आइकॉन और अपने-आप चुने गए अक्षर वापस आ जाएंगे.</string>
     <string name="reset_all_title">सभी ऐप रीसेट करें?</string>
 </resources>

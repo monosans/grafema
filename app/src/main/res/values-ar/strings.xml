@@ -52,7 +52,7 @@
     <string name="in_folders">في المجلدات: %s</string>
     <string name="delete_folder">حذف المجلد</string>
     <string name="delete_folder_summary">تبقى التطبيقات على الهاتف.</string>
-    <string name="name_and_letters">الاسم والحروف</string>
+    <string name="name_and_letters">الرمز والاسم والحروف</string>
     <string name="hide">إخفاء</string>
     <string name="hide_done">تم الإخفاء. يمكنك إظهاره مجددًا من الإعدادات.</string>
     <string name="app_info">معلومات التطبيق</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">رموز التطبيقات الأصلية</string>
     <string name="icons_themed">بألوان المظهر</string>
     <string name="icons_summary">تظهر هنا حِزم الرموز التي تثبّتها من أي متجر.</string>
+    <string name="icon">الرمز</string>
+    <string name="icon_like_others">مثل البقية</string>
+    <string name="icon_of_app">رمز التطبيق نفسه</string>
+    <string name="icon_more">كل رموز الحِزم</string>
+    <string name="icon_picture">صورة</string>
+    <string name="icon_changed">برمز من اختيارك</string>
+    <string name="icons_changed_count">برمز خاص بها: %d</string>
+    <string name="icons_single">لتغيير رمز تطبيق واحد، انقر عليه مع الاستمرار، ثم انقر على \"%s\".</string>
     <string name="icon_shape">شكل الرموز</string>
     <string name="icon_size">حجم الرموز</string>
     <string name="icons_row">في الصف على الشاشة الرئيسية: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">إغلاق</string>
     <string name="all_changes">جميع التغييرات على GitHub</string>
     <string name="news_whats_new">بعد كل تحديث تعرض الإعدادات الآن ما الذي تغيّر.</string>
+    <string name="news_own_icons">امنح أي تطبيق رمزًا آخر: اضغط عليه مطولًا واختر رمزًا من حزمة رموز أو صورة من صورك.</string>
     <string name="news_moving">اضغط مطولًا على تطبيق أو تطبيق مصغّر في الشاشة الرئيسية واسحبه إلى المكان الذي تريده. ويمكنك سحب تطبيق من القائمة إليها بالطريقة نفسها.</string>
     <string name="news_preview_size">اسحب الشريط بجانب المعاينة في الإعدادات لتكبيرها أو تصغيرها.</string>
     <string name="news_sideways_letters">للحروف الآن ارتفاع وموضع خاصان أيضًا عندما يكون الهاتف أفقيًا.</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">عليك إضافة التطبيقات المصغّرة من جديد على الهاتف الآخر.</string>
     <string name="cancel">إلغاء</string>
     <string name="changed_apps">التطبيقات التي عدّلتها</string>
-    <string name="changed_apps_count">باسم أو حروف من اختيارك: %d</string>
-    <string name="changed_apps_summary">لتعديل تطبيق آخر، انقر عليه مع الاستمرار في القائمة، ثم انقر على \"الاسم والحروف\".</string>
+    <string name="changed_apps_count">برمز أو اسم أو حروف من اختيارك: %d</string>
+    <string name="changed_apps_summary">لتعديل تطبيق آخر، انقر عليه مع الاستمرار في القائمة، ثم انقر على \"الرمز والاسم والحروف\".</string>
     <string name="hidden_apps">التطبيقات المخفية</string>
     <string name="hidden_apps_count">لا تظهر في القائمة ولا في الشاشة الرئيسية ولا في البحث: %d</string>
     <string name="hidden_apps_summary">انقر على تطبيق لفتحه. لإخفاء تطبيق آخر، انقر عليه مع الاستمرار في القائمة، ثم انقر على \"إخفاء\".</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">غير مثبَّت</string>
     <string name="original_name">الاسم الأصلي: %s</string>
     <string name="reset_all">إعادة ضبط الكل</string>
-    <string name="reset_all_summary">ستعود إلى جميع التطبيقات أسماؤها الأصلية وحروفها التلقائية.</string>
+    <string name="reset_all_summary">ستعود إلى جميع التطبيقات أسماؤها الأصلية ورموزها المعتادة وحروفها التلقائية.</string>
     <string name="reset_all_title">هل تريد إعادة ضبط جميع التطبيقات؟</string>
 </resources>

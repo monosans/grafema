@@ -40,7 +40,7 @@ Most phones have apps named in more than one language, and an A–Z list splits 
 - **Widgets.** Side by side or one below the other, with or without apps. Hold one to pull it to the size you like.
 - **A page for widgets.** Swipe the home screen left or right to see it. It appears once you put a widget there and holds as many as you like.
 - **Clock.** In the size and weight you like, on the left, in the middle or on the right.
-- **Icons.** In the shape and size you like and, if you want, in the colors of the theme.
+- **Icons.** In the shape and size you like and, if you want, in the colors of the theme. Any single app can have another one, from an icon pack or a picture of yours.
 - **Your phone's habits.** Gestures, navigation buttons, font size, the 12 or 24 hour clock and TalkBack work as set in the system. The one exception is [gestures on Xiaomi](#gestures-on-xiaomi-redmi-and-poco).
 - **Wide screens.** The list gets several columns, and on a tablet the clock and widgets can stand beside the apps. Tablets rotate, phones do if you allow it.
 - **Private space.** The one Android has had since 15. Optional.
@@ -126,7 +126,7 @@ In the settings of Grafema, at the bottom, tap "Go back to another home screen" 
 <details>
 <summary>An app is under the wrong letter</summary>
 
-Hold the app in the list, tap "Name and letters" and pick the right ones. If the name is a common one, [report it](https://github.com/monosans/grafema/issues/new/choose) or [write to me](mailto:hsyqixco@protonmail.com), so that it gets the right letter for everyone.
+Hold the app, tap "Icon, name and letters" and pick the right ones. If the name is a common one, [report it](https://github.com/monosans/grafema/issues/new/choose) or [write to me](mailto:hsyqixco@protonmail.com), so that it gets the right letter for everyone.
 
 </details>
 

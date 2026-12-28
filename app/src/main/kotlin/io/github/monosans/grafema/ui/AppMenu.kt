@@ -67,7 +67,7 @@ private class OpenMenu(
 )
 
 /**
- * The menu of an app and, one step further, its folders or its name and letters.
+ * The menu of an app and, one step further, its folders or its icon, name and letters.
  *
  * @param app The app whose menu is open, or null when none is.
  * @param isOnHome Whether it is open on the home screen, which a new folder then goes to.
@@ -162,8 +162,8 @@ private fun Shortcuts(shortcuts: List<Shortcut>, onDismiss: () -> Unit) {
 }
 
 /**
- * What can be done to [app] where the finger holds it. The home screen has what changes the home
- * screen, and the list the rest. Something that isn't in the list has all of it on the home screen.
+ * What can be done to [app] where the finger holds it. The home screen has what is seen on it, and
+ * the list the rest. Something that isn't in the list has all of it on the home screen.
  */
 @Composable
 private fun Actions(
@@ -197,10 +197,7 @@ private fun Actions(
     if (app.installed !is AppFolder) {
         FingerMenuItem(R.string.add_to_folder, R.drawable.ic_folder) { onPage(AppPage.FOLDERS) }
     }
-    // A folder is what it is called, wherever it is.
-    if (hasListActions || app.installed is AppFolder) {
-        FingerMenuItem(R.string.name_and_letters, R.drawable.ic_letters) { onPage(AppPage.NAME) }
-    }
+    FingerMenuItem(R.string.name_and_letters, R.drawable.ic_letters) { onPage(AppPage.NAME) }
     when (val installed = app.installed) {
         is InstalledApp -> {
             val isWithout = app.key in catalog.preferences.withoutGestures

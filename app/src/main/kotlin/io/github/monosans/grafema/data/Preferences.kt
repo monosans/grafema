@@ -277,9 +277,14 @@ enum class Palette {
  * @property name Replaces the app's own name unless null.
  * @property letters Those chosen instead of the automatic ones, by the language of the alphabet they
  * are from, the last chosen at the end. An empty set takes the app off the list.
+ * @property icon Shows instead of the one that the chosen icon pack has.
  */
 @Serializable
-data class Customization(val name: String? = null, val letters: ChosenLetters = emptyMap())
+data class Customization(
+    val name: String? = null,
+    val letters: ChosenLetters = emptyMap(),
+    val icon: IconChoice? = null
+)
 
 typealias ChosenLetters = Map<String, Set<String>>
 
