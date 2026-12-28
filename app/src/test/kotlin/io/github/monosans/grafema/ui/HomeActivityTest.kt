@@ -327,13 +327,14 @@ class HomeActivityTest {
     @Test
     fun `the settings tell once what is new after an update`() {
         install("Atlas")
+        val (latest, previous) = newsSince(seen = 0)
         runBlocking {
             RuntimeEnvironment.getApplication().preferences.updateData {
-                it.copy(introduced = true, seenVersion = 3)
+                it.copy(introduced = true, seenVersion = previous.code)
             }
         }
-        val old = hasText("Version 0.3.0")
-        val news = hasText("Version 0.3.1")
+        val old = hasText("Version ${previous.version}")
+        val news = hasText("Version ${latest.version}")
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
             compose.waitUntilAtLeastOneExists(news, TIMEOUT)
             compose.onNode(old).assertDoesNotExist()
