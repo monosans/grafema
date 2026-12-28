@@ -96,7 +96,7 @@
     <string name="widgets_summary">Утрымлівайце віджэт на галоўным экране, каб змяніць яго памер або перамясціць яго.</string>
     <string name="widget_one_width">Шырыня ў гэтага віджэта толькі адна.</string>
     <string name="widget_one_height">Вышыня ў гэтага віджэта толькі адна.</string>
-    <string name="widget_full">Вышэй на экране ўжо няма месца.</string>
+    <string name="widget_full">Для вышэйшага на экране няма месца.</string>
     <string name="size_and_position">Памер і размяшчэнне</string>
     <string name="width">Шырыня</string>
     <string name="widget_page">Старонка віджэтаў</string>

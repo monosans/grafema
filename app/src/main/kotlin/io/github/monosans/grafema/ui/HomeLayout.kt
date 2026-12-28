@@ -3,6 +3,7 @@ package io.github.monosans.grafema.ui
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.tappableElement
@@ -86,15 +87,16 @@ fun homeBars(isSideways: Boolean): DpSize {
     val bars = screenInsets.total()
     if (isSideways == isHeldSideways()) return bars
     val cutout = WindowInsets.displayCutout.total()
-    val hasButtonsAside = !LocalConfiguration.current.isTablet
+    val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val below = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     return if (isSideways) {
-        val buttons = if (hasButtonsAside) WindowInsets.tappableElement.total() else DpSize.Zero
-        val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-        // The status bar counts as something to tap, but it stays where it is.
-        val aside = (buttons.height - status).coerceAtLeast(0.dp)
-        DpSize(cutout.height + aside, bars.height - aside)
+        val buttons = WindowInsets.tappableElement.asPaddingValues().calculateBottomPadding()
+        val aside = if (LocalConfiguration.current.isTablet) 0.dp else buttons
+        DpSize(cutout.height + aside, status + below - aside)
     } else {
-        DpSize(cutout.height, bars.height + bars.width)
+        val aside = WindowInsets.navigationBars.total().width
+        // The status bar is around the cutout.
+        DpSize(cutout.height, maxOf(status, cutout.width) + below + aside)
     }
 }
 

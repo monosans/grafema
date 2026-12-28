@@ -64,8 +64,9 @@ internal abstract class SizeSerializer(private val names: Map<String, Int>) :
 /** The icons once had two sizes, one beside a name and one above it. */
 internal object IconSerializer : SizeSerializer(mapOf("SMALL" to 40, "LARGE" to 56)) {
     override fun transformDeserialize(element: JsonElement): JsonElement {
-        val sizes = (element as? JsonObject)?.values ?: return super.transformDeserialize(element)
-        return sizes.firstOrNull { it != JsonNull } ?: JsonNull
+        val sizes = element as? JsonObject ?: return super.transformDeserialize(element)
+        return listOf(sizes["list"], sizes["grid"]).firstOrNull { it != null && it != JsonNull }
+            ?: JsonNull
     }
 }
 

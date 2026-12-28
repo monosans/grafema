@@ -96,7 +96,7 @@
     <string name="widgets_summary">Утримуйте віджет на головному екрані, щоб змінити його розмір або перемістити.</string>
     <string name="widget_one_width">Ширина в цього віджета лише одна.</string>
     <string name="widget_one_height">Висота в цього віджета лише одна.</string>
-    <string name="widget_full">Вище на екрані вже немає місця.</string>
+    <string name="widget_full">Для вищого на екрані немає місця.</string>
     <string name="size_and_position">Розмір і положення</string>
     <string name="width">Ширина</string>
     <string name="widget_page">Сторінка віджетів</string>

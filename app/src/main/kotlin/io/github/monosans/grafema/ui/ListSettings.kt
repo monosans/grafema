@@ -11,7 +11,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ListItemDefaults
@@ -26,10 +30,14 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
@@ -41,6 +49,7 @@ import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
 import java.util.Locale
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /** Which letters there are, and what is listed under them. */
 @Composable
@@ -294,14 +303,28 @@ private fun BoxScope.EdgePreview(
 ) {
     if (catalog.sections.isEmpty()) return
     AnimatedVisibility(visible, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
-        Box(Modifier.fillMaxSize()) {
+        val height = homeWindow(preferences, isSideways).height
+        val insets =
+            if (isSideways == isHeldSideways()) {
+                screenInsets
+            } else {
+                screenInsets
+                    .only(WindowInsetsSides.Horizontal)
+                    .add(WindowInsets(bottom = homeBars(isSideways).height))
+            }
+        Box(Modifier.fillMaxSize().asHighAs(height)) {
             val color = MaterialTheme.colorScheme.onSurface
             val background = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
             val hold = remember { RailHold() }
             for (side in preferences.sides) {
-                Edge(side, railPlace(preferences, isSideways), {
-                    color
-                }, onSearch = {}, background) { place ->
+                Edge(
+                    side = side,
+                    place = railPlace(preferences, isSideways),
+                    color = { color },
+                    onSearch = {},
+                    modifier = background,
+                    insets = insets
+                ) { place ->
                     val second = catalog.secondSections?.takeIf { side == RailSide.START }
                     LetterRail(
                         letters = (second ?: catalog.sections).map { it.letter },
@@ -350,3 +373,23 @@ internal fun languageName(tag: String): String {
 @ReadOnlyComposable
 private fun nameInText(tag: String): String =
     Locale.forLanguageTag(tag).getDisplayName(LocalConfiguration.current.locales[0])
+
+/**
+ * Gives the content that [height] whatever there is, for a device held the other way. What is too
+ * high gets smaller as a whole.
+ */
+private fun Modifier.asHighAs(height: Dp) = layout { measurable, constraints ->
+    val space = IntSize(constraints.maxWidth, constraints.maxHeight)
+    val full = height.roundToPx()
+    val scale = minOf(1f, space.height / full.toFloat())
+    val content = measurable.measure(Constraints.fixed((space.width / scale).roundToInt(), full))
+    layout(space.width, space.height) {
+        content.placeWithLayer(
+            (space.width - content.width) / 2,
+            (space.height - content.height) / 2
+        ) {
+            scaleX = scale
+            scaleY = scale
+        }
+    }
+}

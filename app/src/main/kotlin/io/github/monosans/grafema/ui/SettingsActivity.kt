@@ -99,7 +99,7 @@ class SettingsActivity : ComponentActivity() {
                             )
 
                         SettingsPage.CLOCK ->
-                            ClockSettings(catalog.preferences, launcher, back)
+                            ClockSettings(catalog, launcher, back)
 
                         SettingsPage.FAVORITES -> FavoritesSettings(catalog, launcher, back)
 

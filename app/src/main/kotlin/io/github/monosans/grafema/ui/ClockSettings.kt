@@ -16,10 +16,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
+import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.ClockWeight
 import io.github.monosans.grafema.data.LOCK_SCREEN_CLOCK
 import io.github.monosans.grafema.data.Launcher
-import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.clockSizesOn
 import io.github.monosans.grafema.data.isTablet
 import io.github.monosans.grafema.data.suitedClockSize
@@ -27,16 +27,17 @@ import io.github.monosans.grafema.data.suitedClockSize
 /** The clock, which stays in sight, and the place it shares with the widgets. */
 @Composable
 fun ClockSettings(
-    preferences: Preferences,
+    catalog: Catalog,
     launcher: Launcher,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val preferences = catalog.preferences
     val clock = preferences.clock
     val place = homeLayout(preferences).top
     val isTablet = LocalConfiguration.current.isTablet
     val all = clockSizesOn(isTablet)
-    val room = digitRoom(clockWidth(preferences))
+    val room = digitRoom(clockWidth(catalog))
     val sizes = if (room < all.last) minOf(all.first, room / 2)..room else all
     val suited = suitedClockSize(isTablet).coerceIn(sizes)
     val size = rememberSliderState(clock.digits?.coerceIn(sizes) ?: suited, sizes)

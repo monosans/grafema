@@ -262,7 +262,7 @@ private fun HomePage(
                 }
             }
         }
-    if (widgets.isNotEmpty() && catalog.favorites.isEmpty()) {
+    if (catalog.hasOnlyWidgets) {
         WidgetBoard(
             catalog = catalog,
             widgets = launcher.widgets,
@@ -318,13 +318,16 @@ fun homeAppsWidth(preferences: Preferences, isSideways: Boolean = isSideways(pre
 
 /** How much of the width the digits of the clock can take. */
 @Composable
-fun clockWidth(preferences: Preferences): Dp {
+fun clockWidth(catalog: Catalog): Dp {
+    val preferences = catalog.preferences
     val layout = homeLayout(preferences)
+    val isSideBySide = layout.isSideBySide && !catalog.hasOnlyWidgets
+    val width = widthBesideLetters(preferences)
     // In the middle of the screen it has as much space on the side without letters.
     val isBesideLetters =
-        layout.top == HomePlace.CENTER && !layout.isSideBySide && preferences.sides.size == 1
+        layout.top == HomePlace.CENTER && !isSideBySide && preferences.sides.size == 1
     val beside = if (isBesideLetters) RAIL_WIDTH else 0.dp
-    return homeAppsWidth(preferences) - beside - SIDE_PADDING * 2
+    return (if (isSideBySide) width / 2 else width) - beside - SIDE_PADDING * 2
 }
 
 /** What the system bars and the letters on the edges leave of the width. */

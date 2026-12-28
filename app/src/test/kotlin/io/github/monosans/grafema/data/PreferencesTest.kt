@@ -68,6 +68,7 @@ class PreferencesTest {
         assertEquals(64, read(sizes(null, 64)).icon)
         assertNull(read(sizes(null, null)).icon)
         assertEquals(64, read("""{"iconSizes":{"grid":64}}""").icon)
+        assertEquals(40, read("""{"iconSizes":{"grid":64,"list":40}}""").icon)
     }
 
     @Test
