@@ -56,6 +56,7 @@
     <string name="hide">Απόκρυψη</string>
     <string name="hide_done">Αποκρύφτηκε. Μπορείτε να την επαναφέρετε στις ρυθμίσεις.</string>
     <string name="app_info">Πληροφορίες εφαρμογής</string>
+    <string name="uninstall">Απεγκατάσταση</string>
     <string name="name">Όνομα</string>
     <string name="letters">Γράμματα</string>
     <string name="letters_automatic">Επιλέχθηκαν αυτόματα. Πατήστε για αλλαγή.</string>
@@ -226,10 +227,10 @@
     <string name="icons_page_summary">Σχήμα, μέγεθος, πακέτα εικονιδίων και κουκκίδες ειδοποίησης.</string>
     <string name="icons_own">Τα εικονίδια των εφαρμογών</string>
     <string name="icons_themed">Στα χρώματα του θέματος</string>
-    <string name="icons_covered">Εφαρμογές με εικονίδιο: %1$d από %2$d</string>
+    <string name="icons_used">Εφαρμογές: %d</string>
     <string name="icons_added">Προσθέτει: %d</string>
-    <string name="icons_more_packs">Για εφαρμογές χωρίς εικονίδιο εκεί</string>
-    <string name="icons_more_packs_summary">Το εικονίδιο προέρχεται από το πρώτο πακέτο που το έχει. Πατήστε τα με τη σειρά που θέλετε.</string>
+    <string name="icons_order">Ό,τι λείπει από ένα πακέτο έρχεται από το επόμενο πιο κάτω.</string>
+    <string name="icons_add">Προσθήκη εικονιδίων</string>
     <string name="icons_summary">Εδώ εμφανίζονται τα πακέτα εικονιδίων που εγκαθιστάτε από οποιοδήποτε κατάστημα.</string>
     <string name="icon">Εικονίδιο</string>
     <string name="icon_like_others">Όπως οι άλλες</string>
@@ -280,6 +281,8 @@
     <string name="news_whats_new">Μετά από μια ενημέρωση, οι ρυθμίσεις δείχνουν πλέον τι άλλαξε.</string>
     <string name="news_own_icons">Δώστε σε κάθε εφαρμογή άλλο εικονίδιο: κρατήστε την πατημένη και επιλέξτε από ένα πακέτο εικονιδίων ή μια δική σας εικόνα.</string>
     <string name="news_icon_packs">Χρησιμοποιήστε πολλά πακέτα εικονιδίων μαζί: ό,τι λείπει από το πρώτο έρχεται από το επόμενο.</string>
+    <string name="news_uninstall">Κρατήστε πατημένη μια εφαρμογή για να την απεγκαταστήσετε από το μενού της.</string>
+    <string name="news_icon_order">Τα πακέτα εικονιδίων είναι πλέον σε μία λίστα. Ό,τι λείπει από το πρώτο έρχεται από το επόμενο πιο κάτω.</string>
     <string name="news_moving">Κρατήστε πατημένη μια εφαρμογή ή ένα γραφικό στοιχείο στην αρχική οθόνη και σύρετε όπου θέλετε. Με τον ίδιο τρόπο φέρνετε εκεί και μια εφαρμογή από τη λίστα.</string>
     <string name="news_preview_size">Τραβήξτε τη γραμμή δίπλα στην προεπισκόπηση στις ρυθμίσεις για να τη μεγαλώσετε ή να τη μικρύνετε.</string>
     <string name="news_sideways_letters">Τα γράμματα έχουν δικό τους ύψος και θέση και με το τηλέφωνο οριζόντια.</string>

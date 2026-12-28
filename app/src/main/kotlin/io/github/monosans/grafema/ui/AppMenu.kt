@@ -228,6 +228,12 @@ private fun Actions(
                 context.openInfo(installed)
                 onDismiss()
             }
+            if (context.canUninstall(installed)) {
+                FingerMenuItem(R.string.uninstall, R.drawable.ic_delete) {
+                    context.uninstall(installed)
+                    onDismiss()
+                }
+            }
         }
 
         is PinnedShortcut -> if (hasListActions) {

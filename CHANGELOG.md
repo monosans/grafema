@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- An app can be uninstalled from its menu: hold it and tap "Uninstall". The system asks once more. Apps that came with the phone don't have it.
+- Icon packs are one list in the settings now. The ones in use are at the top in their order, and the apps' own icons come last. Tap a pack to add it, move it with the arrows or take it off with the cross. Each row shows how many apps get their icon from it.
+
 ## [0.7.0] - 2026-12-28
 
 - Any app, shortcut or folder can have an icon of its own: hold it, tap "Icon, name and letters" and choose one from any installed icon pack or a picture of yours. "Apps you changed" in the settings takes it back, for one app or for all.

@@ -188,9 +188,10 @@ class Launcher(private val context: Context) {
 
     fun setEveryWord(enabled: Boolean) = edit { it.copy(everyWord = enabled) }
 
-    fun setIconPack(pack: String?) = edit { it.withIconPack(pack) }
+    fun setIconSource(source: String, isUsed: Boolean) = edit { it.withIconSource(source, isUsed) }
 
-    fun setMoreIconPack(pack: String, isUsed: Boolean) = edit { it.withMoreIconPack(pack, isUsed) }
+    /** Puts [one] in the place of [other], and [other] in the place of [one]. */
+    fun swapIconSources(one: String, other: String) = edit { it.withSwappedIconSources(one, other) }
 
     fun setSecondLanguage(language: String?) = edit { it.copy(secondLanguage = language) }
 
@@ -451,14 +452,6 @@ class Launcher(private val context: Context) {
         true
     } catch (_: IOException) {
         false
-    }
-
-    private fun <T> List<T>.swap(one: T, other: T): List<T> = map {
-        when (it) {
-            one -> other
-            other -> one
-            else -> it
-        }
     }
 
     private fun iconsOf(preferences: Preferences, colors: SystemColors, screen: Screen): Icons {

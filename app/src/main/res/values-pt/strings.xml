@@ -56,6 +56,7 @@
     <string name="hide">Ocultar</string>
     <string name="hide_done">App oculto. Você pode mostrá-lo de novo nas configurações.</string>
     <string name="app_info">Informações do app</string>
+    <string name="uninstall">Desinstalar</string>
     <string name="name">Nome</string>
     <string name="letters">Letras</string>
     <string name="letters_automatic">Escolhidas automaticamente. Toque para mudar.</string>
@@ -226,10 +227,10 @@
     <string name="icons_page_summary">Formato, tamanho, pacotes de ícones e pontos de notificação.</string>
     <string name="icons_own">Ícones originais dos apps</string>
     <string name="icons_themed">Nas cores do tema</string>
-    <string name="icons_covered">Apps com ícone: %1$d de %2$d</string>
+    <string name="icons_used">Apps: %d</string>
     <string name="icons_added">Acrescenta: %d</string>
-    <string name="icons_more_packs">Para apps sem ícone ali</string>
-    <string name="icons_more_packs_summary">O ícone vem do primeiro pacote que o tem. Toque neles na ordem que quiser.</string>
+    <string name="icons_order">O que falta em um pacote vem do próximo, logo abaixo.</string>
+    <string name="icons_add">Adicionar ícones</string>
     <string name="icons_summary">Os pacotes de ícones que você instalar de qualquer loja aparecem aqui.</string>
     <string name="icon">Ícone</string>
     <string name="icon_like_others">Como os outros</string>
@@ -280,6 +281,8 @@
     <string name="news_whats_new">Depois de uma atualização, as configurações agora mostram o que mudou.</string>
     <string name="news_own_icons">Dê outro ícone a qualquer app: mantenha-o pressionado e escolha de um pacote de ícones ou uma imagem sua.</string>
     <string name="news_icon_packs">Use vários pacotes de ícones ao mesmo tempo: o que falta no primeiro vem do próximo.</string>
+    <string name="news_uninstall">Mantenha um app pressionado para desinstalá-lo pelo menu.</string>
+    <string name="news_icon_order">Os pacotes de ícones agora ficam em uma só lista. O que falta no primeiro vem do próximo, logo abaixo.</string>
     <string name="news_moving">Segure um app ou widget na tela inicial e arraste para onde quiser. Um app da lista também pode ir para lá do mesmo jeito.</string>
     <string name="news_preview_size">Puxe a barra perto da prévia nas configurações para aumentar ou diminuir o tamanho dela.</string>
     <string name="news_sideways_letters">As letras também têm altura e posição próprias com o celular na horizontal.</string>

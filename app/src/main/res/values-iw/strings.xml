@@ -56,6 +56,7 @@
     <string name="hide">הסתרה</string>
     <string name="hide_done">האפליקציה הוסתרה. אפשר להחזיר אותה בהגדרות.</string>
     <string name="app_info">פרטי האפליקציה</string>
+    <string name="uninstall">הסרת האפליקציה</string>
     <string name="name">שם</string>
     <string name="letters">אותיות</string>
     <string name="letters_automatic">נבחרו אוטומטית. לוחצים כדי לשנות.</string>
@@ -226,10 +227,10 @@
     <string name="icons_page_summary">צורה, גודל, חבילות סמלים וסימני התראות.</string>
     <string name="icons_own">הסמלים של האפליקציות</string>
     <string name="icons_themed">בצבעי העיצוב</string>
-    <string name="icons_covered">אפליקציות עם סמל: %1$d מתוך %2$d</string>
+    <string name="icons_used">אפליקציות: %d</string>
     <string name="icons_added">מוסיפה: %d</string>
-    <string name="icons_more_packs">לאפליקציות שאין להן שם סמל</string>
-    <string name="icons_more_packs_summary">הסמל מגיע מהחבילה הראשונה שיש בה אותו. אפשר ללחוץ עליהן בסדר הרצוי.</string>
+    <string name="icons_order">מה שחסר בחבילה אחת מגיע מהחבילה הבאה שמתחתיה.</string>
+    <string name="icons_add">הוספת סמלים</string>
     <string name="icons_summary">חבילות סמלים שמתקינים מכל חנות יופיעו כאן.</string>
     <string name="icon">סמל</string>
     <string name="icon_like_others">כמו לשאר</string>
@@ -280,6 +281,8 @@
     <string name="news_whats_new">אחרי עדכון, ההגדרות מציגות עכשיו מה השתנה.</string>
     <string name="news_own_icons">אפשר לתת לכל אפליקציה סמל אחר: לוחצים עליה לחיצה ארוכה ובוחרים מחבילת סמלים או תמונה משלכם.</string>
     <string name="news_icon_packs">אפשר להשתמש בכמה חבילות סמלים יחד: מה שחסר בראשונה מגיע מהבאה.</string>
+    <string name="news_uninstall">לוחצים לחיצה ארוכה על אפליקציה כדי להסיר אותה ישירות מהתפריט שלה.</string>
+    <string name="news_icon_order">חבילות הסמלים נמצאות עכשיו ברשימה אחת. מה שחסר בעליונה מגיע מהבאה שמתחתיה.</string>
     <string name="news_moving">אפשר להחזיק אפליקציה או ווידג׳ט במסך הבית ולגרור לכל מקום שרוצים. באותה דרך אפשר לגרור לשם גם אפליקציה מהרשימה.</string>
     <string name="news_preview_size">אפשר למשוך את הפס שליד התצוגה המקדימה בהגדרות כדי להגדיל או להקטין אותה.</string>
     <string name="news_sideways_letters">גם כשהטלפון מוחזק לרוחב יש לאותיות גובה ומיקום משלהן.</string>

@@ -56,6 +56,7 @@
     <string name="hide">非表示</string>
     <string name="hide_done">非表示にしました。設定で元に戻せます。</string>
     <string name="app_info">アプリ情報</string>
+    <string name="uninstall">アンインストール</string>
     <string name="name">名前</string>
     <string name="letters">見出し</string>
     <string name="letters_automatic">自動で選択されています。タップして変更できます。</string>
@@ -226,10 +227,10 @@
     <string name="icons_page_summary">形、サイズ、アイコンパック、通知ドット。</string>
     <string name="icons_own">アプリのアイコン</string>
     <string name="icons_themed">テーマの色</string>
-    <string name="icons_covered">アイコンのあるアプリ: %1$d/%2$d</string>
+    <string name="icons_used">アプリ: %d</string>
     <string name="icons_added">追加: %d</string>
-    <string name="icons_more_packs">アイコンがないアプリ用</string>
-    <string name="icons_more_packs_summary">最初に見つかったパックのアイコンを使います。使いたい順にタップしてください。</string>
+    <string name="icons_order">パックにないアイコンは、その下のパックから使います。</string>
+    <string name="icons_add">アイコンを追加</string>
     <string name="icons_summary">アイコンパックをインストールすると、どのストアのものでもここに表示されます。</string>
     <string name="icon">アイコン</string>
     <string name="icon_like_others">ほかと同じ</string>
@@ -280,6 +281,8 @@
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
     <string name="news_own_icons">アプリごとにアイコンを変えられます。長押しして、アイコンパックか自分の画像から選んでください。</string>
     <string name="news_icon_packs">複数のアイコンパックを同時に使えます。最初のパックにないアイコンは次のパックから補います。</string>
+    <string name="news_uninstall">アプリを長押しすると、メニューからすぐにアンインストールできます。</string>
+    <string name="news_icon_order">アイコンパックが 1 つのリストになりました。一番上にないものは、その下のパックから使います。</string>
     <string name="news_moving">ホーム画面のアプリやウィジェットを長押しして、そのまま好きな場所へドラッグできます。一覧のアプリも同じようにホーム画面へ運べます。</string>
     <string name="news_preview_size">設定のプレビューの横にあるバーを引くと、大きさを変えられます。</string>
     <string name="news_sideways_letters">スマートフォンを横にしたときも、文字の高さと位置を別に設定できます。</string>

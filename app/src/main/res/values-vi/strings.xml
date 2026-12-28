@@ -56,6 +56,7 @@
     <string name="hide">Ẩn</string>
     <string name="hide_done">Đã ẩn. Bạn có thể hiện lại trong phần cài đặt.</string>
     <string name="app_info">Thông tin ứng dụng</string>
+    <string name="uninstall">Gỡ cài đặt</string>
     <string name="name">Tên</string>
     <string name="letters">Chữ cái</string>
     <string name="letters_automatic">Được chọn tự động. Nhấn để thay đổi.</string>
@@ -226,10 +227,10 @@
     <string name="icons_page_summary">Hình dạng, kích thước, gói biểu tượng và dấu chấm thông báo.</string>
     <string name="icons_own">Biểu tượng gốc của ứng dụng</string>
     <string name="icons_themed">Theo màu của giao diện</string>
-    <string name="icons_covered">Ứng dụng có biểu tượng: %1$d/%2$d</string>
+    <string name="icons_used">Ứng dụng: %d</string>
     <string name="icons_added">Thêm: %d</string>
-    <string name="icons_more_packs">Cho ứng dụng không có biểu tượng ở đó</string>
-    <string name="icons_more_packs_summary">Biểu tượng lấy từ gói đầu tiên có nó. Nhấn theo thứ tự bạn muốn.</string>
+    <string name="icons_order">Biểu tượng mà một gói không có sẽ lấy từ gói tiếp theo bên dưới.</string>
+    <string name="icons_add">Thêm biểu tượng</string>
     <string name="icons_summary">Các gói biểu tượng bạn cài đặt từ bất kỳ cửa hàng nào sẽ xuất hiện ở đây.</string>
     <string name="icon">Biểu tượng</string>
     <string name="icon_like_others">Như các ứng dụng khác</string>
@@ -280,6 +281,8 @@
     <string name="news_whats_new">Sau khi cập nhật, phần cài đặt nay cho biết có gì thay đổi.</string>
     <string name="news_own_icons">Đổi biểu tượng cho bất kỳ ứng dụng nào: nhấn giữ ứng dụng rồi chọn từ gói biểu tượng hoặc ảnh của bạn.</string>
     <string name="news_icon_packs">Dùng nhiều gói biểu tượng cùng lúc: thiếu ở gói đầu thì lấy từ gói tiếp theo.</string>
+    <string name="news_uninstall">Nhấn giữ một ứng dụng để gỡ cài đặt ngay từ menu của nó.</string>
+    <string name="news_icon_order">Các gói biểu tượng giờ nằm trong một danh sách. Biểu tượng mà gói trên cùng không có sẽ lấy từ gói tiếp theo bên dưới.</string>
     <string name="news_moving">Giữ một ứng dụng hoặc tiện ích trên màn hình chính rồi kéo đến nơi bạn muốn. Ứng dụng trong danh sách cũng có thể kéo ra đó theo cách tương tự.</string>
     <string name="news_preview_size">Kéo thanh cạnh bản xem trước trong phần cài đặt để phóng to hoặc thu nhỏ.</string>
     <string name="news_sideways_letters">Các chữ cái cũng có chiều cao và vị trí riêng khi điện thoại nằm ngang.</string>

@@ -56,6 +56,7 @@
     <string name="hide">Ocultar</string>
     <string name="hide_done">Oculta. Puedes recuperarla en los ajustes.</string>
     <string name="app_info">Información de aplicación</string>
+    <string name="uninstall">Desinstalar</string>
     <string name="name">Nombre</string>
     <string name="letters">Letras</string>
     <string name="letters_automatic">Elegidas automáticamente. Toca para cambiarlas.</string>
@@ -226,10 +227,10 @@
     <string name="icons_page_summary">Forma, tamaño, paquetes de iconos y puntos de notificación.</string>
     <string name="icons_own">Iconos originales de las aplicaciones</string>
     <string name="icons_themed">Con los colores del tema</string>
-    <string name="icons_covered">Aplicaciones con icono: %1$d de %2$d</string>
+    <string name="icons_used">Aplicaciones: %d</string>
     <string name="icons_added">Añade: %d</string>
-    <string name="icons_more_packs">Para las aplicaciones sin icono ahí</string>
-    <string name="icons_more_packs_summary">El icono sale del primer paquete que lo tiene. Tócalos en el orden que quieras.</string>
+    <string name="icons_order">Lo que le falta a un paquete sale del siguiente de abajo.</string>
+    <string name="icons_add">Añadir iconos</string>
     <string name="icons_summary">Aquí aparecen los paquetes de iconos que instales desde cualquier tienda.</string>
     <string name="icon">Icono</string>
     <string name="icon_like_others">Como las demás</string>
@@ -280,6 +281,8 @@
     <string name="news_whats_new">Tras una actualización, los ajustes muestran ahora qué ha cambiado.</string>
     <string name="news_own_icons">Dale otro icono a cualquier aplicación: mantenla pulsada y elige uno de un paquete de iconos o una imagen tuya.</string>
     <string name="news_icon_packs">Usa varios paquetes de iconos a la vez: lo que le falta al primero sale del siguiente.</string>
+    <string name="news_uninstall">Mantén pulsada una aplicación para desinstalarla desde su menú.</string>
+    <string name="news_icon_order">Los paquetes de iconos están ahora en una sola lista. Lo que le falta al de arriba sale del siguiente.</string>
     <string name="news_moving">Mantén pulsada una app o un widget en la pantalla de inicio y arrástralo a donde quieras. También puedes llevar allí una app de la lista de la misma manera.</string>
     <string name="news_preview_size">Tira de la barra junto a la vista previa de los ajustes para agrandarla o reducirla.</string>
     <string name="news_sideways_letters">Las letras también tienen su propia altura y posición con el teléfono en horizontal.</string>

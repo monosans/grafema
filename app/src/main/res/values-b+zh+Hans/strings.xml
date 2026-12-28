@@ -56,6 +56,7 @@
     <string name="hide">隐藏</string>
     <string name="hide_done">已隐藏。您可以在设置中恢复显示。</string>
     <string name="app_info">应用信息</string>
+    <string name="uninstall">卸载</string>
     <string name="name">名称</string>
     <string name="letters">字母</string>
     <string name="letters_automatic">已自动选择，点按即可更改。</string>
@@ -226,10 +227,10 @@
     <string name="icons_page_summary">形状、大小、图标包和通知圆点。</string>
     <string name="icons_own">应用自带图标</string>
     <string name="icons_themed">使用主题颜色</string>
-    <string name="icons_covered">有图标的应用：%1$d/%2$d</string>
+    <string name="icons_used">应用：%d</string>
     <string name="icons_added">可补充：%d</string>
-    <string name="icons_more_packs">其中没有图标的应用</string>
-    <string name="icons_more_packs_summary">图标取自第一个包含它的图标包。请按您想要的顺序点按。</string>
+    <string name="icons_order">一个图标包里没有的图标，取自它下面的下一个。</string>
+    <string name="icons_add">添加图标</string>
     <string name="icons_summary">从任意应用商店安装的图标包都会显示在此处。</string>
     <string name="icon">图标</string>
     <string name="icon_like_others">与其他应用一致</string>
@@ -280,6 +281,8 @@
     <string name="news_whats_new">更新后，设置里会显示有哪些变化。</string>
     <string name="news_own_icons">可以为任意应用更换图标：长按应用，从图标包中选择，或使用自己的图片。</string>
     <string name="news_icon_packs">可同时使用多个图标包：第一个缺少的图标取自下一个。</string>
+    <string name="news_uninstall">按住应用，即可直接从菜单中卸载它。</string>
+    <string name="news_icon_order">图标包现在都在一个列表里。最上面的没有的图标，取自它下面的下一个。</string>
     <string name="news_moving">在主屏幕上按住应用或微件，直接拖到想要的位置。列表中的应用也可以这样拖到主屏幕。</string>
     <string name="news_preview_size">拖动设置中预览旁的横条，可以放大或缩小预览。</string>
     <string name="news_sideways_letters">手机横放时，字母也有单独的高度和位置。</string>

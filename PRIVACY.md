@@ -10,6 +10,8 @@ Notification dots are off until you give Grafema access to notifications in the 
 
 A swipe down on the home screen opens the notifications of the system. The permission for it, `EXPAND_STATUS_BAR`, opens them and shows Grafema nothing of what is in them.
 
+"Uninstall" in the menu of an app needs the permission `REQUEST_DELETE_PACKAGES`. It only lets Grafema ask the system to uninstall the app. The system then asks you, and nothing is uninstalled without your consent.
+
 On phones that allow gestures only with their own home screen, Grafema has gestures of its own. They are off until you turn on "Grafema gestures" in the accessibility settings. This accessibility service feels touches at the edges of the screen and turns swipes into going back, going home and recent apps. Any other touch there it repeats for the app under it. It doesn't ask the system for what is on the screen or for what you type, and stores nothing. You can turn it off at any time.
 
 The service learns which app opens in three cases only:
@@ -49,6 +51,8 @@ Last updated on December 28, 2026.
 Значки уведомлений выключены, пока вы не дадите Графеме доступ к уведомлениям в настройках системы. С ним она смотрит, у каких приложений есть уведомления, и отмечает их иконки. Содержимое уведомлений она не читает и ничего о них не сохраняет. Доступ можно забрать в любой момент.
 
 Свайп вниз по главному экрану открывает уведомления системы. Для этого нужно разрешение `EXPAND_STATUS_BAR`. Оно только открывает их, содержимого Графема не видит.
+
+Для пункта "Удалить приложение" в меню приложения нужно разрешение `REQUEST_DELETE_PACKAGES`. С ним Графема может только попросить об этом систему. Система спросит вас, и без вашего согласия ничего не удалится.
 
 На телефонах, где жесты есть только с их собственным главным экраном, у Графемы есть свои. Они выключены, пока вы не включите "Жесты Графемы" в специальных возможностях. Эта служба специальных возможностей чувствует касания у краёв экрана и превращает свайпы в "Назад", "Домой" и недавние приложения. Остальные касания у края она повторяет для приложения под ней. Что на экране и что вы вводите, она у системы не запрашивает и ничего не сохраняет. Выключить её можно в любой момент.
 

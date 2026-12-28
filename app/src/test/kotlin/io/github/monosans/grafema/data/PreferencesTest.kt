@@ -29,16 +29,17 @@ class PreferencesTest {
     }
 
     @Test
-    fun `icon packs fill in for each other in their order`() {
+    fun `the icon packs keep their order while one comes, goes or moves`() {
         val preferences = Preferences(iconPack = "a", moreIconPacks = listOf("b", "a", "c"))
         assertEquals(listOf("a", "b", "c"), preferences.iconSources)
-        assertEquals(listOf("c", "b", "a"), preferences.withIconPack("c").iconSources)
-        assertEquals(listOf("a", "c"), preferences.withMoreIconPack("b", false).iconSources)
-        val moved = preferences.withMoreIconPack("b", false).withMoreIconPack("b", true)
-        assertEquals(listOf("a", "c", "b"), moved.iconSources)
-        val own = preferences.withIconPack(null)
+        fun sourcesOf(change: Preferences.() -> Preferences) = preferences.change().iconSources
+        assertEquals(listOf("b", "a", "c"), sourcesOf { withSwappedIconSources("b", "a") })
+        assertEquals(listOf("b", "c"), sourcesOf { withIconSource("a", false) })
+        assertEquals(listOf("a", "c", "b"), sourcesOf { withIconSource("b", true) })
+        // The ones of a version that kept them for later don't come back.
+        val own = Preferences(moreIconPacks = listOf("b", "c"))
         assertEquals(emptyList<String>(), own.iconSources)
-        assertEquals(listOf("a", "b", "c"), own.withIconPack("a").iconSources)
+        assertEquals(listOf("a"), own.withIconSource("a", true).iconSources)
     }
 
     @Test

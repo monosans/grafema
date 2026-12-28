@@ -34,6 +34,7 @@ class Release(val code: Int, val version: String, @param:StringRes val changes: 
 /** The latest first. */
 val RELEASES =
     listOf(
+        Release(10, "0.8.0", listOf(R.string.news_uninstall, R.string.news_icon_order)),
         Release(9, "0.7.0", listOf(R.string.news_own_icons, R.string.news_icon_packs)),
         Release(
             8,
