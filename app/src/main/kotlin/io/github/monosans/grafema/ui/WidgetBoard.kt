@@ -6,13 +6,9 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,7 +36,7 @@ import kotlin.math.roundToInt
  *
  * @param columnPlace Where the widgets stand on a screen that is wider than they get.
  * @param rowPlace Where in its row a narrow one stands unless the user has chosen that.
- * @param lowness How far they are on the way from the [header] to the bottom.
+ * @param arrangement How far the widgets are on the way from the [header] to the bottom.
  */
 @Composable
 fun WidgetBoard(
@@ -53,7 +49,7 @@ fun WidgetBoard(
     modifier: Modifier = Modifier,
     columnPlace: HomePlace = HomePlace.CENTER,
     rowPlace: HomePlace = HomePlace.START,
-    lowness: Float = 0.5f,
+    arrangement: Lowered = MIDDLE,
     header: @Composable () -> Unit = {}
 ) {
     val sizes = rememberSizes(shown, widgets, catalog)
@@ -66,13 +62,17 @@ fun WidgetBoard(
         val rows = rowsOf(shown, sizes)
         val rowHeights = rows.map { it.maxOf(heights::get) }
         val columns = columnsOf(rowHeights, isWide)
+        val places = columns.map { it.map(rows::get) }
+        val boxes = boxesOf(shown, sizes, heights, width)
+        val spots = rememberGlidingSpots(shown, boxes, places, width, rowPlace)
         val density = LocalDensity.current
         val taken =
             with(density) { headerHeight.toDp() } + PADDING_ABOVE + PADDING_BELOW +
                 columns.maxOf { column -> column.fold(0.dp) { sum, row -> sum + rowHeights[row] } }
         SideEffect {
             area.room = room - WIDGET_GAP
-            area.places = columns.map { it.map(rows::get) }
+            area.places = places
+            area.hasPages = false
             if (area === state.homeWidgets) state.hasSpareHeight = room - taken > WIDGET_GAP
         }
         val scroll = area.scroll
@@ -105,47 +105,39 @@ fun WidgetBoard(
                 .showsMore(scroll, color)
                 // Without the check a page that fits would still stretch under a finger.
                 .verticalScroll(scroll, enabled = scroll.maxValue > 0),
-            Lowered(lowness)
+            arrangement
         ) {
             Column(
                 Modifier.fillMaxWidth().onSizeChanged { headerHeight = it.height },
                 horizontalAlignment = rememberGlidingAlignment(columnPlace)
             ) { header() }
-            Row(
+            Column(
                 Modifier.fillMaxWidth(),
-                Arrangement.aligned(rememberGlidingAlignment(columnPlace))
+                horizontalAlignment = rememberGlidingAlignment(columnPlace)
             ) {
-                for (column in columns) {
-                    Column(
-                        Modifier.width(width).padding(top = PADDING_ABOVE, bottom = PADDING_BELOW)
-                    ) {
-                        for (row in column) {
-                            WidgetRow(placeOf(rows[row], shown) ?: rowPlace) {
-                                for (index in rows[row]) {
-                                    WidgetItem(
-                                        widget = shown[index],
-                                        width = width,
-                                        height = heights[index],
-                                        sizes = sizes[index],
-                                        catalog = catalog,
-                                        widgets = widgets,
-                                        state = state
-                                    )
-                                }
-                            }
-                        }
-                        Spacer(Modifier.height(sheetSpace))
-                    }
-                }
+                PlacedWidgets(
+                    shown = shown,
+                    sizes = sizes,
+                    boxes = boxes,
+                    spots = spots,
+                    columns = places,
+                    width = width,
+                    catalog = catalog,
+                    widgets = widgets,
+                    state = state,
+                    modifier =
+                        Modifier.padding(top = PADDING_ABOVE, bottom = PADDING_BELOW + sheetSpace)
+                )
             }
         }
     }
 }
 
 /** The first item stays at the top, the second goes [lowness] of the way from it to the bottom. */
-private data class Lowered(private val lowness: Float) : Arrangement.Vertical {
+class Lowered(private val lowness: () -> Float) : Arrangement.Vertical {
     override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
-        outPositions[1] = sizes[0] + ((totalSize - sizes.sum()) * lowness).roundToInt()
+        if (sizes.size < 2) return
+        outPositions[1] = sizes[0] + ((totalSize - sizes.sum()) * lowness()).roundToInt()
     }
 }
 
@@ -172,5 +164,6 @@ fun columnsOf(heights: List<Dp>, isWide: Boolean): List<List<Int>> {
         .minBy { it.maxOf(::heightOf) }
 }
 
+private val MIDDLE = Lowered { 0.5f }
 private val PADDING_ABOVE = 8.dp
 private val PADDING_BELOW = 16.dp

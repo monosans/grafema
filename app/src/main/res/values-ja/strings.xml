@@ -39,6 +39,8 @@
     <string name="move_right">右へ移動</string>
     <string name="move_up">上に移動</string>
     <string name="move_down">下に移動</string>
+    <string name="to_previous_page">前のページへ移動</string>
+    <string name="to_next_page">次のページへ移動</string>
     <string name="add_to_folder">フォルダに追加</string>
     <string name="folder_new">新しいフォルダ</string>
     <string name="folder_create">作成</string>

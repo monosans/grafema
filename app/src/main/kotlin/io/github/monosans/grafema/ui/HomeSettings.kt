@@ -1,6 +1,7 @@
 package io.github.monosans.grafema.ui
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,12 +17,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -30,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
@@ -245,18 +249,33 @@ private fun ColumnScope.WidgetSettings(catalog: Catalog, launcher: Launcher) {
 @Composable
 private fun WidgetRows(widgets: List<Widget>, launcher: Launcher, isAside: Boolean) {
     val context = LocalContext.current
+    var moved by remember { mutableStateOf<Int?>(null) }
     widgets.forEachIndexed { index, widget ->
-        val name =
-            remember(widget.id) {
-                launcher.widgets.infoOf(widget.id)?.loadLabel(context.packageManager)
-            }
-        EditRow(
-            name = name ?: stringResource(R.string.widget_gone),
-            position = index,
-            count = widgets.size + 1,
-            onMove = { launcher.swapWidgets(widget, widgets[index + it]) },
-            onRemove = { launcher.removeWidget(widget) }
-        )
+        key(widget.id) {
+            val name =
+                remember {
+                    launcher.widgets.infoOf(widget.id)?.loadLabel(context.packageManager)
+                }
+            val current by animateFloatAsState(index.toFloat())
+            EditRow(
+                name = name ?: stringResource(R.string.widget_gone),
+                position = index,
+                count = widgets.size + 1,
+                onMove = {
+                    moved = widget.id
+                    launcher.swapWidgets(widget, widgets[index + it])
+                },
+                onRemove = { launcher.removeWidget(widget) },
+                modifier =
+                    Modifier
+                        // It passes in front of the one it changes places with.
+                        .zIndex(if (widget.id == moved) 1f else 0f)
+                        .graphicsLayer {
+                            val row = size.height + ListItemDefaults.SegmentedGap.toPx()
+                            translationY = (current - index) * row
+                        }
+            )
+        }
     }
     LinkRow(
         title = stringResource(R.string.add_widget),
@@ -275,9 +294,11 @@ private fun EditRow(
     position: Int,
     count: Int,
     onMove: (Int) -> Unit,
-    onRemove: () -> Unit
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Surface(
+        modifier,
         shape = ListItemDefaults.segmentedShapes(position, count).shape,
         color = MaterialTheme.colorScheme.surfaceBright
     ) {

@@ -36,6 +36,9 @@ class WidgetArea {
 
     var places by mutableStateOf<WidgetPlaces>(emptyList())
 
+    /** Whether the [places] are pages to swipe through instead of columns side by side. */
+    var hasPages by mutableStateOf(false)
+
     val scroll = ScrollState(0)
 }
 

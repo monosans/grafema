@@ -39,6 +39,8 @@
     <string name="move_right">Sağa taşı</string>
     <string name="move_up">Yukarı taşı</string>
     <string name="move_down">Aşağı taşı</string>
+    <string name="to_previous_page">Önceki sayfaya taşı</string>
+    <string name="to_next_page">Sonraki sayfaya taşı</string>
     <string name="add_to_folder">Klasöre ekle</string>
     <string name="folder_new">Yeni klasör</string>
     <string name="folder_create">Oluştur</string>

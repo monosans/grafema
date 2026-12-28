@@ -75,6 +75,8 @@ class HomePages {
     /** Goes the shorter way to [page] or, if both are the same, [toRight] or not. */
     suspend fun turnTo(page: Int, toRight: Boolean = true) {
         val distance = distanceOf(page)
+        // Even a turn to nowhere would show the second page for a moment.
+        if (distance == 0f && !scroll.isScrollInProgress) return
         scroll.scroll { settleAt(position + if (abs(distance) == 1f && toRight) 1f else distance) }
     }
 

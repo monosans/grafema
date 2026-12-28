@@ -39,6 +39,8 @@
     <string name="move_right">Оңға жылжыту</string>
     <string name="move_up">Жоғары жылжыту</string>
     <string name="move_down">Төмен жылжыту</string>
+    <string name="to_previous_page">Алдыңғы бетке жылжыту</string>
+    <string name="to_next_page">Келесі бетке жылжыту</string>
     <string name="add_to_folder">Қалтаға қосу</string>
     <string name="folder_new">Жаңа қалта</string>
     <string name="folder_create">Жасау</string>

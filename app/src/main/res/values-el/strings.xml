@@ -39,6 +39,8 @@
     <string name="move_right">Μετακίνηση δεξιά</string>
     <string name="move_up">Μετακίνηση προς τα πάνω</string>
     <string name="move_down">Μετακίνηση προς τα κάτω</string>
+    <string name="to_previous_page">Μετακίνηση στην προηγούμενη σελίδα</string>
+    <string name="to_next_page">Μετακίνηση στην επόμενη σελίδα</string>
     <string name="add_to_folder">Προσθήκη σε φάκελο</string>
     <string name="folder_new">Νέος φάκελος</string>
     <string name="folder_create">Δημιουργία</string>

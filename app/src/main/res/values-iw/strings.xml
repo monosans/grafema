@@ -39,6 +39,8 @@
     <string name="move_right">הזזה ימינה</string>
     <string name="move_up">העברה למעלה</string>
     <string name="move_down">העברה למטה</string>
+    <string name="to_previous_page">העברה לדף הקודם</string>
+    <string name="to_next_page">העברה לדף הבא</string>
     <string name="add_to_folder">הוספה לתיקייה</string>
     <string name="folder_new">תיקייה חדשה</string>
     <string name="folder_create">יצירה</string>

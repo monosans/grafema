@@ -39,6 +39,8 @@
     <string name="move_right">दाईं ओर ले जाएं</string>
     <string name="move_up">ऊपर ले जाएं</string>
     <string name="move_down">नीचे ले जाएं</string>
+    <string name="to_previous_page">पिछले पेज पर ले जाएं</string>
+    <string name="to_next_page">अगले पेज पर ले जाएं</string>
     <string name="add_to_folder">फ़ोल्डर में जोड़ें</string>
     <string name="folder_new">नया फ़ोल्डर</string>
     <string name="folder_create">बनाएं</string>

@@ -39,6 +39,8 @@
     <string name="move_right">انتقال به راست</string>
     <string name="move_up">انتقال به بالا</string>
     <string name="move_down">انتقال به پایین</string>
+    <string name="to_previous_page">انتقال به صفحه قبلی</string>
+    <string name="to_next_page">انتقال به صفحه بعدی</string>
     <string name="add_to_folder">افزودن به پوشه</string>
     <string name="folder_new">پوشه جدید</string>
     <string name="folder_create">ایجاد</string>

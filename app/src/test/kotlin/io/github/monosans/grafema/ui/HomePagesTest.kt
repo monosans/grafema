@@ -16,6 +16,7 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.swipeWithVelocity
 import androidx.test.core.app.ActivityScenario
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -87,6 +88,14 @@ class HomePagesTest {
         compose.runOnUiThread { pages.jumpTo(0) }
         compose.mainClock.autoAdvance = true
         assertShows("Home", "Widgets")
+    }
+
+    @Test
+    fun `a turn to the page in sight shows no other`() {
+        pages.hasAside = false
+        // Anything that moves would need the clock of a screen.
+        runBlocking { pages.turnTo(0) }
+        assertFalse(pages.areTwo)
     }
 
     @Test
