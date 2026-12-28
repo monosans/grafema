@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Додај апликације</string>
+    <string name="home_apps">Апликације на почетном екрану</string>
     <string name="add_widget">Додај виџет</string>
     <string name="apps">Апликације</string>
     <string name="clock">Сат</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manual</string>
     <string name="done">Готово</string>
     <string name="app_list">Листа апликација</string>
-    <string name="app_list_summary">Алфабет, слова, измењене и сакривене апликације.</string>
+    <string name="app_list_summary">Редови, поравнање, измењене и скривене апликације.</string>
+    <string name="letters_summary">Азбука и страна, висина и положај слова.</string>
     <string name="alphabet">Алфабет</string>
     <string name="alphabet_summary">Називи на другим писмима су под словом којим почињу кад се изговоре. На листи су језици на којима су називи ваших апликација.</string>
     <string name="every_word">Слова свих речи</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">На пуној висини слова немају куда да се помере. Прво их смањите.</string>
     <string name="rail_dots">Нека слова су сада само тачке. Од %d%% видите сва.</string>
     <string name="rail_full">Од %d%% слова више не расту.</string>
-    <string name="recommended_number">Препоручено: %d</string>
+    <string name="recommended_value">Препоручено: %s</string>
+    <string name="recommended">Препоручено за овај екран</string>
+    <string name="turn_preview">Ротирај преглед</string>
     <string name="icons">Иконе</string>
     <string name="icons_page_summary">Облик, величина, пакети икона и тачке за обавештења.</string>
     <string name="icons_own">Иконе самих апликација</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">У тамној теми. Штеди батерију на OLED екранима.</string>
     <string name="rotate">Ротирај почетни екран</string>
     <string name="rotate_summary">Када је у систему укључено аутоматско ротирање</string>
+    <string name="rotate_needed">Почетни екран се још не ротира.</string>
+    <string name="rotate_on">Укључи</string>
     <string name="app_language">Језик апликације</string>
     <string name="about">О апликацији</string>
     <string name="introduction">Како се користи</string>
@@ -259,6 +265,9 @@
     <string name="close">Затвори</string>
     <string name="all_changes">Све измене на GitHub-у</string>
     <string name="news_whats_new">После ажурирања подешавања сада показују шта се променило.</string>
+    <string name="news_previews">Подешавања уживо приказују малу слику онога што мењате.</string>
+    <string name="news_sideways">Подешавања за водоравни екран видите и пре него што укључите ротирање. Звездица означава препоручене вредности.</string>
+    <string name="news_mixed">У мешовитој листи апликација иконе листа и мрежа сада су у једној линији и исте величине.</string>
     <string name="news_list_side">Ако листа апликација стоји десно, иконе у њој су сада поравнате.</string>
     <string name="news_list_rows">Изаберите колико је апликација у реду на листи и на којој страни стоје.</string>
     <string name="news_widget_moves">Виџети глатко клизе на ново место, куда год да их померите.</string>

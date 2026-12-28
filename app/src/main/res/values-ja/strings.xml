@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">アプリを追加</string>
+    <string name="home_apps">ホーム画面のアプリ</string>
     <string name="add_widget">ウィジェットを追加</string>
     <string name="apps">アプリ</string>
     <string name="clock">時計</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">手動</string>
     <string name="done">完了</string>
     <string name="app_list">アプリ一覧</string>
-    <string name="app_list_summary">見出しの言語、変更したアプリ、非表示のアプリ。</string>
+    <string name="app_list_summary">行、配置、変更したアプリと非表示のアプリ。</string>
+    <string name="letters_summary">アルファベットと、文字の左右・高さ・位置。</string>
     <string name="alphabet">見出しの言語</string>
     <string name="alphabet_summary">ほかの文字で書かれた名前は、音の近い見出しに入ります。ここには、お使いのアプリの名前に使われている言語が表示されます。</string>
     <string name="every_word">すべての単語の見出しに表示</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">高さが最大だと見出しを動かす余地がありません。先に高さを下げてください。</string>
     <string name="rail_dots">一部の見出しが点になっています。%d%% 以上ですべて表示されます。</string>
     <string name="rail_full">%d%% を超えると見出しはそれ以上大きくなりません。</string>
-    <string name="recommended_number">おすすめ：%d</string>
+    <string name="recommended_value">おすすめ：%s</string>
+    <string name="recommended">この画面におすすめ</string>
+    <string name="turn_preview">プレビューを回転</string>
     <string name="icons">アイコン</string>
     <string name="icons_page_summary">形、サイズ、アイコンパック、通知ドット。</string>
     <string name="icons_own">アプリのアイコン</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">ダークモードで使用します。OLED 画面では電池の節約になります。</string>
     <string name="rotate">ホーム画面を回転</string>
     <string name="rotate_summary">画面の自動回転がオンの場合</string>
+    <string name="rotate_needed">ホーム画面はまだ回転しません。</string>
+    <string name="rotate_on">オンにする</string>
     <string name="app_language">アプリの言語</string>
     <string name="about">このアプリについて</string>
     <string name="introduction">使い方</string>
@@ -259,6 +265,9 @@
     <string name="close">閉じる</string>
     <string name="all_changes">GitHub ですべての変更を見る</string>
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
+    <string name="news_previews">設定に、変更中の内容が小さな画面でそのまま表示されます。</string>
+    <string name="news_sideways">横向きの設定が、回転をオンにする前から見られます。おすすめの値には星が付きます。</string>
+    <string name="news_mixed">混合のアプリ一覧で、リストとグリッドのアイコンが一列にそろい、同じ大きさになりました。</string>
     <string name="news_list_side">アプリ一覧が右側にある場合、アイコンが一列にそろうようになりました。</string>
     <string name="news_list_rows">アプリ一覧の 1 行のアプリ数と、寄せる側を選べます。</string>
     <string name="news_widget_moves">ウィジェットはどの方向に移動しても、新しい場所へなめらかに動きます。</string>

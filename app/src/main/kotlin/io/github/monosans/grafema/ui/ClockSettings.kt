@@ -1,7 +1,6 @@
 package io.github.monosans.grafema.ui
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -42,18 +41,20 @@ fun ClockSettings(
     val suited = suitedClockSize(isTablet).coerceIn(sizes)
     val size = rememberSliderState(clock.digits?.coerceIn(sizes) ?: suited, sizes)
     val preview =
-        @Composable { _: ColumnScope ->
-            Box(contentAlignment = Alignment.Center) {
-                val alignment = rememberGlidingAlignment(place)
-                val fill = Modifier.fillMaxWidth().wrapContentWidth(alignment)
-                val color = MaterialTheme.colorScheme.onSurface
-                // As high as it can get, or the slider would move away from the finger.
-                HomeClock(
-                    clock.copy(digits = sizes.last),
-                    color,
-                    fill.alpha(0f).clearAndSetSemantics {}
-                )
-                HomeClock(clock.copy(digits = size.number), color, fill, alignment)
+        @Composable {
+            PreviewCard {
+                Box(contentAlignment = Alignment.Center) {
+                    val alignment = rememberGlidingAlignment(place)
+                    val fill = Modifier.fillMaxWidth().wrapContentWidth(alignment)
+                    val color = MaterialTheme.colorScheme.onSurface
+                    // As high as it can get, or the slider would move away from the finger.
+                    HomeClock(
+                        clock.copy(digits = sizes.last),
+                        color,
+                        fill.alpha(0f).clearAndSetSemantics {}
+                    )
+                    HomeClock(clock.copy(digits = size.number), color, fill, alignment)
+                }
             }
         }
     Page(

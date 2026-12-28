@@ -81,7 +81,7 @@ fun IconSettings(
         title = stringResource(R.string.icons),
         onBack = onBack,
         modifier = modifier,
-        preview = { IconPreview(catalog, size.number.dp) }
+        preview = { PreviewCard { IconPreview(catalog, size.number.dp) } }
     ) {
         IconPacks(catalog, launcher)
         IconSize(catalog, launcher, size)
@@ -172,9 +172,7 @@ private fun HomeRow(preferences: Preferences, launcher: Launcher, icon: Int, isS
     val width = homeAppsWidth(sized, isSideways)
     val columns = columnsIn(sized, width, isSideways)
     val room = iconRoom(columns, width)
-    val way =
-        stringResource(if (isSideways) R.string.held_sideways else R.string.held_upright)
-            .takeIf { turnsHome(sized) }
+    val way = wayName(isSideways).takeIf { turnsHome(sized) }
     val text = if (room < icon.dp) {
         stringResource(R.string.icons_room, columns, room.value.toInt())
     } else {
@@ -304,4 +302,4 @@ private fun Context.notificationAccess(): Intent =
 private const val PREVIEWED = 4
 
 /** The least for a shape with its name, in heights of its letters. */
-private const val SHAPE_WIDTH = 6.8f
+private const val SHAPE_WIDTH = 7.4f

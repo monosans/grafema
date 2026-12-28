@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Añadir aplicaciones</string>
+    <string name="home_apps">Apps en la pantalla de inicio</string>
     <string name="add_widget">Añadir un widget</string>
     <string name="apps">Aplicaciones</string>
     <string name="clock">Reloj</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manual</string>
     <string name="done">Hecho</string>
     <string name="app_list">Lista de aplicaciones</string>
-    <string name="app_list_summary">Alfabeto, letras y aplicaciones modificadas y ocultas.</string>
+    <string name="app_list_summary">Filas, alineación, apps modificadas y ocultas.</string>
+    <string name="letters_summary">El alfabeto y el lado, la altura y la posición de las letras.</string>
     <string name="alphabet">Alfabeto</string>
     <string name="alphabet_summary">Los nombres escritos en otros alfabetos van en la letra que oyes. La lista incluye los idiomas de los nombres de tus aplicaciones.</string>
     <string name="every_word">Letras de cada palabra</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">Con la altura completa, las letras no tienen adónde moverse. Primero reduce la altura.</string>
     <string name="rail_dots">Algunas letras son solo puntos. A partir del %d%% se ven todas.</string>
     <string name="rail_full">A partir del %d%% las letras ya no crecen.</string>
-    <string name="recommended_number">Recomendado: %d</string>
+    <string name="recommended_value">Recomendado: %s</string>
+    <string name="recommended">Recomendado para esta pantalla</string>
+    <string name="turn_preview">Girar la vista previa</string>
     <string name="icons">Iconos</string>
     <string name="icons_page_summary">Forma, tamaño, paquetes de iconos y puntos de notificación.</string>
     <string name="icons_own">Iconos originales de las aplicaciones</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">Con el tema oscuro. Ahorra batería en pantallas OLED.</string>
     <string name="rotate">Girar la pantalla de inicio</string>
     <string name="rotate_summary">Si el giro automático está activado en el sistema</string>
+    <string name="rotate_needed">La pantalla de inicio todavía no gira.</string>
+    <string name="rotate_on">Activar</string>
     <string name="app_language">Idioma de la aplicación</string>
     <string name="about">Información</string>
     <string name="introduction">Cómo se usa</string>
@@ -259,6 +265,9 @@
     <string name="close">Cerrar</string>
     <string name="all_changes">Todos los cambios en GitHub</string>
     <string name="news_whats_new">Tras una actualización, los ajustes muestran ahora qué ha cambiado.</string>
+    <string name="news_previews">Los ajustes muestran una pequeña imagen en vivo de lo que cambias.</string>
+    <string name="news_sideways">Puedes ver los ajustes para el modo horizontal antes de activar el giro. Una estrella marca los valores recomendados.</string>
+    <string name="news_mixed">En la lista mixta de apps, los iconos de listas y cuadrículas ahora están alineados y tienen el mismo tamaño.</string>
     <string name="news_list_side">Si tu lista de aplicaciones está a la derecha, sus iconos ahora están alineados.</string>
     <string name="news_list_rows">Elige cuántas aplicaciones hay por fila en la lista y a qué lado se colocan.</string>
     <string name="news_widget_moves">Los widgets se deslizan a su nuevo lugar en cualquier dirección que los muevas.</string>

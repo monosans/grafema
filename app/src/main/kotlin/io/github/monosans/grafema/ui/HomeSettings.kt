@@ -48,19 +48,32 @@ fun HomeSettings(
     catalog: Catalog,
     launcher: Launcher,
     onOpenClock: () -> Unit,
-    onAddApps: () -> Unit,
+    onOpenApps: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Page(stringResource(R.string.home_screen), onBack, modifier) {
+    val preferences = catalog.preferences
+    val shownWay = rememberShownWay(preferences)
+    val rotate = { rotates: Boolean ->
+        launcher.setRotate(rotates)
+        shownWay.isSideways = rotates
+    }
+    Page(
+        title = stringResource(R.string.home_screen),
+        onBack = onBack,
+        modifier = modifier,
+        preview = {
+            ScreenPreview(preferences, shownWay) { HomeMiniature(catalog, launcher, it) }
+        }
+    ) {
         val context = LocalContext.current
         // A tablet always rotates.
         val isPhone = !LocalConfiguration.current.isTablet
-        val count = if (isPhone) 3 else 2
+        val count = if (isPhone) 4 else 3
         LinkRow(
-            title = stringResource(R.string.wallpaper),
+            title = stringResource(R.string.home_apps),
             shapes = ListItemDefaults.segmentedShapes(0, count),
-            onClick = { context.tryStart(context.wallpaperChooser()) }
+            onClick = onOpenApps
         )
         LinkRow(
             title = stringResource(R.string.clock),
@@ -68,53 +81,71 @@ fun HomeSettings(
             shapes = ListItemDefaults.segmentedShapes(1, count),
             onClick = onOpenClock
         )
+        LinkRow(
+            title = stringResource(R.string.wallpaper),
+            shapes = ListItemDefaults.segmentedShapes(2, count),
+            onClick = { context.tryStart(context.wallpaperChooser()) }
+        )
         if (isPhone) {
             Toggle(
                 title = stringResource(R.string.rotate),
                 summary = stringResource(R.string.rotate_summary),
-                checked = catalog.preferences.rotate,
-                onChange = launcher::setRotate,
-                shapes = ListItemDefaults.segmentedShapes(2, count)
+                checked = preferences.rotate,
+                onChange = rotate,
+                shapes = ListItemDefaults.segmentedShapes(3, count)
             )
         }
-        val isNow = isSideways(catalog.preferences)
-        // The apps below show the row that was changed last.
-        var isShownSideways by rememberSaveable(isNow) { mutableStateOf(isNow) }
         Header(stringResource(R.string.apps))
         val layouts =
             listOf(
                 false to stringResource(R.string.layout_list),
                 true to stringResource(R.string.layout_grid)
             )
-        Segments(layouts, catalog.preferences.grid, launcher::setGrid)
-        if (catalog.preferences.grid) {
+        Segments(layouts, preferences.grid, launcher::setGrid)
+        if (preferences.grid) {
             Header(stringResource(R.string.columns))
-            val ways = waysToHold(catalog.preferences)
-            for (isSideways in ways) {
-                if (ways.size > 1) WayName(isSideways)
-                ColumnChoices(catalog.preferences, isSideways) { columns ->
+            val turns = turnsHome(preferences)
+            for (isSideways in listOf(false, true)) {
+                val isChangeable = turns || !isSideways
+                Caption(wayName(isSideways))
+                ColumnChoices(preferences, isSideways, isChangeable) { columns ->
                     launcher.setFit(isSideways) { copy(columns = columns) }
-                    isShownSideways = isSideways
+                    shownWay.isSideways = isSideways
                 }
+                if (isSideways) TurnOffer(!isChangeable, onTurn = { rotate(true) })
             }
+            StarNote()
             Toggle(
                 title = stringResource(R.string.grid_names),
-                checked = catalog.preferences.gridNames,
+                checked = preferences.gridNames,
                 onChange = launcher::setGridNames,
                 modifier = Modifier.padding(top = 8.dp)
             )
         }
         if (!isPhone) {
-            val place = homeLayout(catalog.preferences).apps
+            val place = homeLayout(preferences).apps
             PlaceChoices(stringResource(R.string.rail_position), place, launcher::setPlace)
         }
-        AppsOnHome(catalog, launcher, isShownSideways)
+        WidgetSettings(catalog, launcher)
+    }
+}
+
+/** Which apps are on the home screen and in what order. */
+@Composable
+fun HomeAppsSettings(
+    catalog: Catalog,
+    launcher: Launcher,
+    onAddApps: () -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Page(stringResource(R.string.home_apps), onBack, modifier) {
+        AppsOnHome(catalog, launcher)
         LinkRow(
             title = stringResource(R.string.add_apps),
             modifier = Modifier.padding(top = 8.dp),
             onClick = onAddApps
         )
-        WidgetSettings(catalog, launcher)
     }
 }
 
@@ -127,6 +158,7 @@ fun HomeSettings(
 private fun ColumnScope.ColumnChoices(
     preferences: Preferences,
     isSideways: Boolean,
+    enabled: Boolean,
     onChoose: (Int?) -> Unit
 ) {
     val width = homeAppsWidth(preferences, isSideways)
@@ -142,7 +174,7 @@ private fun ColumnScope.ColumnChoices(
             stringResource(R.string.row_names).takeIf { isCut },
             stringResource(R.string.row_names_off).takeIf { isCut }
         )
-    RowChoices(columnsOn(width), columns, suited, notes, onChoose)
+    RowChoices(columnsOn(width), columns, suited, notes, onChoose, enabled)
 }
 
 @Composable
@@ -188,14 +220,14 @@ fun FavoritesSettings(
 
 /** The apps the way they are on the home screen. A tap picks the one to move or remove. */
 @Composable
-private fun ColumnScope.AppsOnHome(catalog: Catalog, launcher: Launcher, isSideways: Boolean) {
+private fun ColumnScope.AppsOnHome(catalog: Catalog, launcher: Launcher) {
     if (catalog.favorites.isEmpty()) return
     var moving by rememberSaveable { mutableStateOf<String?>(null) }
     val mover = rememberMover(catalog, launcher, moving) { moving = it }
-    val width = homeAppsWidth(catalog.preferences, isSideways)
-    val columns = columnsIn(catalog.preferences, width, isSideways)
+    val width = homeAppsWidth(catalog.preferences)
+    val columns = columnsIn(catalog.preferences, width)
     Surface(
-        Modifier.fillMaxWidth().padding(top = 16.dp),
+        Modifier.fillMaxWidth(),
         MaterialTheme.shapes.extraLarge,
         MaterialTheme.colorScheme.surfaceBright
     ) {

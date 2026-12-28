@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
+import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.LOGO_HUE
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Palette
@@ -35,15 +36,24 @@ import io.github.monosans.grafema.data.primaryTones
 
 @Composable
 fun LookSettings(
-    preferences: Preferences,
+    catalog: Catalog,
     launcher: Launcher,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val preferences = catalog.preferences
+    val shownWay = rememberShownWay(preferences)
     // The page shows the color under the finger before it is chosen.
     val hue = rememberSliderState(preferences.hue, HUES)
     GrafemaTheme(preferences.copy(hue = hue.number)) {
-        Page(stringResource(R.string.look), onBack, modifier) {
+        Page(
+            title = stringResource(R.string.look),
+            onBack = onBack,
+            modifier = modifier,
+            preview = {
+                ScreenPreview(preferences, shownWay) { ListMiniature(catalog, launcher, it) }
+            }
+        ) {
             Header(stringResource(R.string.theme))
             Segments(
                 listOf(

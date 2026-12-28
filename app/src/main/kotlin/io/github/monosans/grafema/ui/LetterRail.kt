@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -257,7 +256,6 @@ fun BoxScope.Edge(
     color: () -> Color,
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
-    insets: WindowInsets = screenInsets,
     rail: @Composable (Modifier) -> Unit
 ) {
     val height = place.height / 100f
@@ -266,7 +264,7 @@ fun BoxScope.Edge(
         modifier
             .align(if (side == RailSide.START) Alignment.CenterStart else Alignment.CenterEnd)
             .fillMaxHeight()
-            .windowInsetsPadding(insets),
+            .windowInsetsPadding(screenInsets),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Space(1f - height - below)

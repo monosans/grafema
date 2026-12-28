@@ -3,6 +3,7 @@ package io.github.monosans.grafema.ui
 import android.view.ViewGroup
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateValueAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,6 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -37,7 +40,11 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
@@ -47,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
+import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.CellRange
 import io.github.monosans.grafema.data.Place
@@ -335,6 +343,11 @@ private fun WidgetContent(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    if (LocalWindowInfo.current is MiniatureWindow) {
+        val name = remember { widgets.infoOf(id)?.loadLabel(context.packageManager) }
+        WidgetPlate(name ?: stringResource(R.string.widget_gone), modifier)
+        return
+    }
     val view =
         remember {
             state.widgetViews[id]
@@ -350,6 +363,24 @@ private fun WidgetContent(
     ) {
         it.least = leastPixels
         view.onHold = { state.openWidgetMenu(id) }
+    }
+}
+
+/** Stands for a widget in a [Miniature]: the system draws each of them in one place only. */
+@Composable
+private fun WidgetPlate(name: String, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier.background(colors.surfaceContainerHigh, MaterialTheme.shapes.extraLarge),
+        Alignment.Center
+    ) {
+        Text(
+            name,
+            Modifier.padding(16.dp),
+            colors.onSurface,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
+        )
     }
 }
 

@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">افزودن برنامه</string>
+    <string name="home_apps">برنامه‌های صفحهٔ اصلی</string>
     <string name="add_widget">افزودن ابزاره</string>
     <string name="apps">برنامه‌ها</string>
     <string name="clock">ساعت</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manual</string>
     <string name="done">انجام شد</string>
     <string name="app_list">فهرست برنامه‌ها</string>
-    <string name="app_list_summary">الفبا، حرف‌ها، برنامه‌های تغییریافته و پنهان.</string>
+    <string name="app_list_summary">ردیف‌ها، تراز، برنامه‌های تغییرکرده و پنهان.</string>
+    <string name="letters_summary">الفبا و سمت، ارتفاع و جای حروف.</string>
     <string name="alphabet">الفبا</string>
     <string name="alphabet_summary">نام‌هایی که به خط دیگری نوشته شده‌اند، زیر حرف هم‌صدایشان می‌آیند. زبان‌های نام برنامه‌های شما در این فهرست آمده‌اند.</string>
     <string name="every_word">حرف اول همه کلمه‌ها</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">در ارتفاع کامل، حرف‌ها جایی برای حرکت ندارند. اول ارتفاع را کم کنید.</string>
     <string name="rail_dots">بعضی حرف‌ها اکنون فقط نقطه‌اند. از %d%% به بالا همه دیده می‌شوند.</string>
     <string name="rail_full">از %d%% به بالا حرف‌ها بزرگ‌تر نمی‌شوند.</string>
-    <string name="recommended_number">پیشنهادی: %d</string>
+    <string name="recommended_value">پیشنهادی: %s</string>
+    <string name="recommended">پیشنهادی برای این صفحه</string>
+    <string name="turn_preview">چرخاندن پیش‌نمایش</string>
     <string name="icons">نمادها</string>
     <string name="icons_page_summary">شکل، اندازه، بسته‌های نماد و نقطه‌های اعلان.</string>
     <string name="icons_own">نماد خود برنامه‌ها</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">در زمینه تاریک. در صفحه‌نمایش‌های OLED باتری کمتری مصرف می‌کند.</string>
     <string name="rotate">چرخش صفحه اصلی</string>
     <string name="rotate_summary">وقتی چرخش خودکار در سیستم روشن است</string>
+    <string name="rotate_needed">صفحهٔ اصلی هنوز نمی‌چرخد.</string>
+    <string name="rotate_on">روشن کردن</string>
     <string name="app_language">زبان برنامه</string>
     <string name="about">درباره برنامه</string>
     <string name="introduction">روش استفاده</string>
@@ -259,6 +265,9 @@
     <string name="close">بستن</string>
     <string name="all_changes">همه تغییرات در GitHub</string>
     <string name="news_whats_new">پس از به‌روزرسانی، تنظیمات اکنون نشان می‌دهد چه چیزی تغییر کرده است.</string>
+    <string name="news_previews">تنظیمات تصویر زنده و کوچکی از آنچه تغییر می‌دهید نشان می‌دهد.</string>
+    <string name="news_sideways">تنظیمات حالت افقی را پیش از روشن کردن چرخش می‌بینید. ستاره مقدارهای پیشنهادی را نشان می‌دهد.</string>
+    <string name="news_mixed">در فهرست ترکیبی، نمادهای فهرست و شبکه اکنون در یک خط و هم‌اندازه‌اند.</string>
     <string name="news_list_side">اگر فهرست برنامه‌های شما در سمت چپ است، نمادهای آن اکنون در یک خط هستند.</string>
     <string name="news_list_rows">انتخاب کنید در فهرست برنامه‌ها هر ردیف چند برنامه داشته باشد و در کدام سمت قرار بگیرند.</string>
     <string name="news_widget_moves">ابزاره‌ها به هر سو که جابه‌جا شوند، نرم به جای تازه‌شان می‌لغزند.</string>

@@ -6,10 +6,7 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.ReportDrawn
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -287,10 +284,10 @@ private fun rememberIsHome(): Boolean {
 
 /** Null when there is nothing to lay out. */
 @Composable
-private fun rememberListLayout(items: ListItems, rail: Rect, catalog: Catalog): ListLayout? {
+fun rememberListLayout(items: ListItems, rail: Rect, catalog: Catalog): ListLayout? {
     val density = LocalDensity.current
     val height = LocalWindowInfo.current.containerSize.height
-    val bottom = height - WindowInsets.navigationBars.getBottom(density)
+    val bottom = height - screenInsets.getBottom(density)
     val rowHeight = rowHeight(catalog.icons)
     val tileHeight = tileHeight(listIconSize(catalog))
     return remember(items, rail, density, height, bottom, rowHeight, tileHeight) {

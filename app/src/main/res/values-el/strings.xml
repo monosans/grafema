@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Προσθήκη εφαρμογών</string>
+    <string name="home_apps">Εφαρμογές στην αρχική οθόνη</string>
     <string name="add_widget">Προσθήκη γραφικού στοιχείου</string>
     <string name="apps">Εφαρμογές</string>
     <string name="clock">Ρολόι</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manual</string>
     <string name="done">Ολοκληρώθηκε</string>
     <string name="app_list">Λίστα εφαρμογών</string>
-    <string name="app_list_summary">Αλφάβητο, γράμματα, αλλαγμένες και κρυφές εφαρμογές.</string>
+    <string name="app_list_summary">Σειρές, στοίχιση, αλλαγμένες και κρυφές εφαρμογές.</string>
+    <string name="letters_summary">Το αλφάβητο και η πλευρά, το ύψος και η θέση των γραμμάτων.</string>
     <string name="alphabet">Αλφάβητο</string>
     <string name="alphabet_summary">Τα ονόματα σε άλλες γραφές μπαίνουν στο γράμμα που ταιριάζει στον ήχο τους. Η λίστα έχει τις γλώσσες στις οποίες είναι τα ονόματα των εφαρμογών σας.</string>
     <string name="every_word">Αρχικά όλων των λέξεων</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">Σε πλήρες ύψος τα γράμματα δεν έχουν πού να μετακινηθούν. Πρώτα μειώστε το ύψος.</string>
     <string name="rail_dots">Μερικά γράμματα είναι τώρα μόνο τελείες. Από %d%% και πάνω φαίνονται όλα.</string>
     <string name="rail_full">Πάνω από %d%% τα γράμματα δεν μεγαλώνουν άλλο.</string>
-    <string name="recommended_number">Προτείνεται: %d</string>
+    <string name="recommended_value">Προτείνεται: %s</string>
+    <string name="recommended">Προτείνεται για αυτή την οθόνη</string>
+    <string name="turn_preview">Περιστροφή προεπισκόπησης</string>
     <string name="icons">Εικονίδια</string>
     <string name="icons_page_summary">Σχήμα, μέγεθος, πακέτα εικονιδίων και κουκκίδες ειδοποίησης.</string>
     <string name="icons_own">Τα εικονίδια των εφαρμογών</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">Στο σκούρο θέμα. Εξοικονομεί μπαταρία σε οθόνες OLED.</string>
     <string name="rotate">Περιστροφή αρχικής οθόνης</string>
     <string name="rotate_summary">Όταν η αυτόματη περιστροφή είναι ενεργή στο σύστημα</string>
+    <string name="rotate_needed">Η αρχική οθόνη δεν περιστρέφεται ακόμη.</string>
+    <string name="rotate_on">Ενεργοποίηση</string>
     <string name="app_language">Γλώσσα εφαρμογής</string>
     <string name="about">Σχετικά</string>
     <string name="introduction">Πώς λειτουργεί</string>
@@ -259,6 +265,9 @@
     <string name="close">Κλείσιμο</string>
     <string name="all_changes">Όλες οι αλλαγές στο GitHub</string>
     <string name="news_whats_new">Μετά από μια ενημέρωση, οι ρυθμίσεις δείχνουν πλέον τι άλλαξε.</string>
+    <string name="news_previews">Οι ρυθμίσεις δείχνουν μια μικρή ζωντανή εικόνα αυτού που αλλάζετε.</string>
+    <string name="news_sideways">Βλέπετε τις ρυθμίσεις για οριζόντια οθόνη πριν ενεργοποιήσετε την περιστροφή. Ένα αστέρι δείχνει τις προτεινόμενες τιμές.</string>
+    <string name="news_mixed">Στη μικτή λίστα εφαρμογών, τα εικονίδια των λιστών και των πλεγμάτων είναι πλέον ευθυγραμμισμένα και ίδιου μεγέθους.</string>
     <string name="news_list_side">Αν η λίστα εφαρμογών σας είναι δεξιά, τα εικονίδιά της είναι πλέον στην ίδια ευθεία.</string>
     <string name="news_list_rows">Επιλέξτε πόσες εφαρμογές έχει κάθε σειρά στη λίστα και σε ποια πλευρά στέκονται.</string>
     <string name="news_widget_moves">Τα γραφικά στοιχεία γλιστρούν στη νέα τους θέση προς όποια κατεύθυνση κι αν τα μετακινήσετε.</string>

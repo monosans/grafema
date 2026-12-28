@@ -112,9 +112,16 @@ internal fun Context.showCannotOpen() {
     Toast.makeText(this, R.string.cannot_open, Toast.LENGTH_SHORT).show()
 }
 
-/** Black on a light wallpaper, white on a dark one. */
 @Composable
-fun rememberWallpaperContentColor(): Color {
+fun rememberWallpaperContentColor(): Color = contentColorOn(rememberWallpaperColors())
+
+/** Black on a light wallpaper, white on a dark one. */
+fun contentColorOn(wallpaper: WallpaperColors?): Color =
+    if (wallpaper?.supportsDarkText() == true) Color.Black else Color.White
+
+/** The colors that stand out in the wallpaper. */
+@Composable
+fun rememberWallpaperColors(): WallpaperColors? {
     val context = LocalContext.current
     val wallpaper = remember(context) { WallpaperManager.getInstance(context) }
     var colors by remember(wallpaper) {
@@ -128,7 +135,7 @@ fun rememberWallpaperContentColor(): Color {
         wallpaper.addOnColorsChangedListener(listener, Handler(Looper.getMainLooper()))
         onDispose { wallpaper.removeOnColorsChangedListener(listener) }
     }
-    return if (colors?.supportsDarkText() == true) Color.Black else Color.White
+    return colors
 }
 
 private fun WallpaperColors.supportsDarkText(): Boolean =

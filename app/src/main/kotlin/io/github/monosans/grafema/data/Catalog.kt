@@ -45,6 +45,10 @@ class Catalog(
     /** The main alphabet. */
     val index: LetterIndex get() = indexes.first()
 
+    /** What the letters on that side of the screen stand for. */
+    fun sectionsOn(side: RailSide): List<Section> =
+        secondSections?.takeIf { side == RailSide.START } ?: sections
+
     /** Whether the home screen has widgets and no apps, see [favorites]. */
     val hasOnlyWidgets: Boolean
         get() = favorites.isEmpty() && preferences.homeWidgets.isNotEmpty()
@@ -52,6 +56,23 @@ class Catalog(
     /** The letters of [index] an app would be under if it had this name and these letters. */
     fun lettersOf(name: String, chosen: ChosenLetters, index: LetterIndex): Set<String> =
         lettersOf(name, chosen, preferences.everyWord, index, indexOf)
+
+    /** The same with other [preferences] that change nothing about the apps and their letters. */
+    fun with(preferences: Preferences): Catalog = Catalog(
+        preferences = preferences,
+        languages = languages,
+        alphabet = alphabet,
+        indexes = indexes,
+        apps = apps,
+        hidden = hidden,
+        favorites = favorites,
+        sections = sections,
+        secondSections = secondSections,
+        privateSpace = privateSpace,
+        iconPacks = iconPacks,
+        icons = icons,
+        indexOf = indexOf
+    )
 }
 
 fun buildCatalog(

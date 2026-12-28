@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Add apps</string>
+    <string name="home_apps">Apps on the home screen</string>
     <string name="add_widget">Add a widget</string>
     <string name="apps">Apps</string>
     <string name="clock">Clock</string>
@@ -196,7 +197,8 @@
     <string name="shizuku_name_manual">Manual</string>
     <string name="done">Done</string>
     <string name="app_list">App list</string>
-    <string name="app_list_summary">The alphabet, letters, changed and hidden apps.</string>
+    <string name="app_list_summary">Rows, alignment, changed and hidden apps.</string>
+    <string name="letters_summary">The alphabet, and the side, height and position of the letters.</string>
     <string name="alphabet">Alphabet</string>
     <string name="alphabet_summary">Names in other scripts go under the letter they sound like. The list has the languages your apps are named in.</string>
     <string name="every_word">Letters of every word</string>
@@ -217,7 +219,9 @@
     <string name="rail_position_none">At full height the letters have nowhere to move. Make them shorter first.</string>
     <string name="rail_dots">Some letters are only dots now. From %d%% on you see them all.</string>
     <string name="rail_full">From %d%% on the letters don\'t get any larger.</string>
-    <string name="recommended_number">Recommended: %d</string>
+    <string name="recommended_value">Recommended: %s</string>
+    <string name="recommended">Recommended for this screen</string>
+    <string name="turn_preview">Turn the preview</string>
     <string name="icons">Icons</string>
     <string name="icons_page_summary">Shape, size, icon packs and notification dots.</string>
     <string name="icons_own">Icons of the apps</string>
@@ -249,6 +253,8 @@
     <string name="black_summary">In the dark theme. Saves power on OLED screens.</string>
     <string name="rotate">Rotate the home screen</string>
     <string name="rotate_summary">When auto-rotate is on in the system</string>
+    <string name="rotate_needed">The home screen doesn\'t rotate yet.</string>
+    <string name="rotate_on">Turn on</string>
     <string name="app_language">App language</string>
     <string name="about">About</string>
     <string name="introduction">How to use it</string>
@@ -260,6 +266,9 @@
     <string name="close">Close</string>
     <string name="all_changes">All changes on GitHub</string>
     <string name="news_whats_new">After an update, the settings now show what has changed.</string>
+    <string name="news_previews">The settings show a small live picture of what you change.</string>
+    <string name="news_sideways">You can see the settings for a sideways phone before you turn on rotation. A star marks the recommended values.</string>
+    <string name="news_mixed">In a mixed app list, the icons of lists and grids are now in line and the same size.</string>
     <string name="news_list_side">If your app list stands on the right, its icons are now in line.</string>
     <string name="news_list_rows">Choose how many apps are in a row in the app list, and which side they stand on.</string>
     <string name="news_widget_moves">Widgets glide to their new place whichever way you move them.</string>

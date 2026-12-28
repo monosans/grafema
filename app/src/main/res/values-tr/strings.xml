@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Uygulama ekle</string>
+    <string name="home_apps">Ana ekrandaki uygulamalar</string>
     <string name="add_widget">Widget ekle</string>
     <string name="apps">Uygulamalar</string>
     <string name="clock">Saat</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manuel</string>
     <string name="done">Tamam</string>
     <string name="app_list">Uygulama listesi</string>
-    <string name="app_list_summary">Alfabe, harfler, değiştirilen ve gizli uygulamalar.</string>
+    <string name="app_list_summary">Satırlar, hizalama, değiştirilen ve gizlenen uygulamalar.</string>
+    <string name="letters_summary">Alfabe ve harflerin tarafı, yüksekliği ve konumu.</string>
     <string name="alphabet">Alfabe</string>
     <string name="alphabet_summary">Başka yazı sistemlerindeki adlar, okunuşlarına uyan harfin altında yer alır. Listede, uygulamalarınızın adlarında kullanılan diller bulunur.</string>
     <string name="every_word">Tüm kelimelerin baş harfleri</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">Tam yükseklikte harflerin gidecek yeri yok. Önce yüksekliği azaltın.</string>
     <string name="rail_dots">Bazı harfler şimdi yalnızca nokta. %%%d değerinden itibaren hepsi görünür.</string>
     <string name="rail_full">%%%d değerinden sonra harfler büyümez.</string>
-    <string name="recommended_number">Önerilen: %d</string>
+    <string name="recommended_value">Önerilen: %s</string>
+    <string name="recommended">Bu ekran için önerilir</string>
+    <string name="turn_preview">Önizlemeyi döndür</string>
     <string name="icons">Simgeler</string>
     <string name="icons_page_summary">Şekil, boyut, simge paketleri ve bildirim noktaları.</string>
     <string name="icons_own">Uygulamaların kendi simgeleri</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">Koyu temada. OLED ekranlarda pil tasarrufu sağlar.</string>
     <string name="rotate">Ana ekranı döndür</string>
     <string name="rotate_summary">Sistemde otomatik döndürme açıkken</string>
+    <string name="rotate_needed">Ana ekran henüz dönmüyor.</string>
+    <string name="rotate_on">Aç</string>
     <string name="app_language">Uygulama dili</string>
     <string name="about">Hakkında</string>
     <string name="introduction">Nasıl kullanılır</string>
@@ -259,6 +265,9 @@
     <string name="close">Kapat</string>
     <string name="all_changes">GitHub\'daki tüm değişiklikler</string>
     <string name="news_whats_new">Ayarlar artık her güncellemeden sonra nelerin değiştiğini gösteriyor.</string>
+    <string name="news_previews">Ayarlar, değiştirdiğiniz şeyin küçük ve canlı bir görüntüsünü gösterir.</string>
+    <string name="news_sideways">Yatay ekran ayarlarını döndürmeyi açmadan önce görebilirsiniz. Yıldız, önerilen değerleri gösterir.</string>
+    <string name="news_mixed">Karışık uygulama listesinde liste ve ızgara simgeleri artık aynı hizada ve aynı boyutta.</string>
     <string name="news_list_side">Uygulama listeniz sağda duruyorsa simgeleri artık aynı hizada.</string>
     <string name="news_list_rows">Uygulama listesinde bir sırada kaç uygulama olacağını ve hangi tarafta duracaklarını seçin.</string>
     <string name="news_widget_moves">Widget\'lar, hangi yöne taşırsanız taşıyın yeni yerlerine kayarak gidiyor.</string>

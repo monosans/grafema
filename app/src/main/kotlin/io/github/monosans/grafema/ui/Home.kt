@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
@@ -209,16 +210,18 @@ private fun HomePage(
     val header =
         @Composable {
             Column(horizontalAlignment = topAlignment) {
-                CrashNotice(
-                    launcher.crashes,
-                    Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
-                )
-                GesturesNotice(
-                    preferences = catalog.preferences,
-                    state = state,
-                    onButtonsHidden = launcher::setButtonsHidden,
-                    modifier = Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
-                )
+                if (LocalWindowInfo.current !is MiniatureWindow) {
+                    CrashNotice(
+                        launcher.crashes,
+                        Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
+                    )
+                    GesturesNotice(
+                        preferences = catalog.preferences,
+                        state = state,
+                        onButtonsHidden = launcher::setButtonsHidden,
+                        modifier = Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
+                    )
+                }
                 HomeClock(
                     clock = catalog.preferences.clock,
                     color = color,

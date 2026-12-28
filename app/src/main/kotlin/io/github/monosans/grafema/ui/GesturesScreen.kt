@@ -9,14 +9,29 @@ import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
 import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +56,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -146,70 +162,96 @@ fun GesturesScreen(
         )
     val title = if (isOn) R.string.gestures_service else R.string.gestures_help
     val canPause = remember(isOn, canWriteSettings, preferences) { launcher.canPauseGestures }
-    Page(stringResource(title), onBack, modifier) {
-        Note(stringResource(R.string.gestures_warning))
-        if (!canHaveGestures) return@Page
-        Note(stringResource(R.string.gestures_privacy))
-        Steps(steps)
-        Note(stringResource(R.string.gestures_text))
-        val withoutGestures = stringResource(R.string.gestures_without)
-        if (canPause) {
-            Note(stringResource(R.string.gestures_banks_pause, withoutGestures))
-        } else {
-            Note(stringResource(R.string.gestures_banks))
-            Note(stringResource(R.string.gestures_games, withoutGestures))
-        }
-        if (isOn) {
-            NumberSlider(
-                title = stringResource(R.string.gestures_edge),
-                state = rememberSliderState(preferences.backEdge, EDGE_WIDTHS),
-                range = EDGE_WIDTHS,
-                onChoose = launcher::setEdge,
-                modifier = Modifier.padding(top = 16.dp),
-                summary = stringResource(R.string.gestures_edge_text),
-                unit = " dp",
-                marks = listOf(Mark(XIAOMI_EDGE, "Xiaomi"), Mark(ANDROID_EDGE, "Android"))
-            )
-            Toggle(
-                title = stringResource(R.string.gestures_line),
-                checked = preferences.gestureLine,
-                onChange = launcher::setGestureLine,
-                modifier = Modifier.padding(top = 8.dp),
-                summary = stringResource(R.string.gestures_line_text),
-                shapes = ListItemDefaults.segmentedShapes(0, 3)
-            )
-            Toggle(
-                title = stringResource(R.string.gestures_full_screen),
-                checked = preferences.asksInFullScreen,
-                onChange = launcher::setAsksInFullScreen,
-                summary = stringResource(R.string.gestures_full_screen_text),
-                shapes = ListItemDefaults.segmentedShapes(1, 3)
-            )
-            Toggle(
-                title = stringResource(R.string.gestures_switch),
-                checked = preferences.switchesApps,
-                onChange = launcher::setSwitchesApps,
-                summary = stringResource(R.string.gestures_switch_text),
-                shapes = ListItemDefaults.segmentedShapes(2, 3)
-            )
-            // Along with the gestures, the service then brings back the buttons.
-            val hidesButtons = preferences.hidesButtons
-            val canStop = hasButtons || (hidesButtons && canWriteSettings)
-            val obstacle = if (hidesButtons) R.string.shizuku_needed else R.string.gestures_off_text
-            LinkRow(
-                title = stringResource(R.string.gestures_off),
-                summary = stringResource(obstacle).takeUnless { canStop },
-                modifier = Modifier.padding(top = 8.dp),
-                onClick = {
-                    if (canStop) {
-                        launcher.gestures.stop.tryEmit(Unit)
-                    } else if (hidesButtons) {
-                        onOpenShizuku()
-                    } else {
-                        context.openNavigationSettings()
+    val edge = rememberSliderState(preferences.backEdge, EDGE_WIDTHS)
+    val interactions = remember { MutableInteractionSource() }
+    val isSliding by interactions.collectIsDraggedAsState()
+    Box(modifier) {
+        Page(stringResource(title), onBack) {
+            Note(stringResource(R.string.gestures_warning))
+            if (!canHaveGestures) return@Page
+            Note(stringResource(R.string.gestures_privacy))
+            Steps(steps)
+            Note(stringResource(R.string.gestures_text))
+            val withoutGestures = stringResource(R.string.gestures_without)
+            if (canPause) {
+                Note(stringResource(R.string.gestures_banks_pause, withoutGestures))
+            } else {
+                Note(stringResource(R.string.gestures_banks))
+                Note(stringResource(R.string.gestures_games, withoutGestures))
+            }
+            if (isOn) {
+                NumberSlider(
+                    title = stringResource(R.string.gestures_edge),
+                    state = edge,
+                    range = EDGE_WIDTHS,
+                    onChoose = launcher::setEdge,
+                    modifier = Modifier.padding(top = 16.dp),
+                    summary = stringResource(R.string.gestures_edge_text),
+                    unit = " dp",
+                    marks = listOf(Mark(XIAOMI_EDGE, "Xiaomi"), Mark(ANDROID_EDGE, "Android")),
+                    interactions = interactions
+                )
+                Toggle(
+                    title = stringResource(R.string.gestures_line),
+                    checked = preferences.gestureLine,
+                    onChange = launcher::setGestureLine,
+                    modifier = Modifier.padding(top = 8.dp),
+                    summary = stringResource(R.string.gestures_line_text),
+                    shapes = ListItemDefaults.segmentedShapes(0, 3)
+                )
+                Toggle(
+                    title = stringResource(R.string.gestures_full_screen),
+                    checked = preferences.asksInFullScreen,
+                    onChange = launcher::setAsksInFullScreen,
+                    summary = stringResource(R.string.gestures_full_screen_text),
+                    shapes = ListItemDefaults.segmentedShapes(1, 3)
+                )
+                Toggle(
+                    title = stringResource(R.string.gestures_switch),
+                    checked = preferences.switchesApps,
+                    onChange = launcher::setSwitchesApps,
+                    summary = stringResource(R.string.gestures_switch_text),
+                    shapes = ListItemDefaults.segmentedShapes(2, 3)
+                )
+                // Along with the gestures, the service then brings back the buttons.
+                val hidesButtons = preferences.hidesButtons
+                val canStop = hasButtons || (hidesButtons && canWriteSettings)
+                val obstacle =
+                    if (hidesButtons) R.string.shizuku_needed else R.string.gestures_off_text
+                LinkRow(
+                    title = stringResource(R.string.gestures_off),
+                    summary = stringResource(obstacle).takeUnless { canStop },
+                    modifier = Modifier.padding(top = 8.dp),
+                    onClick = {
+                        if (canStop) {
+                            launcher.gestures.stop.tryEmit(Unit)
+                        } else if (hidesButtons) {
+                            onOpenShizuku()
+                        } else {
+                            context.openNavigationSettings()
+                        }
                     }
-                }
-            )
+                )
+            }
+        }
+        BackEdges(isSliding, edge.number.dp)
+    }
+}
+
+/** Where a swipe back may start. */
+@Composable
+private fun BoxScope.BackEdges(visible: Boolean, width: Dp) {
+    AnimatedVisibility(visible, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
+        // Buttons at the side of the screen push the edge inwards.
+        val buttons = WindowInsets.tappableElement.only(WindowInsetsSides.Horizontal)
+        Row(
+            Modifier.fillMaxSize().windowInsetsPadding(buttons),
+            Arrangement.SpaceBetween,
+            Alignment.Bottom
+        ) {
+            val color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+            // The top quarter is left to the apps.
+            repeat(2) { Spacer(Modifier.width(width).fillMaxHeight(0.75f).background(color)) }
         }
     }
 }

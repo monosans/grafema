@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Добавяне на приложения</string>
+    <string name="home_apps">Приложения на началния екран</string>
     <string name="add_widget">Добавяне на приспособление</string>
     <string name="apps">Приложения</string>
     <string name="clock">Часовник</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manual</string>
     <string name="done">Готово</string>
     <string name="app_list">Списък с приложения</string>
-    <string name="app_list_summary">Азбука, букви, променени и скрити приложения.</string>
+    <string name="app_list_summary">Редове, подравняване, променени и скрити приложения.</string>
+    <string name="letters_summary">Азбуката и страната, височината и положението на буквите.</string>
     <string name="alphabet">Азбука</string>
     <string name="alphabet_summary">Имената на друга писменост са под буквата, с която започват на слух. В списъка са езиците, на които са имената на приложенията ви.</string>
     <string name="every_word">Буквите на всички думи</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">При пълна височина буквите няма накъде да се местят. Първо ги направете по-ниски.</string>
     <string name="rail_dots">Някои букви сега са само точки. От %d%% нагоре се виждат всички.</string>
     <string name="rail_full">Над %d%% буквите не стават по-големи.</string>
-    <string name="recommended_number">Препоръчано: %d</string>
+    <string name="recommended_value">Препоръчано: %s</string>
+    <string name="recommended">Препоръчва се за този екран</string>
+    <string name="turn_preview">Завъртане на визуализацията</string>
     <string name="icons">Икони</string>
     <string name="icons_page_summary">Форма, размер, пакети с икони и точки за известия.</string>
     <string name="icons_own">Иконите на самите приложения</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">В тъмната тема. Пести батерията при OLED екрани.</string>
     <string name="rotate">Завъртане на началния екран</string>
     <string name="rotate_summary">Когато в системата е включено автоматичното завъртане</string>
+    <string name="rotate_needed">Началният екран все още не се завърта.</string>
+    <string name="rotate_on">Включване</string>
     <string name="app_language">Език на приложението</string>
     <string name="about">За приложението</string>
     <string name="introduction">Как се използва</string>
@@ -259,6 +265,9 @@
     <string name="close">Затваряне</string>
     <string name="all_changes">Всички промени в GitHub</string>
     <string name="news_whats_new">След актуализация настройките вече показват какво се е променило.</string>
+    <string name="news_previews">Настройките показват малка жива картина на това, което променяте.</string>
+    <string name="news_sideways">Виждате настройките за хоризонтален екран още преди да включите завъртането. Звезда отбелязва препоръчаните стойности.</string>
+    <string name="news_mixed">В смесения списък иконите на редовете и мрежите вече са в една линия и с еднакъв размер.</string>
     <string name="news_list_side">Ако списъкът с приложения е отдясно, иконите в него вече са в една линия.</string>
     <string name="news_list_rows">Изберете колко приложения има на ред в списъка и от коя страна застават.</string>
     <string name="news_widget_moves">Приспособленията се плъзгат плавно до новото си място, накъдето и да ги местите.</string>

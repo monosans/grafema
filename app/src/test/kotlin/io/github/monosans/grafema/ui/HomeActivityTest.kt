@@ -25,11 +25,15 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.isOff
@@ -54,6 +58,7 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.waitUntilExactlyOneExists
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.width
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
@@ -75,6 +80,7 @@ import io.github.monosans.grafema.gestures.CAN_OWN_SETTINGS
 import io.github.monosans.grafema.gestures.GestureService
 import io.github.monosans.grafema.gestures.areGesturesOffered
 import io.github.monosans.grafema.launcherActivity
+import kotlin.math.abs
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -414,7 +420,7 @@ class HomeActivityTest {
     fun `the letters show their new height before it is chosen`() {
         install("Atlas", "Lucky App")
         skipIntroduction()
-        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LETTERS)).use {
             compose.waitUntilAtLeastOneExists(hasText("Letters at the edge"), TIMEOUT)
             val letters = hasContentDescription("All apps")
             compose.onNode(letters).assertDoesNotExist()
@@ -430,8 +436,7 @@ class HomeActivityTest {
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == 40 }
             compose.waitUntilDoesNotExist(letters, TIMEOUT)
 
-            // The one of the height comes first, the number of apps in a row has none to tap.
-            compose.onAllNodes(hasText("Recommended", substring = true) and hasClickAction())
+            compose.onAllNodes(hasContentDescription("Recommended", substring = true))
                 .onFirst()
                 .performScrollTo()
                 .performClick()
@@ -451,7 +456,7 @@ class HomeActivityTest {
         install(*('A'..'Z').map { "$it" }.toTypedArray())
         skipIntroduction()
         launcher.setFit(isSideways = false) { copy(railHeight = 40) }
-        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LETTERS)).use {
             val dots = hasText("Some letters are only dots now", substring = true)
             compose.waitUntilAtLeastOneExists(dots, TIMEOUT)
             launcher.setFit(isSideways = false) { copy(railHeight = 60) }
@@ -461,18 +466,22 @@ class HomeActivityTest {
 
     @Test
     @Config(qualifiers = "w375dp-h834dp")
-    fun `a home screen that turns has a choice for both ways without turning the phone`() {
+    fun `the choice for a phone held sideways waits until the home screen turns`() {
         install("Atlas")
         skipIntroduction()
         launcher.setGrid(true)
         launcher.setFit(isSideways = false) { copy(columns = 6) }
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.HOME)).use {
             compose.waitUntilAtLeastOneExists(hasText("6") and isSelected(), TIMEOUT)
-            compose.onNodeWithText("Sideways").assertDoesNotExist()
-            launcher.setRotate(true)
-            compose.waitUntilAtLeastOneExists(hasText("Sideways"), TIMEOUT)
+            compose.onNodeWithText("Sideways").assertExists()
             // It has its own number until one is chosen.
-            compose.waitUntilAtLeastOneExists(hasText("5") and isSelected(), TIMEOUT)
+            compose.onNode(hasText("5") and isSelected()).assertIsNotEnabled()
+            compose.onNodeWithText("Turn on").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(
+                hasText("5") and isSelected() and isEnabled(),
+                TIMEOUT
+            )
+            assertEquals(true, launcher.catalog.value?.preferences?.rotate)
             compose.onNode(hasText("6") and isSelected()).assertExists()
             compose.onAllNodesWithText("3").onLast().performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) {
@@ -487,15 +496,15 @@ class HomeActivityTest {
     fun `the letters of a tablet are set for both ways without turning it`() {
         install("Atlas")
         skipIntroduction()
-        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
-            compose.waitUntilAtLeastOneExists(hasText("Recommended: 50"), TIMEOUT)
-            compose.onNodeWithText("Recommended: 80").assertExists()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LETTERS)).use {
+            compose.waitUntilAtLeastOneExists(hasContentDescription("Recommended: 50"), TIMEOUT)
+            compose.onNodeWithContentDescription("Recommended: 80").assertExists()
             launcher.setFit(isSideways = true) { copy(railHeight = 60) }
             compose.waitUntilAtLeastOneExists(
                 hasContentDescription("Height") and hasText("60"),
                 TIMEOUT
             )
-            compose.onNodeWithText("Recommended: 80").performScrollTo().performClick()
+            compose.onNodeWithContentDescription("Recommended: 80").performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.sideways?.railHeight == null
             }
@@ -564,10 +573,10 @@ class HomeActivityTest {
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
             compose.waitUntilAtLeastOneExists(hasText("Apps in a row"), TIMEOUT)
             // Upright there is space for a single name beside its icon.
-            compose.onAllNodesWithText("Grid").assertCountEquals(2)
-            compose.onAllNodesWithText("List").assertCountEquals(1)
+            compose.onNodeWithText("12").assertIsNotEnabled()
             launcher.setRotate(true)
-            compose.waitUntilAtLeastOneExists(hasText("Sideways · List"), TIMEOUT)
+            compose.waitUntilAtLeastOneExists(hasText("12") and isEnabled(), TIMEOUT)
+            compose.onNodeWithText("Sideways · List").assertExists()
             compose.onNodeWithText("Upright · List").assertDoesNotExist()
             compose.onNodeWithText("Upright · Grid").assertExists()
             compose.onNodeWithText("12").performScrollTo().performClick()
@@ -578,6 +587,65 @@ class HomeActivityTest {
             launcher.setListLayout(ListLayoutChoice.LIST)
             compose.waitUntilAtLeastOneExists(hasText("Sideways"), TIMEOUT)
             compose.onNodeWithText("Upright").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `the list is in sight in the settings and turns to the way that changes`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setRotate(true)
+        launcher.setListLayout(ListLayoutChoice.GRID)
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            compose.waitUntilAtLeastOneExists(hasText("12"), TIMEOUT)
+            val inPreview = hasAnyAncestor(hasTestTag(PREVIEW))
+            compose.onNode(hasText("Atlas") and inPreview, useUnmergedTree = true).assertExists()
+
+            fun heights() = compose
+                .onAllNodes(
+                    hasContentDescription("All apps") and inPreview,
+                    useUnmergedTree = true
+                ).fetchSemanticsNodes()
+                .map { it.boundsInRoot.height }
+            val upright = heights().single()
+            compose.onNodeWithText("12").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { heights().singleOrNull()?.let { it < upright } ?: false }
+            compose.onNodeWithTag(PREVIEW).assertIsDisplayed()
+            // It is only there to look at.
+            compose.onNodeWithText("Atlas").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `icons of a list and of a grid are in line and of one size`() {
+        val names = ('a'..'t').map { "Z$it" }
+        install("Atlas", *names.toTypedArray())
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Za"), TIMEOUT)
+
+            fun iconOf(app: String) = compose
+                .onAllNodes(
+                    hasAnySibling(hasText(app)) and !hasText(app),
+                    useUnmergedTree = true
+                )
+                .onFirst()
+                .getUnclippedBoundsInRoot()
+            for (columns in 3..5) {
+                launcher.setFit(isSideways = false) { copy(listGridColumns = columns) }
+                compose.waitUntil(TIMEOUT) {
+                    launcher.catalog.value?.preferences?.listGridColumns == columns
+                }
+                compose.waitUntil(TIMEOUT) {
+                    // Both are rounded to a pixel, which is a dp here.
+                    abs((iconOf("Atlas").left - iconOf("Za").left).value) <= 1f
+                }
+                assertEquals(iconOf("Za").width.value, iconOf("Atlas").width.value, 0.5f)
+            }
         }
     }
 
@@ -623,7 +691,7 @@ class HomeActivityTest {
                 hasText("Larger digits don't fit on this screen."),
                 TIMEOUT
             )
-            compose.onNodeWithText("Recommended: 80").assertExists()
+            compose.onNodeWithContentDescription("Recommended: 80").assertExists()
         }
     }
 
@@ -846,7 +914,8 @@ class HomeActivityTest {
         install("Atlas", "Lucky App")
         skipIntroduction()
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.HOME)).use {
-            compose.waitUntilAtLeastOneExists(hasText("Add apps"), TIMEOUT)
+            compose.waitUntilAtLeastOneExists(hasText("Apps on the home screen"), TIMEOUT)
+            compose.onNodeWithText("Apps on the home screen").performScrollTo().performClick()
             compose.onNodeWithText("Add apps").performScrollTo().performClick()
             for (app in listOf("Atlas", "Lucky App")) {
                 compose.waitUntilAtLeastOneExists(hasText(app) and isOff(), TIMEOUT)
@@ -896,7 +965,7 @@ class HomeActivityTest {
         launcher.setLanguage("ru")
         launcher.setSecondLanguage("en")
         launcher.setRails(RailSide.entries.toSet())
-        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LETTERS)).use {
             val russian = compose.onAllNodesWithText("Russian")
             compose.waitUntil(TIMEOUT) { russian.fetchSemanticsNodes().size == 2 }
             russian[1].performScrollTo().performClick()
@@ -917,14 +986,17 @@ class HomeActivityTest {
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.HOME)).use {
             fun columns() = launcher.catalog.value?.preferences?.columns
             compose.waitUntilAtLeastOneExists(hasText("4") and isSelected(), TIMEOUT)
-            compose.onNodeWithText("5").performScrollTo().performClick()
-            compose.waitUntilAtLeastOneExists(hasText("5") and isSelected(), TIMEOUT)
-            assertEquals(5, columns())
-            compose.onNodeWithText("4").performClick()
-            compose.waitUntilAtLeastOneExists(hasText("4") and isSelected(), TIMEOUT)
-            assertNull(columns())
-            compose.onNodeWithText("Recommended: 4").assertExists()
-            compose.onNodeWithText("7").assertDoesNotExist()
+            // The other row is for a phone held sideways.
+            compose.onAllNodesWithText("5").onFirst().performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { columns() == 5 }
+            compose.onAllNodesWithText("4").onFirst().performClick()
+            compose.waitUntil(TIMEOUT) { columns() == null }
+            compose
+                .onAllNodesWithContentDescription("Recommended: 4")
+                .onFirst()
+                .assertExists()
+            // Upright there is no space for it.
+            compose.onNodeWithText("7").assertIsNotEnabled()
         }
     }
 

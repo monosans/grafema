@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+- The settings show a small live copy of the screen they change: the home screen, or the list of apps with its letters. It stays in sight while you scroll, above the choices or, on a screen on its side, next to them. If your home screen rotates, a button turns the copy.
+- The choices for a phone held sideways are there before the home screen rotates. They wait until you turn on rotation, and a button next to them does it.
+- A star marks the recommended value itself, in a row of numbers and on a slider. It replaces the line "Recommended".
+- "Letters" have a page of their own in the settings: the alphabet, and the side, height and position of the letters. "Apps on the home screen" has one too.
+- While you set how wide the edges for the back gesture are, you see them on the screen.
+- In the "Mixed" app list the icons of lists and grids are in line and of one size, also when many apps in a row make them smaller.
+
 ## [0.4.1] - 2026-12-28
 
 - When the apps in the list stand on the right, their icons are in line and next to the letters, also with several apps in a row.
