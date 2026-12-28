@@ -266,7 +266,7 @@
     <string name="close">Cerrar</string>
     <string name="all_changes">Todos los cambios en GitHub</string>
     <string name="news_whats_new">Tras una actualización, los ajustes muestran ahora qué ha cambiado.</string>
-    <string name="news_moving">Mantén pulsada una app en la pantalla de inicio y arrástrala a su nuevo sitio. Con las flechas, todo lo demás se queda en su lugar.</string>
+    <string name="news_moving">Mantén pulsada una app o un widget en la pantalla de inicio y arrástralo a donde quieras. También puedes llevar allí una app de la lista de la misma manera.</string>
     <string name="news_preview_size">Tira de la barra junto a la vista previa de los ajustes para agrandarla o reducirla.</string>
     <string name="news_sideways_letters">Las letras también tienen su propia altura y posición con el teléfono en horizontal.</string>
     <string name="news_previews">Los ajustes muestran una pequeña imagen en vivo de lo que cambias.</string>

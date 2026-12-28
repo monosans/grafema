@@ -266,7 +266,7 @@
     <string name="close">إغلاق</string>
     <string name="all_changes">جميع التغييرات على GitHub</string>
     <string name="news_whats_new">بعد كل تحديث تعرض الإعدادات الآن ما الذي تغيّر.</string>
-    <string name="news_moving">اضغط مطولًا على تطبيق في الشاشة الرئيسية واسحبه إلى مكانه الجديد. وعند استخدام الأسهم يبقى كل شيء آخر في مكانه.</string>
+    <string name="news_moving">اضغط مطولًا على تطبيق أو تطبيق مصغّر في الشاشة الرئيسية واسحبه إلى المكان الذي تريده. ويمكنك سحب تطبيق من القائمة إليها بالطريقة نفسها.</string>
     <string name="news_preview_size">اسحب الشريط بجانب المعاينة في الإعدادات لتكبيرها أو تصغيرها.</string>
     <string name="news_sideways_letters">للحروف الآن ارتفاع وموضع خاصان أيضًا عندما يكون الهاتف أفقيًا.</string>
     <string name="news_previews">تعرض الإعدادات صورة حية مصغرة لما تغيّره.</string>

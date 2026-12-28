@@ -26,10 +26,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
@@ -37,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -53,13 +52,19 @@ import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
 import io.github.monosans.grafema.data.isTablet
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** The home screen and, if the user has put widgets there, the page beside it. */
+/**
+ * The home screen and, if the user has put widgets there, the page beside it.
+ *
+ * @param current What is saved. A finger that carries something is ahead of that.
+ */
 @Composable
 fun Home(
-    catalog: Catalog,
+    current: Catalog,
     launcher: Launcher,
     state: HomeState,
     edges: LetterEdges,
@@ -68,24 +73,21 @@ fun Home(
     pull: ListPull,
     modifier: Modifier = Modifier
 ) {
-    val mover = rememberMover(catalog, launcher, state.moving) { state.moving = it }
+    val order = state.widgetOrder
+    val catalog =
+        remember(current, order) {
+            val arranged =
+                order?.let { current.preferences.withArrangedWidgets(it.widgets, it.isLow) }
+            arranged?.let(current::with) ?: current
+        }
+    val carried = state.carried
+    val mover =
+        rememberMover(catalog, launcher, state.moving, carried?.app) { state.moving = it }
     // The app that was being moved is gone.
     LaunchedEffect(mover == null) { if (mover == null) state.moving = null }
-    val currentMover by rememberUpdatedState(mover)
-    val currentFavorites by rememberUpdatedState(catalog.favorites)
-    var isDropped by remember { mutableStateOf(false) }
-    LaunchedEffect(isDropped) {
-        if (!isDropped) return@LaunchedEffect
-        // Until the new order is saved, the apps would go back to the old one.
-        withTimeoutOrNull(SAVING) {
-            snapshotFlow { currentMover?.apps?.map(App::key) to currentFavorites.map(App::key) }
-                .first { (moved, saved) -> moved == null || moved == saved }
-        }
-        state.moving = null
-        state.isDragged = false
-        isDropped = false
-    }
+    CarriedLands(current, launcher, state, mover)
     val preferences = catalog.preferences
+    WidgetsMakeWay(preferences, state)
     val hasAside = preferences.asideWidgets.isNotEmpty()
     val pages = state.pages
     SideEffect { pages.hasAside = hasAside }
@@ -138,13 +140,6 @@ fun Home(
                         color = color,
                         onOpen = onOpen,
                         mover = mover,
-                        onTake = {
-                            state.menuApp = null
-                            // With the arrows there may be more to move after it.
-                            if (state.moving == null) state.isDragged = true
-                            state.moving = it.key
-                        },
-                        onDrop = { isDropped = state.isDragged },
                         clockSpace = if (hasPages) CLOCK_SPACE - DOTS_HEIGHT else CLOCK_SPACE,
                         modifier = area
                     )
@@ -163,7 +158,15 @@ fun Home(
                 modifier = Modifier.weight(1f)
             )
         }
-        if (mover != null && !state.isDragged) {
+        PagesTurnFor(
+            preferences,
+            state,
+            Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(screenInsets.only(Horizontal))
+                .padding(edges.padding)
+        )
+        if (mover != null && carried == null) {
             val isAtEnd = preferences.sides.last() == RailSide.END
             MoveStrip(
                 mover = mover,
@@ -194,8 +197,6 @@ private fun HomePage(
     color: Color,
     onOpen: (App) -> Unit,
     mover: Mover?,
-    onTake: (App) -> Unit,
-    onDrop: () -> Unit,
     clockSpace: Dp,
     modifier: Modifier = Modifier
 ) {
@@ -221,7 +222,7 @@ private fun HomePage(
                     Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .scrollIfNeeded(color, state.homePresses)
+                        .scrollIfNeeded(color, state)
                         .goesUp(state)
                         .then(if (isCentered) centering else Modifier),
                     Arrangement.Bottom,
@@ -233,16 +234,20 @@ private fun HomePage(
                         color = color,
                         onOpen = onOpen,
                         onMenu = { state.menuApp = it },
-                        onTake = onTake,
-                        onDrop = onDrop,
-                        mover = mover
+                        mover = mover,
+                        carried = state.carried?.takeIf { it.app != null }
                     )
                 }
             }
         }
     val header =
         @Composable {
-            Column(horizontalAlignment = topAlignment) {
+            Column(
+                Modifier.onGloballyPositioned {
+                    state.homeWidgets.top = it.boundsWithoutClip().bottom
+                },
+                horizontalAlignment = topAlignment
+            ) {
                 if (LocalWindowInfo.current !is MiniatureWindow) {
                     CrashNotice(
                         launcher.crashes,
@@ -296,7 +301,7 @@ private fun HomePage(
                 )
             }
         }
-    if (catalog.hasOnlyWidgets) {
+    if (catalog.hasOnlyWidgets && mover == null) {
         WidgetBoard(
             catalog = catalog,
             widgets = launcher.widgets,
@@ -326,7 +331,7 @@ private fun HomePage(
                 if (!layout.appsComeFirst) favorites(Modifier.weight(1f).fillMaxHeight())
             }
         } else {
-            val count = catalog.favorites.size.coerceAtLeast(2)
+            val count = (mover?.apps ?: catalog.favorites).size.coerceAtLeast(2)
             val rows = appsHeight(count, catalog, maxWidth) + BOTTOM_PADDING
             // However high the widgets are, that much is left for the apps: two rows on a phone.
             val least = minOf(rows, height * 0.3f)
@@ -375,19 +380,51 @@ fun widthBesideLetters(
 }
 
 /**
- * Begins at the bottom, next to the thumb, and goes back there with each of the [homePresses].
+ * Begins at the bottom, next to the thumb, and goes back there with each of the home presses.
  * Without the check a column that fits would still stretch under a finger.
  */
 @Composable
-private fun Modifier.scrollIfNeeded(color: Color, homePresses: Int): Modifier {
+private fun Modifier.scrollIfNeeded(color: Color, state: HomeState): Modifier {
     val scroll = rememberScrollState()
-    LaunchedEffect(homePresses) { scroll.animateScrollTo(0) }
-    return showsMore(scroll, color, isReversed = true).verticalScroll(
-        scroll,
-        enabled = scroll.canScrollForward || scroll.canScrollBackward,
-        reverseScrolling = true
-    )
+    LaunchedEffect(state.homePresses) { scroll.animateScrollTo(0) }
+    return showsMore(scroll, color, isReversed = true)
+        .scrollsFor(state.carried?.takeIf { it.app != null }, scroll, isReversed = true)
+        .verticalScroll(
+            scroll,
+            enabled = scroll.canScrollForward || scroll.canScrollBackward,
+            reverseScrolling = true
+        )
 }
+
+/** Has what a finger has let go fly to its place and saves that. */
+@Composable
+private fun CarriedLands(catalog: Catalog, launcher: Launcher, state: HomeState, mover: Mover?) {
+    val carried = state.carried?.takeIf(Carried::isDropped) ?: return
+    val currentCatalog by rememberUpdatedState(catalog)
+    val currentMover by rememberUpdatedState(mover)
+    LaunchedEffect(carried) {
+        val apps = currentMover?.apps?.map(App::key).takeIf { carried.app != null }
+        val order = state.widgetOrder
+        if (apps != null) currentMover?.onSave()
+        if (order != null) launcher.arrangeWidgets(order.widgets, order.isLow)
+        // Its new place may be on another page.
+        if (carried.slot == null) state.movedWidget = carried.widget
+        coroutineScope {
+            launch { if (carried.slot != null) carried.goTo(0f) }
+            // Until the new order is saved, everything would go back to the old one.
+            withTimeoutOrNull(SAVING) {
+                snapshotFlow { currentCatalog }.first { saved ->
+                    (apps == null || saved.favorites.map(App::key) == apps) &&
+                        (order == null || saved.preferences.has(order))
+                }
+            }
+        }
+        state.letGo()
+    }
+}
+
+private fun Preferences.has(order: WidgetOrder): Boolean =
+    withArrangedWidgets(order.widgets, order.isLow) == this
 
 private class HomeAction(val name: Int, val icon: Int, val intent: Intent)
 

@@ -266,7 +266,7 @@
     <string name="close">ปิด</string>
     <string name="all_changes">การเปลี่ยนแปลงทั้งหมดบน GitHub</string>
     <string name="news_whats_new">หลังอัปเดต การตั้งค่าจะแสดงว่ามีอะไรเปลี่ยนไป</string>
-    <string name="news_moving">แตะแอปบนหน้าจอหลักค้างไว้แล้วลากไปยังที่ใหม่ได้เลย ถ้าใช้ลูกศร ส่วนอื่นทั้งหมดจะอยู่ที่เดิม</string>
+    <string name="news_moving">แตะแอปหรือวิดเจ็ตบนหน้าจอหลักค้างไว้แล้วลากไปยังที่ที่ต้องการ แอปจากรายการก็ลากมาไว้ที่หน้าจอหลักได้แบบเดียวกัน</string>
     <string name="news_preview_size">ดึงแถบข้างตัวอย่างในการตั้งค่าเพื่อขยายหรือย่อตัวอย่าง</string>
     <string name="news_sideways_letters">ตัวอักษรมีความสูงและตำแหน่งของตัวเองเมื่อถือโทรศัพท์แนวนอนด้วย</string>
     <string name="news_previews">การตั้งค่าแสดงภาพสดขนาดเล็กของสิ่งที่คุณเปลี่ยน</string>

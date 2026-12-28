@@ -266,7 +266,7 @@
     <string name="close">Zamknij</string>
     <string name="all_changes">Wszystkie zmiany na GitHubie</string>
     <string name="news_whats_new">Po aktualizacji ustawienia pokazują teraz, co się zmieniło.</string>
-    <string name="news_moving">Przytrzymaj aplikację na ekranie głównym i od razu przeciągnij ją w nowe miejsce. Gdy używasz strzałek, cała reszta zostaje na swoim miejscu.</string>
+    <string name="news_moving">Przytrzymaj aplikację lub widżet na ekranie głównym i przeciągnij tam, gdzie chcesz. Tak samo możesz przenieść na ekran główny aplikację z listy.</string>
     <string name="news_preview_size">Pociągnij pasek przy podglądzie w ustawieniach, aby go powiększyć lub zmniejszyć.</string>
     <string name="news_sideways_letters">Litery mają teraz własną wysokość i położenie także na telefonie trzymanym poziomo.</string>
     <string name="news_previews">Ustawienia pokazują na żywo mały obraz tego, co zmieniasz.</string>

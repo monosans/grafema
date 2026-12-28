@@ -267,7 +267,7 @@
     <string name="close">Close</string>
     <string name="all_changes">All changes on GitHub</string>
     <string name="news_whats_new">After an update, the settings now show what has changed.</string>
-    <string name="news_moving">Hold an app on the home screen and drag it where you want it. If you use the arrows, everything else stays where it is.</string>
+    <string name="news_moving">Hold an app or a widget on the home screen and drag it where you want it. An app from the list can go there the same way.</string>
     <string name="news_preview_size">Pull the bar at the preview in the settings to make it larger or smaller.</string>
     <string name="news_sideways_letters">The letters have their own height and position on a phone held sideways too.</string>
     <string name="news_previews">The settings show a small live picture of what you change.</string>

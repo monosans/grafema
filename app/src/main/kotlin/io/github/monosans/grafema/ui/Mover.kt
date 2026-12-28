@@ -54,17 +54,22 @@ class Mover(
     val index = apps.indexOfFirst { it.key == key }
 }
 
-/** @param key That of the app to move, or null if none is. */
+/**
+ * @param key That of the app to move, or null if none is.
+ * @param added An app that isn't on the home screen yet and may be the one to move.
+ */
 @Composable
 fun rememberMover(
     catalog: Catalog,
     launcher: Launcher,
     key: String?,
+    added: App? = null,
     onPick: (String) -> Unit
 ): Mover? {
-    val favorites = catalog.favorites
+    val new = added?.takeIf { app -> catalog.favorites.none { it.key == app.key } }
+    val favorites = catalog.favorites + listOfNotNull(new)
     // Ahead of the preferences, which take a moment to save. An app may go away in the meantime.
-    var apps by remember(key == null, favorites.size) { mutableStateOf(favorites) }
+    var apps by remember(key == null, favorites.size, new?.key) { mutableStateOf(favorites) }
     if (key == null || apps.none { it.key == key }) return null
     return Mover(
         apps = apps,
@@ -74,7 +79,7 @@ fun rememberMover(
             val (moving, others) = apps.partition { it.key == key }
             apps = others.take(index) + moving + others.drop(index)
         },
-        onSave = { launcher.arrangeFavorites(apps.map(App::key)) }
+        onSave = { launcher.arrangeFavorites(apps.map(App::key), new?.key) }
     )
 }
 

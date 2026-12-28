@@ -266,7 +266,7 @@
     <string name="close">Kapat</string>
     <string name="all_changes">GitHub\'daki tüm değişiklikler</string>
     <string name="news_whats_new">Ayarlar artık her güncellemeden sonra nelerin değiştiğini gösteriyor.</string>
-    <string name="news_moving">Ana ekrandaki bir uygulamayı basılı tutup istediğiniz yere sürükleyin. Okları kullanırsanız diğer her şey yerinde kalır.</string>
+    <string name="news_moving">Ana ekrandaki bir uygulamayı veya widget’ı basılı tutup istediğiniz yere sürükleyin. Listedeki bir uygulamayı da aynı şekilde oraya taşıyabilirsiniz.</string>
     <string name="news_preview_size">Ayarlardaki önizlemeyi büyütmek veya küçültmek için yanındaki çubuğu çekin.</string>
     <string name="news_sideways_letters">Telefon yatayken de harflerin kendi yüksekliği ve konumu var.</string>
     <string name="news_previews">Ayarlar, değiştirdiğiniz şeyin küçük ve canlı bir görüntüsünü gösterir.</string>

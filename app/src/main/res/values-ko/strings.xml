@@ -266,7 +266,7 @@
     <string name="close">닫기</string>
     <string name="all_changes">GitHub에서 모든 변경사항 보기</string>
     <string name="news_whats_new">이제 업데이트 후 설정에서 무엇이 바뀌었는지 보여 줍니다.</string>
-    <string name="news_moving">홈 화면에서 앱을 길게 누른 채 원하는 곳으로 끌어 놓으세요. 화살표로 옮길 때도 나머지는 제자리에 있습니다.</string>
+    <string name="news_moving">홈 화면에서 앱이나 위젯을 길게 누른 채 원하는 곳으로 끌어 놓으세요. 목록에 있는 앱도 같은 방법으로 홈 화면에 가져올 수 있습니다.</string>
     <string name="news_preview_size">설정의 미리보기 옆 막대를 끌어 크기를 바꿀 수 있습니다.</string>
     <string name="news_sideways_letters">휴대전화를 가로로 들었을 때도 글자의 높이와 위치를 따로 정할 수 있습니다.</string>
     <string name="news_previews">설정에서 바꾸는 내용을 작은 실시간 화면으로 보여 줍니다.</string>

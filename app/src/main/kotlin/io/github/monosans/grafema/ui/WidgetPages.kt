@@ -34,10 +34,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -51,7 +50,6 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
 import io.github.monosans.grafema.R
@@ -88,33 +86,44 @@ fun WidgetPages(
     BoxWithConstraints(modifier.widthIn(max = MAX_ROW).fillMaxWidth()) {
         if (maxHeight < LEAST_ROOM) return@BoxWithConstraints
         val width = maxWidth
-        val heights = heightsOf(shown, sizes)
-        val dots = if (rowsOf(shown, sizes).size > 1) DOTS_HEIGHT else 0.dp
-        val room = maxHeight - lack
-        val most = (maxHeight - dots).coerceAtLeast(WIDGET_GAP)
-        val stack = pagesOf(shown, sizes, room, most)
-        val places = stack.pages
-        val spare = room - stack.height - dots
-        val boxes = boxesOf(shown, sizes, heights.map { minOf(it, stack.height) }, width)
-        val spots = spotsOf(places, boxes, width) { placeOf(it, shown) ?: place }
-        val currentSpots = rememberGlidingSpots(shown, boxes, spots, width)
-        SideEffect {
-            state.homeWidgets.room = most - WIDGET_GAP
-            state.homeWidgets.places = places
-            state.homeWidgets.spans = spansOf(spots, boxes)
-            state.homeWidgets.pagesFor = { order ->
-                pagesOf(order.map(shown::get), order.map(sizes::get), room, most).pages
-            }
-            state.hasSpareHeight = spare > WIDGET_GAP
+        val sizeOf = shown.map(Widget::id).zip(sizes).toMap()
+        val arrange = { order: List<Widget>, orderSizes: List<WidgetSizes> ->
+            arrangedOnPages(order, orderSizes, maxHeight, lack, width, place)
         }
-        val pager = rememberPagerState(state.widgetPage) { stack.pages.size }
+        val arranged = arrange(shown, sizes)
+        val places = arranged.places
+        val boxes = arranged.boxes
+        val spots = arranged.spots
+        val currentSpots = rememberGlidingSpots(shown, boxes, spots, width)
+        val pager = rememberPagerState(state.widgetPage) { places.size }
+        val area = state.homeWidgets
+        SideEffect {
+            area.room = arranged.most - WIDGET_GAP
+            area.places = places
+            area.spans = spansOf(spots, boxes)
+            area.pagesFor =
+                { order -> arrange(order.map(shown::get), order.map(sizes::get)).places }
+            area.arrange = { order ->
+                order.mapNotNull { sizeOf[it.id] }.takeIf { it.size == order.size }?.let {
+                    arrange(order, it)
+                }
+            }
+            area.pageInSight = { pager.currentPage.takeUnless { pager.isScrollInProgress } }
+            area.turn = { isForth ->
+                val page = pager.settledPage + if (isForth) 1 else -1
+                (page in 0..<pager.pageCount).also { if (it) pager.animateScrollToPage(page) }
+            }
+            state.hasSpareHeight = arranged.spare > WIDGET_GAP
+        }
         LaunchedEffect(pager) {
             snapshotFlow { pager.settledPage }.collect { state.widgetPage = it }
         }
         var known by remember { mutableIntStateOf(shown.size) }
         LaunchedEffect(shown.size) {
             // Otherwise a new widget could seem to be missing.
-            if (shown.size > known) pager.animateScrollToPage(stack.pages.lastIndex)
+            if (shown.size > known && state.carried == null) {
+                pager.animateScrollToPage(places.lastIndex)
+            }
             known = shown.size
         }
         val menuPage = places.indexOfFirst { page ->
@@ -127,13 +136,16 @@ fun WidgetPages(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             HorizontalPager(
                 pager,
-                Modifier.fillMaxWidth().height(stack.height),
+                Modifier
+                    .fillMaxWidth()
+                    .height(arranged.height)
+                    .onGloballyPositioned { area.bounds = it.boundsWithoutClip() },
                 // The page that a widget may go to has to be there before the widget leaves.
                 beyondViewportPageCount =
-                    if (state.menuWidget != null || state.movedWidget != null) 1 else 0,
+                    if ((state.menuWidget ?: state.movedWidget ?: state.carried) != null) 1 else 0,
                 verticalAlignment = Alignment.Top,
                 // One page would still take a finger that goes up a little aslant.
-                userScrollEnabled = stack.pages.size > 1
+                userScrollEnabled = places.size > 1
             ) { page ->
                 val hasMoved = places[page].flatten().any { shown[it].id == state.movedWidget }
                 PlacedWidgets(
@@ -150,9 +162,9 @@ fun WidgetPages(
                     first = page
                 )
             }
-            if (stack.pages.size > 1) {
+            if (places.size > 1) {
                 PageDots(
-                    count = stack.pages.size,
+                    count = places.size,
                     color = color,
                     distanceOf = { it - pager.currentPage - pager.currentPageOffsetFraction },
                     onTurn = {
@@ -162,6 +174,55 @@ fun WidgetPages(
             }
         }
     }
+}
+
+/**
+ * How some widgets stand, from the start of the first page or column.
+ *
+ * @property boxes How much space each takes, with the gap to the next one.
+ * @property spots Where each is, by its index.
+ * @property height That of every page.
+ * @property most How high a page can be.
+ * @property spare How much of the height they leave.
+ */
+class Arranged(
+    val places: WidgetPlaces,
+    val boxes: List<DpSize>,
+    val spots: Map<Int, DpOffset>,
+    val height: Dp,
+    val most: Dp,
+    val spare: Dp
+) {
+    fun middleOf(index: Int): DpOffset =
+        spots.getValue(index) + boxes[index].run { DpOffset(width / 2, height / 2) }
+}
+
+/**
+ * @param height How much the widgets [shown] can take.
+ * @param lack How much of that the apps would need as well.
+ */
+private fun arrangedOnPages(
+    shown: List<Widget>,
+    sizes: List<WidgetSizes>,
+    height: Dp,
+    lack: Dp,
+    width: Dp,
+    place: Place
+): Arranged {
+    val dots = if (rowsOf(shown, sizes).size > 1) DOTS_HEIGHT else 0.dp
+    val room = height - lack
+    val most = (height - dots).coerceAtLeast(WIDGET_GAP)
+    val stack = pagesOf(shown, sizes, room, most)
+    val heights = heightsOf(shown, sizes).map { minOf(it, stack.height) }
+    val boxes = boxesOf(shown, sizes, heights, width)
+    return Arranged(
+        places = stack.pages,
+        boxes = boxes,
+        spots = spotsOf(stack.pages, boxes, width) { placeOf(it, shown) ?: place },
+        height = stack.height,
+        most = most,
+        spare = room - stack.height - dots
+    )
 }
 
 /** Of a widget that is gone only the size it had is known. */
@@ -324,18 +385,32 @@ private fun WidgetItem(
             .then(
                 if (widget.id == state.menuWidget) {
                     Modifier.onGloballyPositioned {
-                        state.widgetBounds = Rect(it.positionInRoot(), it.size.toSize())
+                        state.widgetBounds = it.boundsWithoutClip()
                     }
                 } else {
                     Modifier
                 }
             )
+    val carried = state.carried?.takeIf { it.widget == widget.id }
+    if (carried != null) {
+        Spacer(
+            sized
+                .onGloballyPositioned { carried.slot = it.boundsWithoutClip() }
+                .graphicsLayer { alpha = carried.share }
+                .background(
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                    MaterialTheme.shapes.extraLarge
+                )
+        )
+        return
+    }
     // The system may have changed the widget along with its app.
     key(catalog.apps) { WidgetContent(widget.id, least, widgets, state, sized) }
 }
 
+/** @param least How high it has to be for all of it to show. */
 @Composable
-private fun WidgetContent(
+fun WidgetContent(
     id: Int,
     least: Dp,
     widgets: Widgets,

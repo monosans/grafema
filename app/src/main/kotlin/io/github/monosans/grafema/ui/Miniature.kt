@@ -263,7 +263,7 @@ fun HomeMiniature(
         ShowChangedPage(catalog.preferences, state.pages)
         val edges = rememberLetterEdges(catalog.preferences.sides)
         Home(
-            catalog = catalog,
+            current = catalog,
             launcher = launcher,
             state = state,
             edges = edges,

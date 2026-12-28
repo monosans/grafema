@@ -7,12 +7,15 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ActivityInfo
 import android.content.pm.LauncherApps
 import android.net.MailTo
 import android.net.Uri
 import android.os.Build
+import android.os.Looper
 import android.os.Process
 import android.provider.Settings
+import android.view.ViewGroup
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -38,6 +41,7 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.longClick
@@ -61,6 +65,7 @@ import androidx.compose.ui.test.waitUntilNodeCount
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
 import androidx.core.view.WindowCompat
+import androidx.core.view.descendants
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
@@ -76,12 +81,15 @@ import io.github.monosans.grafema.data.PREVIEW_SIZES
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
+import io.github.monosans.grafema.data.Widget
+import io.github.monosans.grafema.data.WidgetView
 import io.github.monosans.grafema.data.backupOf
 import io.github.monosans.grafema.data.preferences
 import io.github.monosans.grafema.gestures.CAN_OWN_SETTINGS
 import io.github.monosans.grafema.gestures.GestureService
 import io.github.monosans.grafema.gestures.areGesturesOffered
 import io.github.monosans.grafema.launcherActivity
+import java.time.Duration
 import kotlin.math.abs
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -100,6 +108,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowRoleManager
 import org.robolectric.shadows.ShadowToast
+import org.robolectric.util.ReflectionHelpers
 
 /** Goes through the screens on the oldest and a recent Android. */
 @OptIn(ExperimentalTestApi::class)
@@ -874,32 +883,34 @@ class HomeActivityTest {
         }
     }
 
+    private fun addWidget(id: Int) {
+        val application = RuntimeEnvironment.getApplication()
+        val info =
+            AppWidgetProviderInfo().apply {
+                provider = ComponentName(application, "Widget$id")
+                initialLayout = android.R.layout.simple_list_item_1
+                minWidth = 300
+                minHeight = 200
+            }
+        val receiver = ActivityInfo().apply { nonLocalizedLabel = "Widget $id" }
+        ReflectionHelpers.setField(info, "providerInfo", receiver)
+        shadowOf(AppWidgetManager.getInstance(application)).addBoundWidget(id, info)
+        launcher.addWidget(id)
+    }
+
     @Test
     fun `widgets without apps scroll one below the other before the list opens`() {
         install("Atlas")
         skipIntroduction()
-        val application = RuntimeEnvironment.getApplication()
-        val manager = shadowOf(AppWidgetManager.getInstance(application))
         ActivityScenario.launch(HomeActivity::class.java).use {
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
-            fun add(id: Int) {
-                val info =
-                    AppWidgetProviderInfo().apply {
-                        provider = ComponentName(application, "Widget$id")
-                        initialLayout = android.R.layout.simple_list_item_1
-                        minWidth = 300
-                        minHeight = 200
-                    }
-                manager.addBoundWidget(id, info)
-                launcher.addWidget(id)
-            }
             val board =
                 SemanticsMatcher("scrolls down") {
                     it.config
                         .getOrNull(SemanticsProperties.VerticalScrollAxisRange)
                         ?.let { range -> range.maxValue() > 0 } == true
                 }
-            for (id in 1..3) add(id)
+            for (id in 1..3) addWidget(id)
             compose.waitUntilAtLeastOneExists(board, TIMEOUT)
             fun range() = compose
                 .onNode(board)
@@ -909,7 +920,7 @@ class HomeActivityTest {
             // All three are there and need more than the screen.
             compose.waitUntil(TIMEOUT) { range().maxValue() > 220 }
             // A new one comes into sight by itself.
-            add(4)
+            addWidget(4)
             compose.waitUntil(TIMEOUT) { range().maxValue() > 220 * 2 && left() == 0f }
             val inList = hasText("A") and isHeading()
 
@@ -1071,6 +1082,7 @@ class HomeActivityTest {
             // The other row is for a phone held sideways.
             compose.onAllNodesWithText("5").onFirst().performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) { columns() == 5 }
+            compose.waitUntilAtLeastOneExists(hasText("4"), TIMEOUT)
             compose.onAllNodesWithText("4").onFirst().performClick()
             compose.waitUntil(TIMEOUT) { columns() == null }
             compose
@@ -1226,6 +1238,81 @@ class HomeActivityTest {
             }
             compose.waitUntil(TIMEOUT) { favorites() == listOf("Lucky App", "Maps", "Atlas") }
             compose.waitUntilDoesNotExist(isSelected(), TIMEOUT)
+        }
+    }
+
+    /** Without the menu in front of it. */
+    private fun screen() = compose.onAllNodes(isRoot()).onFirst()
+
+    @Test
+    fun `an app from the list can be dragged to the home screen`() {
+        install("Atlas", "Lucky", "Maps")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 3 }
+            for (app in launcher.catalog.value!!.apps) {
+                if (app.name != "Lucky") launcher.setFavorite(app.key, true)
+            }
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Atlas", "Maps") }
+            compose.onNodeWithContentDescription("All apps").performClick()
+            val inList = hasText("L") and isHeading()
+            compose.waitUntilAtLeastOneExists(inList, TIMEOUT)
+            compose.waitForIdle()
+            val start = compose.onNodeWithText("Lucky").fetchSemanticsNode().boundsInRoot.center
+            screen().performTouchInput {
+                down(start)
+                advanceEventTime(viewConfiguration.longPressTimeoutMillis + 100)
+                move()
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Add to home screen"), TIMEOUT)
+            screen().performTouchInput { moveBy(Offset(0f, 200f)) }
+            compose.waitUntilDoesNotExist(inList, TIMEOUT)
+            compose.waitForIdle()
+            val maps = compose.onNodeWithText("Maps").fetchSemanticsNode().boundsInRoot.center
+            screen().performTouchInput { moveTo(maps) }
+            compose.waitForIdle()
+            // Nothing is saved before the finger lets go.
+            assertEquals(listOf("Atlas", "Maps"), favorites())
+            screen().performTouchInput { up() }
+            // Only then does the main thread get to save it.
+            compose.waitForIdle()
+            compose.waitUntil(TIMEOUT) { favorites()?.contains("Lucky") == true }
+            assertEquals(3, favorites()?.size)
+            compose.waitUntilDoesNotExist(isSelected(), TIMEOUT)
+            compose.onNodeWithText("Lucky").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `a widget that is held goes along with the finger`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
+            for (id in 1..2) addWidget(id)
+            fun order() = launcher.catalog.value?.preferences?.widgets?.map(Widget::id)
+            compose.waitUntil(TIMEOUT) { order() == listOf(1, 2) }
+            compose.waitForIdle()
+            val places = mutableMapOf<Int, Offset>()
+            it.onActivity { home ->
+                val views = (home.window.decorView as ViewGroup).descendants
+                for (view in views.filterIsInstance<WidgetView>()) {
+                    val (x, y) = IntArray(2).also(view::getLocationInWindow)
+                    places[view.appWidgetId] =
+                        Offset(x + view.width / 2f, y + view.height / 2f)
+                }
+            }
+            screen().performTouchInput { down(places.getValue(1)) }
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+            compose.waitUntilAtLeastOneExists(hasText("Remove from home screen"), TIMEOUT)
+            screen().performTouchInput { moveTo(places.getValue(2)) }
+            compose.waitUntilDoesNotExist(hasText("Remove from home screen"), TIMEOUT)
+            compose.waitForIdle()
+            assertEquals(listOf(1, 2), order())
+            screen().performTouchInput { up() }
+            // Only then does the main thread get to save it.
+            compose.waitForIdle()
+            compose.waitUntil(TIMEOUT) { order() == listOf(2, 1) }
         }
     }
 

@@ -266,7 +266,7 @@
     <string name="close">关闭</string>
     <string name="all_changes">GitHub 上的全部更改</string>
     <string name="news_whats_new">更新后，设置里会显示有哪些变化。</string>
-    <string name="news_moving">在主屏幕上按住应用，直接拖到新位置。使用箭头时，其他内容都留在原处。</string>
+    <string name="news_moving">在主屏幕上按住应用或微件，直接拖到想要的位置。列表中的应用也可以这样拖到主屏幕。</string>
     <string name="news_preview_size">拖动设置中预览旁的横条，可以放大或缩小预览。</string>
     <string name="news_sideways_letters">手机横放时，字母也有单独的高度和位置。</string>
     <string name="news_previews">设置中会实时显示您所更改内容的缩略图。</string>

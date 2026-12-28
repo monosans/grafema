@@ -266,7 +266,7 @@
     <string name="close">閉じる</string>
     <string name="all_changes">GitHub ですべての変更を見る</string>
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
-    <string name="news_moving">ホーム画面のアプリを長押しして、そのまま好きな場所へドラッグできます。矢印で動かすときも、ほかの表示は動きません。</string>
+    <string name="news_moving">ホーム画面のアプリやウィジェットを長押しして、そのまま好きな場所へドラッグできます。一覧のアプリも同じようにホーム画面へ運べます。</string>
     <string name="news_preview_size">設定のプレビューの横にあるバーを引くと、大きさを変えられます。</string>
     <string name="news_sideways_letters">スマートフォンを横にしたときも、文字の高さと位置を別に設定できます。</string>
     <string name="news_previews">設定に、変更中の内容が小さな画面でそのまま表示されます。</string>

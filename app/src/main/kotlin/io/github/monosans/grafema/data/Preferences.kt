@@ -169,6 +169,37 @@ data class Preferences(
         onlyOnHome = if (placement == Placement.HOME) onlyOnHome + key else onlyOnHome - key
     )
 
+    /** What is new to the home screen comes last there. */
+    fun withFavorite(key: String, favorite: Boolean): Preferences {
+        val others = favorites - key
+        return copy(
+            favorites = if (favorite) others + key else others,
+            onlyOnHome = if (favorite) onlyOnHome else onlyOnHome - key,
+            folders =
+                folders.map { folder ->
+                    val keeps = favorite && key in folder.apps
+                    folder.copy(kept = if (keeps) folder.kept + key else folder.kept - key)
+                }
+        )
+    }
+
+    /** Puts the apps with these [keys] in this order. Others, like those of a locked profile, stay. */
+    fun withArrangedFavorites(keys: List<String>): Preferences {
+        val arranged = favorites.intersect(keys.toSet())
+        val next = keys.filter(arranged::contains).iterator()
+        return copy(favorites = favorites.map { key -> if (key in arranged) next.next() else key })
+    }
+
+    /** Has the widgets stand like the [arranged] ones. Some may have come or gone meanwhile. */
+    fun withArrangedWidgets(arranged: List<Widget>, isLow: Boolean): Preferences {
+        val current = widgets.map(Widget::id).toSet()
+        val known = arranged.map(Widget::id).toSet()
+        return copy(
+            widgets = arranged.filter { it.id in current } + widgets.filterNot { it.id in known },
+            widgetsLow = isLow
+        )
+    }
+
     /** Puts the widgets with these ids in each other's place unless they are on different pages. */
     fun withSwappedWidgets(one: Int, other: Int): Preferences {
         val pair = widgets.filter { it.id == one || it.id == other }

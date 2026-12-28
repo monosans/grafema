@@ -220,17 +220,7 @@ class Launcher(private val context: Context) {
 
     fun setClock(change: Clock.() -> Clock) = edit { it.copy(clock = it.clock.change()) }
 
-    fun setFavorite(key: String, favorite: Boolean) = edit {
-        val others = it.favorites - key
-        it.copy(
-            favorites = if (favorite) others + key else others,
-            onlyOnHome = if (favorite) it.onlyOnHome else it.onlyOnHome - key,
-            folders = it.folders.map { folder ->
-                val keeps = favorite && key in folder.apps
-                folder.copy(kept = if (keeps) folder.kept + key else folder.kept - key)
-            }
-        )
-    }
+    fun setFavorite(key: String, favorite: Boolean) = edit { it.withFavorite(key, favorite) }
 
     /** Takes something that is on the home screen off the list, or puts it back. */
     fun setListed(key: String, listed: Boolean) = edit {
@@ -239,13 +229,13 @@ class Launcher(private val context: Context) {
 
     fun setPlacement(key: String, placement: Placement) = edit { it.withPlacement(key, placement) }
 
-    /** Puts the apps with these [keys] in this order. Others, like those of a locked profile, stay. */
-    fun arrangeFavorites(keys: List<String>) = edit {
-        val arranged = it.favorites.intersect(keys.toSet())
-        val next = keys.filter(arranged::contains).iterator()
-        it.copy(
-            favorites = it.favorites.map { key -> if (key in arranged) next.next() else key }
-        )
+    /**
+     * Puts the apps with these [keys] in this order.
+     *
+     * @param added The key of the one that is new to the home screen, if any.
+     */
+    fun arrangeFavorites(keys: List<String>, added: String? = null) = edit {
+        (added?.let { key -> it.withFavorite(key, true) } ?: it).withArrangedFavorites(keys)
     }
 
     fun removeShortcut(app: App, shortcut: PinnedShortcut) {
@@ -293,6 +283,9 @@ class Launcher(private val context: Context) {
         val (moved, others) = preferences.widgets.partition { it.id == widget.id }
         preferences.copy(widgets = others + moved.map { it.copy(isAside = isAside) })
     }
+
+    fun arrangeWidgets(widgets: List<Widget>, isLow: Boolean) =
+        edit { it.withArrangedWidgets(widgets, isLow) }
 
     /** Puts [widget] in the place of [other], and [other] in the place of [widget]. */
     fun swapWidgets(widget: Widget, other: Widget) =

@@ -241,8 +241,6 @@ private fun ColumnScope.AppsOnHome(catalog: Catalog, launcher: Launcher) {
             color = MaterialTheme.colorScheme.onSurface,
             onOpen = { moving = it.key },
             onMenu = { moving = it.key },
-            onTake = { moving = it.key },
-            onDrop = {},
             modifier =
                 Modifier
                     .padding(vertical = 8.dp)

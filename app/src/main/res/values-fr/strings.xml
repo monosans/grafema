@@ -266,7 +266,7 @@
     <string name="close">Fermer</string>
     <string name="all_changes">Toutes les modifications sur GitHub</string>
     <string name="news_whats_new">Après une mise à jour, les paramètres montrent désormais ce qui a changé.</string>
-    <string name="news_moving">Maintenez une appli sur l’écran d’accueil et faites-la glisser où vous voulez. Avec les flèches, tout le reste garde sa place.</string>
+    <string name="news_moving">Maintenez une appli ou un widget sur l’écran d’accueil et faites glisser l’élément où vous voulez. Une appli de la liste peut y aller de la même façon.</string>
     <string name="news_preview_size">Tirez la barre près de l’aperçu dans les paramètres pour l’agrandir ou le réduire.</string>
     <string name="news_sideways_letters">Les lettres ont aussi leur propre hauteur et position sur un téléphone à l’horizontale.</string>
     <string name="news_previews">Les paramètres montrent une petite image en direct de ce que vous modifiez.</string>

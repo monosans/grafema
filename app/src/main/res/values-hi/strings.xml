@@ -266,7 +266,7 @@
     <string name="close">बंद करें</string>
     <string name="all_changes">GitHub पर सभी बदलाव</string>
     <string name="news_whats_new">अपडेट के बाद अब सेटिंग में दिखता है कि क्या बदला है।</string>
-    <string name="news_moving">होम स्क्रीन पर किसी ऐप को दबाकर रखें और सीधे नई जगह खींचें। तीरों से हटाने पर बाकी सब अपनी जगह रहता है।</string>
+    <string name="news_moving">होम स्क्रीन पर किसी ऐप या विजेट को दबाकर रखें और जहाँ चाहें वहाँ खींचें। सूची का ऐप भी इसी तरह होम स्क्रीन पर लाया जा सकता है।</string>
     <string name="news_preview_size">सेटिंग में प्रीव्यू के पास की पट्टी खींचकर उसे बड़ा या छोटा करें।</string>
     <string name="news_sideways_letters">फ़ोन आड़ा होने पर भी अब अक्षरों की अपनी ऊँचाई और जगह है।</string>
     <string name="news_previews">सेटिंग में आपके बदलावों की छोटी लाइव तस्वीर दिखती है।</string>

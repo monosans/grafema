@@ -266,7 +266,7 @@
     <string name="close">Đóng</string>
     <string name="all_changes">Mọi thay đổi trên GitHub</string>
     <string name="news_whats_new">Sau khi cập nhật, phần cài đặt nay cho biết có gì thay đổi.</string>
-    <string name="news_moving">Giữ một ứng dụng trên màn hình chính rồi kéo đến chỗ mới. Nếu dùng mũi tên, mọi thứ khác vẫn ở nguyên chỗ.</string>
+    <string name="news_moving">Giữ một ứng dụng hoặc tiện ích trên màn hình chính rồi kéo đến nơi bạn muốn. Ứng dụng trong danh sách cũng có thể kéo ra đó theo cách tương tự.</string>
     <string name="news_preview_size">Kéo thanh cạnh bản xem trước trong phần cài đặt để phóng to hoặc thu nhỏ.</string>
     <string name="news_sideways_letters">Các chữ cái cũng có chiều cao và vị trí riêng khi điện thoại nằm ngang.</string>
     <string name="news_previews">Cài đặt hiển thị hình thu nhỏ trực tiếp của những gì bạn thay đổi.</string>

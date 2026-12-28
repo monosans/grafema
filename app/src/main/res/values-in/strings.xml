@@ -266,7 +266,7 @@
     <string name="close">Tutup</string>
     <string name="all_changes">Semua perubahan di GitHub</string>
     <string name="news_whats_new">Setelah pembaruan, setelan kini menampilkan apa yang berubah.</string>
-    <string name="news_moving">Tahan aplikasi di layar utama lalu seret ke tempat baru. Jika memakai panah, yang lain tetap di tempatnya.</string>
+    <string name="news_moving">Tahan aplikasi atau widget di layar utama lalu seret ke tempat yang Anda mau. Aplikasi dari daftar juga bisa dibawa ke sana dengan cara yang sama.</string>
     <string name="news_preview_size">Tarik garis di dekat pratinjau di setelan untuk memperbesar atau memperkecilnya.</string>
     <string name="news_sideways_letters">Huruf kini punya tinggi dan posisi sendiri juga saat ponsel dipegang mendatar.</string>
     <string name="news_previews">Setelan menampilkan gambar kecil langsung dari yang Anda ubah.</string>

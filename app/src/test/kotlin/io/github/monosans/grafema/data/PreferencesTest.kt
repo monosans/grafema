@@ -42,6 +42,32 @@ class PreferencesTest {
     }
 
     @Test
+    fun `an app that comes to the home screen can stand anywhere`() {
+        val folder = Folder("f", "Folder", apps = setOf("new"))
+        val preferences =
+            Preferences(favorites = listOf("a", "locked", "b", "f"), folders = listOf(folder))
+        val arranged =
+            preferences.withFavorite(
+                "new",
+                true
+            ).withArrangedFavorites(listOf("new", "a", "b", "f"))
+        assertEquals(listOf("new", "locked", "a", "b", "f"), arranged.favorites)
+        // It stays there although its folder is there too.
+        assertEquals(setOf("new"), arranged.folders.single().kept)
+        assertEquals(preferences.folders, arranged.withFavorite("new", false).folders)
+    }
+
+    @Test
+    fun `widgets that come or go while others are arranged stay that way`() {
+        val (gone, one, other, new) = List(4) { Widget(it, 102) }
+        val preferences = Preferences(widgets = listOf(one, other, new))
+        assertEquals(
+            listOf(other, one, new),
+            preferences.withArrangedWidgets(listOf(gone, other, one), isLow = true).widgets
+        )
+    }
+
+    @Test
     fun `sizes are read by number and by the names they once had`() = runBlocking {
         val large =
             Preferences(icon = 56, edge = 30, clock = Clock(digits = 112))
