@@ -136,8 +136,10 @@ private fun ShowChangedPage(preferences: Preferences, pages: HomePages) {
     var known by remember { mutableStateOf(preferences) }
     LaunchedEffect(preferences) {
         val hasChangedAside = preferences.asideWidgets != known.asideWidgets
-        if (preferences != known) pages.turnTo(if (hasChangedAside) 1 else 0)
+        val hasChanged = preferences != known
+        // The next change may come before the page has turned.
         known = preferences
+        if (hasChanged) pages.turnTo(if (hasChangedAside) 1 else 0)
     }
 }
 

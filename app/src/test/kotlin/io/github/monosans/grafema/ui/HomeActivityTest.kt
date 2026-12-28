@@ -638,6 +638,9 @@ class HomeActivityTest {
             for (columns in 3..5) {
                 launcher.setFit(isSideways = false) { copy(listGridColumns = columns) }
                 compose.waitUntil(TIMEOUT) {
+                    launcher.catalog.value?.preferences?.listGridColumns == columns
+                }
+                compose.waitUntil(TIMEOUT) {
                     // Both are rounded to a pixel, which is a dp here.
                     abs((iconOf("Atlas").left - iconOf("Za").left).value) <= 1f
                 }
