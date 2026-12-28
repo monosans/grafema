@@ -1,8 +1,12 @@
 package io.github.monosans.grafema.ui
 
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -10,6 +14,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Preferences
@@ -30,11 +36,77 @@ data class HomeLayout(val top: HomePlace, val apps: HomePlace, val isSideBySide:
 
 @Composable
 @ReadOnlyComposable
-fun homeLayout(preferences: Preferences): HomeLayout = homeLayout(
+fun homeLayout(
+    preferences: Preferences,
+    isSideways: Boolean = isSideways(preferences)
+): HomeLayout = homeLayout(
     preferences,
-    LocalWindowInfo.current.containerDpSize,
+    homeWindow(preferences, isSideways),
     LocalConfiguration.current.isTablet
 )
+
+/** Phones hold their home screen still unless told otherwise, tablets always turn it. */
+@Composable
+@ReadOnlyComposable
+fun turnsHome(preferences: Preferences): Boolean =
+    preferences.rotate || LocalConfiguration.current.isTablet
+
+/** The ways to hold the home screen, upright first. True is for sideways. */
+@Composable
+@ReadOnlyComposable
+fun waysToHold(preferences: Preferences): List<Boolean> =
+    if (turnsHome(preferences)) listOf(false, true) else listOf(false)
+
+/** Whether the home screen is on its side now, see [Preferences.fitOn]. */
+@Composable
+@ReadOnlyComposable
+fun isSideways(preferences: Preferences): Boolean = turnsHome(preferences) && isHeldSideways()
+
+@Composable
+@ReadOnlyComposable
+fun isHeldSideways(): Boolean = LocalWindowInfo.current.containerDpSize.run { width > height }
+
+/** The size of the home screen, held the way the device isn't as well. */
+@Composable
+@ReadOnlyComposable
+fun homeWindow(preferences: Preferences, isSideways: Boolean = isSideways(preferences)): DpSize {
+    val window = LocalWindowInfo.current.containerDpSize
+    return if (isSideways == isHeldSideways()) {
+        window
+    } else {
+        DpSize(window.height, window.width)
+    }
+}
+
+/**
+ * How much of its width and height the system covers. A cutout turns with the device, and so do the
+ * buttons of a phone, while everything else keeps to the top and the bottom.
+ */
+@Composable
+fun homeBars(isSideways: Boolean): DpSize {
+    val bars = screenInsets.total()
+    if (isSideways == isHeldSideways()) return bars
+    val cutout = WindowInsets.displayCutout.total()
+    val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val below = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    return if (isSideways) {
+        val buttons = WindowInsets.tappableElement.asPaddingValues().calculateBottomPadding()
+        val aside = if (LocalConfiguration.current.isTablet) 0.dp else buttons
+        DpSize(cutout.height + aside, status + below - aside)
+    } else {
+        val aside = WindowInsets.navigationBars.total().width
+        // The status bar is around the cutout.
+        DpSize(cutout.height, maxOf(status, cutout.width) + below + aside)
+    }
+}
+
+@Composable
+private fun WindowInsets.total(): DpSize = asPaddingValues().run {
+    DpSize(
+        calculateLeftPadding(LayoutDirection.Ltr) + calculateRightPadding(LayoutDirection.Ltr),
+        calculateTopPadding() + calculateBottomPadding()
+    )
+}
 
 /**
  * Follows what the user has chosen. Otherwise everything on a tablet stands away from the letters,

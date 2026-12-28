@@ -45,6 +45,10 @@ class Catalog(
     /** The main alphabet. */
     val index: LetterIndex get() = indexes.first()
 
+    /** Whether the home screen has widgets and no apps, see [favorites]. */
+    val hasOnlyWidgets: Boolean
+        get() = favorites.isEmpty() && preferences.homeWidgets.isNotEmpty()
+
     /** The letters of [index] an app would be under if it had this name and these letters. */
     fun lettersOf(name: String, chosen: ChosenLetters, index: LetterIndex): Set<String> =
         lettersOf(name, chosen, preferences.everyWord, index, indexOf)

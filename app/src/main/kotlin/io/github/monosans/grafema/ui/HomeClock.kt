@@ -9,6 +9,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -16,6 +17,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.monosans.grafema.data.Clock
@@ -41,7 +43,9 @@ fun HomeClock(
     BoxWithConstraints(modifier) {
         val density = LocalDensity.current
         val isTablet = LocalConfiguration.current.isTablet
-        val size = clock.digits?.coerceIn(clockSizesOn(isTablet)) ?: suitedClockSize(isTablet)
+        // On a narrow screen the settings go below the usual sizes.
+        val size =
+            clock.digits?.coerceIn(1, clockSizesOn(isTablet).last) ?: suitedClockSize(isTablet)
         // The largest size has to fit a narrow screen and a large font.
         val time = with(density) {
             minOf(
@@ -67,6 +71,12 @@ fun HomeClock(
         }
     }
 }
+
+/** The largest digits in sp for which the time fits into this [width]. */
+@Composable
+@ReadOnlyComposable
+fun digitRoom(width: Dp): Int =
+    with(LocalDensity.current) { (width / WIDEST_TIME).toSp() }.value.toInt()
 
 /** @param size In pixels. */
 @Composable

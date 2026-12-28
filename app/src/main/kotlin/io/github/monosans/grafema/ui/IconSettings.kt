@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -26,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,19 +50,20 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.monosans.grafema.R
+import io.github.monosans.grafema.data.ANDROID_ICON
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.GRID_ICONS
+import io.github.monosans.grafema.data.ICON_SIZES
 import io.github.monosans.grafema.data.IconShape
-import io.github.monosans.grafema.data.LIST_ICONS
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.NotificationDots
+import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.SettingsItem
 import io.github.monosans.grafema.data.THEMED_ICONS
 import io.github.monosans.grafema.data.hasThemedIcons
 import io.github.monosans.grafema.data.isTablet
-import io.github.monosans.grafema.data.suitedGridIcon
-import io.github.monosans.grafema.data.suitedListIcon
+import io.github.monosans.grafema.data.suitedIcon
 import io.github.monosans.grafema.gestures.mayBeRestricted
 
 /**
@@ -76,31 +77,24 @@ fun IconSettings(
     modifier: Modifier = Modifier
 ) {
     val isTablet = LocalConfiguration.current.isTablet
-    val sizes = catalog.preferences.iconSizes
-    val list = rememberSliderState(sizes.listOn(isTablet), LIST_ICONS)
-    val grid = rememberSliderState(sizes.gridOn(isTablet), GRID_ICONS)
-    // Those on the home screen, and then those of the slider that was touched last.
-    var showsGrid by remember { mutableStateOf(catalog.preferences.grid) }
+    val size = rememberSliderState(catalog.preferences.iconOn(isTablet), ICON_SIZES)
     Page(
         title = stringResource(R.string.icons),
         onBack = onBack,
         modifier = modifier,
-        preview = {
-            val size by animateDpAsState((if (showsGrid) grid else list).number.dp)
-            IconPreview(catalog, size)
-        }
+        preview = { IconPreview(catalog, size.number.dp) }
     ) {
         IconPacks(catalog, launcher)
-        IconSizes(launcher, list, grid) { showsGrid = it }
+        IconSize(catalog.preferences, launcher, size)
         Dots()
     }
 }
 
-/** As high as the icons can get, or the sliders would move away from the finger. */
+/** As high as the icons can get, or the slider would move away from the finger. */
 @Composable
 private fun IconPreview(catalog: Catalog, size: Dp) {
     BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics {}) {
-        val most = GRID_ICONS.last.dp
+        val most = ICON_SIZES.last.dp
         val count = (maxWidth / (most + 8.dp)).toInt().coerceIn(1, PREVIEWED)
         Row(
             Modifier.fillMaxWidth().height(most),
@@ -134,54 +128,63 @@ private fun IconPacks(catalog: Catalog, launcher: Launcher) {
     }
 }
 
-/** @param onTouch Gets whether the icons of the grid are being changed. */
 @Composable
-private fun IconSizes(
-    launcher: Launcher,
-    list: SliderState,
-    grid: SliderState,
-    onTouch: (Boolean) -> Unit
-) {
+private fun IconSize(preferences: Preferences, launcher: Launcher, size: SliderState) {
     val isTablet = LocalConfiguration.current.isTablet
-    val suitedList = suitedListIcon(isTablet)
-    val suitedGrid = suitedGridIcon(isTablet)
-    val recommended = stringResource(R.string.recommended)
-    Header(stringResource(R.string.icon_size))
+    val suited = suitedIcon(isTablet, preferences.grid)
+    val known =
+        if (isTablet) {
+            listOf(Mark(76, "iPad"))
+        } else {
+            listOf(Mark(ANDROID_ICON, "Android"), Mark(60, "iPhone"))
+        }
     NumberSlider(
-        title = stringResource(R.string.layout_list),
-        state = list,
-        range = LIST_ICONS,
-        onChoose = { chosen ->
-            onTouch(false)
-            launcher.setListIcon(chosen.takeIf { it != suitedList })
-        },
+        title = stringResource(R.string.icon_size),
+        state = size,
+        range = ICON_SIZES,
+        onChoose = { chosen -> launcher.setIcon(chosen.takeIf { it != suited }) },
+        modifier = Modifier.padding(top = 24.dp),
         unit = " dp",
         marks =
-            listOfNotNull(
-                Mark(48, "Android"),
-                Mark(suitedList, recommended).takeIf { isTablet }
-            ),
-        shape = ListItemDefaults.segmentedShapes(0, 2).shape,
-        onSlide = { onTouch(false) }
+            listOf(Mark(suited)) +
+                known.filter { it.value != suited },
+        notes = {
+            if (preferences.grid) {
+                for (isSideways in waysToHold(preferences)) {
+                    HomeRow(preferences, launcher, size.number, isSideways)
+                }
+            }
+            val room = letterIconRoom(preferences)
+            if (preferences.listLayout != ListLayoutChoice.LIST && size.number.dp > room) {
+                SliderNote(stringResource(R.string.icons_list_room, room.value.toInt()))
+            }
+        }
     )
-    NumberSlider(
-        title = stringResource(R.string.layout_grid),
-        state = grid,
-        range = GRID_ICONS,
-        onChoose = { chosen ->
-            onTouch(true)
-            launcher.setGridIcon(chosen.takeIf { it != suitedGrid })
-        },
-        unit = " dp",
-        marks =
-            if (isTablet) {
-                listOf(Mark(suitedGrid, "Android"), Mark(76, "iPad"))
-            } else {
-                listOf(Mark(suitedGrid, "Android"), Mark(60, "iPhone"))
-            },
-        shape = ListItemDefaults.segmentedShapes(1, 2).shape,
-        onSlide = { onTouch(true) }
-    )
+}
+
+/** What an [icon] of that size does to the grid on the home screen. */
+@Composable
+private fun HomeRow(preferences: Preferences, launcher: Launcher, icon: Int, isSideways: Boolean) {
+    val sized = preferences.copy(icon = icon)
+    val width = homeAppsWidth(sized, isSideways)
+    val columns = columnsIn(sized, width, isSideways)
+    val room = iconRoom(columns, width)
+    val way =
+        stringResource(if (isSideways) R.string.held_sideways else R.string.held_upright)
+            .takeIf { turnsHome(sized) }
+    val text = if (room < icon.dp) {
+        stringResource(R.string.icons_room, columns, room.value.toInt())
+    } else {
+        stringResource(R.string.icons_row, columns)
+    }
+    SliderNote(listOfNotNull(way, text).joinToString("\n"))
+    if (room >= icon.dp) return
+    val fewer = columnsOn(width).filter { it < columns && iconRoom(it, width) >= icon.dp }
+    if (fewer.isEmpty()) return
+    val suited = suitedColumns(sized, width)
+    TextButton({
+        launcher.setFit(isSideways) { copy(columns = fewer.last().takeIf { it != suited }) }
+    }) { Text(stringResource(R.string.icons_fewer, fewer.last())) }
 }
 
 /** Shapes are easier to tell by sight than by name. */

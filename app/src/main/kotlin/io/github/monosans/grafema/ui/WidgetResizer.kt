@@ -159,6 +159,26 @@ fun WidgetResizer(
                     }
                     CellChoice(R.string.width, columns, sizes.columns.choices, onColumns)
                     CellChoice(R.string.height, rows, rowChoices, onRows)
+                    val limits =
+                        listOfNotNull(
+                            R.string.widget_one_width.takeUnless { sizes.columns.hasChoice },
+                            when {
+                                !sizes.rows.hasChoice -> R.string.widget_one_height
+
+                                rows == rowChoices.last && rows < sizes.rows.choices.last ->
+                                    R.string.widget_full
+
+                                else -> null
+                            }
+                        )
+                    if (limits.isNotEmpty()) {
+                        Text(
+                            limits.map { stringResource(it) }.joinToString("\n"),
+                            Modifier.padding(top = 8.dp),
+                            MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
                     if (!isRowFull) {
                         Choice(R.string.rail_position, placeNames(), place) { chosen ->
                             launcher.changeWidgets(row.map(neighbors::get)) { copy(place = chosen) }

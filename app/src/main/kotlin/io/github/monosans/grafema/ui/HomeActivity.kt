@@ -8,10 +8,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.monosans.grafema.GrafemaApplication
-import io.github.monosans.grafema.data.isTablet
 
 class HomeActivity : ComponentActivity() {
     private val state = HomeState()
@@ -28,7 +26,7 @@ class HomeActivity : ComponentActivity() {
         setContent {
             val catalog = launcher.catalog.collectAsStateWithLifecycle().value ?: return@setContent
             GrafemaTheme(catalog.preferences) {
-                RotateWithPhone(catalog.preferences.rotate)
+                TurnWithDevice(turnsHome(catalog.preferences))
                 HomeScreen(catalog, launcher, state)
             }
         }
@@ -59,13 +57,11 @@ class HomeActivity : ComponentActivity() {
     }
 }
 
-/** Phones hold their home screen still unless told otherwise, tablets always turn it. */
 @Composable
-private fun ComponentActivity.RotateWithPhone(enabled: Boolean) {
-    val isTablet = LocalConfiguration.current.isTablet
+private fun ComponentActivity.TurnWithDevice(enabled: Boolean) {
     SideEffect {
         requestedOrientation =
-            if (enabled || isTablet) {
+            if (enabled) {
                 ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
             } else {
                 ActivityInfo.SCREEN_ORIENTATION_NOSENSOR

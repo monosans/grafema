@@ -96,9 +96,7 @@ data class SystemColors(val dark: Boolean, val light: IconColors?, val night: Ic
  * own.
  * @property colors Those of [THEMED_ICONS], or null for any others.
  * @property shape What the apps' own icons are cut out to.
- * @property size How big they are shown beside a name, in dp.
- * @property gridSize The same in a grid.
- * @property drawnSize How big they are drawn, which is the largest size they are shown at.
+ * @property size How big they are, in dp.
  * @property density That of the screen, in dots per inch.
  */
 data class IconStyle(
@@ -106,8 +104,6 @@ data class IconStyle(
     val colors: IconColors?,
     val shape: IconShape,
     val size: Int,
-    val gridSize: Int,
-    val drawnSize: Int,
     val density: Int
 )
 
@@ -127,12 +123,9 @@ class Icons(
     /** See [IconStyle.size]. */
     val size = style.size
 
-    /** See [IconStyle.gridSize]. */
-    val gridSize = style.gridSize
-
-    /** [IconStyle.drawnSize] in pixels. */
+    /** [size] in pixels. */
     private val drawnSize =
-        (style.drawnSize * style.density / DisplayMetrics.DENSITY_DEFAULT.toFloat()).roundToInt()
+        (size * style.density / DisplayMetrics.DENSITY_DEFAULT.toFloat()).roundToInt()
     private val packUpdate = context.updateTimeOf(pack)
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val iconPack by lazy { pack?.let { IconPack.load(context, it) } }

@@ -11,32 +11,45 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.Catalog
+import io.github.monosans.grafema.data.Fit
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Preferences
-import io.github.monosans.grafema.data.RAIL_HEIGHTS
 import io.github.monosans.grafema.data.RailSide
 import java.util.Locale
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /** Which letters there are, and what is listed under them. */
 @Composable
@@ -49,20 +62,25 @@ fun ListSettings(
 ) {
     val preferences = catalog.preferences
     var preview by remember(preferences) { mutableStateOf(preferences) }
-    val slider = remember { MutableInteractionSource() }
-    val isSliding by slider.collectIsDraggedAsState()
-    var isTyping by remember { mutableStateOf(false) }
+    var isPreviewed by remember { mutableStateOf(false) }
+    var isSideways by remember { mutableStateOf(false) }
     Box(modifier) {
         Contents(
             catalog = catalog,
             launcher = launcher,
-            slider = slider,
             onPreview = { preview = it },
-            onType = { isTyping = it },
+            onAdjust = { way, isActive ->
+                if (isActive) {
+                    isSideways = way
+                    isPreviewed = true
+                } else if (way == isSideways) {
+                    isPreviewed = false
+                }
+            },
             onOpen = onOpen,
             onBack = onBack
         )
-        EdgePreview(isSliding || isTyping, catalog, preview)
+        EdgePreview(isPreviewed, catalog, preview, isSideways)
     }
 }
 
@@ -70,9 +88,8 @@ fun ListSettings(
 private fun Contents(
     catalog: Catalog,
     launcher: Launcher,
-    slider: MutableInteractionSource,
     onPreview: (Preferences) -> Unit,
-    onType: (Boolean) -> Unit,
+    onAdjust: (isSideways: Boolean, isActive: Boolean) -> Unit,
     onOpen: (SettingsPage) -> Unit,
     onBack: () -> Unit
 ) {
@@ -98,13 +115,20 @@ private fun Contents(
         Note(stringResource(R.string.list_layout_summary))
         Header(stringResource(R.string.rail))
         RailSides(catalog, launcher)
-        RailPlaceSettings(
-            preferences = catalog.preferences,
-            launcher = launcher,
-            interactions = slider,
-            onPreview = onPreview,
-            modifier = Modifier.onFocusChanged { onType(it.hasFocus) }
-        )
+        val window = LocalWindowInfo.current.containerDpSize
+        // A phone held sideways is too low to leave a choice.
+        val isLow = minOf(window.width, window.height) < LOW_WINDOW
+        val ways = if (isLow) listOf(false) else waysToHold(catalog.preferences)
+        for (isSideways in ways) {
+            if (ways.size > 1) WayName(isSideways)
+            RailPlaceSettings(
+                catalog = catalog,
+                isSideways = isSideways,
+                launcher = launcher,
+                onPreview = onPreview,
+                onAdjust = { onAdjust(isSideways, it) }
+            )
+        }
     }
 }
 
@@ -186,45 +210,84 @@ private fun ColumnScope.RailSides(catalog: Catalog, launcher: Launcher) {
     }
 }
 
+/** @param onAdjust Gets whether the user is at one of the numbers right now. */
 @Composable
 private fun RailPlaceSettings(
-    preferences: Preferences,
+    catalog: Catalog,
+    isSideways: Boolean,
     launcher: Launcher,
-    interactions: MutableInteractionSource,
     onPreview: (Preferences) -> Unit,
-    modifier: Modifier = Modifier
+    onAdjust: (Boolean) -> Unit
 ) {
-    val place = railPlace(preferences)
-    val suited = railPlace(preferences.copy(railHeight = null, railPosition = null))
-    val recommended = stringResource(R.string.recommended)
-    Column(modifier.padding(top = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+    val interactions = remember { MutableInteractionSource() }
+    val isSliding by interactions.collectIsDraggedAsState()
+    var isTyping by remember { mutableStateOf(false) }
+    val adjust by rememberUpdatedState(onAdjust)
+    LaunchedEffect(isSliding || isTyping) { adjust(isSliding || isTyping) }
+    val preferences = catalog.preferences
+    val fit = preferences.fitOn(isSideways)
+    val place = railPlace(preferences, isSideways)
+    val suited = railPlace(preferences.withFit(isSideways, Fit()), isSideways)
+    val heights = railHeights(preferences, isSideways)
+    val height = rememberSliderState(place.height, heights)
+    Column(
+        Modifier.padding(top = 16.dp).onFocusChanged { isTyping = it.hasFocus },
+        Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+    ) {
         NumberSlider(
             title = stringResource(R.string.height),
-            state = rememberSliderState(place.height, RAIL_HEIGHTS),
-            range = RAIL_HEIGHTS,
+            state = height,
+            range = heights,
             // What is recommended goes on following the screen.
-            onChoose = { height -> launcher.setRailHeight(height.takeIf { it != suited.height }) },
+            onChoose = { chosen ->
+                launcher.setFit(isSideways) {
+                    copy(railHeight = chosen.takeIf { it != suited.height })
+                }
+            },
             summary = stringResource(R.string.rail_height_summary),
-            marks = listOf(Mark(suited.height, recommended)),
+            marks = listOf(Mark(suited.height)),
             shape = ListItemDefaults.segmentedShapes(0, 2).shape,
             interactions = interactions,
-            onSlide = { onPreview(preferences.copy(railHeight = it)) }
+            onSlide = { onPreview(preferences.withFit(isSideways, fit.copy(railHeight = it))) },
+            notes = { LetterSizeNote(catalog, height.number, isSideways) }
         )
+        // Letters as high as the screen have nowhere to go.
+        val canMove = place.height < heights.last
         NumberSlider(
             title = stringResource(R.string.rail_position),
             state = rememberSliderState(place.position, RAIL_POSITIONS),
             range = RAIL_POSITIONS,
             onChoose = { position ->
-                launcher.setRailPosition(position.takeIf { it != suited.position })
+                launcher.setFit(isSideways) {
+                    copy(railPosition = position.takeIf { it != suited.position })
+                }
             },
-            summary = stringResource(R.string.rail_position_summary),
-            marks = listOf(Mark(suited.position, recommended)),
+            summary =
+                stringResource(
+                    if (canMove) {
+                        R.string.rail_position_summary
+                    } else {
+                        R.string.rail_position_none
+                    }
+                ),
+            marks = listOf(Mark(suited.position)),
             shape = ListItemDefaults.segmentedShapes(1, 2).shape,
             interactions = interactions,
-            // Letters as high as the screen have nowhere to go.
-            enabled = place.height < RAIL_HEIGHTS.last,
-            onSlide = { onPreview(preferences.copy(railPosition = it)) }
+            enabled = canMove,
+            onSlide = { onPreview(preferences.withFit(isSideways, fit.copy(railPosition = it))) }
         )
+    }
+}
+
+/** What becomes of the letters when they take that much of the [height]. */
+@Composable
+private fun LetterSizeNote(catalog: Catalog, height: Int, isSideways: Boolean) {
+    val count = maxOf(catalog.sections.size, catalog.secondSections?.size ?: 0)
+    val growth = growthOf(count, catalog.preferences, isSideways)
+    val (least, most) = growth.run { ceil(start).toInt() to ceil(endInclusive).toInt() }
+    when {
+        height < least && least <= 100 -> SliderNote(stringResource(R.string.rail_dots, least))
+        height > most -> SliderNote(stringResource(R.string.rail_full, most))
     }
 }
 
@@ -232,15 +295,36 @@ private val RAIL_POSITIONS = 0..100
 
 /** The letters where they will be on the home screen. */
 @Composable
-private fun BoxScope.EdgePreview(visible: Boolean, catalog: Catalog, preferences: Preferences) {
+private fun BoxScope.EdgePreview(
+    visible: Boolean,
+    catalog: Catalog,
+    preferences: Preferences,
+    isSideways: Boolean
+) {
     if (catalog.sections.isEmpty()) return
     AnimatedVisibility(visible, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
-        Box(Modifier.fillMaxSize()) {
+        val height = homeWindow(preferences, isSideways).height
+        val insets =
+            if (isSideways == isHeldSideways()) {
+                screenInsets
+            } else {
+                screenInsets
+                    .only(WindowInsetsSides.Horizontal)
+                    .add(WindowInsets(bottom = homeBars(isSideways).height))
+            }
+        Box(Modifier.fillMaxSize().asHighAs(height)) {
             val color = MaterialTheme.colorScheme.onSurface
             val background = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
             val hold = remember { RailHold() }
             for (side in preferences.sides) {
-                Edge(side, railPlace(preferences), { color }, onSearch = {}, background) { place ->
+                Edge(
+                    side = side,
+                    place = railPlace(preferences, isSideways),
+                    color = { color },
+                    onSearch = {},
+                    modifier = background,
+                    insets = insets
+                ) { place ->
                     val second = catalog.secondSections?.takeIf { side == RailSide.START }
                     LetterRail(
                         letters = (second ?: catalog.sections).map { it.letter },
@@ -289,3 +373,23 @@ internal fun languageName(tag: String): String {
 @ReadOnlyComposable
 private fun nameInText(tag: String): String =
     Locale.forLanguageTag(tag).getDisplayName(LocalConfiguration.current.locales[0])
+
+/**
+ * Gives the content that [height] whatever there is, for a device held the other way. What is too
+ * high gets smaller as a whole.
+ */
+private fun Modifier.asHighAs(height: Dp) = layout { measurable, constraints ->
+    val space = IntSize(constraints.maxWidth, constraints.maxHeight)
+    val full = height.roundToPx()
+    val scale = minOf(1f, space.height / full.toFloat())
+    val content = measurable.measure(Constraints.fixed((space.width / scale).roundToInt(), full))
+    layout(space.width, space.height) {
+        content.placeWithLayer(
+            (space.width - content.width) / 2,
+            (space.height - content.height) / 2
+        ) {
+            scaleX = scale
+            scaleY = scale
+        }
+    }
+}

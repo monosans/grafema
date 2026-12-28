@@ -179,9 +179,7 @@ class Launcher(private val context: Context) {
 
     fun setIconShape(shape: IconShape) = edit { it.copy(iconShape = shape) }
 
-    fun setListIcon(size: Int?) = edit { it.copy(iconSizes = it.iconSizes.copy(list = size)) }
-
-    fun setGridIcon(size: Int?) = edit { it.copy(iconSizes = it.iconSizes.copy(grid = size)) }
+    fun setIcon(size: Int?) = edit { it.copy(icon = size) }
 
     fun setBlack(enabled: Boolean) = edit { it.copy(black = enabled) }
 
@@ -195,9 +193,9 @@ class Launcher(private val context: Context) {
 
     fun setRails(sides: Set<RailSide>) = edit { it.copy(rails = sides) }
 
-    fun setRailHeight(percent: Int?) = edit { it.copy(railHeight = percent) }
-
-    fun setRailPosition(percent: Int?) = edit { it.copy(railPosition = percent) }
+    /** For one way of holding the device. */
+    fun setFit(isSideways: Boolean, change: Fit.() -> Fit) =
+        edit { it.withFit(isSideways, it.fitOn(isSideways).change()) }
 
     fun setPrivateSpace(enabled: Boolean) = edit { it.copy(privateSpace = enabled) }
 
@@ -210,8 +208,6 @@ class Launcher(private val context: Context) {
     fun setTopPlace(place: HomePlace) = edit { it.copy(topPlace = place) }
 
     fun setWidgetsLow(low: Boolean) = edit { it.copy(widgetsLow = low) }
-
-    fun setColumns(count: Int?) = edit { it.copy(columns = count) }
 
     fun setGridNames(shown: Boolean) = edit { it.copy(gridNames = shown) }
 
@@ -452,20 +448,12 @@ class Launcher(private val context: Context) {
 
     private fun iconsOf(preferences: Preferences, colors: SystemColors, screen: Screen): Icons {
         val pack = preferences.iconPack
-        val size = preferences.iconSizes.listOn(screen.isTablet)
-        val gridSize = preferences.iconSizes.gridOn(screen.isTablet)
-        val hasGrid =
-            preferences.grid ||
-                preferences.folders.isNotEmpty() ||
-                preferences.listLayout != ListLayoutChoice.LIST
         val style =
             IconStyle(
                 pack = pack,
                 colors = if (pack == THEMED_ICONS) colors.iconColors(preferences) else null,
                 shape = preferences.iconShape,
-                size = size,
-                gridSize = gridSize,
-                drawnSize = if (hasGrid) maxOf(size, gridSize) else size,
+                size = preferences.iconOn(screen.isTablet),
                 density = screen.density
             )
         return lastIcons?.takeIf { it.isCurrent(style) }

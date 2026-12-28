@@ -74,12 +74,17 @@
     <string name="layout_grid">Grid</string>
     <string name="layout_mixed">Mixed</string>
     <string name="columns">Apps in a row</string>
+    <string name="row_icons">Icons shrink from %1$d to %2$d dp to fit.</string>
+    <string name="row_names">Names get cut off sooner. You can turn them off below.</string>
+    <string name="held_upright">Upright</string>
+    <string name="held_sideways">Sideways</string>
     <string name="grid_names">Names under the icons</string>
     <string name="place_center">Center</string>
     <string name="place_top">Position of the clock and widgets</string>
     <string name="remove">Remove</string>
     <string name="show_date">Date</string>
     <string name="digit_size">Digit size</string>
+    <string name="clock_limit">Larger digits don\'t fit on this screen.</string>
     <string name="mark_clock_app">Clock app</string>
     <string name="mark_lock_screen">Lock screen</string>
     <string name="show_time">Time</string>
@@ -89,6 +94,9 @@
     <string name="widget_gone">Unavailable widget</string>
     <string name="widgets">Widgets</string>
     <string name="widgets_summary">Hold a widget on the home screen to resize or move it.</string>
+    <string name="widget_one_width">This widget comes in one width only.</string>
+    <string name="widget_one_height">This widget comes in one height only.</string>
+    <string name="widget_full">The screen has no room for a higher one.</string>
     <string name="size_and_position">Size and position</string>
     <string name="width">Width</string>
     <string name="cells" translatable="false">%1$d × %2$d</string>
@@ -200,7 +208,10 @@
     <string name="rail_height_summary">The shorter the strip, the easier a thumb reaches every letter.</string>
     <string name="rail_position">Position</string>
     <string name="rail_position_summary">From the bottom of the screen to the top.</string>
-    <string name="recommended">Recommended</string>
+    <string name="rail_position_none">At full height the letters have nowhere to move. Make them shorter first.</string>
+    <string name="rail_dots">Some letters are only dots now. From %d%% on you see them all.</string>
+    <string name="rail_full">From %d%% on the letters don\'t get any larger.</string>
+    <string name="recommended_number">Recommended: %d</string>
     <string name="icons">Icons</string>
     <string name="icons_page_summary">Shape, size, icon packs and notification dots.</string>
     <string name="icons_own">Icons of the apps</string>
@@ -208,6 +219,10 @@
     <string name="icons_summary">Icon packs you install from any store appear here.</string>
     <string name="icon_shape">Icon shape</string>
     <string name="icon_size">Icon size</string>
+    <string name="icons_row">In a row on the home screen: %d</string>
+    <string name="icons_room">In a row on the home screen: %1$d. That leaves room for %2$d dp at most.</string>
+    <string name="icons_fewer">Change to %d in a row</string>
+    <string name="icons_list_room">The grid in the app list has room for %d dp at most.</string>
     <string name="shape_circle">Circle</string>
     <string name="shape_squircle">Squircle</string>
     <string name="shape_square">Rounded square</string>

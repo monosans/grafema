@@ -31,8 +31,6 @@ class CatalogTest {
                 colors = null,
                 shape = IconShape.SYSTEM,
                 size = 48,
-                gridSize = 56,
-                drawnSize = 56,
                 density = 160
             ),
             MutableStateFlow(emptySet())

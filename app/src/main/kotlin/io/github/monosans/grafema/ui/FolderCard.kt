@@ -71,7 +71,7 @@ private fun FolderContent(
     val (maxWidth, maxHeight) =
         with(LocalDensity.current) { room.width.toDp() - PADDING * 2 to room.height.toDp() }
     val isGrid = catalog.preferences.listLayout != ListLayoutChoice.LIST
-    val iconSize = gridIconSize(catalog.preferences)
+    val iconSize = catalog.icons.size.dp
     val minWidth = minTileWidth(iconSize)
     val rows = ((maxHeight - FOOTER) / tileHeight(iconSize)).toInt()
     val columns =
