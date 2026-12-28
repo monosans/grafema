@@ -154,15 +154,17 @@ data class Preferences(
     val iconSources: List<String>
         get() = iconPack?.let { (listOf(it) + moreIconPacks).distinct() }.orEmpty()
 
-    /** The others stay, and without a [pack] they wait for the next one. */
-    fun withIconPack(pack: String?): Preferences =
-        copy(iconPack = pack, moreIconPacks = moreIconPacks.filter { it != pack })
-
-    /** Makes [pack] the last of the [iconSources] or takes it off them. */
-    fun withMoreIconPack(pack: String, isUsed: Boolean): Preferences {
-        val others = moreIconPacks - pack
-        return copy(moreIconPacks = if (isUsed) others + pack else others)
+    /** Makes [source] the last of the [iconSources] or takes it off them. */
+    fun withIconSource(source: String, isUsed: Boolean): Preferences {
+        val others = iconSources - source
+        return withIconSources(if (isUsed) others + source else others)
     }
+
+    fun withSwappedIconSources(one: String, other: String): Preferences =
+        withIconSources(iconSources.swap(one, other))
+
+    private fun withIconSources(sources: List<String>): Preferences =
+        copy(iconPack = sources.firstOrNull(), moreIconPacks = sources.drop(1))
 
     val homeWidgets: List<Widget> get() = widgets.filterNot(Widget::isAside)
 
@@ -230,15 +232,7 @@ data class Preferences(
     fun withSwappedWidgets(one: Int, other: Int): Preferences {
         val pair = widgets.filter { it.id == one || it.id == other }
         if (pair.size != 2 || pair[0].isAside != pair[1].isAside) return this
-        val swapped =
-            widgets.map {
-                when (it) {
-                    pair[0] -> pair[1]
-                    pair[1] -> pair[0]
-                    else -> it
-                }
-            }
-        return copy(widgets = swapped)
+        return copy(widgets = widgets.swap(pair[0], pair[1]))
     }
 }
 
@@ -309,6 +303,16 @@ val Context.preferences: DataStore<Preferences> by dataStore(
     serializer = PreferencesSerializer,
     corruptionHandler = ReplaceFileCorruptionHandler { Preferences() }
 )
+
+/** One of them may be gone by now. The other then stays where it is. */
+private fun <T> List<T>.swap(one: T, other: T): List<T> = map {
+    when {
+        one !in this || other !in this -> it
+        it == one -> other
+        it == other -> one
+        else -> it
+    }
+}
 
 internal object PreferencesSerializer : Serializer<Preferences> {
     private val json = Json {

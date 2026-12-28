@@ -56,6 +56,7 @@
     <string name="hide">Ukryj</string>
     <string name="hide_done">Ukryto. Możesz przywrócić w ustawieniach.</string>
     <string name="app_info">Informacje o aplikacji</string>
+    <string name="uninstall">Odinstaluj</string>
     <string name="name">Nazwa</string>
     <string name="letters">Litery</string>
     <string name="letters_automatic">Wybrane automatycznie. Kliknij, aby zmienić.</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">Ten widżet ma tylko jedną szerokość.</string>
     <string name="widget_one_height">Ten widżet ma tylko jedną wysokość.</string>
     <string name="widget_full">Na ekranie nie ma miejsca na wyższy.</string>
-    <string name="size_and_position">Rozmiar i położenie</string>
+    <string name="widget_size">Rozmiar</string>
     <string name="width">Szerokość</string>
     <string name="widget_page">Strona widżetów</string>
     <string name="to_widget_page">Przenieś na stronę widżetów</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">Po ponownym uruchomieniu przyciski wracają. Grafema ukryje je znowu, gdy tylko Shizuku zacznie działać.</string>
     <string name="settings_hide_text">Po ponownym uruchomieniu przyciski pokazują się na chwilę, a potem Grafema znów je ukrywa.</string>
     <string name="shizuku_needs_gestures">Najpierw włącz gesty Grafemy.</string>
+    <string name="shizuku_needs_home">Najpierw ustaw Grafemę jako ekran główny.</string>
     <string name="shizuku_needed">Najpierw uruchom Shizuku albo zrestartuj telefon, aby przyciski wróciły.</string>
     <string name="shizuku_refused">Telefon odmówił. Sprawdź „%2$s”. Jego odpowiedź: %1$s</string>
     <string name="shizuku_ignored">Telefon przyjął ustawienie, ale zostawił przyciski.</string>
@@ -226,10 +228,10 @@
     <string name="icons_page_summary">Kształt, rozmiar, pakiety ikon i kropki powiadomień.</string>
     <string name="icons_own">Ikony samych aplikacji</string>
     <string name="icons_themed">W kolorach motywu</string>
-    <string name="icons_covered">Aplikacje z ikoną: %1$d z %2$d</string>
+    <string name="icons_used">Aplikacje: %d</string>
     <string name="icons_added">Doda: %d</string>
-    <string name="icons_more_packs">Dla aplikacji bez ikony w tym miejscu</string>
-    <string name="icons_more_packs_summary">Ikona pochodzi z pierwszego pakietu, który ją ma. Dotykaj ich w wybranej kolejności.</string>
+    <string name="icons_order">Czego nie ma w jednym pakiecie, pochodzi z następnego poniżej.</string>
+    <string name="icons_add">Dodaj ikony</string>
     <string name="icons_summary">Tutaj pojawią się pakiety ikon zainstalowane z dowolnego sklepu.</string>
     <string name="icon">Ikona</string>
     <string name="icon_like_others">Jak pozostałe</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">Z osobną ikoną: %d</string>
     <string name="icons_single">Aby zmienić ikonę jednej aplikacji, przytrzymaj ją i kliknij „%s”.</string>
     <string name="icon_shape">Kształt ikon</string>
+    <string name="icon_shape_packs">Pakiety ikon zachowują własny kształt.</string>
     <string name="icon_size">Rozmiar ikon</string>
     <string name="icons_row">W rzędzie na ekranie głównym: %d</string>
     <string name="icons_room">W rzędzie na ekranie głównym: %1$d. Miejsca jest wtedy najwyżej na %2$d dp.</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">Po aktualizacji ustawienia pokazują teraz, co się zmieniło.</string>
     <string name="news_own_icons">Każda aplikacja może mieć inną ikonę: przytrzymaj ją i wybierz ikonę z pakietu albo własny obraz.</string>
     <string name="news_icon_packs">Używaj kilku pakietów ikon naraz: czego brakuje w pierwszym, pochodzi z następnego.</string>
+    <string name="news_uninstall">Przytrzymaj aplikację, aby odinstalować ją z jej menu.</string>
+    <string name="news_icon_order">Pakiety ikon są teraz na jednej liście. Czego nie ma w górnym, pochodzi z następnego poniżej.</string>
+    <string name="news_widget_arrows">„Przenieś” w menu widżetu ma strzałki we wszystkich kierunkach, także na boki.</string>
     <string name="news_moving">Przytrzymaj aplikację lub widżet na ekranie głównym i przeciągnij tam, gdzie chcesz. Tak samo możesz przenieść na ekran główny aplikację z listy.</string>
     <string name="news_preview_size">Pociągnij pasek przy podglądzie w ustawieniach, aby go powiększyć lub zmniejszyć.</string>
     <string name="news_sideways_letters">Litery mają teraz własną wysokość i położenie także na telefonie trzymanym poziomo.</string>

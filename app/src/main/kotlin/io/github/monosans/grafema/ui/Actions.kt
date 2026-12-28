@@ -5,6 +5,7 @@ import android.app.WallpaperManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
 import android.net.Uri
 import android.os.Build
@@ -58,6 +59,18 @@ fun Context.openInfo(app: InstalledApp) = tryOpen {
     val info = app.info
     launcherApps.startAppDetailsActivity(info.componentName, info.user, null, null)
 }
+
+/** Whether the user can uninstall it. The settings of the launcher aren't the place to do so. */
+fun Context.canUninstall(app: InstalledApp): Boolean = app.info.run {
+    applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM == 0 &&
+        componentName.packageName != packageName
+}
+
+/** The system asks the user first. */
+fun Context.uninstall(app: InstalledApp) = tryStart(
+    Intent(Intent.ACTION_DELETE, Uri.fromParts("package", app.info.componentName.packageName, null))
+        .putExtra(Intent.EXTRA_USER, app.user)
+)
 
 fun Context.tryStart(intent: Intent) = tryOpen { startActivity(intent) }
 

@@ -56,6 +56,7 @@
     <string name="hide">隱藏</string>
     <string name="hide_done">已隱藏。你可以在設定中恢復顯示。</string>
     <string name="app_info">應用程式資訊</string>
+    <string name="uninstall">解除安裝</string>
     <string name="name">名稱</string>
     <string name="letters">字母</string>
     <string name="letters_automatic">已自動選擇，輕觸即可變更。</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">這個小工具只有一種寬度。</string>
     <string name="widget_one_height">這個小工具只有一種高度。</string>
     <string name="widget_full">螢幕沒有空間再調高了。</string>
-    <string name="size_and_position">大小和位置</string>
+    <string name="widget_size">大小</string>
     <string name="width">寬度</string>
     <string name="widget_page">小工具頁面</string>
     <string name="to_widget_page">移到小工具頁面</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">重新啟動後按鈕會再次出現。Shizuku 一執行，Grafema 就會再次隱藏它們。</string>
     <string name="settings_hide_text">重新啟動後按鈕會短暫出現，然後 Grafema 會再次隱藏它們。</string>
     <string name="shizuku_needs_gestures">請先開啟 Grafema 的手勢。</string>
+    <string name="shizuku_needs_home">請先將 Grafema 設為主畫面應用程式。</string>
     <string name="shizuku_needed">請先啟動 Shizuku 或將手機重新開機，讓按鈕恢復顯示。</string>
     <string name="shizuku_refused">手機拒絕了。請檢查「%2$s」。手機的回覆：%1$s</string>
     <string name="shizuku_ignored">手機接受了設定，但仍保留按鈕。</string>
@@ -226,10 +228,10 @@
     <string name="icons_page_summary">形狀、大小、圖示包和通知圓點。</string>
     <string name="icons_own">應用程式原本的圖示</string>
     <string name="icons_themed">使用主題顏色</string>
-    <string name="icons_covered">有圖示的應用程式：%1$d/%2$d</string>
+    <string name="icons_used">應用程式：%d</string>
     <string name="icons_added">可補充：%d</string>
-    <string name="icons_more_packs">其中沒有圖示的應用程式</string>
-    <string name="icons_more_packs_summary">圖示取自第一個包含它的圖示包。請依您想要的順序輕觸。</string>
+    <string name="icons_order">一個圖示包裡沒有的圖示，取自它下面的下一個。</string>
+    <string name="icons_add">新增圖示</string>
     <string name="icons_summary">不管從哪個商店安裝的圖示包，都會顯示在這裡。</string>
     <string name="icon">圖示</string>
     <string name="icon_like_others">與其他應用程式相同</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">使用個別圖示的應用程式：%d</string>
     <string name="icons_single">如要變更單一應用程式的圖示，請長按該應用程式，然後輕觸「%s」。</string>
     <string name="icon_shape">圖示形狀</string>
+    <string name="icon_shape_packs">圖示包中的圖示保持自己的形狀。</string>
     <string name="icon_size">圖示大小</string>
     <string name="icons_row">主畫面每列應用程式數：%d</string>
     <string name="icons_room">主畫面每列應用程式數：%1$d。此時最多容得下 %2$d dp。</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">更新後，設定中會顯示有哪些變化。</string>
     <string name="news_own_icons">可以為任何應用程式更換圖示：長按應用程式，從圖示包中選擇，或使用自己的圖片。</string>
     <string name="news_icon_packs">可同時使用多個圖示包：第一個缺少的圖示取自下一個。</string>
+    <string name="news_uninstall">按住應用程式，即可直接從選單中解除安裝。</string>
+    <string name="news_icon_order">圖示包現在都在同一個清單裡。最上面的沒有的圖示，取自它下面的下一個。</string>
+    <string name="news_widget_arrows">小工具選單中的「移動」現在有各個方向的箭頭，也可以左右移動。</string>
     <string name="news_moving">在主畫面上按住應用程式或小工具，直接拖到想要的位置。清單中的應用程式也可以這樣拖到主畫面。</string>
     <string name="news_preview_size">拖動設定中預覽旁的橫條，可以放大或縮小預覽。</string>
     <string name="news_sideways_letters">手機橫放時，字母也有單獨的高度和位置。</string>

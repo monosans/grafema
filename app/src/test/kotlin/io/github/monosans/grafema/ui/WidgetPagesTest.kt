@@ -101,6 +101,20 @@ class WidgetPagesTest {
     }
 
     @Test
+    fun `a row that isn't full goes from one place to the next`() {
+        val starts = mapOf(Place.START to 16.dp, Place.CENTER to 60.dp, Place.END to 104.dp)
+        assertEquals(mapOf(WidgetMove.FORTH to Place.CENTER), placesBeside(16.dp, starts))
+        assertEquals(
+            mapOf(WidgetMove.BACK to Place.START, WidgetMove.FORTH to Place.END),
+            placesBeside(60.dp, starts)
+        )
+        assertEquals(mapOf(WidgetMove.BACK to Place.CENTER), placesBeside(104.dp, starts))
+
+        val full = Place.entries.associateWith { 16.dp + 0.01.dp * it.ordinal }
+        assertEquals(emptyMap<WidgetMove, Place>(), placesBeside(16.dp, full))
+    }
+
+    @Test
     fun `a widget really gets to the other page`() {
         val sizes = WidgetSizes(CellRange(1, 1..4), CellRange(1, 1..4))
         val shown = listOf(Widget(1, 102, 4), Widget(2, 102, 1), Widget(3, 220, 1))

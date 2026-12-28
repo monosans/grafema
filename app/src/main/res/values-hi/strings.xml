@@ -56,6 +56,7 @@
     <string name="hide">छिपाएं</string>
     <string name="hide_done">छिपा दिया गया. इसे सेटिंग में जाकर वापस लाया जा सकता है.</string>
     <string name="app_info">ऐप्लिकेशन की जानकारी</string>
+    <string name="uninstall">अनइंस्टॉल करें</string>
     <string name="name">नाम</string>
     <string name="letters">अक्षर</string>
     <string name="letters_automatic">अपने-आप चुने गए. बदलने के लिए टैप करें.</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">इस विजेट की सिर्फ़ एक चौड़ाई है.</string>
     <string name="widget_one_height">इस विजेट की सिर्फ़ एक ऊंचाई है.</string>
     <string name="widget_full">स्क्रीन पर इससे ऊंचे विजेट के लिए जगह नहीं है.</string>
-    <string name="size_and_position">साइज़ और जगह</string>
+    <string name="widget_size">साइज़</string>
     <string name="width">चौड़ाई</string>
     <string name="widget_page">विजेट पेज</string>
     <string name="to_widget_page">विजेट पेज पर ले जाएं</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">रीस्टार्ट होने पर बटन वापस आ जाते हैं. Shizuku चालू होते ही Grafema उन्हें फिर छिपा देता है.</string>
     <string name="settings_hide_text">रीस्टार्ट होने पर बटन पल भर के लिए दिखते हैं, फिर Grafema उन्हें छिपा देता है.</string>
     <string name="shizuku_needs_gestures">पहले Grafema के जेस्चर चालू करें.</string>
+    <string name="shizuku_needs_home">पहले Grafema को होम स्क्रीन के तौर पर सेट करें.</string>
     <string name="shizuku_needed">पहले Shizuku शुरू करें या फ़ोन रीस्टार्ट करें, ताकि बटन वापस आ जाएं.</string>
     <string name="shizuku_refused">फ़ोन ने मना कर दिया. \"%2$s\" देखें. उसका जवाब: %1$s</string>
     <string name="shizuku_ignored">फ़ोन ने सेटिंग मान ली, लेकिन बटन नहीं हटाए.</string>
@@ -226,10 +228,10 @@
     <string name="icons_page_summary">आकार, साइज़, आइकॉन पैक और सूचनाएं बताने वाले डॉट.</string>
     <string name="icons_own">ऐप के अपने आइकॉन</string>
     <string name="icons_themed">थीम के रंगों में</string>
-    <string name="icons_covered">आइकॉन वाले ऐप: %2$d में से %1$d</string>
+    <string name="icons_used">ऐप: %d</string>
     <string name="icons_added">और जोड़ेगा: %d</string>
-    <string name="icons_more_packs">जिन ऐप का आइकॉन वहाँ नहीं है</string>
-    <string name="icons_more_packs_summary">आइकॉन उस पहले पैक से आता है जिसमें वह है। अपने मनचाहे क्रम में उन पर टैप करें।</string>
+    <string name="icons_order">जो आइकॉन एक पैक में नहीं है, वह उसके नीचे वाले पैक से आता है।</string>
+    <string name="icons_add">आइकॉन जोड़ें</string>
     <string name="icons_summary">किसी भी स्टोर से इंस्टॉल किए गए आइकॉन पैक यहां दिखेंगे.</string>
     <string name="icon">आइकॉन</string>
     <string name="icon_like_others">बाकी ऐप जैसा</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">अलग आइकॉन वाले: %d</string>
     <string name="icons_single">किसी एक ऐप का आइकॉन बदलने के लिए, उसे दबाकर रखें और \"%s\" पर टैप करें.</string>
     <string name="icon_shape">आइकॉन का आकार</string>
+    <string name="icon_shape_packs">आइकॉन पैक अपना ही आकार रखते हैं.</string>
     <string name="icon_size">आइकॉन का साइज़</string>
     <string name="icons_row">होम स्क्रीन पर एक लाइन में: %d</string>
     <string name="icons_room">होम स्क्रीन पर एक लाइन में: %1$d. इसमें ज़्यादा से ज़्यादा %2$d dp की जगह है.</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">अपडेट के बाद अब सेटिंग में दिखता है कि क्या बदला है।</string>
     <string name="news_own_icons">किसी भी ऐप को दूसरा आइकॉन दें: उसे दबाकर रखें और आइकॉन पैक से या अपनी कोई तस्वीर चुनें।</string>
     <string name="news_icon_packs">एक साथ कई आइकॉन पैक इस्तेमाल करें: जो पहले में नहीं है, वह अगले से आता है।</string>
+    <string name="news_uninstall">ऐप को दबाकर रखें और उसे सीधे मेन्यू से अनइंस्टॉल करें।</string>
+    <string name="news_icon_order">आइकॉन पैक अब एक ही सूची में हैं। जो सबसे ऊपर वाले में नहीं है, वह उसके नीचे वाले से आता है।</string>
+    <string name="news_widget_arrows">विजेट के मेन्यू में \"जगह बदलें\" पर हर दिशा के तीर मिलते हैं, दाएँ-बाएँ के भी।</string>
     <string name="news_moving">होम स्क्रीन पर किसी ऐप या विजेट को दबाकर रखें और जहाँ चाहें वहाँ खींचें। सूची का ऐप भी इसी तरह होम स्क्रीन पर लाया जा सकता है।</string>
     <string name="news_preview_size">सेटिंग में प्रीव्यू के पास की पट्टी खींचकर उसे बड़ा या छोटा करें।</string>
     <string name="news_sideways_letters">फ़ोन आड़ा होने पर भी अब अक्षरों की अपनी ऊँचाई और जगह है।</string>

@@ -175,8 +175,7 @@ fun Home(
         if (mover != null && carried == null) {
             val isAtEnd = preferences.sides.last() == RailSide.END
             MoveStrip(
-                mover = mover,
-                columns = columnsIn(preferences, homeAppsWidth(preferences)),
+                ways = mover.waysIn(columnsIn(preferences, homeAppsWidth(preferences))).all,
                 onDone = { state.moving = null },
                 modifier =
                     Modifier
@@ -509,7 +508,7 @@ fun HomeMenu(
 }
 
 val MAX_ROW = 420.dp
-private val BOTTOM_PADDING = 16.dp
+val BOTTOM_PADDING = 16.dp
 
 /** In milliseconds. More than enough unless there is no space left on the device. */
 private const val SAVING = 1000L

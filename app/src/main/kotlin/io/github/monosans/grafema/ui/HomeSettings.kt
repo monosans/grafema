@@ -2,18 +2,14 @@ package io.github.monosans.grafema.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -21,15 +17,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -189,7 +182,7 @@ fun PlaceChoices(title: String, place: Place, onChoose: (Place) -> Unit) {
 
 /** In the order they are on the screen. */
 @Composable
-fun placeNames(): List<Pair<Place, String>> {
+private fun placeNames(): List<Pair<Place, String>> {
     val left = stringResource(R.string.rail_left)
     val right = stringResource(R.string.rail_right)
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
@@ -314,45 +307,4 @@ private fun WidgetRows(widgets: List<Widget>, launcher: Launcher, isAside: Boole
         shapes = ListItemDefaults.segmentedShapes(widgets.size, widgets.size + 1),
         onClick = { context.tryStart(WidgetsActivity.intent(context, isAside)) }
     )
-}
-
-/**
- * @param count Rows in the group, the one that adds more included.
- * @param onMove Gets -1 to move up and 1 to move down.
- */
-@Composable
-private fun EditRow(
-    name: String,
-    position: Int,
-    count: Int,
-    onMove: (Int) -> Unit,
-    onRemove: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier,
-        shape = ListItemDefaults.segmentedShapes(position, count).shape,
-        color = MaterialTheme.colorScheme.surfaceBright
-    ) {
-        Row(
-            Modifier.padding(16.dp, 8.dp, 4.dp, 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                name,
-                Modifier.weight(1f).padding(end = 12.dp),
-                overflow = TextOverflow.Ellipsis,
-                maxLines = 1
-            )
-            IconButton({ onMove(-1) }, enabled = position > 0) {
-                Icon(painterResource(R.drawable.ic_up), stringResource(R.string.move_up))
-            }
-            IconButton({ onMove(1) }, enabled = position < count - 2) {
-                Icon(painterResource(R.drawable.ic_down), stringResource(R.string.move_down))
-            }
-            IconButton(onRemove) {
-                Icon(painterResource(R.drawable.ic_close), stringResource(R.string.remove))
-            }
-        }
-    }
 }

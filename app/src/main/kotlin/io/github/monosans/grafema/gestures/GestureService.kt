@@ -211,6 +211,8 @@ class GestureService : AccessibilityService() {
                     fitStrips()
                 }
         }
+        // An app that is open without the gestures needs the bottom edge once the buttons are gone.
+        scope.launch { buttonChanges.collect { fitSoon() } }
         scope.launch { link.pause.collect { disableSelf() } }
         scope.launch {
             link.stop.collect {

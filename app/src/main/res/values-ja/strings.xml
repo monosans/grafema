@@ -56,6 +56,7 @@
     <string name="hide">非表示</string>
     <string name="hide_done">非表示にしました。設定で元に戻せます。</string>
     <string name="app_info">アプリ情報</string>
+    <string name="uninstall">アンインストール</string>
     <string name="name">名前</string>
     <string name="letters">見出し</string>
     <string name="letters_automatic">自動で選択されています。タップして変更できます。</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">このウィジェットの幅は 1 種類だけです。</string>
     <string name="widget_one_height">このウィジェットの高さは 1 種類だけです。</string>
     <string name="widget_full">これより高くすると画面に収まりません。</string>
-    <string name="size_and_position">サイズと位置</string>
+    <string name="widget_size">サイズ</string>
     <string name="width">幅</string>
     <string name="widget_page">ウィジェットページ</string>
     <string name="to_widget_page">ウィジェットページへ移動</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">再起動するとボタンは戻ります。Shizuku が動き出すと、Grafema がまたボタンを隠します。</string>
     <string name="settings_hide_text">再起動するとボタンが一瞬表示され、その後 Grafema がまた隠します。</string>
     <string name="shizuku_needs_gestures">先に Grafema のジェスチャーをオンにしてください。</string>
+    <string name="shizuku_needs_home">先に Grafema をホームアプリに設定してください。</string>
     <string name="shizuku_needed">先に Shizuku を起動するか、スマートフォンを再起動して、ボタンを表示してください。</string>
     <string name="shizuku_refused">スマートフォンに拒否されました。「%2$s」を確認してください。応答: %1$s</string>
     <string name="shizuku_ignored">設定は受け付けられましたが、ボタンは残っています。</string>
@@ -226,10 +228,10 @@
     <string name="icons_page_summary">形、サイズ、アイコンパック、通知ドット。</string>
     <string name="icons_own">アプリのアイコン</string>
     <string name="icons_themed">テーマの色</string>
-    <string name="icons_covered">アイコンのあるアプリ: %1$d/%2$d</string>
+    <string name="icons_used">アプリ: %d</string>
     <string name="icons_added">追加: %d</string>
-    <string name="icons_more_packs">アイコンがないアプリ用</string>
-    <string name="icons_more_packs_summary">最初に見つかったパックのアイコンを使います。使いたい順にタップしてください。</string>
+    <string name="icons_order">パックにないアイコンは、その下のパックから使います。</string>
+    <string name="icons_add">アイコンを追加</string>
     <string name="icons_summary">アイコンパックをインストールすると、どのストアのものでもここに表示されます。</string>
     <string name="icon">アイコン</string>
     <string name="icon_like_others">ほかと同じ</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">個別のアイコンを使うアプリ: %d</string>
     <string name="icons_single">1つのアプリだけアイコンを変えるには、アプリを長押しして「%s」をタップします。</string>
     <string name="icon_shape">アイコンの形</string>
+    <string name="icon_shape_packs">アイコンパックのアイコンは元の形のままです。</string>
     <string name="icon_size">アイコンのサイズ</string>
     <string name="icons_row">ホーム画面の 1 行のアプリ数：%d</string>
     <string name="icons_room">ホーム画面の 1 行のアプリ数：%1$d。この場合は最大 %2$d dp まで入ります。</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
     <string name="news_own_icons">アプリごとにアイコンを変えられます。長押しして、アイコンパックか自分の画像から選んでください。</string>
     <string name="news_icon_packs">複数のアイコンパックを同時に使えます。最初のパックにないアイコンは次のパックから補います。</string>
+    <string name="news_uninstall">アプリを長押しすると、メニューからすぐにアンインストールできます。</string>
+    <string name="news_icon_order">アイコンパックが 1 つのリストになりました。一番上にないものは、その下のパックから使います。</string>
+    <string name="news_widget_arrows">ウィジェットのメニューの「移動」に、左右を含むすべての方向の矢印があります。</string>
     <string name="news_moving">ホーム画面のアプリやウィジェットを長押しして、そのまま好きな場所へドラッグできます。一覧のアプリも同じようにホーム画面へ運べます。</string>
     <string name="news_preview_size">設定のプレビューの横にあるバーを引くと、大きさを変えられます。</string>
     <string name="news_sideways_letters">スマートフォンを横にしたときも、文字の高さと位置を別に設定できます。</string>

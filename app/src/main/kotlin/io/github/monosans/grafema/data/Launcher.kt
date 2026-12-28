@@ -104,7 +104,9 @@ class Launcher(private val context: Context) {
             .map { it.apps }
             .transformLatest { apps ->
                 emit(SearchIndex(apps, otherNames))
-                otherNames = readOtherNames(apps)
+                val locales = (systemLocales() + Locale.ENGLISH).distinct()
+                otherNames = readOtherNames(apps, locales)
+                otherLocales = locales
                 emit(SearchIndex(apps, otherNames))
             }.stateIn(scope, SharingStarted.Lazily, null)
 
@@ -112,18 +114,16 @@ class Launcher(private val context: Context) {
     private var otherNames = emptyMap<Any, Set<String>>()
     private var otherLocales = emptyList<Locale>()
 
-    private suspend fun readOtherNames(apps: List<App>): Map<Any, Set<String>> =
-        withContext(Dispatchers.IO) {
-            val locales = (systemLocales() + Locale.ENGLISH).distinct()
-            val known = if (locales == otherLocales) otherNames else emptyMap()
-            val names =
-                apps.map(App::installed).associate {
-                    ensureActive()
-                    it.iconKey to (known[it.iconKey] ?: it.namesIn(context, locales))
-                }
-            otherLocales = locales
-            names
+    private suspend fun readOtherNames(
+        apps: List<App>,
+        locales: List<Locale>
+    ): Map<Any, Set<String>> = withContext(Dispatchers.IO) {
+        val known = if (locales == otherLocales) otherNames else emptyMap()
+        apps.map(App::installed).associate {
+            ensureActive()
+            it.iconKey to (known[it.iconKey] ?: it.namesIn(context, locales))
         }
+    }
 
     /**
      * The system changes the configuration along with the wallpaper colors, the dark theme and the
@@ -136,12 +136,17 @@ class Launcher(private val context: Context) {
 
     /** Whether this is the default home screen, which decides about [refresh], may have changed. */
     fun onHomeShown() {
-        refresh.tryEmit(Unit)
+        onShortcutsChanged()
         if (catalog.value?.preferences?.gesturesPaused == false) return
         scope.launch {
             val isPaused = context.preferences.data.first().gesturesPaused
             if (isPaused && context.resumeGestures()) save { it.copy(gesturesPaused = false) }
         }
+    }
+
+    /** The system tells of a new shortcut only sometimes. */
+    fun onShortcutsChanged() {
+        refresh.tryEmit(Unit)
     }
 
     /** Whether the gestures can go off for an app, which then needs the buttons to be there. */
@@ -188,9 +193,10 @@ class Launcher(private val context: Context) {
 
     fun setEveryWord(enabled: Boolean) = edit { it.copy(everyWord = enabled) }
 
-    fun setIconPack(pack: String?) = edit { it.withIconPack(pack) }
+    fun setIconSource(source: String, isUsed: Boolean) = edit { it.withIconSource(source, isUsed) }
 
-    fun setMoreIconPack(pack: String, isUsed: Boolean) = edit { it.withMoreIconPack(pack, isUsed) }
+    /** Puts [one] in the place of [other], and [other] in the place of [one]. */
+    fun swapIconSources(one: String, other: String) = edit { it.withSwappedIconSources(one, other) }
 
     fun setSecondLanguage(language: String?) = edit { it.copy(secondLanguage = language) }
 
@@ -209,8 +215,6 @@ class Launcher(private val context: Context) {
     fun setPlace(place: Place) = edit { it.copy(place = place) }
 
     fun setTopPlace(place: Place) = edit { it.copy(topPlace = place) }
-
-    fun setWidgetsLow(low: Boolean) = edit { it.copy(widgetsLow = low) }
 
     fun setGridNames(shown: Boolean) = edit { it.copy(gridNames = shown) }
 
@@ -250,7 +254,7 @@ class Launcher(private val context: Context) {
                 customizations = it.customizations - app.key
             )
         }
-        refresh.tryEmit(Unit)
+        onShortcutsChanged()
     }
 
     /** Puts the widget with this [id] on the home screen or the page beside it. */
@@ -270,13 +274,8 @@ class Launcher(private val context: Context) {
         }
     }
 
-    fun changeWidget(widget: Widget, change: Widget.() -> Widget) =
-        changeWidgets(listOf(widget), change)
-
-    /** Changes all these [widgets] or none of them. */
-    fun changeWidgets(widgets: List<Widget>, change: Widget.() -> Widget) = edit { preferences ->
-        val ids = widgets.map(Widget::id)
-        val changed = preferences.widgets.map { if (it.id in ids) it.change() else it }
+    fun changeWidget(widget: Widget, change: Widget.() -> Widget) = edit { preferences ->
+        val changed = preferences.widgets.map { if (it.id == widget.id) it.change() else it }
         preferences.copy(widgets = changed)
     }
 
@@ -451,14 +450,6 @@ class Launcher(private val context: Context) {
         true
     } catch (_: IOException) {
         false
-    }
-
-    private fun <T> List<T>.swap(one: T, other: T): List<T> = map {
-        when (it) {
-            one -> other
-            other -> one
-            else -> it
-        }
     }
 
     private fun iconsOf(preferences: Preferences, colors: SystemColors, screen: Screen): Icons {

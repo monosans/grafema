@@ -8,6 +8,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
 import android.net.MailTo
 import android.net.Uri
@@ -75,10 +76,12 @@ import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
 import io.github.monosans.grafema.data.ICON_SIZES
 import io.github.monosans.grafema.data.IconChoice
+import io.github.monosans.grafema.data.InstalledApp
 import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.PREVIEW_SIZES
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
@@ -892,6 +895,7 @@ class HomeActivityTest {
                 initialLayout = android.R.layout.simple_list_item_1
                 minWidth = 300
                 minHeight = 200
+                resizeMode = AppWidgetProviderInfo.RESIZE_BOTH
             }
         val receiver = ActivityInfo().apply { nonLocalizedLabel = "Widget $id" }
         ReflectionHelpers.setField(info, "providerInfo", receiver)
@@ -1333,6 +1337,50 @@ class HomeActivityTest {
     }
 
     @Test
+    fun `the arrows move a widget in every direction`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
+            for (id in 1..2) addWidget(id)
+            fun widgets() = launcher.catalog.value?.preferences?.widgets.orEmpty()
+            compose.waitUntil(TIMEOUT) { widgets().size == 2 }
+            launcher.changeWidget(widgets().first()) { copy(columns = 1) }
+            launcher.changeWidget(widgets().last()) { copy(columns = 4) }
+            compose.waitUntil(TIMEOUT) { widgets().map(Widget::columns) == listOf(1, 4) }
+            compose.waitForIdle()
+            it.onActivity { home ->
+                (home.window.decorView as ViewGroup)
+                    .descendants
+                    .filterIsInstance<WidgetView>()
+                    .single { view -> view.appWidgetId == 1 }
+                    .onHold()
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Move"), TIMEOUT)
+            compose.onNodeWithText("Move").performClick()
+            compose.waitUntilAtLeastOneExists(hasContentDescription("Move right"), TIMEOUT)
+            compose.onNodeWithContentDescription("Search").assertDoesNotExist()
+
+            fun tap(arrow: String) {
+                compose.onNodeWithContentDescription(arrow).performClick()
+                compose.waitForIdle()
+            }
+            compose.onNodeWithContentDescription("Move left").assertIsNotEnabled()
+            for (place in listOf(Place.CENTER, Place.END)) {
+                tap("Move right")
+                compose.waitUntil(TIMEOUT) { widgets().first().place == place }
+                compose.waitForIdle()
+            }
+            compose.onNodeWithContentDescription("Move right").assertIsNotEnabled()
+            tap("Move down")
+            compose.waitUntil(TIMEOUT) { widgets().map(Widget::id) == listOf(2, 1) }
+            assertEquals(Place.END, widgets().last().place)
+            tap("Done")
+            compose.waitUntilAtLeastOneExists(hasContentDescription("Search"), TIMEOUT)
+        }
+    }
+
+    @Test
     fun `the menu of an app fits the place it is held at`() {
         install("Atlas", "Maps")
         skipIntroduction()
@@ -1366,6 +1414,74 @@ class HomeActivityTest {
             compose.waitUntilDoesNotExist(hasText("Add to home screen"), TIMEOUT)
             compose.onNodeWithText("Icon, name and letters").assertExists()
             compose.onNodeWithText("Remove from home screen").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun `an app is uninstalled from its menu unless it came with the phone`() {
+        install("Atlas")
+        skipIntroduction()
+        val context = RuntimeEnvironment.getApplication()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
+            val atlas = launcher.catalog.value!!.apps.single()
+            launcher.setFavorite(atlas.key, true)
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+
+            compose.onNodeWithText("Atlas").performTouchInput { longClick() }
+            compose.waitUntilAtLeastOneExists(hasText("Uninstall"), TIMEOUT)
+            compose.onNodeWithText("Uninstall").performClick()
+            val request = shadowOf(context).nextStartedActivity
+            val info = (atlas.installed as InstalledApp).info
+            assertEquals(Intent.ACTION_DELETE, request.action)
+            assertEquals("package:${info.componentName.packageName}", request.dataString)
+            compose.waitUntilDoesNotExist(hasText("Uninstall"), TIMEOUT)
+
+            info.applicationInfo.flags = ApplicationInfo.FLAG_SYSTEM
+            compose.onNodeWithText("Atlas").performTouchInput { longClick() }
+            compose.waitUntilAtLeastOneExists(hasText("App info"), TIMEOUT)
+            compose.onNodeWithText("Uninstall").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun `icon packs are put in order with plain buttons`() {
+        val context = RuntimeEnvironment.getApplication()
+        for (name in listOf("one", "two")) {
+            val pack = ComponentName("pack.$name", "Main")
+            shadowOf(context.packageManager).run {
+                addActivityIfNotPresent(pack)
+                addIntentFilterForActivity(
+                    pack,
+                    IntentFilter("org.adw.launcher.THEMES").apply {
+                        addCategory(Intent.CATEGORY_DEFAULT)
+                    }
+                )
+            }
+        }
+        install("Atlas")
+        skipIntroduction()
+
+        fun sources() = launcher.catalog.value?.preferences?.iconSources
+
+        fun button(name: String, pack: String) =
+            hasContentDescription(name) and hasAnySibling(hasText(pack))
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.ICONS)).use {
+            for (name in listOf("one", "two")) {
+                compose.waitUntilAtLeastOneExists(hasText("pack.$name"), TIMEOUT)
+                compose.onNodeWithText("pack.$name").performScrollTo().performClick()
+                compose.waitUntil(TIMEOUT) { sources()?.lastOrNull() == "pack.$name" }
+                compose.waitForIdle()
+            }
+            assertEquals(listOf("pack.one", "pack.two"), sources())
+            compose.onNode(button("Move up", "pack.two")).performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { sources() == listOf("pack.two", "pack.one") }
+            compose.waitForIdle()
+            compose.onNode(button("Remove", "pack.two")).performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { sources() == listOf("pack.one") }
+            compose.waitForIdle()
+            // A single one has nowhere to go.
+            compose.onAllNodesWithContentDescription("Move up").assertCountEquals(0)
         }
     }
 

@@ -56,6 +56,7 @@
     <string name="hide">إخفاء</string>
     <string name="hide_done">تم الإخفاء. يمكنك إظهاره مجددًا من الإعدادات.</string>
     <string name="app_info">معلومات التطبيق</string>
+    <string name="uninstall">إلغاء التثبيت</string>
     <string name="name">الاسم</string>
     <string name="letters">الحروف</string>
     <string name="letters_automatic">تم اختيارها تلقائيًا. انقر لتغييرها.</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">لهذا التطبيق المصغّر عرض واحد فقط.</string>
     <string name="widget_one_height">لهذا التطبيق المصغّر ارتفاع واحد فقط.</string>
     <string name="widget_full">لا مكان على الشاشة لارتفاع أكبر.</string>
-    <string name="size_and_position">الحجم والموضع</string>
+    <string name="widget_size">الحجم</string>
     <string name="width">العرض</string>
     <string name="widget_page">صفحة التطبيقات المصغّرة</string>
     <string name="to_widget_page">نقل إلى صفحة التطبيقات المصغّرة</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">تعود الأزرار بعد إعادة التشغيل. يخفيها Grafema مجددًا فور تشغيل Shizuku.</string>
     <string name="settings_hide_text">بعد إعادة التشغيل تظهر الأزرار للحظة، ثم يخفيها Grafema مجددًا.</string>
     <string name="shizuku_needs_gestures">فعّل إيماءات Grafema أولًا.</string>
+    <string name="shizuku_needs_home">عيّن Grafema كشاشة رئيسية أولًا.</string>
     <string name="shizuku_needed">شغِّل Shizuku أو أعِد تشغيل الهاتف أولاً لتعود الأزرار.</string>
     <string name="shizuku_refused">رفض الهاتف. تحقق من \"%2$s\". رده: %1$s</string>
     <string name="shizuku_ignored">قبل الهاتف الإعداد لكنه أبقى الأزرار.</string>
@@ -226,10 +228,10 @@
     <string name="icons_page_summary">الشكل والحجم وحِزم الرموز ونقاط الإشعارات.</string>
     <string name="icons_own">رموز التطبيقات الأصلية</string>
     <string name="icons_themed">بألوان المظهر</string>
-    <string name="icons_covered">التطبيقات التي لها رمز: %1$d من %2$d</string>
+    <string name="icons_used">التطبيقات: %d</string>
     <string name="icons_added">تضيف: %d</string>
-    <string name="icons_more_packs">للتطبيقات التي ليس لها رمز فيها</string>
-    <string name="icons_more_packs_summary">يؤخذ الرمز من أول حزمة تحتوي عليه. اضغط عليها بالترتيب الذي تريده.</string>
+    <string name="icons_order">ما ينقص حزمة يؤخذ من الحزمة التالية أسفلها.</string>
+    <string name="icons_add">إضافة رموز</string>
     <string name="icons_summary">تظهر هنا حِزم الرموز التي تثبّتها من أي متجر.</string>
     <string name="icon">الرمز</string>
     <string name="icon_like_others">مثل البقية</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">برمز خاص بها: %d</string>
     <string name="icons_single">لتغيير رمز تطبيق واحد، انقر عليه مع الاستمرار، ثم انقر على \"%s\".</string>
     <string name="icon_shape">شكل الرموز</string>
+    <string name="icon_shape_packs">تحتفظ حزم الأيقونات بشكل أيقوناتها.</string>
     <string name="icon_size">حجم الرموز</string>
     <string name="icons_row">في الصف على الشاشة الرئيسية: %d</string>
     <string name="icons_room">في الصف على الشاشة الرئيسية: %1$d. يتسع ذلك لما لا يزيد عن %2$d dp.</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">بعد كل تحديث تعرض الإعدادات الآن ما الذي تغيّر.</string>
     <string name="news_own_icons">امنح أي تطبيق رمزًا آخر: اضغط عليه مطولًا واختر رمزًا من حزمة رموز أو صورة من صورك.</string>
     <string name="news_icon_packs">استخدم عدة حزم رموز معًا: ما ينقص الأولى يأتي من التالية.</string>
+    <string name="news_uninstall">اضغط مطولًا على تطبيق لإلغاء تثبيته من قائمته مباشرة.</string>
+    <string name="news_icon_order">أصبحت حزم الرموز في قائمة واحدة. ما ينقص الحزمة العليا يؤخذ من التالية أسفلها.</string>
+    <string name="news_widget_arrows">يعرض الخيار \"نقل\" في قائمة التطبيق المصغّر أسهمًا لكل الاتجاهات، بما فيها الجانبان.</string>
     <string name="news_moving">اضغط مطولًا على تطبيق أو تطبيق مصغّر في الشاشة الرئيسية واسحبه إلى المكان الذي تريده. ويمكنك سحب تطبيق من القائمة إليها بالطريقة نفسها.</string>
     <string name="news_preview_size">اسحب الشريط بجانب المعاينة في الإعدادات لتكبيرها أو تصغيرها.</string>
     <string name="news_sideways_letters">للحروف الآن ارتفاع وموضع خاصان أيضًا عندما يكون الهاتف أفقيًا.</string>

@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
@@ -145,7 +146,10 @@ fun NumberSlider(
                     onSlide(it.roundToInt())
                 },
                 modifier =
-                    Modifier.padding(horizontal = 24.dp).semantics { contentDescription = title },
+                    Modifier.padding(horizontal = 24.dp).semantics {
+                        contentDescription = title
+                        stateDescription = "${state.number}$unit"
+                    },
                 enabled = enabled,
                 onValueChangeFinished = { onChoose(state.number) },
                 colors = colors,

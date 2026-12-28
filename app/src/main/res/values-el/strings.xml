@@ -56,6 +56,7 @@
     <string name="hide">Απόκρυψη</string>
     <string name="hide_done">Αποκρύφτηκε. Μπορείτε να την επαναφέρετε στις ρυθμίσεις.</string>
     <string name="app_info">Πληροφορίες εφαρμογής</string>
+    <string name="uninstall">Απεγκατάσταση</string>
     <string name="name">Όνομα</string>
     <string name="letters">Γράμματα</string>
     <string name="letters_automatic">Επιλέχθηκαν αυτόματα. Πατήστε για αλλαγή.</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">Αυτό το γραφικό στοιχείο έχει μόνο ένα πλάτος.</string>
     <string name="widget_one_height">Αυτό το γραφικό στοιχείο έχει μόνο ένα ύψος.</string>
     <string name="widget_full">Η οθόνη δεν έχει χώρο για ψηλότερο.</string>
-    <string name="size_and_position">Μέγεθος και θέση</string>
+    <string name="widget_size">Μέγεθος</string>
     <string name="width">Πλάτος</string>
     <string name="widget_page">Σελίδα γραφικών στοιχείων</string>
     <string name="to_widget_page">Μετακίνηση στη σελίδα γραφικών στοιχείων</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">Μετά από επανεκκίνηση τα κουμπιά επιστρέφουν. Το Grafema τα κρύβει ξανά μόλις λειτουργήσει το Shizuku.</string>
     <string name="settings_hide_text">Μετά από επανεκκίνηση τα κουμπιά εμφανίζονται για λίγο και το Grafema τα κρύβει ξανά.</string>
     <string name="shizuku_needs_gestures">Ενεργοποιήστε πρώτα τις κινήσεις του Grafema.</string>
+    <string name="shizuku_needs_home">Ορίστε πρώτα το Grafema ως αρχική οθόνη.</string>
     <string name="shizuku_needed">Πρώτα εκκινήστε το Shizuku ή επανεκκινήστε το τηλέφωνο, για να επιστρέψουν τα κουμπιά.</string>
     <string name="shizuku_refused">Το τηλέφωνο αρνήθηκε. Ελέγξτε το «%2$s». Η απάντησή του: %1$s</string>
     <string name="shizuku_ignored">Το τηλέφωνο δέχτηκε τη ρύθμιση αλλά κράτησε τα κουμπιά.</string>
@@ -226,10 +228,10 @@
     <string name="icons_page_summary">Σχήμα, μέγεθος, πακέτα εικονιδίων και κουκκίδες ειδοποίησης.</string>
     <string name="icons_own">Τα εικονίδια των εφαρμογών</string>
     <string name="icons_themed">Στα χρώματα του θέματος</string>
-    <string name="icons_covered">Εφαρμογές με εικονίδιο: %1$d από %2$d</string>
+    <string name="icons_used">Εφαρμογές: %d</string>
     <string name="icons_added">Προσθέτει: %d</string>
-    <string name="icons_more_packs">Για εφαρμογές χωρίς εικονίδιο εκεί</string>
-    <string name="icons_more_packs_summary">Το εικονίδιο προέρχεται από το πρώτο πακέτο που το έχει. Πατήστε τα με τη σειρά που θέλετε.</string>
+    <string name="icons_order">Ό,τι λείπει από ένα πακέτο έρχεται από το επόμενο πιο κάτω.</string>
+    <string name="icons_add">Προσθήκη εικονιδίων</string>
     <string name="icons_summary">Εδώ εμφανίζονται τα πακέτα εικονιδίων που εγκαθιστάτε από οποιοδήποτε κατάστημα.</string>
     <string name="icon">Εικονίδιο</string>
     <string name="icon_like_others">Όπως οι άλλες</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">Με ξεχωριστό εικονίδιο: %d</string>
     <string name="icons_single">Για να αλλάξετε το εικονίδιο μίας μόνο εφαρμογής, πατήστε την παρατεταμένα και μετά πατήστε «%s».</string>
     <string name="icon_shape">Σχήμα εικονιδίων</string>
+    <string name="icon_shape_packs">Τα πακέτα εικονιδίων διατηρούν το δικό τους σχήμα.</string>
     <string name="icon_size">Μέγεθος εικονιδίων</string>
     <string name="icons_row">Ανά σειρά στην αρχική οθόνη: %d</string>
     <string name="icons_room">Ανά σειρά στην αρχική οθόνη: %1$d. Έτσι χωρούν το πολύ %2$d dp.</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">Μετά από μια ενημέρωση, οι ρυθμίσεις δείχνουν πλέον τι άλλαξε.</string>
     <string name="news_own_icons">Δώστε σε κάθε εφαρμογή άλλο εικονίδιο: κρατήστε την πατημένη και επιλέξτε από ένα πακέτο εικονιδίων ή μια δική σας εικόνα.</string>
     <string name="news_icon_packs">Χρησιμοποιήστε πολλά πακέτα εικονιδίων μαζί: ό,τι λείπει από το πρώτο έρχεται από το επόμενο.</string>
+    <string name="news_uninstall">Κρατήστε πατημένη μια εφαρμογή για να την απεγκαταστήσετε από το μενού της.</string>
+    <string name="news_icon_order">Τα πακέτα εικονιδίων είναι πλέον σε μία λίστα. Ό,τι λείπει από το πρώτο έρχεται από το επόμενο πιο κάτω.</string>
+    <string name="news_widget_arrows">Η «Μετακίνηση» στο μενού ενός γραφικού στοιχείου έχει βέλη για κάθε κατεύθυνση, και στο πλάι.</string>
     <string name="news_moving">Κρατήστε πατημένη μια εφαρμογή ή ένα γραφικό στοιχείο στην αρχική οθόνη και σύρετε όπου θέλετε. Με τον ίδιο τρόπο φέρνετε εκεί και μια εφαρμογή από τη λίστα.</string>
     <string name="news_preview_size">Τραβήξτε τη γραμμή δίπλα στην προεπισκόπηση στις ρυθμίσεις για να τη μεγαλώσετε ή να τη μικρύνετε.</string>
     <string name="news_sideways_letters">Τα γράμματα έχουν δικό τους ύψος και θέση και με το τηλέφωνο οριζόντια.</string>

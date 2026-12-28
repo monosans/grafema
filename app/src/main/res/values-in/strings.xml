@@ -56,6 +56,7 @@
     <string name="hide">Sembunyikan</string>
     <string name="hide_done">Disembunyikan. Anda dapat memunculkannya lagi di setelan.</string>
     <string name="app_info">Info aplikasi</string>
+    <string name="uninstall">Uninstal</string>
     <string name="name">Nama</string>
     <string name="letters">Huruf</string>
     <string name="letters_automatic">Dipilih otomatis. Ketuk untuk mengubah.</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">Widget ini hanya punya satu lebar.</string>
     <string name="widget_one_height">Widget ini hanya punya satu tinggi.</string>
     <string name="widget_full">Layar tidak punya ruang untuk yang lebih tinggi.</string>
-    <string name="size_and_position">Ukuran dan posisi</string>
+    <string name="widget_size">Ukuran</string>
     <string name="width">Lebar</string>
     <string name="widget_page">Halaman widget</string>
     <string name="to_widget_page">Pindahkan ke halaman widget</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">Setelah dimulai ulang, tombol muncul lagi. Grafema menyembunyikannya lagi begitu Shizuku berjalan.</string>
     <string name="settings_hide_text">Setelah dimulai ulang, tombol muncul sebentar, lalu Grafema menyembunyikannya lagi.</string>
     <string name="shizuku_needs_gestures">Aktifkan dulu gestur Grafema.</string>
+    <string name="shizuku_needs_home">Jadikan Grafema layar utama dulu.</string>
     <string name="shizuku_needed">Jalankan Shizuku atau mulai ulang ponsel dulu agar tombolnya kembali.</string>
     <string name="shizuku_refused">Ponsel menolak. Periksa \"%2$s\". Jawabannya: %1$s</string>
     <string name="shizuku_ignored">Ponsel menerima setelan itu, tetapi mempertahankan tombol.</string>
@@ -226,10 +228,10 @@
     <string name="icons_page_summary">Bentuk, ukuran, paket ikon, dan titik notifikasi.</string>
     <string name="icons_own">Ikon asli aplikasi</string>
     <string name="icons_themed">Dengan warna tema</string>
-    <string name="icons_covered">Aplikasi dengan ikon: %1$d dari %2$d</string>
+    <string name="icons_used">Aplikasi: %d</string>
     <string name="icons_added">Menambah: %d</string>
-    <string name="icons_more_packs">Untuk aplikasi tanpa ikon di sana</string>
-    <string name="icons_more_packs_summary">Ikon diambil dari paket pertama yang memilikinya. Ketuk sesuai urutan yang Anda inginkan.</string>
+    <string name="icons_order">Ikon yang tidak ada di satu paket diambil dari paket berikutnya di bawahnya.</string>
+    <string name="icons_add">Tambahkan ikon</string>
     <string name="icons_summary">Paket ikon yang Anda instal dari toko mana pun muncul di sini.</string>
     <string name="icon">Ikon</string>
     <string name="icon_like_others">Seperti yang lain</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">Dengan ikon sendiri: %d</string>
     <string name="icons_single">Untuk mengubah ikon satu aplikasi saja, sentuh lama aplikasi itu, lalu ketuk \"%s\".</string>
     <string name="icon_shape">Bentuk ikon</string>
+    <string name="icon_shape_packs">Paket ikon tetap memakai bentuknya sendiri.</string>
     <string name="icon_size">Ukuran ikon</string>
     <string name="icons_row">Per baris di layar utama: %d</string>
     <string name="icons_room">Per baris di layar utama: %1$d. Ruangnya cukup untuk paling besar %2$d dp.</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">Setelah pembaruan, setelan kini menampilkan apa yang berubah.</string>
     <string name="news_own_icons">Beri aplikasi mana pun ikon lain: tahan aplikasinya, lalu pilih dari paket ikon atau gambar Anda sendiri.</string>
     <string name="news_icon_packs">Gunakan beberapa paket ikon sekaligus: yang tidak ada di paket pertama diambil dari berikutnya.</string>
+    <string name="news_uninstall">Tahan aplikasi untuk menguninstalnya langsung dari menunya.</string>
+    <string name="news_icon_order">Paket ikon kini ada dalam satu daftar. Ikon yang tidak ada di paket teratas diambil dari paket berikutnya di bawahnya.</string>
+    <string name="news_widget_arrows">\"Pindahkan\" di menu widget punya panah ke semua arah, juga ke samping.</string>
     <string name="news_moving">Tahan aplikasi atau widget di layar utama lalu seret ke tempat yang Anda mau. Aplikasi dari daftar juga bisa dibawa ke sana dengan cara yang sama.</string>
     <string name="news_preview_size">Tarik garis di dekat pratinjau di setelan untuk memperbesar atau memperkecilnya.</string>
     <string name="news_sideways_letters">Huruf kini punya tinggi dan posisi sendiri juga saat ponsel dipegang mendatar.</string>

@@ -18,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.monosans.grafema.gestures.canHaveGestures
 
 /** Whether this is the default home screen, and the way to become one. */
 @Stable
@@ -89,5 +90,8 @@ fun Context.openHome() {
     startActivity(intent)
 }
 
-/** Whether the system replaces gestures with buttons when another home screen is chosen. */
-val losesGestures get() = isXiaomi
+/**
+ * Whether the system replaces gestures with buttons when another home screen is chosen and this one
+ * has gestures to offer instead.
+ */
+val losesGestures get() = isXiaomi && canHaveGestures

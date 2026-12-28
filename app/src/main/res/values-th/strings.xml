@@ -56,6 +56,7 @@
     <string name="hide">ซ่อน</string>
     <string name="hide_done">ซ่อนแล้ว คุณนำกลับมาได้ในการตั้งค่า</string>
     <string name="app_info">ข้อมูลแอป</string>
+    <string name="uninstall">ถอนการติดตั้ง</string>
     <string name="name">ชื่อ</string>
     <string name="letters">ตัวอักษร</string>
     <string name="letters_automatic">เลือกให้อัตโนมัติ แตะเพื่อเปลี่ยน</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">วิดเจ็ตนี้มีความกว้างเพียงขนาดเดียว</string>
     <string name="widget_one_height">วิดเจ็ตนี้มีความสูงเพียงขนาดเดียว</string>
     <string name="widget_full">หน้าจอไม่มีที่พอสำหรับความสูงมากกว่านี้</string>
-    <string name="size_and_position">ขนาดและตำแหน่ง</string>
+    <string name="widget_size">ขนาด</string>
     <string name="width">ความกว้าง</string>
     <string name="widget_page">หน้าวิดเจ็ต</string>
     <string name="to_widget_page">ย้ายไปที่หน้าวิดเจ็ต</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">หลังรีสตาร์ท ปุ่มจะกลับมา Grafema จะซ่อนปุ่มอีกครั้งทันทีที่ Shizuku ทำงาน</string>
     <string name="settings_hide_text">หลังรีสตาร์ท ปุ่มจะปรากฏครู่หนึ่ง แล้ว Grafema จะซ่อนอีกครั้ง</string>
     <string name="shizuku_needs_gestures">เปิดท่าทางสัมผัสของ Grafema ก่อน</string>
+    <string name="shizuku_needs_home">ตั้ง Grafema เป็นหน้าจอหลักก่อน</string>
     <string name="shizuku_needed">เปิด Shizuku หรือรีสตาร์ทโทรศัพท์ก่อน เพื่อให้ปุ่มกลับมา</string>
     <string name="shizuku_refused">โทรศัพท์ปฏิเสธ ตรวจสอบ \"%2$s\" คำตอบของโทรศัพท์: %1$s</string>
     <string name="shizuku_ignored">โทรศัพท์ยอมรับการตั้งค่าแต่ยังคงแสดงปุ่ม</string>
@@ -226,10 +228,10 @@
     <string name="icons_page_summary">รูปทรง ขนาด ชุดไอคอน และเครื่องหมายจุดแสดงการแจ้งเตือน</string>
     <string name="icons_own">ไอคอนของแอปเอง</string>
     <string name="icons_themed">ตามสีของธีม</string>
-    <string name="icons_covered">แอปที่มีไอคอน: %1$d จาก %2$d</string>
+    <string name="icons_used">แอป: %d</string>
     <string name="icons_added">เพิ่ม: %d</string>
-    <string name="icons_more_packs">สำหรับแอปที่ไม่มีไอคอนในนั้น</string>
-    <string name="icons_more_packs_summary">ไอคอนมาจากชุดแรกที่มีไอคอนนั้น แตะตามลำดับที่ต้องการ</string>
+    <string name="icons_order">ไอคอนที่ไม่มีในชุดหนึ่งจะมาจากชุดถัดไปด้านล่าง</string>
+    <string name="icons_add">เพิ่มไอคอน</string>
     <string name="icons_summary">ชุดไอคอนที่คุณติดตั้งจากสโตร์ใดก็ตามจะแสดงที่นี่</string>
     <string name="icon">ไอคอน</string>
     <string name="icon_like_others">เหมือนแอปอื่น</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">แอปที่มีไอคอนเฉพาะ: %d</string>
     <string name="icons_single">หากต้องการเปลี่ยนไอคอนของแอปเดียว ให้แตะแอปนั้นค้างไว้ แล้วแตะ \"%s\"</string>
     <string name="icon_shape">รูปทรงไอคอน</string>
+    <string name="icon_shape_packs">ชุดไอคอนจะคงรูปทรงของตัวเองไว้</string>
     <string name="icon_size">ขนาดไอคอน</string>
     <string name="icons_row">ต่อแถวบนหน้าจอหลัก: %d</string>
     <string name="icons_room">ต่อแถวบนหน้าจอหลัก: %1$d จึงมีที่สำหรับไม่เกิน %2$d dp</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">หลังอัปเดต การตั้งค่าจะแสดงว่ามีอะไรเปลี่ยนไป</string>
     <string name="news_own_icons">เปลี่ยนไอคอนของแอปใดก็ได้: กดแอปค้างไว้ แล้วเลือกจากชุดไอคอนหรือรูปภาพของคุณ</string>
     <string name="news_icon_packs">ใช้ชุดไอคอนหลายชุดพร้อมกันได้: ไอคอนที่ชุดแรกไม่มีจะมาจากชุดถัดไป</string>
+    <string name="news_uninstall">กดแอปค้างไว้เพื่อถอนการติดตั้งจากเมนูของแอปได้ทันที</string>
+    <string name="news_icon_order">ชุดไอคอนอยู่ในรายการเดียวแล้ว ไอคอนที่ไม่มีในชุดบนสุดจะมาจากชุดถัดไปด้านล่าง</string>
+    <string name="news_widget_arrows">\"ย้าย\" ในเมนูของวิดเจ็ตมีลูกศรครบทุกทิศทาง รวมถึงซ้ายและขวา</string>
     <string name="news_moving">แตะแอปหรือวิดเจ็ตบนหน้าจอหลักค้างไว้แล้วลากไปยังที่ที่ต้องการ แอปจากรายการก็ลากมาไว้ที่หน้าจอหลักได้แบบเดียวกัน</string>
     <string name="news_preview_size">ดึงแถบข้างตัวอย่างในการตั้งค่าเพื่อขยายหรือย่อตัวอย่าง</string>
     <string name="news_sideways_letters">ตัวอักษรมีความสูงและตำแหน่งของตัวเองเมื่อถือโทรศัพท์แนวนอนด้วย</string>

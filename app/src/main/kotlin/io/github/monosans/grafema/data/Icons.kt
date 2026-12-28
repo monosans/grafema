@@ -130,7 +130,7 @@ class Icons(
     private val cache = LruCache<Any, ImageBitmap>(CAPACITY)
 
     /** Those one looks through to choose, so that they don't push out the ones of the apps. */
-    private val previews = LruCache<IconChoice, ImageBitmap>(CAPACITY)
+    private val previews = LruCache<IconChoice, ImageBitmap>(PREVIEWS)
 
     /** See [IconShape.corner]. Icon packs don't tell theirs, but few differ much from the system. */
     val corner by lazy {
@@ -355,6 +355,9 @@ class Icons(
     private companion object {
         /** Enough for every app most people have. Medium icons take up to 20 MB on a dense screen. */
         const val CAPACITY = 200
+
+        /** A few screens of them. */
+        const val PREVIEWS = 80
         const val PARALLELISM = 4
 
         /** Enough to show on any wallpaper and in both themes. */

@@ -56,6 +56,7 @@
     <string name="hide">Hide</string>
     <string name="hide_done">Hidden. You can bring it back in the settings.</string>
     <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
     <string name="name">Name</string>
     <string name="letters">Letters</string>
     <string name="letters_automatic">Chosen automatically. Tap to change.</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">This widget comes in one width only.</string>
     <string name="widget_one_height">This widget comes in one height only.</string>
     <string name="widget_full">The screen has no room for a higher one.</string>
-    <string name="size_and_position">Size and position</string>
+    <string name="widget_size">Size</string>
     <string name="width">Width</string>
     <string name="cells" translatable="false">%1$d × %2$d</string>
     <string name="widget_page">Widget page</string>
@@ -186,6 +187,7 @@
     <string name="shizuku_hide_text">After a restart the buttons come back. Grafema hides them again as soon as Shizuku is running.</string>
     <string name="settings_hide_text">After a restart the buttons show for a moment, then Grafema hides them again.</string>
     <string name="shizuku_needs_gestures">First turn on the gestures of Grafema.</string>
+    <string name="shizuku_needs_home">First set Grafema as the home screen.</string>
     <string name="shizuku_needed">Start Shizuku or restart the phone first, so that the buttons come back.</string>
     <string name="shizuku_refused">The phone refused. Check \"%2$s\". Its answer: %1$s</string>
     <string name="shizuku_ignored">The phone accepted the setting but kept the buttons.</string>
@@ -227,10 +229,10 @@
     <string name="icons_page_summary">Shape, size, icon packs and notification dots.</string>
     <string name="icons_own">Icons of the apps</string>
     <string name="icons_themed">In the colors of the theme</string>
-    <string name="icons_covered">Apps with an icon: %1$d of %2$d</string>
+    <string name="icons_used">Apps: %d</string>
     <string name="icons_added">Adds: %d</string>
-    <string name="icons_more_packs">For apps without an icon there</string>
-    <string name="icons_more_packs_summary">The icon comes from the first of them that has it. Tap them in the order you want.</string>
+    <string name="icons_order">What a pack lacks comes from the next one down.</string>
+    <string name="icons_add">Add icons</string>
     <string name="icons_summary">Icon packs you install from any store appear here.</string>
     <string name="icon">Icon</string>
     <string name="icon_like_others">Like the others</string>
@@ -241,6 +243,7 @@
     <string name="icons_changed_count">With an icon of their own: %d</string>
     <string name="icons_single">To change the icon of a single app, hold the app and tap \"%s\".</string>
     <string name="icon_shape">Icon shape</string>
+    <string name="icon_shape_packs">Icon packs keep the shape of their own icons.</string>
     <string name="icon_size">Icon size</string>
     <string name="icons_row">In a row on the home screen: %d</string>
     <string name="icons_room">In a row on the home screen: %1$d. That leaves room for %2$d dp at most.</string>
@@ -281,6 +284,9 @@
     <string name="news_whats_new">After an update, the settings now show what has changed.</string>
     <string name="news_own_icons">Give any app another icon: hold it and choose one from an icon pack or a picture of yours.</string>
     <string name="news_icon_packs">Use several icon packs at once: what the first lacks comes from the next.</string>
+    <string name="news_uninstall">Hold an app to uninstall it right from its menu.</string>
+    <string name="news_icon_order">Icon packs are now one list. What the top one lacks comes from the next one down.</string>
+    <string name="news_widget_arrows">\"Move\" in the menu of a widget has arrows for every direction, sideways too.</string>
     <string name="news_moving">Hold an app or a widget on the home screen and drag it where you want it. An app from the list can go there the same way.</string>
     <string name="news_preview_size">Pull the bar at the preview in the settings to make it larger or smaller.</string>
     <string name="news_sideways_letters">The letters have their own height and position on a phone held sideways too.</string>

@@ -56,6 +56,7 @@
     <string name="hide">Схаваць</string>
     <string name="hide_done">Схавана. Вярнуць можна ў наладах.</string>
     <string name="app_info">Звесткі аб праграме</string>
+    <string name="uninstall">Выдаліць праграму</string>
     <string name="name">Назва</string>
     <string name="letters">Літары</string>
     <string name="letters_automatic">Выбраны аўтаматычна. Націсніце, каб змяніць.</string>
@@ -102,7 +103,7 @@
     <string name="widget_one_width">Шырыня ў гэтага віджэта толькі адна.</string>
     <string name="widget_one_height">Вышыня ў гэтага віджэта толькі адна.</string>
     <string name="widget_full">Для вышэйшага на экране няма месца.</string>
-    <string name="size_and_position">Памер і размяшчэнне</string>
+    <string name="widget_size">Памер</string>
     <string name="width">Шырыня</string>
     <string name="widget_page">Старонка віджэтаў</string>
     <string name="to_widget_page">На старонку віджэтаў</string>
@@ -185,6 +186,7 @@
     <string name="shizuku_hide_text">Пасля перазагрузкі кнопкі вяртаюцца. Grafema схавае іх зноў, як толькі запусціцца Shizuku.</string>
     <string name="settings_hide_text">Пасля перазагрузкі кнопкі з\'явяцца на момант, і Grafema схавае іх зноў.</string>
     <string name="shizuku_needs_gestures">Спачатку ўключыце жэсты Grafema.</string>
+    <string name="shizuku_needs_home">Спачатку зрабіце Grafema галоўным экранам.</string>
     <string name="shizuku_needed">Спачатку запусціце Shizuku або перазагрузіце тэлефон, каб вярнуліся кнопкі.</string>
     <string name="shizuku_refused">Тэлефон адмовіў. Праверце пункт \"%2$s\". Адказ тэлефона: %1$s</string>
     <string name="shizuku_ignored">Тэлефон прыняў наладу, але пакінуў кнопкі.</string>
@@ -223,13 +225,13 @@
     <string name="turn_preview">Павярнуць перадпрагляд</string>
     <string name="preview_size">Памер перадпрагляду</string>
     <string name="icons">Значкі</string>
-    <string name="icons_page_summary">Форма, памер, наборы значкоў і апавяшчэнні.</string>
+    <string name="icons_page_summary">Форма, памер, наборы значкоў і значкі апавяшчэнняў.</string>
     <string name="icons_own">Значкі саміх праграм</string>
     <string name="icons_themed">У колерах тэмы</string>
-    <string name="icons_covered">Праграм са значком: %1$d з %2$d</string>
+    <string name="icons_used">Праграм: %d</string>
     <string name="icons_added">Дадасць: %d</string>
-    <string name="icons_more_packs">Для праграм без значка ў ім</string>
-    <string name="icons_more_packs_summary">Значок бярэцца з першага набору, дзе ён ёсць. Націскайце на наборы ў патрэбным парадку.</string>
+    <string name="icons_order">Чаго няма ў адным наборы, бярэцца з наступнага ніжэй.</string>
+    <string name="icons_add">Дадаць значкі</string>
     <string name="icons_summary">Тут з\'явяцца наборы значкоў, усталяваныя з якой заўгодна крамы.</string>
     <string name="icon">Значок</string>
     <string name="icon_like_others">Як у іншых</string>
@@ -240,6 +242,7 @@
     <string name="icons_changed_count">З асобным значком: %d</string>
     <string name="icons_single">Каб змяніць значок адной праграмы, утрымлівайце яе і націсніце \"%s\".</string>
     <string name="icon_shape">Форма значкоў</string>
+    <string name="icon_shape_packs">Наборы значкоў захоўваюць сваю форму.</string>
     <string name="icon_size">Памер значкоў</string>
     <string name="icons_row">У радзе на галоўным экране: %d</string>
     <string name="icons_room">У радзе на галоўным экране: %1$d. Тады ёсць месца не больш чым для %2$d dp.</string>
@@ -280,6 +283,9 @@
     <string name="news_whats_new">Пасля абнаўлення налады цяпер паказваюць, што змянілася.</string>
     <string name="news_own_icons">Любой праграме можна даць іншы значок: утрымлівайце яе і выберыце значок з набору або свой малюнак.</string>
     <string name="news_icon_packs">Можна карыстацца некалькімі наборамі значкоў адразу: чаго няма ў першым, бярэцца з наступнага.</string>
+    <string name="news_uninstall">Выдаліць праграму можна проста з яе меню: утрымлівайце значок.</string>
+    <string name="news_icon_order">Наборы значкоў цяпер у адным спісе. Чаго няма ў верхнім, бярэцца з наступнага ніжэй.</string>
+    <string name="news_widget_arrows">Пункт \"Перамясціць\" у меню віджэта паказвае стрэлкі ва ўсе бакі, у тым ліку ўлева і ўправа.</string>
     <string name="news_moving">Утрымлівайце праграму або віджэт на галоўным экране і адразу цягніце на новае месца. Гэтак жа можна перацягнуць на галоўны экран праграму са спіса.</string>
     <string name="news_preview_size">Пацягніце за палоску каля перадпрагляду ў наладах, каб павялічыць або паменшыць яго.</string>
     <string name="news_sideways_letters">Літары на гарызантальным экране тэлефона цяпер таксама маюць свае вышыню і становішча.</string>

@@ -111,9 +111,15 @@ class IconPack private constructor(
     /** Hands every tag in the [file] of the pack to [onTag]. */
     private fun read(file: String, onTag: (XmlPullParser) -> Unit) {
         try {
-            val parser = parserOf(file)
-            while (parser.next() != XmlPullParser.END_DOCUMENT) {
-                if (parser.eventType == XmlPullParser.START_TAG) onTag(parser)
+            val id = identifier(file, "xml")
+            if (id != 0) {
+                resources.getXml(id).use { it.readTags(onTag) }
+            } else {
+                resources.assets.open("$file.xml").use {
+                    val parser = XmlPullParserFactory.newInstance().newPullParser()
+                    parser.setInput(it, null)
+                    parser.readTags(onTag)
+                }
             }
         } catch (_: XmlPullParserException) {
             // A broken file still gives what comes before the mistake.
@@ -124,11 +130,9 @@ class IconPack private constructor(
         }
     }
 
-    private fun parserOf(file: String): XmlPullParser {
-        val id = identifier(file, "xml")
-        if (id != 0) return resources.getXml(id)
-        return XmlPullParserFactory.newInstance().newPullParser().apply {
-            setInput(resources.assets.open("$file.xml"), null)
+    private fun XmlPullParser.readTags(onTag: (XmlPullParser) -> Unit) {
+        while (next() != XmlPullParser.END_DOCUMENT) {
+            if (eventType == XmlPullParser.START_TAG) onTag(this)
         }
     }
 

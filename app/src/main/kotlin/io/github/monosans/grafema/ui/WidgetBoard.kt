@@ -89,17 +89,26 @@ fun WidgetBoard(
             if (area === state.homeWidgets) state.hasSpareHeight = arranged.spare > WIDGET_GAP
         }
         val scroll = area.scroll
-        val resized = state.menuWidget?.takeIf { state.isResizing }
+        val isInSight = state.pages.isAside == (area === state.asideWidgets)
+        val resized = state.resizedWidget
         // The sheet with the size covers the bottom of the screen.
         val sheetSpace by
             animateDpAsState(
                 if (resized != null) room / 2 else 0.dp,
                 if (resized != null) snap() else spring()
             )
-        val followed = state.movedWidget ?: resized
-        val top = topOf(shown.indexOfFirst { it.id == followed }, columns, rows, rowHeights)
+        val followed = state.movedWidget ?: state.steeredWidget ?: resized
+        val index = shown.indexOfFirst { it.id == followed }
+        val top = topOf(index, columns, rows, rowHeights)
         val topPixels = top?.let { with(density) { it.roundToPx() } + headerHeight }
-        LaunchedEffect(followed, topPixels) { topPixels?.let { scroll.animateScrollTo(it) } }
+        LaunchedEffect(followed, topPixels) {
+            if (topPixels == null) return@LaunchedEffect
+            val height = PADDING_ABOVE + boxes[index].height + PADDING_BELOW
+            val end = topPixels + with(density) { height.roundToPx() }
+            // The sheet leaves the least space below the widget. Otherwise what is in sight stays.
+            val least = if (resized != null) topPixels else end - scroll.viewportSize
+            scroll.animateScrollTo(minOf(topPixels, maxOf(scroll.value, least)))
+        }
         var known by remember { mutableIntStateOf(shown.size) }
         LaunchedEffect(shown.size) {
             if (shown.size > known && state.carried == null) {
@@ -116,7 +125,7 @@ fun WidgetBoard(
             Modifier
                 .fillMaxSize()
                 .showsMore(scroll, color)
-                .scrollsFor(state.carried, scroll)
+                .scrollsFor(state.carried.takeIf { isInSight }, scroll)
                 // Without the check a page that fits would still stretch under a finger.
                 .verticalScroll(scroll, enabled = scroll.maxValue > 0),
             arrangement

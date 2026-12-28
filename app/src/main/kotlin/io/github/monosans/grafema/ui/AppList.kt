@@ -352,7 +352,7 @@ private fun Search(
                     found.firstOrNull()?.let(onOpen)
                 }
             },
-            onClose = state::goHome
+            onClose = state::goBack
         )
     }
 }

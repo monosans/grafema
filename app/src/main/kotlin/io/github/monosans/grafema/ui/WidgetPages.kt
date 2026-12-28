@@ -149,7 +149,7 @@ fun WidgetPages(
                 // One page would still take a finger that goes up a little aslant.
                 userScrollEnabled = places.size > 1
             ) { page ->
-                val hasMoved = places[page].flatten().any { shown[it].id == state.movedWidget }
+                val hasMoved = page == menuPage
                 PlacedWidgets(
                     shown = shown,
                     sizes = sizes,
@@ -359,7 +359,9 @@ fun PlacedWidgets(
                     modifier =
                         Modifier
                             // It passes in front of the one it changes places with.
-                            .zIndex(if (widget.id == state.movedWidget) 1f else 0f)
+                            .zIndex(
+                                if (widget.id == (state.menuWidget ?: state.movedWidget)) 1f else 0f
+                            )
                             .offset {
                                 IntOffset((spot.x - width * first).roundToPx(), spot.y.roundToPx())
                             }
