@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.4.0] - 2026-12-28
 
 - You choose how many apps are in a row in the app list, for upright and sideways, for a list and a grid. Until you do, Grafema picks what keeps the apps within reach, and the number is now the same under every letter.
 - The apps in the list can stand on the left, in the middle or on the right, for example next to your thumb.
