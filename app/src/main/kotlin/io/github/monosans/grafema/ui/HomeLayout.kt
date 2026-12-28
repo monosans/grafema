@@ -140,9 +140,3 @@ val screenInsets: WindowInsets
     @Composable get() =
         (LocalWindowInfo.current as? MiniatureWindow)?.insets
             ?: WindowInsets.systemBars.union(WindowInsets.displayCutout)
-
-fun Place.toAlignment(): Alignment.Horizontal = when (this) {
-    Place.START -> Alignment.Start
-    Place.CENTER -> Alignment.CenterHorizontally
-    Place.END -> Alignment.End
-}

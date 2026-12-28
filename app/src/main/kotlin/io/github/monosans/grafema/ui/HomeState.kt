@@ -186,6 +186,11 @@ class HomeState {
     /** Kept while the list covers them: making a widget anew takes time and shows. */
     val widgetViews = mutableMapOf<Int, WidgetView>()
 
+    /** Lets go of the views of those widgets that aren't among [widgets] any more. */
+    fun forgetViewsBut(widgets: List<Widget>) {
+        widgetViews.keys.retainAll(widgets.map(Widget::id).toSet())
+    }
+
     /** The page of widgets the user has turned to. */
     var widgetPage = 0
 
@@ -339,6 +344,8 @@ class HomeState {
     }
 
     private fun showList(speed: Float = 0f) {
+        // On the way back the home screen would follow it once more.
+        movedWidget = null
         if (!isBetween) slides = false
         isPulled = false
         settling = Settling(1f, speed)

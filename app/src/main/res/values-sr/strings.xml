@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">После поновног покретања дугмад се враћају. Grafema их поново сакрива чим се Shizuku покрене.</string>
     <string name="settings_hide_text">После поновног покретања дугмад се појаве на трен, а онда их Grafema опет сакрије.</string>
     <string name="shizuku_needs_gestures">Прво укључите покрете апликације Grafema.</string>
+    <string name="shizuku_needs_home">Прво поставите апликацију Grafema као почетни екран.</string>
     <string name="shizuku_needed">Прво покрените Shizuku или поново покрените телефон да би се дугмад вратила.</string>
     <string name="shizuku_refused">Телефон је одбио. Проверите „%2$s“. Његов одговор: %1$s</string>
     <string name="shizuku_ignored">Телефон је прихватио подешавање, али је задржао дугмад.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Са посебном иконом: %d</string>
     <string name="icons_single">Да бисте променили икону само једне апликације, задржите прст на њој и додирните „%s“.</string>
     <string name="icon_shape">Облик икона</string>
+    <string name="icon_shape_packs">Пакети икона задржавају свој облик.</string>
     <string name="icon_size">Величина икона</string>
     <string name="icons_row">У реду на почетном екрану: %d</string>
     <string name="icons_room">У реду на почетном екрану: %1$d. Тако има места за највише %2$d dp.</string>

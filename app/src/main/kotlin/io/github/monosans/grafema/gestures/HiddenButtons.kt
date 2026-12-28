@@ -73,6 +73,10 @@ val shizukuChanges: Flow<Unit> =
 val Context.areButtonsOff: Boolean
     get() = Settings.Global.getInt(contentResolver, FULL_SCREEN, 0) == 1
 
+/** Emits at once and whenever [areButtonsOff] changes. */
+val Context.buttonChanges: Flow<Unit>
+    get() = settingChanges(Settings.Global.getUriFor(FULL_SCREEN))
+
 /** Hides the buttons or brings them back. Returns what the phone has against it, if anything. */
 @WorkerThread
 fun Context.switchButtons(hidden: Boolean): String? = synchronized(switching) {
@@ -121,7 +125,7 @@ suspend fun Context.keepButtonsHidden(
         unwanted,
         homeShown,
         shizukuChanges,
-        settingChanges(Settings.Global.getUriFor(FULL_SCREEN))
+        buttonChanges
     ) { isUnwanted, _, _, _ ->
         isUnwanted
     }.collectLatest { isUnwanted ->

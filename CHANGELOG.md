@@ -5,6 +5,14 @@
 - An app can be uninstalled from its menu: hold it and tap "Uninstall". The system asks once more. Apps that came with the phone don't have it.
 - Icon packs are one list in the settings now. The ones in use are at the top in their order, and the apps' own icons come last. Tap a pack to add it, move it with the arrows or take it off with the cross. Each row shows how many apps get their icon from it.
 - A widget moves in every direction in the same way: hold it, tap "Move" and use the arrows, like for an app. Left and right used to be under its size, up and down in the menu. The widget stays in sight in a frame, and you can drag it right from there. Widgets of a fixed size can go to the side this way too.
+- The shape of the icons can be chosen along with an icon pack too, for the apps the pack has no icon for.
+- The cross in an empty search goes back to where you came from: to the list if you opened the search from there.
+- Closing the list no longer turns the home screen to the page of a widget you have just moved.
+- With a finger on the letters, a second one can hold an app and drag it, and the first one no longer takes it away.
+- A widget that needs to be set up is set up when you add it, unless you can do that later from its menu.
+- On Xiaomi phones the buttons can be hidden only while Grafema is the home screen. Before, that could leave the phone with neither buttons nor gestures.
+- TalkBack reads the values of sliders with their units.
+- The launcher takes less memory after you look through a large icon pack or remove a widget.
 
 ## [0.7.0] - 2026-12-28
 

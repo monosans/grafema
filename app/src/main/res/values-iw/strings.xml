@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">אחרי הפעלה מחדש הלחצנים חוזרים. Grafema מסתירה אותם שוב ברגע ש-Shizuku פועלת.</string>
     <string name="settings_hide_text">אחרי הפעלה מחדש הלחצנים מופיעים לרגע, ואז Grafema מסתירה אותם שוב.</string>
     <string name="shizuku_needs_gestures">קודם מפעילים את התנועות של Grafema.</string>
+    <string name="shizuku_needs_home">קודם מגדירים את Grafema כמסך הבית.</string>
     <string name="shizuku_needed">קודם מפעילים את Shizuku או מפעילים מחדש את הטלפון, כדי שהלחצנים יחזרו.</string>
     <string name="shizuku_refused">הטלפון סירב. כדאי לבדוק את \"%2$s\". התשובה שלו: %1$s</string>
     <string name="shizuku_ignored">הטלפון קיבל את ההגדרה אבל השאיר את הלחצנים.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">עם סמל משלהן: %d</string>
     <string name="icons_single">כדי לשנות סמל של אפליקציה אחת, לוחצים עליה לחיצה ארוכה ואז לוחצים על \"%s\".</string>
     <string name="icon_shape">צורת הסמלים</string>
+    <string name="icon_shape_packs">חבילות סמלים שומרות על הצורה שלהן.</string>
     <string name="icon_size">גודל הסמלים</string>
     <string name="icons_row">בשורה במסך הבית: %d</string>
     <string name="icons_room">בשורה במסך הבית: %1$d. כך יש מקום ל-%2$d dp לכל היותר.</string>
@@ -283,7 +285,7 @@
     <string name="news_icon_packs">אפשר להשתמש בכמה חבילות סמלים יחד: מה שחסר בראשונה מגיע מהבאה.</string>
     <string name="news_uninstall">לוחצים לחיצה ארוכה על אפליקציה כדי להסיר אותה ישירות מהתפריט שלה.</string>
     <string name="news_icon_order">חבילות הסמלים נמצאות עכשיו ברשימה אחת. מה שחסר בעליונה מגיע מהבאה שמתחתיה.</string>
-    <string name="news_widget_arrows">האפשרות ”העברה” בתפריט של ווידג׳ט מציגה חצים לכל הכיוונים, גם לצדדים.</string>
+    <string name="news_widget_arrows">האפשרות \"העברה\" בתפריט של ווידג׳ט מציגה חצים לכל הכיוונים, גם לצדדים.</string>
     <string name="news_moving">אפשר להחזיק אפליקציה או ווידג׳ט במסך הבית ולגרור לכל מקום שרוצים. באותה דרך אפשר לגרור לשם גם אפליקציה מהרשימה.</string>
     <string name="news_preview_size">אפשר למשוך את הפס שליד התצוגה המקדימה בהגדרות כדי להגדיל או להקטין אותה.</string>
     <string name="news_sideways_letters">גם כשהטלפון מוחזק לרוחב יש לאותיות גובה ומיקום משלהן.</string>

@@ -56,6 +56,7 @@ fun ShizukuScreen(
     val scope = rememberCoroutineScope()
     val state = rememberShizukuState()
     val isOn = areGesturesOn()
+    val isHome = rememberHomeRole().isHeld
     val hasButtons = hasButtons()
     val isRunning = state >= ShizukuState.NOT_ALLOWED
     val isReady = state == ShizukuState.READY
@@ -76,9 +77,9 @@ fun ShizukuScreen(
         }
     }
     val canWrite = ownsSettings || isReady
-    LaunchedEffect(isOn, hidesButtons, hasButtons, canWrite) {
+    LaunchedEffect(isOn, isHome, hidesButtons, hasButtons, canWrite) {
         isIgnored = false
-        if (!isOn || !hidesButtons || !hasButtons || !canWrite) return@LaunchedEffect
+        if (!isOn || !isHome || !hidesButtons || !hasButtons || !canWrite) return@LaunchedEffect
         delay(PATIENCE)
         isIgnored = true
     }
@@ -203,11 +204,12 @@ fun ShizukuScreen(
                     when {
                         isStuck -> R.string.shizuku_needed
                         !isOn -> R.string.shizuku_needs_gestures
+                        !isHome -> R.string.shizuku_needs_home
                         ownsSettings -> R.string.settings_hide_text
                         else -> R.string.shizuku_hide_text
                     }
                 ),
-            enabled = if (hidesButtons) !isStuck else isOn && canWrite
+            enabled = if (hidesButtons) !isStuck else isOn && isHome && canWrite
         )
         val problem =
             refusal?.let {

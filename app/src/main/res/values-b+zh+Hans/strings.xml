@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">重启后按键会重新出现。Shizuku 一运行，Grafema 就会再次隐藏它们。</string>
     <string name="settings_hide_text">重启后按键会短暂出现，然后 Grafema 会再次隐藏它们。</string>
     <string name="shizuku_needs_gestures">请先开启 Grafema 的手势。</string>
+    <string name="shizuku_needs_home">请先将 Grafema 设为主屏幕应用。</string>
     <string name="shizuku_needed">请先启动 Shizuku 或重启手机，让按键恢复显示。</string>
     <string name="shizuku_refused">手机拒绝了。请检查“%2$s”。手机的回复：%1$s</string>
     <string name="shizuku_ignored">手机接受了设置，但仍保留按键。</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">使用单独图标的应用：%d</string>
     <string name="icons_single">要更改单个应用的图标，请长按该应用，然后点按“%s”。</string>
     <string name="icon_shape">图标形状</string>
+    <string name="icon_shape_packs">图标包中的图标保持自己的形状。</string>
     <string name="icon_size">图标大小</string>
     <string name="icons_row">主屏幕每行应用数：%d</string>
     <string name="icons_room">主屏幕每行应用数：%1$d。此时最多容得下 %2$d dp。</string>

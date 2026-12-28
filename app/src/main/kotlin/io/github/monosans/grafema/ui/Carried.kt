@@ -113,6 +113,8 @@ fun Modifier.carries(state: HomeState): Modifier = pointerInput(state) {
         // A menu that is open already is none of this finger's.
         if ((state.canBeTaken && !isInFrame) || state.carried != null) return@awaitEachGesture
         val start = leaves(down) ?: return@awaitEachGesture
+        // Another finger has opened the menu, while this one may rest on the letters.
+        if (state.touch != down.position) return@awaitEachGesture
         val carried = state.take(down.position) ?: return@awaitEachGesture
         start.consume()
         carried.at = start.position

@@ -72,7 +72,8 @@ fun IconPacks(catalog: Catalog, launcher: Launcher, modifier: Modifier = Modifie
     LookaheadScope {
         Column(modifier, Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
             val more = if (others.isEmpty()) emptyList() else listOf(MORE) + others
-            for (row in used + OWN + more) {
+            val order = if (used.isEmpty()) emptyList() else listOf(ORDER)
+            for (row in used + OWN + order + more) {
                 key(row) {
                     // A row that turns into one of the other kind glides there as well.
                     Box(
@@ -90,10 +91,9 @@ fun IconPacks(catalog: Catalog, launcher: Launcher, modifier: Modifier = Modifie
                                     summary = countText(R.string.icons_used, lacking(used)?.size)
                                 )
 
-                            MORE -> Column {
-                                if (used.isNotEmpty()) Note(stringResource(R.string.icons_order))
-                                Header(stringResource(R.string.icons_add))
-                            }
+                            ORDER -> Note(stringResource(R.string.icons_order))
+
+                            MORE -> Header(stringResource(R.string.icons_add))
 
                             in used -> {
                                 val position = used.indexOf(row)
@@ -143,4 +143,5 @@ private fun countText(@StringRes text: Int, count: Int?): String =
 
 /** Rows that are no packs. No package has such a name. */
 private const val OWN = "own"
+private const val ORDER = "order"
 private const val MORE = "more"

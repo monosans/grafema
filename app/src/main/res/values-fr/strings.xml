@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">Après un redémarrage, les boutons reviennent. Grafema les masque à nouveau dès que Shizuku fonctionne.</string>
     <string name="settings_hide_text">Après un redémarrage, les boutons apparaissent un instant, puis Grafema les masque à nouveau.</string>
     <string name="shizuku_needs_gestures">Activez d\'abord les gestes de Grafema.</string>
+    <string name="shizuku_needs_home">Définissez d\'abord Grafema comme écran d\'accueil.</string>
     <string name="shizuku_needed">Démarrez d\'abord Shizuku ou redémarrez le téléphone pour que les boutons reviennent.</string>
     <string name="shizuku_refused">Le téléphone a refusé. Vérifiez «\u00A0%2$s\u00A0». Sa réponse\u00A0: %1$s</string>
     <string name="shizuku_ignored">Le téléphone a accepté le réglage mais a gardé les boutons.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Avec leur propre icône\u00A0: %d</string>
     <string name="icons_single">Pour changer l’icône d’une seule appli, maintenez le doigt dessus et appuyez sur «\u00A0%s\u00A0».</string>
     <string name="icon_shape">Forme des icônes</string>
+    <string name="icon_shape_packs">Les packs d\'icônes gardent leur propre forme.</string>
     <string name="icon_size">Taille des icônes</string>
     <string name="icons_row">Par ligne sur l\'écran d\'accueil\u00A0: %d</string>
     <string name="icons_room">Par ligne sur l\'écran d\'accueil\u00A0: %1$d. Cela laisse de la place pour %2$d dp au maximum.</string>

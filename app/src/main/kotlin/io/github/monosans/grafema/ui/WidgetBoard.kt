@@ -89,6 +89,7 @@ fun WidgetBoard(
             if (area === state.homeWidgets) state.hasSpareHeight = arranged.spare > WIDGET_GAP
         }
         val scroll = area.scroll
+        val isInSight = state.pages.isAside == (area === state.asideWidgets)
         val resized = state.resizedWidget
         // The sheet with the size covers the bottom of the screen.
         val sheetSpace by
@@ -124,7 +125,7 @@ fun WidgetBoard(
             Modifier
                 .fillMaxSize()
                 .showsMore(scroll, color)
-                .scrollsFor(state.carried, scroll)
+                .scrollsFor(state.carried.takeIf { isInSight }, scroll)
                 // Without the check a page that fits would still stretch under a finger.
                 .verticalScroll(scroll, enabled = scroll.maxValue > 0),
             arrangement

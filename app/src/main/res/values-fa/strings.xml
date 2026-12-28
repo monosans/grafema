@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">پس از راه‌اندازی مجدد، دکمه‌ها برمی‌گردند. همین که Shizuku اجرا شود، Grafema دوباره آن‌ها را پنهان می‌کند.</string>
     <string name="settings_hide_text">پس از راه‌اندازی مجدد، دکمه‌ها لحظه‌ای دیده می‌شوند و سپس Grafema دوباره پنهانشان می‌کند.</string>
     <string name="shizuku_needs_gestures">اول اشاره‌های Grafema را روشن کنید.</string>
+    <string name="shizuku_needs_home">اول Grafema را صفحه اصلی کنید.</string>
     <string name="shizuku_needed">اول Shizuku را اجرا یا تلفن را دوباره راه‌اندازی کنید تا دکمه‌ها برگردند.</string>
     <string name="shizuku_refused">تلفن نپذیرفت. «%2$s» را بررسی کنید. پاسخ آن: %1$s</string>
     <string name="shizuku_ignored">تلفن تنظیم را پذیرفت اما دکمه‌ها را نگه داشت.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">با نماد جداگانه: %d</string>
     <string name="icons_single">برای تغییر نماد یک برنامه، آن را لمس کنید و نگه دارید، سپس روی «%s» تک‌ضرب بزنید.</string>
     <string name="icon_shape">شکل نمادها</string>
+    <string name="icon_shape_packs">بسته‌های نماد شکل خودشان را نگه می‌دارند.</string>
     <string name="icon_size">اندازهٔ نمادها</string>
     <string name="icons_row">در هر ردیف صفحه اصلی: %d</string>
     <string name="icons_room">در هر ردیف صفحه اصلی: %1$d. به این ترتیب حداکثر برای %2$d dp جا هست.</string>

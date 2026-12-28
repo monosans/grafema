@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">Sau khi khởi động lại, các nút sẽ trở lại. Grafema ẩn chúng lần nữa ngay khi Shizuku chạy.</string>
     <string name="settings_hide_text">Sau khi khởi động lại, các nút hiện ra một lát rồi Grafema lại ẩn chúng.</string>
     <string name="shizuku_needs_gestures">Trước tiên, hãy bật cử chỉ của Grafema.</string>
+    <string name="shizuku_needs_home">Trước tiên, hãy đặt Grafema làm màn hình chính.</string>
     <string name="shizuku_needed">Trước tiên, hãy khởi động Shizuku hoặc khởi động lại điện thoại để các nút hiện lại.</string>
     <string name="shizuku_refused">Điện thoại từ chối. Hãy kiểm tra \"%2$s\". Câu trả lời của điện thoại: %1$s</string>
     <string name="shizuku_ignored">Điện thoại đã nhận cài đặt nhưng vẫn giữ các nút.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Có biểu tượng riêng: %d</string>
     <string name="icons_single">Để đổi biểu tượng của một ứng dụng, hãy chạm và giữ ứng dụng đó rồi nhấn vào \"%s\".</string>
     <string name="icon_shape">Hình dạng biểu tượng</string>
+    <string name="icon_shape_packs">Gói biểu tượng giữ hình dạng riêng.</string>
     <string name="icon_size">Kích thước biểu tượng</string>
     <string name="icons_row">Mỗi hàng trên màn hình chính: %d</string>
     <string name="icons_room">Mỗi hàng trên màn hình chính: %1$d. Như vậy chỉ đủ chỗ cho tối đa %2$d dp.</string>
@@ -283,7 +285,7 @@
     <string name="news_icon_packs">Dùng nhiều gói biểu tượng cùng lúc: thiếu ở gói đầu thì lấy từ gói tiếp theo.</string>
     <string name="news_uninstall">Nhấn giữ một ứng dụng để gỡ cài đặt ngay từ menu của nó.</string>
     <string name="news_icon_order">Các gói biểu tượng giờ nằm trong một danh sách. Biểu tượng mà gói trên cùng không có sẽ lấy từ gói tiếp theo bên dưới.</string>
-    <string name="news_widget_arrows">Mục “Di chuyển” trong menu của tiện ích có mũi tên cho mọi hướng, cả sang hai bên.</string>
+    <string name="news_widget_arrows">Mục \"Di chuyển\" trong menu của tiện ích có mũi tên cho mọi hướng, cả sang hai bên.</string>
     <string name="news_moving">Giữ một ứng dụng hoặc tiện ích trên màn hình chính rồi kéo đến nơi bạn muốn. Ứng dụng trong danh sách cũng có thể kéo ra đó theo cách tương tự.</string>
     <string name="news_preview_size">Kéo thanh cạnh bản xem trước trong phần cài đặt để phóng to hoặc thu nhỏ.</string>
     <string name="news_sideways_letters">Các chữ cái cũng có chiều cao và vị trí riêng khi điện thoại nằm ngang.</string>

@@ -132,9 +132,11 @@ class WidgetsActivity : ComponentActivity() {
         fun intent(context: Context, isAside: Boolean): Intent =
             Intent(context, WidgetsActivity::class.java).putExtra(IS_ASIDE, isAside)
 
+        /** Whether that can wait until the user asks for it in the menu of the widget. */
         private val AppWidgetProviderInfo.canSkipConfiguration: Boolean
             get() =
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    isReconfigurable &&
                     widgetFeatures and
                     AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL != 0
     }

@@ -32,7 +32,7 @@ Most phones have apps named in more than one language, and an A–Z list splits 
 
 - **Two alphabets at once.** The letters stand on the right, on the left or on both sides, each side with its own alphabet. You can change their height and position too.
 - **Many apps under one letter.** They show as a grid. You can also have a list or a grid under every letter, choose how many apps are in a row and keep them next to your thumb.
-- **Numbers.** "3 в ряд" is under # and under В.
+- **Numbers.** "2 Players" is under # and under P.
 - **Folders.** Each one goes on the home screen, in the app list or both. The list can leave out the apps that are in a folder.
 - **Hidden apps.** They stay on the phone and open from the settings.
 - **Shortcuts.** Web pages, chats and anything else your apps add to the home screen get their own letters. Each one goes on the home screen, in the list or both.

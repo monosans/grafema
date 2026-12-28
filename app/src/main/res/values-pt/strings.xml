@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">Depois de reiniciar, os botões voltam. O Grafema os oculta de novo assim que o Shizuku estiver em execução.</string>
     <string name="settings_hide_text">Depois de reiniciar, os botões aparecem por um instante e o Grafema os oculta de novo.</string>
     <string name="shizuku_needs_gestures">Primeiro ative os gestos do Grafema.</string>
+    <string name="shizuku_needs_home">Primeiro defina o Grafema como tela inicial.</string>
     <string name="shizuku_needed">Primeiro, inicie o Shizuku ou reinicie o celular para os botões voltarem.</string>
     <string name="shizuku_refused">O celular recusou. Verifique \"%2$s\". A resposta dele: %1$s</string>
     <string name="shizuku_ignored">O celular aceitou a configuração, mas manteve os botões.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Com ícone próprio: %d</string>
     <string name="icons_single">Para mudar o ícone de um só app, mantenha-o pressionado e toque em \"%s\".</string>
     <string name="icon_shape">Formato dos ícones</string>
+    <string name="icon_shape_packs">Os pacotes de ícones mantêm a própria forma.</string>
     <string name="icon_size">Tamanho dos ícones</string>
     <string name="icons_row">Por linha na tela inicial: %d</string>
     <string name="icons_room">Por linha na tela inicial: %1$d. Assim há espaço para %2$d dp no máximo.</string>
@@ -283,7 +285,7 @@
     <string name="news_icon_packs">Use vários pacotes de ícones ao mesmo tempo: o que falta no primeiro vem do próximo.</string>
     <string name="news_uninstall">Mantenha um app pressionado para desinstalá-lo pelo menu.</string>
     <string name="news_icon_order">Os pacotes de ícones agora ficam em uma só lista. O que falta no primeiro vem do próximo, logo abaixo.</string>
-    <string name="news_widget_arrows">“Mover”, no menu de um widget, tem setas para todas as direções, também para os lados.</string>
+    <string name="news_widget_arrows">\"Mover\", no menu de um widget, tem setas para todas as direções, também para os lados.</string>
     <string name="news_moving">Segure um app ou widget na tela inicial e arraste para onde quiser. Um app da lista também pode ir para lá do mesmo jeito.</string>
     <string name="news_preview_size">Puxe a barra perto da prévia nas configurações para aumentar ou diminuir o tamanho dela.</string>
     <string name="news_sideways_letters">As letras também têm altura e posição próprias com o celular na horizontal.</string>

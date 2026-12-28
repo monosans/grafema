@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">След рестартиране бутоните се връщат. Grafema ги скрива отново, щом Shizuku заработи.</string>
     <string name="settings_hide_text">След рестартиране бутоните се показват за момент, после Grafema ги скрива отново.</string>
     <string name="shizuku_needs_gestures">Първо включете жестовете на Grafema.</string>
+    <string name="shizuku_needs_home">Първо задайте Grafema като начален екран.</string>
     <string name="shizuku_needed">Първо стартирайте Shizuku или рестартирайте телефона, за да се върнат бутоните.</string>
     <string name="shizuku_refused">Телефонът отказа. Проверете „%2$s“. Отговорът му: %1$s</string>
     <string name="shizuku_ignored">Телефонът прие настройката, но остави бутоните.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Със собствена икона: %d</string>
     <string name="icons_single">За да промените иконата само на едно приложение, задръжте го и докоснете „%s“.</string>
     <string name="icon_shape">Форма на иконите</string>
+    <string name="icon_shape_packs">Пакетите с икони запазват собствената си форма.</string>
     <string name="icon_size">Размер на иконите</string>
     <string name="icons_row">На ред на началния екран: %d</string>
     <string name="icons_room">На ред на началния екран: %1$d. Така има място най-много за %2$d dp.</string>

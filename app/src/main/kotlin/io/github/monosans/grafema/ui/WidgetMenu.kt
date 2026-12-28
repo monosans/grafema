@@ -37,7 +37,10 @@ fun WidgetMenu(catalog: Catalog, launcher: Launcher, state: HomeState, finger: F
             launcher.removeWidget(widget)
             state.closeWidgetMenu()
         }
-        if (stepsOf(widget, catalog.preferences, state).isNotEmpty()) {
+        // The menu stays as it is while it goes away.
+        val canMove =
+            remember(widget.id) { stepsOf(widget, catalog.preferences, state).isNotEmpty() }
+        if (canMove) {
             FingerMenuItem(R.string.move, R.drawable.ic_move) { state.widgetMode = WidgetMode.MOVE }
         }
         if (remember(widget.id) { launcher.widgets.sizesOf(widget.id) }?.isFixed == false) {
@@ -62,7 +65,7 @@ fun WidgetMenu(catalog: Catalog, launcher: Launcher, state: HomeState, finger: F
     }
 }
 
-private val AppWidgetProviderInfo.isReconfigurable: Boolean
+val AppWidgetProviderInfo.isReconfigurable: Boolean
     get() =
         configure != null &&
             widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_RECONFIGURABLE != 0

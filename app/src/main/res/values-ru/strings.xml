@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">После перезагрузки кнопки возвращаются. Графема уберёт их снова, как только запустится Shizuku.</string>
     <string name="settings_hide_text">После перезагрузки кнопки покажутся на мгновение, и Графема уберёт их снова.</string>
     <string name="shizuku_needs_gestures">Сначала включите жесты Графемы.</string>
+    <string name="shizuku_needs_home">Сначала сделайте Графему главным экраном.</string>
     <string name="shizuku_needed">Сначала запустите Shizuku или перезагрузите телефон, чтобы вернулись кнопки.</string>
     <string name="shizuku_refused">Телефон отказал. Проверьте пункт \"%2$s\". Ответ телефона: %1$s</string>
     <string name="shizuku_ignored">Телефон принял настройку, но кнопки оставил.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Со своей иконкой: %d</string>
     <string name="icons_single">Чтобы сменить иконку одному приложению, удерживайте его и нажмите \"%s\".</string>
     <string name="icon_shape">Форма иконок</string>
+    <string name="icon_shape_packs">У наборов иконок форма своя, она не меняется.</string>
     <string name="icon_size">Размер иконок</string>
     <string name="icons_row">В ряду на главном экране: %d</string>
     <string name="icons_room">В ряду на главном экране: %1$d. При этом есть место не больше чем для %2$d dp.</string>

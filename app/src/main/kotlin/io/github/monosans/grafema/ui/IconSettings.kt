@@ -85,9 +85,9 @@ fun IconSettings(
     ) {
         IconPacks(catalog, launcher)
         Note(stringResource(R.string.icons_summary))
-        // Icon packs have shapes of their own.
-        if (sourcesOf(catalog).firstOrNull().let { it == null || it == THEMED_ICONS }) {
-            ShapeChoices(catalog.preferences.iconShape, launcher::setIconShape)
+        ShapeChoices(catalog.preferences.iconShape, launcher::setIconShape)
+        if (sourcesOf(catalog).any { it != THEMED_ICONS }) {
+            Note(stringResource(R.string.icon_shape_packs))
         }
         OwnIcons(catalog, onOpenChanged)
         IconSize(catalog, launcher, size)

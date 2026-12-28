@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">Dopo un riavvio i pulsanti tornano. Grafema li nasconde di nuovo appena Shizuku è in esecuzione.</string>
     <string name="settings_hide_text">Dopo un riavvio i pulsanti compaiono per un attimo, poi Grafema li nasconde di nuovo.</string>
     <string name="shizuku_needs_gestures">Prima attiva i gesti di Grafema.</string>
+    <string name="shizuku_needs_home">Prima imposta Grafema come schermata Home.</string>
     <string name="shizuku_needed">Prima avvia Shizuku o riavvia il telefono, così i pulsanti tornano.</string>
     <string name="shizuku_refused">Il telefono ha rifiutato. Controlla \"%2$s\". La sua risposta: %1$s</string>
     <string name="shizuku_ignored">Il telefono ha accettato l\'impostazione ma ha mantenuto i pulsanti.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Con un’icona propria: %d</string>
     <string name="icons_single">Per cambiare l’icona di una sola app, tienila premuta e tocca \"%s\".</string>
     <string name="icon_shape">Forma delle icone</string>
+    <string name="icon_shape_packs">I pacchetti di icone mantengono la propria forma.</string>
     <string name="icon_size">Dimensione delle icone</string>
     <string name="icons_row">Per riga nella schermata Home: %d</string>
     <string name="icons_room">Per riga nella schermata Home: %1$d. Così c\'è spazio per %2$d dp al massimo.</string>
@@ -283,7 +285,7 @@
     <string name="news_icon_packs">Usa più pacchetti di icone insieme: ciò che manca al primo viene dal successivo.</string>
     <string name="news_uninstall">Tieni premuta un’app per disinstallarla dal suo menu.</string>
     <string name="news_icon_order">I pacchetti di icone ora sono in un unico elenco. Quello che manca al primo viene da quello successivo.</string>
-    <string name="news_widget_arrows">“Sposta” nel menu di un widget ha frecce per ogni direzione, anche di lato.</string>
+    <string name="news_widget_arrows">\"Sposta\" nel menu di un widget ha frecce per ogni direzione, anche di lato.</string>
     <string name="news_moving">Tieni premuta un’app o un widget nella schermata Home e trascina l’elemento dove vuoi. Allo stesso modo puoi portarci un’app dall’elenco.</string>
     <string name="news_preview_size">Trascina la barra accanto all’anteprima nelle impostazioni per ingrandirla o ridurla.</string>
     <string name="news_sideways_letters">Le lettere hanno altezza e posizione proprie anche con il telefono in orizzontale.</string>

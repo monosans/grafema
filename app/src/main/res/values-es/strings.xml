@@ -91,7 +91,7 @@
     <string name="show_date">Fecha</string>
     <string name="digit_size">Tamaño de los dígitos</string>
     <string name="clock_limit">En esta pantalla no caben dígitos más grandes.</string>
-    <string name="mark_clock_app">App de reloj</string>
+    <string name="mark_clock_app">Aplicación de reloj</string>
     <string name="mark_lock_screen">Pantalla de bloqueo</string>
     <string name="show_time">Hora</string>
     <string name="weight_bold">Grueso</string>
@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">Al reiniciar, los botones vuelven. Grafema los oculta de nuevo en cuanto Shizuku está en marcha.</string>
     <string name="settings_hide_text">Al reiniciar, los botones aparecen un momento y Grafema los oculta de nuevo.</string>
     <string name="shizuku_needs_gestures">Primero activa los gestos de Grafema.</string>
+    <string name="shizuku_needs_home">Primero usa Grafema como pantalla de inicio.</string>
     <string name="shizuku_needed">Primero inicia Shizuku o reinicia el teléfono para que vuelvan los botones.</string>
     <string name="shizuku_refused">El teléfono se ha negado. Revisa «%2$s». Su respuesta: %1$s</string>
     <string name="shizuku_ignored">El teléfono ha aceptado el ajuste, pero mantiene los botones.</string>
@@ -197,7 +198,7 @@
     <string name="shizuku_name_manual">Manual</string>
     <string name="done">Hecho</string>
     <string name="app_list">Lista de aplicaciones</string>
-    <string name="app_list_summary">Filas, alineación, apps modificadas y ocultas.</string>
+    <string name="app_list_summary">Filas, alineación, aplicaciones modificadas y ocultas.</string>
     <string name="letters_summary">El alfabeto y el lado, la altura y la posición de las letras.</string>
     <string name="alphabet">Alfabeto</string>
     <string name="alphabet_summary">Los nombres escritos en otros alfabetos van en la letra que oyes. La lista incluye los idiomas de los nombres de tus aplicaciones.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Con icono propio: %d</string>
     <string name="icons_single">Para cambiar el icono de una sola aplicación, mantenla pulsada y toca «%s».</string>
     <string name="icon_shape">Forma de los iconos</string>
+    <string name="icon_shape_packs">Los paquetes de iconos conservan su propia forma.</string>
     <string name="icon_size">Tamaño de los iconos</string>
     <string name="icons_row">Por fila en la pantalla de inicio: %d</string>
     <string name="icons_room">Por fila en la pantalla de inicio: %1$d. Así hay sitio para %2$d dp como máximo.</string>
@@ -284,12 +286,12 @@
     <string name="news_uninstall">Mantén pulsada una aplicación para desinstalarla desde su menú.</string>
     <string name="news_icon_order">Los paquetes de iconos están ahora en una sola lista. Lo que le falta al de arriba sale del siguiente.</string>
     <string name="news_widget_arrows">«Mover», en el menú de un widget, tiene flechas para todas las direcciones, también hacia los lados.</string>
-    <string name="news_moving">Mantén pulsada una app o un widget en la pantalla de inicio y arrástralo a donde quieras. También puedes llevar allí una app de la lista de la misma manera.</string>
+    <string name="news_moving">Mantén pulsada una aplicación o un widget en la pantalla de inicio y arrástralo a donde quieras. También puedes llevar allí una aplicación de la lista de la misma manera.</string>
     <string name="news_preview_size">Tira de la barra junto a la vista previa de los ajustes para agrandarla o reducirla.</string>
     <string name="news_sideways_letters">Las letras también tienen su propia altura y posición con el teléfono en horizontal.</string>
     <string name="news_previews">Los ajustes muestran una pequeña imagen en vivo de lo que cambias.</string>
     <string name="news_sideways">Puedes ver los ajustes para el modo horizontal antes de activar el giro. Una estrella marca los valores recomendados.</string>
-    <string name="news_mixed">En la lista mixta de apps, los iconos de listas y cuadrículas ahora están alineados y tienen el mismo tamaño.</string>
+    <string name="news_mixed">En la lista mixta de aplicaciones, los iconos de listas y cuadrículas ahora están alineados y tienen el mismo tamaño.</string>
     <string name="news_list_side">Si tu lista de aplicaciones está a la derecha, sus iconos ahora están alineados.</string>
     <string name="news_list_rows">Elige cuántas aplicaciones hay por fila en la lista y a qué lado se colocan.</string>
     <string name="news_widget_moves">Los widgets se deslizan a su nuevo lugar en cualquier dirección que los muevas.</string>

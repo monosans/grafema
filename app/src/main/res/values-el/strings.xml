@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">Μετά από επανεκκίνηση τα κουμπιά επιστρέφουν. Το Grafema τα κρύβει ξανά μόλις λειτουργήσει το Shizuku.</string>
     <string name="settings_hide_text">Μετά από επανεκκίνηση τα κουμπιά εμφανίζονται για λίγο και το Grafema τα κρύβει ξανά.</string>
     <string name="shizuku_needs_gestures">Ενεργοποιήστε πρώτα τις κινήσεις του Grafema.</string>
+    <string name="shizuku_needs_home">Ορίστε πρώτα το Grafema ως αρχική οθόνη.</string>
     <string name="shizuku_needed">Πρώτα εκκινήστε το Shizuku ή επανεκκινήστε το τηλέφωνο, για να επιστρέψουν τα κουμπιά.</string>
     <string name="shizuku_refused">Το τηλέφωνο αρνήθηκε. Ελέγξτε το «%2$s». Η απάντησή του: %1$s</string>
     <string name="shizuku_ignored">Το τηλέφωνο δέχτηκε τη ρύθμιση αλλά κράτησε τα κουμπιά.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Με ξεχωριστό εικονίδιο: %d</string>
     <string name="icons_single">Για να αλλάξετε το εικονίδιο μίας μόνο εφαρμογής, πατήστε την παρατεταμένα και μετά πατήστε «%s».</string>
     <string name="icon_shape">Σχήμα εικονιδίων</string>
+    <string name="icon_shape_packs">Τα πακέτα εικονιδίων διατηρούν το δικό τους σχήμα.</string>
     <string name="icon_size">Μέγεθος εικονιδίων</string>
     <string name="icons_row">Ανά σειρά στην αρχική οθόνη: %d</string>
     <string name="icons_room">Ανά σειρά στην αρχική οθόνη: %1$d. Έτσι χωρούν το πολύ %2$d dp.</string>

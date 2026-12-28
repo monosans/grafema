@@ -72,6 +72,9 @@ fun HomeScreen(
     val layout = layouts[shown]
     val onWallpaper = rememberWallpaperContentColor()
     LaunchedEffect(state, state.settling) { state.settle() }
+    LaunchedEffect(state, catalog.preferences.widgets) {
+        state.forgetViewsBut(catalog.preferences.widgets)
+    }
     // Not in the home screen, which is gone behind the list and comes back as it was.
     LaunchedEffect(state, state.homePresses) { state.homeWidgets.scroll.animateScrollTo(0) }
     // On the way both are there, from before it begins until after it ends.

@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">Yeniden başlatınca düğmeler geri gelir. Shizuku çalışır çalışmaz Grafema onları yeniden gizler.</string>
     <string name="settings_hide_text">Yeniden başlatınca düğmeler bir an görünür, sonra Grafema onları yeniden gizler.</string>
     <string name="shizuku_needs_gestures">Önce Grafema hareketlerini açın.</string>
+    <string name="shizuku_needs_home">Önce Grafema\'yı ana ekran olarak ayarlayın.</string>
     <string name="shizuku_needed">Düğmelerin geri gelmesi için önce Shizuku\'yu başlatın veya telefonu yeniden başlatın.</string>
     <string name="shizuku_refused">Telefon reddetti. \"%2$s\" seçeneğini kontrol edin. Yanıtı: %1$s</string>
     <string name="shizuku_ignored">Telefon ayarı kabul etti ama düğmeleri bıraktı.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Ayrı simgesi olanlar: %d</string>
     <string name="icons_single">Tek bir uygulamanın simgesini değiştirmek için uygulamaya dokunup basılı tutun, ardından \"%s\" seçeneğine dokunun.</string>
     <string name="icon_shape">Simge şekli</string>
+    <string name="icon_shape_packs">Simge paketleri kendi şeklini korur.</string>
     <string name="icon_size">Simge boyutu</string>
     <string name="icons_row">Ana ekranda bir satırda: %d</string>
     <string name="icons_room">Ana ekranda bir satırda: %1$d. Böylece en fazla %2$d dp için yer var.</string>
@@ -283,7 +285,7 @@
     <string name="news_icon_packs">Birden çok simge paketini birlikte kullanın: ilkinde olmayan, sonrakinden gelir.</string>
     <string name="news_uninstall">Bir uygulamayı menüsünden kaldırmak için basılı tutun.</string>
     <string name="news_icon_order">Simge paketleri artık tek bir listede. En üsttekinde olmayan simge, alttaki sonraki paketten gelir.</string>
-    <string name="news_widget_arrows">Bir widget’ın menüsündeki “Taşı” seçeneğinde yanlar da dahil her yöne ok var.</string>
+    <string name="news_widget_arrows">Bir widget’ın menüsündeki \"Taşı\" seçeneğinde yanlar da dahil her yöne ok var.</string>
     <string name="news_moving">Ana ekrandaki bir uygulamayı veya widget’ı basılı tutup istediğiniz yere sürükleyin. Listedeki bir uygulamayı da aynı şekilde oraya taşıyabilirsiniz.</string>
     <string name="news_preview_size">Ayarlardaki önizlemeyi büyütmek veya küçültmek için yanındaki çubuğu çekin.</string>
     <string name="news_sideways_letters">Telefon yatayken de harflerin kendi yüksekliği ve konumu var.</string>

@@ -89,8 +89,8 @@ fun AppMenu(
     var page by rememberSaveable(app?.key) { mutableStateOf(AppPage.MENU) }
     // The menu waits for them, or they would push away what the finger is about to tap.
     val shortcuts by produceState<List<Shortcut>?>(null, app) {
-        val installed = app?.installed
         value = null
+        val installed = app?.installed ?: return@produceState
         value =
             if (installed is InstalledApp) {
                 withContext(Dispatchers.IO) { context.shortcutsOf(installed) }

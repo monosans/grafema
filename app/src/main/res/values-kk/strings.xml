@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">Қайта іске қосқаннан кейін түймелер оралады. Shizuku іске қосылысымен, Grafema оларды қайта жасырады.</string>
     <string name="settings_hide_text">Қайта іске қосқаннан кейін түймелер бір сәтке көрінеді, содан соң Grafema оларды қайта жасырады.</string>
     <string name="shizuku_needs_gestures">Алдымен Grafema қимылдарын қосыңыз.</string>
+    <string name="shizuku_needs_home">Алдымен Grafema қолданбасын негізгі экран етіңіз.</string>
     <string name="shizuku_needed">Түймелер қайтуы үшін алдымен Shizuku қолданбасын іске қосыңыз немесе телефонды қайта қосыңыз.</string>
     <string name="shizuku_refused">Телефон бас тартты. \"%2$s\" опциясын тексеріңіз. Оның жауабы: %1$s</string>
     <string name="shizuku_ignored">Телефон параметрді қабылдады, бірақ түймелерді қалдырды.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">Белгішесі бөлек: %d</string>
     <string name="icons_single">Бір ғана қолданбаның белгішесін өзгерту үшін оны басып тұрып, \"%s\" түймесін түртіңіз.</string>
     <string name="icon_shape">Белгішелер пішіні</string>
+    <string name="icon_shape_packs">Белгішелер жинақтары өз пішінін сақтайды.</string>
     <string name="icon_size">Белгішелер өлшемі</string>
     <string name="icons_row">Негізгі экрандағы бір қатарда: %d</string>
     <string name="icons_room">Негізгі экрандағы бір қатарда: %1$d. Сонда ең көбі %2$d dp-ге орын бар.</string>
@@ -283,7 +285,7 @@
     <string name="news_icon_packs">Бірнеше белгішелер жинағын қатар қолданыңыз: біріншісінде жоғы келесісінен алынады.</string>
     <string name="news_uninstall">Қолданбаны мәзірінен бірден жою үшін оны басып тұрыңыз.</string>
     <string name="news_icon_order">Белгіше жинақтары енді бір тізімде. Жоғарғысында жоғы төмендегі келесі жинақтан алынады.</string>
-    <string name="news_widget_arrows">Виджет мәзіріндегі «Жылжыту» барлық бағытқа, соның ішінде солға және оңға көрсеткілерді шығарады.</string>
+    <string name="news_widget_arrows">Виджет мәзіріндегі \"Жылжыту\" барлық бағытқа, соның ішінде солға және оңға көрсеткілерді шығарады.</string>
     <string name="news_moving">Негізгі экрандағы қолданбаны немесе виджетті басып тұрып, қалаған жеріңізге сүйреңіз. Тізімдегі қолданбаны да негізгі экранға дәл солай сүйреуге болады.</string>
     <string name="news_preview_size">Баптаулардағы алдын ала көріністің жанындағы жолақты тартып, оны үлкейтіңіз немесе кішірейтіңіз.</string>
     <string name="news_sideways_letters">Телефон көлденең тұрғанда да әріптердің өз биіктігі мен орны бар.</string>

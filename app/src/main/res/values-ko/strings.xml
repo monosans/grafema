@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">다시 시작하면 버튼이 돌아옵니다. Shizuku가 실행되면 Grafema가 바로 다시 숨깁니다.</string>
     <string name="settings_hide_text">다시 시작하면 버튼이 잠깐 보였다가 Grafema가 다시 숨깁니다.</string>
     <string name="shizuku_needs_gestures">먼저 Grafema의 제스처를 켜세요.</string>
+    <string name="shizuku_needs_home">먼저 Grafema를 홈 앱으로 설정하세요.</string>
     <string name="shizuku_needed">먼저 Shizuku를 시작하거나 휴대전화를 다시 시작해 버튼을 되돌리세요.</string>
     <string name="shizuku_refused">휴대전화가 거부했습니다. \'%2$s\'을 확인하세요. 응답: %1$s</string>
     <string name="shizuku_ignored">휴대전화가 설정을 받아들였지만 버튼은 그대로 두었습니다.</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">아이콘을 따로 지정한 앱: %d개</string>
     <string name="icons_single">앱 하나의 아이콘만 바꾸려면 앱을 길게 터치하고 ‘%s’를 탭하세요.</string>
     <string name="icon_shape">아이콘 모양</string>
+    <string name="icon_shape_packs">아이콘 팩은 고유한 모양을 유지합니다.</string>
     <string name="icon_size">아이콘 크기</string>
     <string name="icons_row">홈 화면 한 줄의 앱 수: %d</string>
     <string name="icons_room">홈 화면 한 줄의 앱 수: %1$d. 이때 최대 %2$d dp까지 들어갑니다.</string>

@@ -102,5 +102,8 @@ private fun LauncherApps.pinnedShortcuts(
         getShortcuts(query, user).orEmpty()
     } catch (_: IllegalStateException) {
         emptyList()
+    } catch (_: SecurityException) {
+        // Another home screen has just become the default one.
+        emptyList()
     }
 }

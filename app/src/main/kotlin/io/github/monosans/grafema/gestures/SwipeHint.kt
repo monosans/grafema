@@ -22,7 +22,7 @@ import kotlin.math.exp
  * with their own home screen.
  */
 internal class SwipeHint(context: Context) : View(context) {
-    private val density = resources.displayMetrics.density
+    private val density get() = resources.displayMetrics.density
     private val paint =
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             strokeCap = Paint.Cap.ROUND

@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.os.Build
 import android.view.Gravity
 import android.view.View
+import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import androidx.annotation.RequiresApi
 import kotlin.math.roundToInt
@@ -19,7 +20,7 @@ import kotlin.math.roundToInt
  */
 @RequiresApi(Build.VERSION_CODES.R)
 internal class GestureLine(context: Context) : View(context) {
-    private val density = resources.displayMetrics.density
+    private val density get() = resources.displayMetrics.density
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
 
     init {
@@ -32,14 +33,20 @@ internal class GestureLine(context: Context) : View(context) {
             flags = flags or LayoutParams.FLAG_NOT_TOUCHABLE
             fitInsetsTypes = 0
             gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-            width = ((LENGTH + 2 * OUTLINE) * density).roundToInt()
-            height = ((THICKNESS + 2 * OUTLINE) * density).roundToInt()
-            y = ((BOTTOM - OUTLINE) * density).roundToInt()
-        }
+        }.also(::fit)
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // The display size may have changed.
+        fit(params)
+        context.getSystemService(WindowManager::class.java).updateViewLayout(this, params)
         invalidate()
+    }
+
+    private fun fit(params: LayoutParams) {
+        params.width = ((LENGTH + 2 * OUTLINE) * density).roundToInt()
+        params.height = ((THICKNESS + 2 * OUTLINE) * density).roundToInt()
+        params.y = ((BOTTOM - OUTLINE) * density).roundToInt()
     }
 
     override fun onDraw(canvas: Canvas) {

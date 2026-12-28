@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">再起動するとボタンは戻ります。Shizuku が動き出すと、Grafema がまたボタンを隠します。</string>
     <string name="settings_hide_text">再起動するとボタンが一瞬表示され、その後 Grafema がまた隠します。</string>
     <string name="shizuku_needs_gestures">先に Grafema のジェスチャーをオンにしてください。</string>
+    <string name="shizuku_needs_home">先に Grafema をホームアプリに設定してください。</string>
     <string name="shizuku_needed">先に Shizuku を起動するか、スマートフォンを再起動して、ボタンを表示してください。</string>
     <string name="shizuku_refused">スマートフォンに拒否されました。「%2$s」を確認してください。応答: %1$s</string>
     <string name="shizuku_ignored">設定は受け付けられましたが、ボタンは残っています。</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">個別のアイコンを使うアプリ: %d</string>
     <string name="icons_single">1つのアプリだけアイコンを変えるには、アプリを長押しして「%s」をタップします。</string>
     <string name="icon_shape">アイコンの形</string>
+    <string name="icon_shape_packs">アイコンパックのアイコンは元の形のままです。</string>
     <string name="icon_size">アイコンのサイズ</string>
     <string name="icons_row">ホーム画面の 1 行のアプリ数：%d</string>
     <string name="icons_room">ホーム画面の 1 行のアプリ数：%1$d。この場合は最大 %2$d dp まで入ります。</string>

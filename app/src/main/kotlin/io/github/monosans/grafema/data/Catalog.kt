@@ -30,7 +30,7 @@ class Section(val letter: String, val apps: List<App>)
  * @property apps All apps but the hidden ones, and the folders, by name.
  * @property hidden The hidden ones, by name.
  * @property privateSpace That of the phone, whether or not the user wants it here.
- * @property icons The icons of the chosen pack.
+ * @property icons The icons in the chosen style.
  * @property indexes The alphabets of the letters on the screen: the main one and the second, if any.
  * @property sections The same apps under their letters. An app can be in several or in none.
  * @property secondSections The same in the second alphabet, or null if there is none.

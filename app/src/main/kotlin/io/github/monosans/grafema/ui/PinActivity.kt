@@ -80,7 +80,7 @@ class PinActivity : ComponentActivity() {
                 if (request.isValid && request.accept()) {
                     launcher.setPlacement(shortcut.key, placement)
                 }
-                launcher.onHomeShown()
+                launcher.onShortcutsChanged()
                 finish()
             }
             return { ShortcutContent(shortcut, it, ::accept) }

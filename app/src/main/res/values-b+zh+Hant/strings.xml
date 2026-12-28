@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">重新啟動後按鈕會再次出現。Shizuku 一執行，Grafema 就會再次隱藏它們。</string>
     <string name="settings_hide_text">重新啟動後按鈕會短暫出現，然後 Grafema 會再次隱藏它們。</string>
     <string name="shizuku_needs_gestures">請先開啟 Grafema 的手勢。</string>
+    <string name="shizuku_needs_home">請先將 Grafema 設為主畫面應用程式。</string>
     <string name="shizuku_needed">請先啟動 Shizuku 或將手機重新開機，讓按鈕恢復顯示。</string>
     <string name="shizuku_refused">手機拒絕了。請檢查「%2$s」。手機的回覆：%1$s</string>
     <string name="shizuku_ignored">手機接受了設定，但仍保留按鈕。</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">使用個別圖示的應用程式：%d</string>
     <string name="icons_single">如要變更單一應用程式的圖示，請長按該應用程式，然後輕觸「%s」。</string>
     <string name="icon_shape">圖示形狀</string>
+    <string name="icon_shape_packs">圖示包中的圖示保持自己的形狀。</string>
     <string name="icon_size">圖示大小</string>
     <string name="icons_row">主畫面每列應用程式數：%d</string>
     <string name="icons_room">主畫面每列應用程式數：%1$d。此時最多容得下 %2$d dp。</string>

@@ -186,6 +186,7 @@
     <string name="shizuku_hide_text">หลังรีสตาร์ท ปุ่มจะกลับมา Grafema จะซ่อนปุ่มอีกครั้งทันทีที่ Shizuku ทำงาน</string>
     <string name="settings_hide_text">หลังรีสตาร์ท ปุ่มจะปรากฏครู่หนึ่ง แล้ว Grafema จะซ่อนอีกครั้ง</string>
     <string name="shizuku_needs_gestures">เปิดท่าทางสัมผัสของ Grafema ก่อน</string>
+    <string name="shizuku_needs_home">ตั้ง Grafema เป็นหน้าจอหลักก่อน</string>
     <string name="shizuku_needed">เปิด Shizuku หรือรีสตาร์ทโทรศัพท์ก่อน เพื่อให้ปุ่มกลับมา</string>
     <string name="shizuku_refused">โทรศัพท์ปฏิเสธ ตรวจสอบ \"%2$s\" คำตอบของโทรศัพท์: %1$s</string>
     <string name="shizuku_ignored">โทรศัพท์ยอมรับการตั้งค่าแต่ยังคงแสดงปุ่ม</string>
@@ -241,6 +242,7 @@
     <string name="icons_changed_count">แอปที่มีไอคอนเฉพาะ: %d</string>
     <string name="icons_single">หากต้องการเปลี่ยนไอคอนของแอปเดียว ให้แตะแอปนั้นค้างไว้ แล้วแตะ \"%s\"</string>
     <string name="icon_shape">รูปทรงไอคอน</string>
+    <string name="icon_shape_packs">ชุดไอคอนจะคงรูปทรงของตัวเองไว้</string>
     <string name="icon_size">ขนาดไอคอน</string>
     <string name="icons_row">ต่อแถวบนหน้าจอหลัก: %d</string>
     <string name="icons_room">ต่อแถวบนหน้าจอหลัก: %1$d จึงมีที่สำหรับไม่เกิน %2$d dp</string>
@@ -283,7 +285,7 @@
     <string name="news_icon_packs">ใช้ชุดไอคอนหลายชุดพร้อมกันได้: ไอคอนที่ชุดแรกไม่มีจะมาจากชุดถัดไป</string>
     <string name="news_uninstall">กดแอปค้างไว้เพื่อถอนการติดตั้งจากเมนูของแอปได้ทันที</string>
     <string name="news_icon_order">ชุดไอคอนอยู่ในรายการเดียวแล้ว ไอคอนที่ไม่มีในชุดบนสุดจะมาจากชุดถัดไปด้านล่าง</string>
-    <string name="news_widget_arrows">“ย้าย” ในเมนูของวิดเจ็ตมีลูกศรครบทุกทิศทาง รวมถึงซ้ายและขวา</string>
+    <string name="news_widget_arrows">\"ย้าย\" ในเมนูของวิดเจ็ตมีลูกศรครบทุกทิศทาง รวมถึงซ้ายและขวา</string>
     <string name="news_moving">แตะแอปหรือวิดเจ็ตบนหน้าจอหลักค้างไว้แล้วลากไปยังที่ที่ต้องการ แอปจากรายการก็ลากมาไว้ที่หน้าจอหลักได้แบบเดียวกัน</string>
     <string name="news_preview_size">ดึงแถบข้างตัวอย่างในการตั้งค่าเพื่อขยายหรือย่อตัวอย่าง</string>
     <string name="news_sideways_letters">ตัวอักษรมีความสูงและตำแหน่งของตัวเองเมื่อถือโทรศัพท์แนวนอนด้วย</string>
