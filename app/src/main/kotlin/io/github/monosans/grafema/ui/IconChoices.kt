@@ -99,9 +99,11 @@ fun IconChoices(
             val installed = app.installed as? InstalledApp ?: return@produceState
             val choices = catalog.icons.choicesFor(installed, packs.keys.toList())
             // One of them is the same as for the others.
+            val isThemed =
+                catalog.icons.coveredBy(THEMED_ICONS, listOf(installed)).isNotEmpty()
             val usual =
                 catalog.preferences.iconSources
-                    .takeWhile { it != THEMED_ICONS }
+                    .takeWhile { it != THEMED_ICONS || !isThemed }
                     .firstNotNullOfOrNull { source -> choices.find { it.pack == source } }
             value = choices.filter { it != usual }
         }

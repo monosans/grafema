@@ -63,6 +63,24 @@ class BackupTest {
     }
 
     @Test
+    fun `what is too much for an icon is left out`() {
+        val large = Customization("Maps", icon = IconChoice(picture = "A".repeat(1_000_000)))
+        val edited =
+            Preferences(
+                iconPack = "a",
+                moreIconPacks = listOf("b", "b"),
+                customizations = mapOf("a/a#0" to large)
+            )
+        assertEquals(
+            edited.copy(
+                moreIconPacks = listOf("b"),
+                customizations = mapOf("a/a#0" to Customization("Maps"))
+            ),
+            read(backupOf(edited))
+        )
+    }
+
+    @Test
     fun `other files are refused`() {
         for (text in listOf(
             "",

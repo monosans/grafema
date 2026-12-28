@@ -47,10 +47,16 @@ fun preferencesFrom(backup: InputStream): Preferences? = try {
         .takeIf { it.grafema == FORMAT }
         ?.preferences
         // Someone may have edited the file, and nothing can be in a list twice. A folder with the
-        // key of an app would be.
+        // key of an app would be. A picture that is no icon would be too much for the screens.
         ?.run {
             copy(
                 favorites = favorites.distinct(),
+                moreIconPacks = moreIconPacks.distinct(),
+                customizations =
+                    customizations.mapValues { (_, change) ->
+                        val length = change.icon?.picture?.length ?: 0
+                        if (length > LONGEST_PICTURE) change.copy(icon = null) else change
+                    },
                 folders = folders.filter { it.key.startsWith(FOLDER_KEY) }.distinctBy(Folder::key)
             )
         }

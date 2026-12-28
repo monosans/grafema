@@ -59,7 +59,12 @@ suspend fun Context.readPicture(uri: Uri): String? = withContext(Dispatchers.IO)
                     _
                 ->
                 decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                val size = info.size.run { shrunkBy(PICTURE_SIZE / minOf(width, height).toFloat()) }
+                val size =
+                    info.size.run {
+                        val scale = PICTURE_SIZE / minOf(width, height).toFloat()
+                        val most = LONGEST_SIDE / maxOf(width, height).toFloat()
+                        shrunkBy(minOf(scale, most))
+                    }
                 decoder.setTargetSize(size.width, size.height)
             }
         val picture =
@@ -115,6 +120,12 @@ private val pictureFormat =
 /** In pixels. As large as the largest icons on a dense screen. */
 private const val PICTURE_SIZE = 256
 private const val PICTURE_QUALITY = 90
+
+/** Of an image while it is read, in pixels. */
+private const val LONGEST_SIDE = 4096
+
+/** Of an [IconChoice.picture]. None that [readPicture] makes is as long. */
+const val LONGEST_PICTURE = 256 * 1024
 
 private const val ALPHA_SHIFT = 24
 private const val OPAQUE = 0xFF
