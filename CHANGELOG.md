@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.1] - 2026-12-28
 
 - Widgets glide to their new place the same way whichever direction you move them. Going down and going up used to look different.
 - "Move left" and "Move right" are only for widgets side by side. If the widgets take several pages, "Move to the next page" and "Move to the previous page" lead there.
