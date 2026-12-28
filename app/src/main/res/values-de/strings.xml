@@ -256,11 +256,11 @@
     <string name="close">Schließen</string>
     <string name="all_changes">Alle Änderungen auf GitHub</string>
     <string name="news_whats_new">Nach einem Update zeigen die Einstellungen jetzt, was sich geändert hat.</string>
-    <string name="news_widget_moves">Widgets gleiten an ihren neuen Platz, egal in welche Richtung Sie sie verschieben.</string>
-    <string name="news_widget_pages">Ihre Widgets brauchen mehrere Seiten? Halten Sie eines gedrückt, um es auf die nächste oder vorherige Seite zu verschieben.</string>
+    <string name="news_widget_moves">Widgets gleiten an ihren neuen Platz, egal in welche Richtung du sie verschiebst.</string>
+    <string name="news_widget_pages">Deine Widgets brauchen mehrere Seiten? Halte eines gedrückt, um es auf die nächste oder vorherige Seite zu verschieben.</string>
     <string name="news_only_widgets">Auf dem Startbildschirm können auch nur Widgets stehen, ganz ohne Apps.</string>
     <string name="news_icons">Symbole sind überall gleich groß und haben eine eigene Seite in den Einstellungen.</string>
-    <string name="news_limits">Die Einstellungen bieten nur an, was auf Ihren Bildschirm passt, und nennen den Grund für die Grenzen.</string>
+    <string name="news_limits">Die Einstellungen bieten nur an, was auf deinen Bildschirm passt, und nennen den Grund für die Grenzen.</string>
     <string name="source_code">Quellcode auf GitHub</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="licenses">Open-Source-Lizenzen</string>

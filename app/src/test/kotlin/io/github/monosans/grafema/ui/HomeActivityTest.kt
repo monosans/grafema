@@ -62,6 +62,7 @@ import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
 import io.github.monosans.grafema.data.ICON_SIZES
+import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Placement
@@ -73,6 +74,7 @@ import io.github.monosans.grafema.gestures.CAN_OWN_SETTINGS
 import io.github.monosans.grafema.gestures.GestureService
 import io.github.monosans.grafema.gestures.areGesturesOffered
 import io.github.monosans.grafema.launcherActivity
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -344,6 +346,27 @@ class HomeActivityTest {
             compose.waitUntilAtLeastOneExists(news, TIMEOUT)
             compose.onNode(old).assertExists()
         }
+    }
+
+    @Test
+    fun `the introduction leaves the news to one who has been here before`() {
+        install("Atlas")
+        launcher.setIntroduced(true)
+        compose.waitUntil(TIMEOUT) { stored().seenVersion == BuildConfig.VERSION_CODE }
+        runBlocking {
+            RuntimeEnvironment.getApplication().preferences.updateData {
+                it.copy(introduced = true, seenVersion = null)
+            }
+        }
+        launcher.setIntroduced(false)
+        compose.waitUntil(TIMEOUT) { !stored().introduced }
+        launcher.setIntroduced(true)
+        compose.waitUntil(TIMEOUT) { stored().introduced }
+        assertEquals(LAST_WITHOUT_NEWS, stored().seenVersion)
+    }
+
+    private fun stored() = runBlocking {
+        RuntimeEnvironment.getApplication().preferences.data.first()
     }
 
     @Test

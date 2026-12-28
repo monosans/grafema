@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.BuildConfig
 import io.github.monosans.grafema.R
+import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 
 /**
  * What is worth telling about a version in a few short lines. The changelog has the rest.
@@ -120,6 +121,4 @@ private fun Changes(release: Release, modifier: Modifier = Modifier) {
 /** More versions at once would take the whole screen. */
 private const val MOST = 3
 
-/** The code of version 0.3.1. */
-private const val LAST_WITHOUT_NEWS = 4
 private const val CHANGELOG = "$SOURCE_CODE/blob/main/CHANGELOG.md"

@@ -417,8 +417,7 @@ class Launcher(private val context: Context) {
             it.copy(
                 introduced = introduced,
                 language = it.language ?: alphabet,
-                // To a new user nothing is news.
-                seenVersion = it.seenVersion ?: BuildConfig.VERSION_CODE
+                seenVersion = seenBy(it)
             )
         }
     }
@@ -434,11 +433,13 @@ class Launcher(private val context: Context) {
     suspend fun import(uri: Uri): Boolean = withContext(Dispatchers.IO) {
         val imported = context.readText(uri)?.let(::preferencesFrom) ?: return@withContext false
         save {
-            // To a new user nothing is news.
-            val seen = it.seenVersion ?: BuildConfig.VERSION_CODE
-            imported.withStateOf(it).copy(introduced = true, seenVersion = seen)
+            imported.withStateOf(it).copy(introduced = true, seenVersion = seenBy(it))
         }
     }
+
+    /** To a new user nothing is news, unlike to one who has been here before there were any. */
+    private fun seenBy(user: Preferences): Int = user.seenVersion
+        ?: if (user.introduced) LAST_WITHOUT_NEWS else BuildConfig.VERSION_CODE
 
     private fun edit(change: (Preferences) -> Preferences) {
         // Starts at once, so that changes are saved in the order they are made.

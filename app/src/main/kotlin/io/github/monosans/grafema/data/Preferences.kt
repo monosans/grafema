@@ -171,6 +171,9 @@ data class Preferences(
 /** With [AUTO] a grid takes over where a list would be too long for a thumb. */
 enum class ListLayoutChoice { LIST, AUTO, GRID }
 
+/** The code of version 0.3.1. */
+const val LAST_WITHOUT_NEWS = 4
+
 /** Where something shows. */
 enum class Placement { HOME, LIST, BOTH }
 
