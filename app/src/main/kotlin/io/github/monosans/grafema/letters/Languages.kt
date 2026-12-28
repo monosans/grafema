@@ -30,7 +30,8 @@ fun languagesOf(names: Collection<String>, systemLocales: List<Locale>): List<Lo
 /**
  * The one with Latin letters, English unless the phone speaks another. Most apps are named in them,
  * and other scripts are easier to put under them than the other way around: "Погода" is clearly P,
- * while "Chrome" in Russian is anyone's guess.
+ * while "Chrome" in Russian is anyone's guess. Without a single name in them their alphabet would only
+ * be in the way.
  */
 fun defaultLanguage(languages: List<Locale>): Locale =
     languages.firstOrNull { UScript.LATIN in scriptsOf(ULocale.forLocale(it)) }

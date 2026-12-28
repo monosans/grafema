@@ -271,8 +271,9 @@ private fun LanguageChoices(
     onChoose: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // The chosen language stays on the list even if its last app is gone.
-    val languages = (catalog.languages.map(Locale::toLanguageTag) + chosen).distinct()
+    // Those in use stay on the list even if their last app is gone.
+    val inUse = listOf(catalog.alphabet.toLanguageTag(), chosen)
+    val languages = (catalog.languages.map(Locale::toLanguageTag) + inUse).distinct()
     Choices(languages.map { it to languageName(it) }, chosen, onChoose, modifier)
 }
 

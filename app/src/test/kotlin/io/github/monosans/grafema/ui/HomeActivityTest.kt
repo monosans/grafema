@@ -639,6 +639,25 @@ class HomeActivityTest {
     }
 
     @Test
+    fun `both sides can share an alphabet no app is named in any more`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setLanguage("ru")
+        launcher.setSecondLanguage("en")
+        launcher.setRails(RailSide.entries.toSet())
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            val russian = compose.onAllNodesWithText("Russian")
+            compose.waitUntil(TIMEOUT) { russian.fetchSemanticsNodes().size == 2 }
+            russian[1].performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.run {
+                    language == "ru" && secondLanguage == null
+                } ?: false
+            }
+        }
+    }
+
+    @Test
     @Config(qualifiers = "w375dp-h834dp")
     fun `the grid shows how many apps are in a row before one chooses`() {
         install("Atlas")

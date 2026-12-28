@@ -239,7 +239,7 @@ fun columnsIn(catalog: Catalog, width: Dp): Int {
     val preferences = catalog.preferences
     if (!preferences.grid) return 1
     val range = columnsOn(LocalConfiguration.current.isTablet)
-    return preferences.columns?.coerceIn(range) ?: suitedColumns(preferences, width)
+    return (preferences.columns ?: suitedColumns(preferences, width)).coerceIn(range)
 }
 
 @Composable
