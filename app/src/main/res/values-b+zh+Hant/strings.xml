@@ -226,6 +226,10 @@
     <string name="icons_page_summary">形狀、大小、圖示包和通知圓點。</string>
     <string name="icons_own">應用程式原本的圖示</string>
     <string name="icons_themed">使用主題顏色</string>
+    <string name="icons_covered">有圖示的應用程式：%1$d/%2$d</string>
+    <string name="icons_added">可補充：%d</string>
+    <string name="icons_more_packs">其中沒有圖示的應用程式</string>
+    <string name="icons_more_packs_summary">圖示取自第一個包含它的圖示包。請依您想要的順序輕觸。</string>
     <string name="icons_summary">不管從哪個商店安裝的圖示包，都會顯示在這裡。</string>
     <string name="icon">圖示</string>
     <string name="icon_like_others">與其他應用程式相同</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">GitHub 上的所有變更</string>
     <string name="news_whats_new">更新後，設定中會顯示有哪些變化。</string>
     <string name="news_own_icons">可以為任何應用程式更換圖示：長按應用程式，從圖示包中選擇，或使用自己的圖片。</string>
+    <string name="news_icon_packs">可同時使用多個圖示包：第一個缺少的圖示取自下一個。</string>
     <string name="news_moving">在主畫面上按住應用程式或小工具，直接拖到想要的位置。清單中的應用程式也可以這樣拖到主畫面。</string>
     <string name="news_preview_size">拖動設定中預覽旁的橫條，可以放大或縮小預覽。</string>
     <string name="news_sideways_letters">手機橫放時，字母也有單獨的高度和位置。</string>

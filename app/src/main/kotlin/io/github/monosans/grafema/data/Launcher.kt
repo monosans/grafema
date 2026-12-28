@@ -188,7 +188,7 @@ class Launcher(private val context: Context) {
 
     fun setEveryWord(enabled: Boolean) = edit { it.copy(everyWord = enabled) }
 
-    fun setIconPack(packageName: String?) = edit { it.copy(iconPack = packageName) }
+    fun setIconSources(sources: List<String>) = edit { it.withIconSources(sources) }
 
     fun setSecondLanguage(language: String?) = edit { it.copy(secondLanguage = language) }
 
@@ -460,11 +460,11 @@ class Launcher(private val context: Context) {
     }
 
     private fun iconsOf(preferences: Preferences, colors: SystemColors, screen: Screen): Icons {
-        val pack = preferences.iconPack
+        val sources = preferences.iconSources
         val style =
             IconStyle(
-                pack = pack,
-                colors = if (pack == THEMED_ICONS) colors.iconColors(preferences) else null,
+                sources = sources,
+                colors = if (THEMED_ICONS in sources) colors.iconColors(preferences) else null,
                 shape = preferences.iconShape,
                 size = preferences.iconOn(screen.isTablet),
                 density = screen.density

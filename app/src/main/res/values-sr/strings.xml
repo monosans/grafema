@@ -226,6 +226,10 @@
     <string name="icons_page_summary">Облик, величина, пакети икона и тачке за обавештења.</string>
     <string name="icons_own">Иконе самих апликација</string>
     <string name="icons_themed">У бојама теме</string>
+    <string name="icons_covered">Апликације са иконом: %1$d од %2$d</string>
+    <string name="icons_added">Додаје: %d</string>
+    <string name="icons_more_packs">За апликације без иконе у њему</string>
+    <string name="icons_more_packs_summary">Икона долази из првог пакета који је има. Додирните их жељеним редом.</string>
     <string name="icons_summary">Овде ће се појавити пакети икона инсталирани из било које продавнице.</string>
     <string name="icon">Икона</string>
     <string name="icon_like_others">Као остале</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">Све измене на GitHub-у</string>
     <string name="news_whats_new">После ажурирања подешавања сада показују шта се променило.</string>
     <string name="news_own_icons">Свакој апликацији можете дати другу икону: задржите је и изаберите из пакета икона или своју слику.</string>
+    <string name="news_icon_packs">Користите више пакета икона одједном: оно што недостаје у првом долази из следећег.</string>
     <string name="news_moving">Задржите апликацију или виџет на почетном екрану и превуците где желите. Исто тако можете да превучете тамо и апликацију са листе.</string>
     <string name="news_preview_size">Повуците траку поред прегледа у подешавањима да га повећате или смањите.</string>
     <string name="news_sideways_letters">Слова сада имају своју висину и положај и када је телефон водораван.</string>

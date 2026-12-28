@@ -226,6 +226,10 @@
     <string name="icons_page_summary">Пішіні, өлшемі, белгішелер жинақтары және хабарландыру белгілері.</string>
     <string name="icons_own">Қолданбалардың өз белгішелері</string>
     <string name="icons_themed">Тақырып түстерімен</string>
+    <string name="icons_covered">Белгішесі бар қолданбалар: %1$d/%2$d</string>
+    <string name="icons_added">Қосады: %d</string>
+    <string name="icons_more_packs">Онда белгішесі жоқ қолданбалар үшін</string>
+    <string name="icons_more_packs_summary">Белгіше ол бар бірінші жинақтан алынады. Оларды қалаған ретпен түртіңіз.</string>
     <string name="icons_summary">Кез келген дүкеннен орнатқан белгішелер жинағы осы жерде шығады.</string>
     <string name="icon">Белгішесі</string>
     <string name="icon_like_others">Басқалардікіндей</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">GitHub сайтындағы барлық өзгерістер</string>
     <string name="news_whats_new">Жаңартудан кейін параметрлер енді не өзгергенін көрсетеді.</string>
     <string name="news_own_icons">Кез келген қолданбаға басқа белгіше беруге болады: оны басып тұрып, белгішелер жинағынан немесе өз суретіңізді таңдаңыз.</string>
+    <string name="news_icon_packs">Бірнеше белгішелер жинағын қатар қолданыңыз: біріншісінде жоғы келесісінен алынады.</string>
     <string name="news_moving">Негізгі экрандағы қолданбаны немесе виджетті басып тұрып, қалаған жеріңізге сүйреңіз. Тізімдегі қолданбаны да негізгі экранға дәл солай сүйреуге болады.</string>
     <string name="news_preview_size">Баптаулардағы алдын ала көріністің жанындағы жолақты тартып, оны үлкейтіңіз немесе кішірейтіңіз.</string>
     <string name="news_sideways_letters">Телефон көлденең тұрғанда да әріптердің өз биіктігі мен орны бар.</string>

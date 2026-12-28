@@ -226,6 +226,10 @@
     <string name="icons_page_summary">Forma, dimensioni, pacchetti di icone e indicatori di notifica.</string>
     <string name="icons_own">Icone originali delle app</string>
     <string name="icons_themed">Con i colori del tema</string>
+    <string name="icons_covered">App con un’icona: %1$d su %2$d</string>
+    <string name="icons_added">Aggiunge: %d</string>
+    <string name="icons_more_packs">Per le app senza icona lì</string>
+    <string name="icons_more_packs_summary">L’icona viene dal primo pacchetto che la contiene. Toccali nell’ordine che vuoi.</string>
     <string name="icons_summary">Qui compaiono i pacchetti di icone che installi da qualsiasi store.</string>
     <string name="icon">Icona</string>
     <string name="icon_like_others">Come le altre</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">Tutte le modifiche su GitHub</string>
     <string name="news_whats_new">Dopo un aggiornamento, le impostazioni ora mostrano che cosa è cambiato.</string>
     <string name="news_own_icons">Dai un’altra icona a qualsiasi app: tienila premuta e scegline una da un pacchetto di icone o una tua immagine.</string>
+    <string name="news_icon_packs">Usa più pacchetti di icone insieme: ciò che manca al primo viene dal successivo.</string>
     <string name="news_moving">Tieni premuta un’app o un widget nella schermata Home e trascina l’elemento dove vuoi. Allo stesso modo puoi portarci un’app dall’elenco.</string>
     <string name="news_preview_size">Trascina la barra accanto all’anteprima nelle impostazioni per ingrandirla o ridurla.</string>
     <string name="news_sideways_letters">Le lettere hanno altezza e posizione proprie anche con il telefono in orizzontale.</string>

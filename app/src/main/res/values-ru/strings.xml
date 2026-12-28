@@ -226,6 +226,10 @@
     <string name="icons_page_summary">Форма, размер, наборы иконок и значки уведомлений.</string>
     <string name="icons_own">Иконки самих приложений</string>
     <string name="icons_themed">В цветах темы</string>
+    <string name="icons_covered">Приложений с иконкой: %1$d из %2$d</string>
+    <string name="icons_added">Добавит: %d</string>
+    <string name="icons_more_packs">Если там нет иконки</string>
+    <string name="icons_more_packs_summary">Иконка берётся из первого набора, где она есть. Нажимайте на них в нужном порядке.</string>
     <string name="icons_summary">Здесь появятся наборы иконок, установленные из любого магазина.</string>
     <string name="icon">Иконка</string>
     <string name="icon_like_others">Как у всех</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">Все изменения на GitHub</string>
     <string name="news_whats_new">После обновления настройки теперь показывают, что изменилось.</string>
     <string name="news_own_icons">Любому приложению можно дать другую иконку: удерживайте его и выберите из набора или свою картинку.</string>
+    <string name="news_icon_packs">Можно включить несколько наборов иконок сразу: чего нет в первом, берётся из следующего.</string>
     <string name="news_moving">Удерживайте приложение или виджет на главном экране и сразу тяните на новое место. Так же можно перетащить на главный экран приложение из списка.</string>
     <string name="news_preview_size">Потяните за полоску у превью в настройках, чтобы сделать его больше или меньше.</string>
     <string name="news_sideways_letters">У букв на горизонтальном экране телефона теперь тоже свои высота и положение.</string>

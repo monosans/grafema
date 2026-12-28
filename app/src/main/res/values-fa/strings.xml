@@ -226,6 +226,10 @@
     <string name="icons_page_summary">شکل، اندازه، بسته‌های نماد و نقطه‌های اعلان.</string>
     <string name="icons_own">نماد خود برنامه‌ها</string>
     <string name="icons_themed">به رنگ‌های زمینه</string>
+    <string name="icons_covered">برنامه‌های دارای نماد: %1$d از %2$d</string>
+    <string name="icons_added">اضافه می‌کند: %d</string>
+    <string name="icons_more_packs">برای برنامه‌هایی که آنجا نماد ندارند</string>
+    <string name="icons_more_packs_summary">نماد از اولین بسته‌ای می‌آید که آن را دارد. به ترتیب دلخواه روی آنها بزنید.</string>
     <string name="icons_summary">بسته‌های نمادی که از هر فروشگاهی نصب کنید، اینجا نشان داده می‌شوند.</string>
     <string name="icon">نماد</string>
     <string name="icon_like_others">مثل بقیه</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">همه تغییرات در GitHub</string>
     <string name="news_whats_new">پس از به‌روزرسانی، تنظیمات اکنون نشان می‌دهد چه چیزی تغییر کرده است.</string>
     <string name="news_own_icons">به هر برنامه نماد دیگری بدهید: آن را نگه دارید و از یک بسته نماد یا تصویرهای خودتان انتخاب کنید.</string>
+    <string name="news_icon_packs">از چند بسته نماد با هم استفاده کنید: آنچه اولی ندارد از بعدی می‌آید.</string>
     <string name="news_moving">برنامه یا ابزاره‌ای را در صفحه اصلی نگه دارید و به هر جا که می‌خواهید بکشید. برنامه‌های فهرست را هم می‌توانید همین‌طور به آنجا بکشید.</string>
     <string name="news_preview_size">نوار کنار پیش‌نمایش در تنظیمات را بکشید تا بزرگ‌تر یا کوچک‌تر شود.</string>
     <string name="news_sideways_letters">حروف در حالت افقی گوشی هم ارتفاع و جای خود را دارند.</string>

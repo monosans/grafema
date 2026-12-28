@@ -226,6 +226,10 @@
     <string name="icons_page_summary">Bentuk, ukuran, paket ikon, dan titik notifikasi.</string>
     <string name="icons_own">Ikon asli aplikasi</string>
     <string name="icons_themed">Dengan warna tema</string>
+    <string name="icons_covered">Aplikasi dengan ikon: %1$d dari %2$d</string>
+    <string name="icons_added">Menambah: %d</string>
+    <string name="icons_more_packs">Untuk aplikasi tanpa ikon di sana</string>
+    <string name="icons_more_packs_summary">Ikon diambil dari paket pertama yang memilikinya. Ketuk sesuai urutan yang Anda inginkan.</string>
     <string name="icons_summary">Paket ikon yang Anda instal dari toko mana pun muncul di sini.</string>
     <string name="icon">Ikon</string>
     <string name="icon_like_others">Seperti yang lain</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">Semua perubahan di GitHub</string>
     <string name="news_whats_new">Setelah pembaruan, setelan kini menampilkan apa yang berubah.</string>
     <string name="news_own_icons">Beri aplikasi mana pun ikon lain: tahan aplikasinya, lalu pilih dari paket ikon atau gambar Anda sendiri.</string>
+    <string name="news_icon_packs">Gunakan beberapa paket ikon sekaligus: yang tidak ada di paket pertama diambil dari berikutnya.</string>
     <string name="news_moving">Tahan aplikasi atau widget di layar utama lalu seret ke tempat yang Anda mau. Aplikasi dari daftar juga bisa dibawa ke sana dengan cara yang sama.</string>
     <string name="news_preview_size">Tarik garis di dekat pratinjau di setelan untuk memperbesar atau memperkecilnya.</string>
     <string name="news_sideways_letters">Huruf kini punya tinggi dan posisi sendiri juga saat ponsel dipegang mendatar.</string>

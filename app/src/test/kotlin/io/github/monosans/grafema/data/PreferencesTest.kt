@@ -29,6 +29,16 @@ class PreferencesTest {
     }
 
     @Test
+    fun `icon packs fill in for each other in their order`() {
+        val preferences = Preferences(iconPack = "a", moreIconPacks = listOf("b", "a", "c"))
+        assertEquals(listOf("a", "b", "c"), preferences.iconSources)
+        assertEquals(listOf("c", "b"), preferences.withIconSources(listOf("c", "b")).iconSources)
+        val own = preferences.withIconSources(emptyList())
+        assertEquals(emptyList<String>(), own.iconSources)
+        assertEquals(preferences.moreIconPacks, own.moreIconPacks)
+    }
+
+    @Test
     fun `widgets change places only on the same page`() {
         val (one, other, aside) =
             listOf(Widget(1, 102), Widget(2, 220), Widget(3, 102, isAside = true))

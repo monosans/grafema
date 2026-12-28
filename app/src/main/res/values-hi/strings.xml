@@ -226,6 +226,10 @@
     <string name="icons_page_summary">आकार, साइज़, आइकॉन पैक और सूचनाएं बताने वाले डॉट.</string>
     <string name="icons_own">ऐप के अपने आइकॉन</string>
     <string name="icons_themed">थीम के रंगों में</string>
+    <string name="icons_covered">आइकॉन वाले ऐप: %2$d में से %1$d</string>
+    <string name="icons_added">और जोड़ेगा: %d</string>
+    <string name="icons_more_packs">जिन ऐप का आइकॉन वहाँ नहीं है</string>
+    <string name="icons_more_packs_summary">आइकॉन उस पहले पैक से आता है जिसमें वह है। अपने मनचाहे क्रम में उन पर टैप करें।</string>
     <string name="icons_summary">किसी भी स्टोर से इंस्टॉल किए गए आइकॉन पैक यहां दिखेंगे.</string>
     <string name="icon">आइकॉन</string>
     <string name="icon_like_others">बाकी ऐप जैसा</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">GitHub पर सभी बदलाव</string>
     <string name="news_whats_new">अपडेट के बाद अब सेटिंग में दिखता है कि क्या बदला है।</string>
     <string name="news_own_icons">किसी भी ऐप को दूसरा आइकॉन दें: उसे दबाकर रखें और आइकॉन पैक से या अपनी कोई तस्वीर चुनें।</string>
+    <string name="news_icon_packs">एक साथ कई आइकॉन पैक इस्तेमाल करें: जो पहले में नहीं है, वह अगले से आता है।</string>
     <string name="news_moving">होम स्क्रीन पर किसी ऐप या विजेट को दबाकर रखें और जहाँ चाहें वहाँ खींचें। सूची का ऐप भी इसी तरह होम स्क्रीन पर लाया जा सकता है।</string>
     <string name="news_preview_size">सेटिंग में प्रीव्यू के पास की पट्टी खींचकर उसे बड़ा या छोटा करें।</string>
     <string name="news_sideways_letters">फ़ोन आड़ा होने पर भी अब अक्षरों की अपनी ऊँचाई और जगह है।</string>

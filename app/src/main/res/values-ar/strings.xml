@@ -226,6 +226,10 @@
     <string name="icons_page_summary">الشكل والحجم وحِزم الرموز ونقاط الإشعارات.</string>
     <string name="icons_own">رموز التطبيقات الأصلية</string>
     <string name="icons_themed">بألوان المظهر</string>
+    <string name="icons_covered">التطبيقات التي لها رمز: %1$d من %2$d</string>
+    <string name="icons_added">تضيف: %d</string>
+    <string name="icons_more_packs">للتطبيقات التي ليس لها رمز فيها</string>
+    <string name="icons_more_packs_summary">يؤخذ الرمز من أول حزمة تحتوي عليه. اضغط عليها بالترتيب الذي تريده.</string>
     <string name="icons_summary">تظهر هنا حِزم الرموز التي تثبّتها من أي متجر.</string>
     <string name="icon">الرمز</string>
     <string name="icon_like_others">مثل البقية</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">جميع التغييرات على GitHub</string>
     <string name="news_whats_new">بعد كل تحديث تعرض الإعدادات الآن ما الذي تغيّر.</string>
     <string name="news_own_icons">امنح أي تطبيق رمزًا آخر: اضغط عليه مطولًا واختر رمزًا من حزمة رموز أو صورة من صورك.</string>
+    <string name="news_icon_packs">استخدم عدة حزم رموز معًا: ما ينقص الأولى يأتي من التالية.</string>
     <string name="news_moving">اضغط مطولًا على تطبيق أو تطبيق مصغّر في الشاشة الرئيسية واسحبه إلى المكان الذي تريده. ويمكنك سحب تطبيق من القائمة إليها بالطريقة نفسها.</string>
     <string name="news_preview_size">اسحب الشريط بجانب المعاينة في الإعدادات لتكبيرها أو تصغيرها.</string>
     <string name="news_sideways_letters">للحروف الآن ارتفاع وموضع خاصان أيضًا عندما يكون الهاتف أفقيًا.</string>

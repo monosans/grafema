@@ -227,6 +227,10 @@
     <string name="icons_page_summary">Shape, size, icon packs and notification dots.</string>
     <string name="icons_own">Icons of the apps</string>
     <string name="icons_themed">In the colors of the theme</string>
+    <string name="icons_covered">Apps with an icon: %1$d of %2$d</string>
+    <string name="icons_added">Adds: %d</string>
+    <string name="icons_more_packs">For apps without an icon there</string>
+    <string name="icons_more_packs_summary">The icon comes from the first of them that has it. Tap them in the order you want.</string>
     <string name="icons_summary">Icon packs you install from any store appear here.</string>
     <string name="icon">Icon</string>
     <string name="icon_like_others">Like the others</string>
@@ -276,6 +280,7 @@
     <string name="all_changes">All changes on GitHub</string>
     <string name="news_whats_new">After an update, the settings now show what has changed.</string>
     <string name="news_own_icons">Give any app another icon: hold it and choose one from an icon pack or a picture of yours.</string>
+    <string name="news_icon_packs">Use several icon packs at once: what the first lacks comes from the next.</string>
     <string name="news_moving">Hold an app or a widget on the home screen and drag it where you want it. An app from the list can go there the same way.</string>
     <string name="news_preview_size">Pull the bar at the preview in the settings to make it larger or smaller.</string>
     <string name="news_sideways_letters">The letters have their own height and position on a phone held sideways too.</string>

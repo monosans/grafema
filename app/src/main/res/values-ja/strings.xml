@@ -226,6 +226,10 @@
     <string name="icons_page_summary">形、サイズ、アイコンパック、通知ドット。</string>
     <string name="icons_own">アプリのアイコン</string>
     <string name="icons_themed">テーマの色</string>
+    <string name="icons_covered">アイコンのあるアプリ: %1$d/%2$d</string>
+    <string name="icons_added">追加: %d</string>
+    <string name="icons_more_packs">アイコンがないアプリ用</string>
+    <string name="icons_more_packs_summary">最初に見つかったパックのアイコンを使います。使いたい順にタップしてください。</string>
     <string name="icons_summary">アイコンパックをインストールすると、どのストアのものでもここに表示されます。</string>
     <string name="icon">アイコン</string>
     <string name="icon_like_others">ほかと同じ</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">GitHub ですべての変更を見る</string>
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
     <string name="news_own_icons">アプリごとにアイコンを変えられます。長押しして、アイコンパックか自分の画像から選んでください。</string>
+    <string name="news_icon_packs">複数のアイコンパックを同時に使えます。最初のパックにないアイコンは次のパックから補います。</string>
     <string name="news_moving">ホーム画面のアプリやウィジェットを長押しして、そのまま好きな場所へドラッグできます。一覧のアプリも同じようにホーム画面へ運べます。</string>
     <string name="news_preview_size">設定のプレビューの横にあるバーを引くと、大きさを変えられます。</string>
     <string name="news_sideways_letters">スマートフォンを横にしたときも、文字の高さと位置を別に設定できます。</string>

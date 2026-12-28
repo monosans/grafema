@@ -93,15 +93,14 @@ data class SystemColors(val dark: Boolean, val light: IconColors?, val night: Ic
 /**
  * What icons look like.
  *
- * @property pack Package of the icon pack to take them from, [THEMED_ICONS], or null for the apps'
- * own.
- * @property colors Those of [THEMED_ICONS], or null for any others.
+ * @property sources See [Preferences.iconSources].
+ * @property colors Those of [THEMED_ICONS], or null without them.
  * @property shape What the apps' own icons are cut out to.
  * @property size How big they are, in dp.
  * @property density That of the screen, in dots per inch.
  */
 data class IconStyle(
-    val pack: String?,
+    val sources: List<String>,
     val colors: IconColors?,
     val shape: IconShape,
     val size: Int,
@@ -118,7 +117,6 @@ class Icons(
     private val style: IconStyle,
     val notified: StateFlow<Set<AppOwner>>
 ) {
-    private val pack = style.pack
     private val shape = style.shape
 
     /** See [IconStyle.size]. */
@@ -129,7 +127,6 @@ class Icons(
         (size * style.density / DisplayMetrics.DENSITY_DEFAULT.toFloat()).roundToInt()
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val packs = ConcurrentHashMap<String, LoadedPack>()
-    private val iconPack get() = pack?.takeIf { it != THEMED_ICONS }?.let(::packOf)
     private val cache = LruCache<String, ImageBitmap>(CAPACITY)
 
     /** Those one looks through to choose, so that they don't push out the ones of the apps. */
@@ -137,7 +134,8 @@ class Icons(
 
     /** See [IconShape.corner]. Icon packs don't tell theirs, but few differ much from the system. */
     val corner by lazy {
-        (if (pack == null || pack == THEMED_ICONS) shape else IconShape.SYSTEM).corner()
+        val main = style.sources.firstOrNull()
+        (if (main == null || main == THEMED_ICONS) shape else IconShape.SYSTEM).corner()
     }
 
     private val dispatcher = Dispatchers.IO.limitedParallelism(PARALLELISM)
@@ -169,8 +167,23 @@ class Icons(
     suspend fun choicesFor(app: InstalledApp, names: List<String>): List<IconChoice> =
         withContext(dispatcher) {
             names.mapNotNull { name ->
-                packOf(name)?.nameFor(app.info.componentName)?.let { IconChoice(name, it) }
+                packOf(name)?.nameFor(app)?.let { IconChoice(name, it) }
             }
+        }
+
+    /** The keys of those [apps] that one of the [Preferences.iconSources] has an icon for. */
+    suspend fun coveredBy(source: String, apps: List<InstalledApp>): Set<String> =
+        withContext(dispatcher) {
+            // It isn't kept, since it may be none of those in use.
+            val pack = packs[source]?.pack ?: IconPack.load(context, source)
+            apps
+                .filter {
+                    if (source == THEMED_ICONS) {
+                        it.info.getIcon(0).monochrome != null
+                    } else {
+                        pack?.nameFor(it) != null
+                    }
+                }.mapTo(mutableSetOf(), InstalledApp::key)
         }
 
     /** Everything in the icon pack with this [name]. */
@@ -272,10 +285,16 @@ class Icons(
         val size = drawnSize
         val icon =
             app.icon?.let { chosen(it) ?: own.takeIf { _ -> it == IconChoice() }?.cutOut(size) }
-                ?: themed(own)?.cutOut(size)
-                ?: iconPack?.iconFor(component, style.density)?.toBitmap(size, size)
-                ?: own.cutOut(size).let {
-                    iconPack?.dress(it, component, style.density) ?: it
+                ?: style.sources.firstNotNullOfOrNull { source ->
+                    if (source == THEMED_ICONS) {
+                        themed(own)?.cutOut(size)
+                    } else {
+                        packOf(source)?.iconFor(app.installed, component)?.toBitmap(size, size)
+                    }
+                }
+                ?: own.cutOut(size).let { icon ->
+                    val pack = style.sources.firstOrNull { it != THEMED_ICONS }?.let(::packOf)
+                    pack?.dress(icon, component, style.density) ?: icon
                 }
         // The mark of the work profile.
         return context.packageManager
@@ -283,10 +302,27 @@ class Icons(
             .toBitmap(size, size)
     }
 
+    private fun IconPack.iconFor(installed: Installed, component: ComponentName): Drawable? {
+        val name = if (installed is InstalledApp) nameFor(installed) else nameFor(component)
+        return name?.let { drawable(it, style.density) }
+    }
+
+    private fun IconPack.nameFor(app: InstalledApp): String? {
+        val component = app.info.componentName
+        // Some apps change the activity they open with, often together with their own icon. One with
+        // several of them, such as calls and contacts, could get the icon of the wrong one.
+        return nameFor(component)
+            ?: nameFor(component.packageName)?.takeIf {
+                launcherApps.getActivityList(component.packageName, app.user).size == 1
+            }
+    }
+
+    private val Drawable.monochrome: Drawable?
+        get() = if (hasThemedIcons) (this as? AdaptiveIconDrawable)?.monochrome else null
+
     private fun themed(icon: Drawable): Drawable? {
         val colors = style.colors ?: return null
-        if (!hasThemedIcons) return null
-        val shape = (icon as? AdaptiveIconDrawable)?.monochrome?.mutate() ?: return null
+        val shape = icon.monochrome?.mutate() ?: return null
         shape.setTint(colors.foreground)
         return AdaptiveIconDrawable(colors.background.toDrawable(), shape)
     }

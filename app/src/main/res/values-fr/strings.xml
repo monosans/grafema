@@ -226,6 +226,10 @@
     <string name="icons_page_summary">Forme, taille, packs d\'icônes et pastilles de notification.</string>
     <string name="icons_own">Icônes d\'origine des applis</string>
     <string name="icons_themed">Aux couleurs du thème</string>
+    <string name="icons_covered">Applis avec une icône\u00A0: %1$d sur %2$d</string>
+    <string name="icons_added">Ajoute\u00A0: %d</string>
+    <string name="icons_more_packs">Pour les applis sans icône dans ce choix</string>
+    <string name="icons_more_packs_summary">L’icône vient du premier pack qui la contient. Touchez-les dans l’ordre voulu.</string>
     <string name="icons_summary">Les packs d\'icônes que vous installez, quelle que soit la boutique, apparaissent ici.</string>
     <string name="icon">Icône</string>
     <string name="icon_like_others">Comme les autres</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">Toutes les modifications sur GitHub</string>
     <string name="news_whats_new">Après une mise à jour, les paramètres montrent désormais ce qui a changé.</string>
     <string name="news_own_icons">Donnez une autre icône à une application : maintenez-la appuyée et choisissez dans un pack d’icônes ou parmi vos images.</string>
+    <string name="news_icon_packs">Utilisez plusieurs packs d’icônes à la fois\u00A0: ce qui manque au premier vient du suivant.</string>
     <string name="news_moving">Maintenez une appli ou un widget sur l’écran d’accueil et faites glisser l’élément où vous voulez. Une appli de la liste peut y aller de la même façon.</string>
     <string name="news_preview_size">Tirez la barre près de l’aperçu dans les paramètres pour l’agrandir ou le réduire.</string>
     <string name="news_sideways_letters">Les lettres ont aussi leur propre hauteur et position sur un téléphone à l’horizontale.</string>

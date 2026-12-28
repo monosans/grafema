@@ -80,13 +80,14 @@ import androidx.compose.ui.unit.sp
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.PREVIEW_SIZES
 
-/** Values to choose one of, with the names they go by. */
+/** Values to choose one of, with the names they go by and more about some of them. */
 @Composable
 fun <T> Choices(
     choices: List<Pair<T, String>>,
     chosen: T,
     onChoose: (T) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    summaries: Map<T, String> = emptyMap()
 ) {
     Column(modifier, Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         choices.forEachIndexed { index, (value, name) ->
@@ -95,6 +96,7 @@ fun <T> Choices(
                 onClick = { onChoose(value) },
                 shapes = ListItemDefaults.segmentedShapes(index, choices.size),
                 leadingContent = { RadioButton(value == chosen, onClick = null) },
+                supportingContent = summaries[value]?.let { { Text(it) } },
                 colors = itemColors()
             ) { Text(name) }
         }

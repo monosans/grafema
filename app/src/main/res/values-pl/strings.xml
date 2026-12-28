@@ -226,6 +226,10 @@
     <string name="icons_page_summary">Kształt, rozmiar, pakiety ikon i kropki powiadomień.</string>
     <string name="icons_own">Ikony samych aplikacji</string>
     <string name="icons_themed">W kolorach motywu</string>
+    <string name="icons_covered">Aplikacje z ikoną: %1$d z %2$d</string>
+    <string name="icons_added">Doda: %d</string>
+    <string name="icons_more_packs">Dla aplikacji bez ikony w tym miejscu</string>
+    <string name="icons_more_packs_summary">Ikona pochodzi z pierwszego pakietu, który ją ma. Dotykaj ich w wybranej kolejności.</string>
     <string name="icons_summary">Tutaj pojawią się pakiety ikon zainstalowane z dowolnego sklepu.</string>
     <string name="icon">Ikona</string>
     <string name="icon_like_others">Jak pozostałe</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">Wszystkie zmiany na GitHubie</string>
     <string name="news_whats_new">Po aktualizacji ustawienia pokazują teraz, co się zmieniło.</string>
     <string name="news_own_icons">Każda aplikacja może mieć inną ikonę: przytrzymaj ją i wybierz ikonę z pakietu albo własny obraz.</string>
+    <string name="news_icon_packs">Używaj kilku pakietów ikon naraz: czego brakuje w pierwszym, pochodzi z następnego.</string>
     <string name="news_moving">Przytrzymaj aplikację lub widżet na ekranie głównym i przeciągnij tam, gdzie chcesz. Tak samo możesz przenieść na ekran główny aplikację z listy.</string>
     <string name="news_preview_size">Pociągnij pasek przy podglądzie w ustawieniach, aby go powiększyć lub zmniejszyć.</string>
     <string name="news_sideways_letters">Litery mają teraz własną wysokość i położenie także na telefonie trzymanym poziomo.</string>

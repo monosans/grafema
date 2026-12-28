@@ -226,6 +226,10 @@
     <string name="icons_page_summary">모양, 크기, 아이콘 팩, 알림 표시 점.</string>
     <string name="icons_own">앱 기본 아이콘</string>
     <string name="icons_themed">테마 색상</string>
+    <string name="icons_covered">아이콘이 있는 앱: %2$d개 중 %1$d개</string>
+    <string name="icons_added">추가: %d</string>
+    <string name="icons_more_packs">아이콘이 없는 앱에는</string>
+    <string name="icons_more_packs_summary">아이콘이 있는 첫 번째 팩에서 가져옵니다. 원하는 순서대로 누르세요.</string>
     <string name="icons_summary">어느 스토어에서든 아이콘 팩을 설치하면 여기에 표시됩니다.</string>
     <string name="icon">아이콘</string>
     <string name="icon_like_others">다른 앱과 같게</string>
@@ -275,6 +279,7 @@
     <string name="all_changes">GitHub에서 모든 변경사항 보기</string>
     <string name="news_whats_new">이제 업데이트 후 설정에서 무엇이 바뀌었는지 보여 줍니다.</string>
     <string name="news_own_icons">앱마다 다른 아이콘을 쓸 수 있습니다. 앱을 길게 누르고 아이콘 팩이나 내 사진에서 고르세요.</string>
+    <string name="news_icon_packs">아이콘 팩을 여러 개 함께 쓸 수 있습니다. 첫 번째 팩에 없는 아이콘은 다음 팩에서 가져옵니다.</string>
     <string name="news_moving">홈 화면에서 앱이나 위젯을 길게 누른 채 원하는 곳으로 끌어 놓으세요. 목록에 있는 앱도 같은 방법으로 홈 화면에 가져올 수 있습니다.</string>
     <string name="news_preview_size">설정의 미리보기 옆 막대를 끌어 크기를 바꿀 수 있습니다.</string>
     <string name="news_sideways_letters">휴대전화를 가로로 들었을 때도 글자의 높이와 위치를 따로 정할 수 있습니다.</string>

@@ -25,6 +25,7 @@ import kotlinx.serialization.json.JsonNames
  * @property hue The hue of [Palette.OWN], see [Tones].
  * @property black Whether the dark theme has a pure black background, which saves power on OLED.
  * @property iconPack Package of the icon pack, [THEMED_ICONS], or null for the apps' own icons.
+ * @property moreIconPacks Where the icons come from that [iconPack] lacks, see [iconSources].
  * @property iconShape What the apps' own icons are cut out to.
  * @property icon How big icons are, in dp, see [iconOn]. Null for what suits the device.
  * @property rails The sides of the screen with letters, see [sides].
@@ -76,6 +77,7 @@ data class Preferences(
     val hue: Int = LOGO_HUE,
     val black: Boolean = false,
     val iconPack: String? = null,
+    val moreIconPacks: List<String> = emptyList(),
     val iconShape: IconShape = IconShape.SYSTEM,
     @JsonNames("iconSizes", "iconSize")
     @Serializable(IconSerializer::class)
@@ -146,6 +148,17 @@ data class Preferences(
             listColumns = fit.listColumns,
             listGridColumns = fit.listGridColumns
         )
+    }
+
+    /** An icon comes from the first of them that has it, and otherwise from the app itself. */
+    val iconSources: List<String>
+        get() = iconPack?.let { (listOf(it) + moreIconPacks).distinct() }.orEmpty()
+
+    /** With no sources the others wait for the next [iconPack]. */
+    fun withIconSources(sources: List<String>): Preferences = if (sources.isEmpty()) {
+        copy(iconPack = null)
+    } else {
+        copy(iconPack = sources.first(), moreIconPacks = sources.drop(1))
     }
 
     val homeWidgets: List<Widget> get() = widgets.filterNot(Widget::isAside)

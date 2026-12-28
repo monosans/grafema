@@ -60,6 +60,7 @@ import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.IconChoice
 import io.github.monosans.grafema.data.Icons
 import io.github.monosans.grafema.data.InstalledApp
+import io.github.monosans.grafema.data.THEMED_ICONS
 import io.github.monosans.grafema.data.readPicture
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -96,9 +97,13 @@ fun IconChoices(
     val inPacks by
         produceState(emptyList(), app, catalog.icons, packs) {
             val installed = app.installed as? InstalledApp ?: return@produceState
-            // The one in use gives the same as for the others.
-            val names = packs.keys.filter { it != catalog.preferences.iconPack }
-            value = catalog.icons.choicesFor(installed, names)
+            val choices = catalog.icons.choicesFor(installed, packs.keys.toList())
+            // One of them is the same as for the others.
+            val usual =
+                catalog.preferences.iconSources
+                    .takeWhile { it != THEMED_ICONS }
+                    .firstNotNullOfOrNull { source -> choices.find { it.pack == source } }
+            value = choices.filter { it != usual }
         }
     // With no icon pack in use this is what it has anyway.
     val own = IconChoice().takeIf {

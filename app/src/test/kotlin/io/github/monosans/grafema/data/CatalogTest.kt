@@ -27,7 +27,7 @@ class CatalogTest {
         icons = Icons(
             RuntimeEnvironment.getApplication(),
             IconStyle(
-                pack = null,
+                sources = emptyList(),
                 colors = null,
                 shape = IconShape.SYSTEM,
                 size = 48,

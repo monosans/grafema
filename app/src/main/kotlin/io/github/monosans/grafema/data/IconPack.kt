@@ -59,9 +59,8 @@ class IconPack private constructor(
     /** The name of the icon the pack has for [component], or null. */
     fun nameFor(component: ComponentName): String? = filter.drawables[component.flattenToString()]
 
-    /** The icon the pack has for [component], or null. */
-    fun iconFor(component: ComponentName, density: Int): Drawable? =
-        nameFor(component)?.let { drawable(it, density) }
+    /** The name of the only icon the pack has for the app with this [packageName], or null. */
+    fun nameFor(packageName: String): String? = filter.names[packageName]
 
     /** Dresses [icon], which belongs to an app the pack doesn't know, to match the others. */
     fun dress(icon: Bitmap, component: ComponentName, density: Int): Bitmap {
@@ -143,9 +142,12 @@ class IconPack private constructor(
 }
 
 /** What `appfilter.xml` says. */
-private class AppFilter {
+class AppFilter {
     /** Their names by the component of the app. */
     val drawables = LinkedHashMap<String, String>()
+
+    /** The same by the package. Null if its components have different ones. */
+    val names = HashMap<String, String?>()
     val backgrounds = mutableListOf<String>()
     val masks = mutableListOf<String>()
     val overlays = mutableListOf<String>()
@@ -156,8 +158,10 @@ private class AppFilter {
         when (tag.name) {
             "item" -> {
                 val drawable = tag.getAttributeValue(null, "drawable") ?: return
-                componentIn(tag.getAttributeValue(null, "component"))
-                    ?.let { drawables.putIfAbsent(it, drawable) }
+                val component = componentIn(tag.getAttributeValue(null, "component")) ?: return
+                if (drawables.putIfAbsent(component, drawable) != null) return
+                val name = component.substringBefore('/')
+                names[name] = drawable.takeIf { names.getOrDefault(name, it) == it }
             }
 
             "iconback" -> backgrounds += tag.attributes()
