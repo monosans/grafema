@@ -103,7 +103,7 @@
     <string name="widget_one_width">이 위젯은 너비가 하나뿐입니다.</string>
     <string name="widget_one_height">이 위젯은 높이가 하나뿐입니다.</string>
     <string name="widget_full">화면에 더 높은 크기가 들어갈 공간이 없습니다.</string>
-    <string name="size_and_position">크기 및 위치</string>
+    <string name="widget_size">크기</string>
     <string name="width">너비</string>
     <string name="widget_page">위젯 페이지</string>
     <string name="to_widget_page">위젯 페이지로 이동</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">아이콘 팩을 여러 개 함께 쓸 수 있습니다. 첫 번째 팩에 없는 아이콘은 다음 팩에서 가져옵니다.</string>
     <string name="news_uninstall">앱을 길게 누르면 메뉴에서 바로 제거할 수 있습니다.</string>
     <string name="news_icon_order">이제 아이콘 팩이 한 목록에 있습니다. 맨 위 팩에 없는 아이콘은 바로 아래 팩에서 가져옵니다.</string>
+    <string name="news_widget_arrows">위젯 메뉴의 ‘이동’에 좌우를 포함한 모든 방향의 화살표가 있습니다.</string>
     <string name="news_moving">홈 화면에서 앱이나 위젯을 길게 누른 채 원하는 곳으로 끌어 놓으세요. 목록에 있는 앱도 같은 방법으로 홈 화면에 가져올 수 있습니다.</string>
     <string name="news_preview_size">설정의 미리보기 옆 막대를 끌어 크기를 바꿀 수 있습니다.</string>
     <string name="news_sideways_letters">휴대전화를 가로로 들었을 때도 글자의 높이와 위치를 따로 정할 수 있습니다.</string>

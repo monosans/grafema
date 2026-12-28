@@ -103,7 +103,7 @@
     <string name="widget_one_width">इस विजेट की सिर्फ़ एक चौड़ाई है.</string>
     <string name="widget_one_height">इस विजेट की सिर्फ़ एक ऊंचाई है.</string>
     <string name="widget_full">स्क्रीन पर इससे ऊंचे विजेट के लिए जगह नहीं है.</string>
-    <string name="size_and_position">साइज़ और जगह</string>
+    <string name="widget_size">साइज़</string>
     <string name="width">चौड़ाई</string>
     <string name="widget_page">विजेट पेज</string>
     <string name="to_widget_page">विजेट पेज पर ले जाएं</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">एक साथ कई आइकॉन पैक इस्तेमाल करें: जो पहले में नहीं है, वह अगले से आता है।</string>
     <string name="news_uninstall">ऐप को दबाकर रखें और उसे सीधे मेन्यू से अनइंस्टॉल करें।</string>
     <string name="news_icon_order">आइकॉन पैक अब एक ही सूची में हैं। जो सबसे ऊपर वाले में नहीं है, वह उसके नीचे वाले से आता है।</string>
+    <string name="news_widget_arrows">विजेट के मेन्यू में “जगह बदलें” पर हर दिशा के तीर मिलते हैं, दाएँ-बाएँ के भी।</string>
     <string name="news_moving">होम स्क्रीन पर किसी ऐप या विजेट को दबाकर रखें और जहाँ चाहें वहाँ खींचें। सूची का ऐप भी इसी तरह होम स्क्रीन पर लाया जा सकता है।</string>
     <string name="news_preview_size">सेटिंग में प्रीव्यू के पास की पट्टी खींचकर उसे बड़ा या छोटा करें।</string>
     <string name="news_sideways_letters">फ़ोन आड़ा होने पर भी अब अक्षरों की अपनी ऊँचाई और जगह है।</string>

@@ -103,7 +103,7 @@
     <string name="widget_one_width">Ширина у этого виджета только одна.</string>
     <string name="widget_one_height">Высота у этого виджета только одна.</string>
     <string name="widget_full">Для более высокого на экране нет места.</string>
-    <string name="size_and_position">Размер и положение</string>
+    <string name="widget_size">Размер</string>
     <string name="width">Ширина</string>
     <string name="widget_page">Страница виджетов</string>
     <string name="to_widget_page">На страницу виджетов</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Можно включить несколько наборов иконок сразу: чего нет в первом, берётся из следующего.</string>
     <string name="news_uninstall">Удалить приложение можно прямо из его меню: удерживайте иконку.</string>
     <string name="news_icon_order">Наборы иконок теперь в одном списке. Чего нет в верхнем, берётся из следующего ниже.</string>
+    <string name="news_widget_arrows">Пункт \"Переместить\" в меню виджета показывает стрелки во все стороны, в том числе влево и вправо.</string>
     <string name="news_moving">Удерживайте приложение или виджет на главном экране и сразу тяните на новое место. Так же можно перетащить на главный экран приложение из списка.</string>
     <string name="news_preview_size">Потяните за полоску у превью в настройках, чтобы сделать его больше или меньше.</string>
     <string name="news_sideways_letters">У букв на горизонтальном экране телефона теперь тоже свои высота и положение.</string>

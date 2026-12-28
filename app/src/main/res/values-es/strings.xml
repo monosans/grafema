@@ -103,7 +103,7 @@
     <string name="widget_one_width">Este widget solo tiene una anchura.</string>
     <string name="widget_one_height">Este widget solo tiene una altura.</string>
     <string name="widget_full">En la pantalla no cabe uno más alto.</string>
-    <string name="size_and_position">Tamaño y posición</string>
+    <string name="widget_size">Tamaño</string>
     <string name="width">Ancho</string>
     <string name="widget_page">Página de widgets</string>
     <string name="to_widget_page">Mover a la página de widgets</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Usa varios paquetes de iconos a la vez: lo que le falta al primero sale del siguiente.</string>
     <string name="news_uninstall">Mantén pulsada una aplicación para desinstalarla desde su menú.</string>
     <string name="news_icon_order">Los paquetes de iconos están ahora en una sola lista. Lo que le falta al de arriba sale del siguiente.</string>
+    <string name="news_widget_arrows">«Mover», en el menú de un widget, tiene flechas para todas las direcciones, también hacia los lados.</string>
     <string name="news_moving">Mantén pulsada una app o un widget en la pantalla de inicio y arrástralo a donde quieras. También puedes llevar allí una app de la lista de la misma manera.</string>
     <string name="news_preview_size">Tira de la barra junto a la vista previa de los ajustes para agrandarla o reducirla.</string>
     <string name="news_sideways_letters">Las letras también tienen su propia altura y posición con el teléfono en horizontal.</string>

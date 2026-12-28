@@ -103,7 +103,7 @@
     <string name="widget_one_width">Ten widżet ma tylko jedną szerokość.</string>
     <string name="widget_one_height">Ten widżet ma tylko jedną wysokość.</string>
     <string name="widget_full">Na ekranie nie ma miejsca na wyższy.</string>
-    <string name="size_and_position">Rozmiar i położenie</string>
+    <string name="widget_size">Rozmiar</string>
     <string name="width">Szerokość</string>
     <string name="widget_page">Strona widżetów</string>
     <string name="to_widget_page">Przenieś na stronę widżetów</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Używaj kilku pakietów ikon naraz: czego brakuje w pierwszym, pochodzi z następnego.</string>
     <string name="news_uninstall">Przytrzymaj aplikację, aby odinstalować ją z jej menu.</string>
     <string name="news_icon_order">Pakiety ikon są teraz na jednej liście. Czego nie ma w górnym, pochodzi z następnego poniżej.</string>
+    <string name="news_widget_arrows">„Przenieś” w menu widżetu ma strzałki we wszystkich kierunkach, także na boki.</string>
     <string name="news_moving">Przytrzymaj aplikację lub widżet na ekranie głównym i przeciągnij tam, gdzie chcesz. Tak samo możesz przenieść na ekran główny aplikację z listy.</string>
     <string name="news_preview_size">Pociągnij pasek przy podglądzie w ustawieniach, aby go powiększyć lub zmniejszyć.</string>
     <string name="news_sideways_letters">Litery mają teraz własną wysokość i położenie także na telefonie trzymanym poziomo.</string>

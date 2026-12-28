@@ -103,7 +103,7 @@
     <string name="widget_one_width">לווידג\'ט הזה יש רוחב אחד בלבד.</string>
     <string name="widget_one_height">לווידג\'ט הזה יש גובה אחד בלבד.</string>
     <string name="widget_full">אין במסך מקום לגובה רב יותר.</string>
-    <string name="size_and_position">גודל ומיקום</string>
+    <string name="widget_size">גודל</string>
     <string name="width">רוחב</string>
     <string name="widget_page">דף הווידג\'טים</string>
     <string name="to_widget_page">העברה לדף הווידג\'טים</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">אפשר להשתמש בכמה חבילות סמלים יחד: מה שחסר בראשונה מגיע מהבאה.</string>
     <string name="news_uninstall">לוחצים לחיצה ארוכה על אפליקציה כדי להסיר אותה ישירות מהתפריט שלה.</string>
     <string name="news_icon_order">חבילות הסמלים נמצאות עכשיו ברשימה אחת. מה שחסר בעליונה מגיע מהבאה שמתחתיה.</string>
+    <string name="news_widget_arrows">האפשרות ”העברה” בתפריט של ווידג׳ט מציגה חצים לכל הכיוונים, גם לצדדים.</string>
     <string name="news_moving">אפשר להחזיק אפליקציה או ווידג׳ט במסך הבית ולגרור לכל מקום שרוצים. באותה דרך אפשר לגרור לשם גם אפליקציה מהרשימה.</string>
     <string name="news_preview_size">אפשר למשוך את הפס שליד התצוגה המקדימה בהגדרות כדי להגדיל או להקטין אותה.</string>
     <string name="news_sideways_letters">גם כשהטלפון מוחזק לרוחב יש לאותיות גובה ומיקום משלהן.</string>

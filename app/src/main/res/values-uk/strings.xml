@@ -103,7 +103,7 @@
     <string name="widget_one_width">Ширина в цього віджета лише одна.</string>
     <string name="widget_one_height">Висота в цього віджета лише одна.</string>
     <string name="widget_full">Для вищого на екрані немає місця.</string>
-    <string name="size_and_position">Розмір і положення</string>
+    <string name="widget_size">Розмір</string>
     <string name="width">Ширина</string>
     <string name="widget_page">Сторінка віджетів</string>
     <string name="to_widget_page">На сторінку віджетів</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Можна ввімкнути кілька наборів значків одразу: чого немає в першому, береться з наступного.</string>
     <string name="news_uninstall">Видалити додаток можна просто з його меню: утримуйте значок.</string>
     <string name="news_icon_order">Набори значків тепер в одному списку. Чого немає у верхньому, береться з наступного нижче.</string>
+    <string name="news_widget_arrows">Пункт «Перемістити» в меню віджета показує стрілки в усі боки, зокрема вліво і вправо.</string>
     <string name="news_moving">Утримуйте додаток або віджет на головному екрані й одразу тягніть на нове місце. Так само можна перетягнути на головний екран додаток зі списку.</string>
     <string name="news_preview_size">Потягніть за смужку біля перегляду в налаштуваннях, щоб збільшити або зменшити його.</string>
     <string name="news_sideways_letters">Літери на горизонтальному екрані телефону тепер теж мають власні висоту й положення.</string>

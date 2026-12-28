@@ -126,7 +126,7 @@ fun MovePanel(
                         if (way == null) {
                             Spacer(modifier)
                         } else {
-                            FilledTonalIconButton({ mover.go(way) }, modifier, way.to != null) {
+                            FilledTonalIconButton({ way.go?.invoke() }, modifier, way.go != null) {
                                 Arrow(way)
                             }
                         }
@@ -144,20 +144,19 @@ fun MovePanel(
 }
 
 /**
- * The same buttons one below the other. They fit where the letters are at other times, so that
- * everything on the home screen stays where it is.
+ * Arrows one below the other. They fit where the letters are at other times, so that everything on
+ * the home screen stays where it is.
  */
 @Composable
-fun MoveStrip(mover: Mover, columns: Int, onDone: () -> Unit, modifier: Modifier = Modifier) {
-    val ways = mover.waysIn(columns)
+fun MoveStrip(ways: List<Way>, onDone: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         modifier.width(RAIL_WIDTH),
         MaterialTheme.shapes.extraLarge,
         MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            for (way in listOf(ways.up) + ways.along + ways.down) {
-                IconButton({ mover.go(way) }, enabled = way.to != null) { Arrow(way) }
+            for (way in ways) {
+                IconButton({ way.go?.invoke() }, enabled = way.go != null) { Arrow(way) }
             }
             FilledIconButton(onDone) {
                 Icon(painterResource(R.drawable.ic_check), stringResource(R.string.done))
@@ -169,57 +168,60 @@ fun MoveStrip(mover: Mover, columns: Int, onDone: () -> Unit, modifier: Modifier
 /**
  * Where an arrow leads.
  *
- * @property turn Degrees from pointing up.
- * @property to The new index of the app, or null if it can't go there.
+ * @property turn Degrees to turn the [icon] by.
+ * @property go Goes there, or null if that is impossible.
  */
-private class Way(val name: Int, val turn: Float, val to: Int?)
+class Way(val name: Int, val turn: Float, val go: (() -> Unit)?, val icon: Int = R.drawable.ic_up)
 
-/** @property along Those within a row, in the order of the text. */
-private class Ways(val up: Way, val down: Way, val along: List<Way>)
-
+/** The way along a row, on in the order of the text or back. */
 @Composable
 @ReadOnlyComposable
-private fun Mover.waysIn(columns: Int): Ways {
-    val last = apps.lastIndex
+fun sideWay(isForth: Boolean, go: (() -> Unit)?): Way {
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-    // The last row may be shorter than the others.
-    val below = minOf(index + columns, last).takeIf { index / columns < last / columns }
-    val before = (index - 1).takeIf { it >= 0 }
-    val after = (index + 1).takeIf { it <= last }
-    val along =
-        listOf(
-            if (isLtr) {
-                Way(
-                    R.string.move_left,
-                    -90f,
-                    before
-                )
-            } else {
-                Way(R.string.move_right, 90f, before)
-            },
-            if (isLtr) {
-                Way(
-                    R.string.move_right,
-                    90f,
-                    after
-                )
-            } else {
-                Way(R.string.move_left, -90f, after)
-            }
-        )
-    return Ways(
-        up = Way(R.string.move_up, 0f, (index - columns).takeIf { it >= 0 }),
-        down = Way(R.string.move_down, 180f, below),
-        along = if (columns > 1) along else emptyList()
-    )
+    return if (isForth == isLtr) {
+        Way(R.string.move_right, 90f, go)
+    } else {
+        Way(R.string.move_left, -90f, go)
+    }
 }
 
-private fun Mover.go(way: Way) {
-    onMove(way.to ?: return)
-    onSave()
+/** @property along Those within a row, in the order of the text. */
+class Ways(val up: Way, val down: Way, val along: List<Way>) {
+    val all get() = listOf(up) + along + down
+}
+
+/** @param columns How many apps are in a row. */
+@Composable
+@ReadOnlyComposable
+fun Mover.waysIn(columns: Int): Ways {
+    val last = apps.lastIndex
+
+    fun to(index: Int, isThere: Boolean = index in 0..last): (() -> Unit)? = if (isThere) {
+        {
+            onMove(index)
+            onSave()
+        }
+    } else {
+        null
+    }
+    // The last row may be shorter than the others.
+    val below = to(minOf(index + columns, last), index / columns < last / columns)
+    return Ways(
+        up = Way(R.string.move_up, 0f, to(index - columns)),
+        down = Way(R.string.move_down, 180f, below),
+        along =
+            if (columns > 1) {
+                listOf(
+                    sideWay(isForth = false, to(index - 1)),
+                    sideWay(isForth = true, to(index + 1))
+                )
+            } else {
+                emptyList()
+            }
+    )
 }
 
 @Composable
 private fun Arrow(way: Way) {
-    Icon(painterResource(R.drawable.ic_up), stringResource(way.name), Modifier.rotate(way.turn))
+    Icon(painterResource(way.icon), stringResource(way.name), Modifier.rotate(way.turn))
 }

@@ -62,6 +62,9 @@ class WidgetArea {
     val scroll = ScrollState(0)
 }
 
+/** What there is to see for a widget the user has held: its menu or what has been chosen there. */
+enum class WidgetMode { MENU, MOVE, RESIZE }
+
 /** What is open on top of the home screen. */
 @Stable
 class HomeState {
@@ -132,9 +135,11 @@ class HomeState {
     /** How the widgets stand while one of them is carried, ahead of the preferences. */
     var widgetOrder by mutableStateOf<WidgetOrder?>(null)
 
-    /** Whether a finger that has opened a menu can go on with what it holds. */
+    /** Whether a finger can go on with what an open menu or the frame of a widget is about. */
     val canBeTaken: Boolean
-        get() = (menuApp != null && folder == null) || (menuWidget != null && !isResizing)
+        get() =
+            (menuApp != null && folder == null) ||
+                (menuWidget != null && widgetMode != WidgetMode.RESIZE)
 
     /** The app whose menu is open. */
     var menuApp by mutableStateOf<App?>(null)
@@ -146,8 +151,13 @@ class HomeState {
     var menuWidget by mutableStateOf<Int?>(null)
         private set
 
-    /** Whether the user is choosing the size of that widget instead. */
-    var isResizing by mutableStateOf(false)
+    var widgetMode by mutableStateOf(WidgetMode.MENU)
+
+    /** The number of the widget that the user moves with the arrows. */
+    val steeredWidget: Int? get() = menuWidget?.takeIf { widgetMode == WidgetMode.MOVE }
+
+    /** The number of the widget that the user changes the size of. */
+    val resizedWidget: Int? get() = menuWidget?.takeIf { widgetMode == WidgetMode.RESIZE }
 
     /** The number of the widget that has just changed places, to be followed there. */
     var movedWidget by mutableStateOf<Int?>(null)
@@ -278,7 +288,7 @@ class HomeState {
 
     fun openWidgetMenu(id: Int) {
         widgetBounds = null
-        isResizing = false
+        widgetMode = WidgetMode.MENU
         movedWidget = null
         menuWidget = id
     }

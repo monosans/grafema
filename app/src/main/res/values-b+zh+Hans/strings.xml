@@ -103,7 +103,7 @@
     <string name="widget_one_width">此微件只有一种宽度。</string>
     <string name="widget_one_height">此微件只有一种高度。</string>
     <string name="widget_full">屏幕没有空间再调高了。</string>
-    <string name="size_and_position">大小和位置</string>
+    <string name="widget_size">大小</string>
     <string name="width">宽度</string>
     <string name="widget_page">微件页</string>
     <string name="to_widget_page">移到微件页</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">可同时使用多个图标包：第一个缺少的图标取自下一个。</string>
     <string name="news_uninstall">按住应用，即可直接从菜单中卸载它。</string>
     <string name="news_icon_order">图标包现在都在一个列表里。最上面的没有的图标，取自它下面的下一个。</string>
+    <string name="news_widget_arrows">微件菜单中的“移动”现在有各个方向的箭头，也可以左右移动。</string>
     <string name="news_moving">在主屏幕上按住应用或微件，直接拖到想要的位置。列表中的应用也可以这样拖到主屏幕。</string>
     <string name="news_preview_size">拖动设置中预览旁的横条，可以放大或缩小预览。</string>
     <string name="news_sideways_letters">手机横放时，字母也有单独的高度和位置。</string>

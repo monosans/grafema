@@ -103,7 +103,7 @@
     <string name="widget_one_width">วิดเจ็ตนี้มีความกว้างเพียงขนาดเดียว</string>
     <string name="widget_one_height">วิดเจ็ตนี้มีความสูงเพียงขนาดเดียว</string>
     <string name="widget_full">หน้าจอไม่มีที่พอสำหรับความสูงมากกว่านี้</string>
-    <string name="size_and_position">ขนาดและตำแหน่ง</string>
+    <string name="widget_size">ขนาด</string>
     <string name="width">ความกว้าง</string>
     <string name="widget_page">หน้าวิดเจ็ต</string>
     <string name="to_widget_page">ย้ายไปที่หน้าวิดเจ็ต</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">ใช้ชุดไอคอนหลายชุดพร้อมกันได้: ไอคอนที่ชุดแรกไม่มีจะมาจากชุดถัดไป</string>
     <string name="news_uninstall">กดแอปค้างไว้เพื่อถอนการติดตั้งจากเมนูของแอปได้ทันที</string>
     <string name="news_icon_order">ชุดไอคอนอยู่ในรายการเดียวแล้ว ไอคอนที่ไม่มีในชุดบนสุดจะมาจากชุดถัดไปด้านล่าง</string>
+    <string name="news_widget_arrows">“ย้าย” ในเมนูของวิดเจ็ตมีลูกศรครบทุกทิศทาง รวมถึงซ้ายและขวา</string>
     <string name="news_moving">แตะแอปหรือวิดเจ็ตบนหน้าจอหลักค้างไว้แล้วลากไปยังที่ที่ต้องการ แอปจากรายการก็ลากมาไว้ที่หน้าจอหลักได้แบบเดียวกัน</string>
     <string name="news_preview_size">ดึงแถบข้างตัวอย่างในการตั้งค่าเพื่อขยายหรือย่อตัวอย่าง</string>
     <string name="news_sideways_letters">ตัวอักษรมีความสูงและตำแหน่งของตัวเองเมื่อถือโทรศัพท์แนวนอนด้วย</string>

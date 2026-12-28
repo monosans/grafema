@@ -103,7 +103,7 @@
     <string name="widget_one_width">Αυτό το γραφικό στοιχείο έχει μόνο ένα πλάτος.</string>
     <string name="widget_one_height">Αυτό το γραφικό στοιχείο έχει μόνο ένα ύψος.</string>
     <string name="widget_full">Η οθόνη δεν έχει χώρο για ψηλότερο.</string>
-    <string name="size_and_position">Μέγεθος και θέση</string>
+    <string name="widget_size">Μέγεθος</string>
     <string name="width">Πλάτος</string>
     <string name="widget_page">Σελίδα γραφικών στοιχείων</string>
     <string name="to_widget_page">Μετακίνηση στη σελίδα γραφικών στοιχείων</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Χρησιμοποιήστε πολλά πακέτα εικονιδίων μαζί: ό,τι λείπει από το πρώτο έρχεται από το επόμενο.</string>
     <string name="news_uninstall">Κρατήστε πατημένη μια εφαρμογή για να την απεγκαταστήσετε από το μενού της.</string>
     <string name="news_icon_order">Τα πακέτα εικονιδίων είναι πλέον σε μία λίστα. Ό,τι λείπει από το πρώτο έρχεται από το επόμενο πιο κάτω.</string>
+    <string name="news_widget_arrows">Η «Μετακίνηση» στο μενού ενός γραφικού στοιχείου έχει βέλη για κάθε κατεύθυνση, και στο πλάι.</string>
     <string name="news_moving">Κρατήστε πατημένη μια εφαρμογή ή ένα γραφικό στοιχείο στην αρχική οθόνη και σύρετε όπου θέλετε. Με τον ίδιο τρόπο φέρνετε εκεί και μια εφαρμογή από τη λίστα.</string>
     <string name="news_preview_size">Τραβήξτε τη γραμμή δίπλα στην προεπισκόπηση στις ρυθμίσεις για να τη μεγαλώσετε ή να τη μικρύνετε.</string>
     <string name="news_sideways_letters">Τα γράμματα έχουν δικό τους ύψος και θέση και με το τηλέφωνο οριζόντια.</string>

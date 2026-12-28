@@ -103,7 +103,7 @@
     <string name="widget_one_width">Widget ini hanya punya satu lebar.</string>
     <string name="widget_one_height">Widget ini hanya punya satu tinggi.</string>
     <string name="widget_full">Layar tidak punya ruang untuk yang lebih tinggi.</string>
-    <string name="size_and_position">Ukuran dan posisi</string>
+    <string name="widget_size">Ukuran</string>
     <string name="width">Lebar</string>
     <string name="widget_page">Halaman widget</string>
     <string name="to_widget_page">Pindahkan ke halaman widget</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Gunakan beberapa paket ikon sekaligus: yang tidak ada di paket pertama diambil dari berikutnya.</string>
     <string name="news_uninstall">Tahan aplikasi untuk menguninstalnya langsung dari menunya.</string>
     <string name="news_icon_order">Paket ikon kini ada dalam satu daftar. Ikon yang tidak ada di paket teratas diambil dari paket berikutnya di bawahnya.</string>
+    <string name="news_widget_arrows">“Pindahkan” di menu widget punya panah ke semua arah, juga ke samping.</string>
     <string name="news_moving">Tahan aplikasi atau widget di layar utama lalu seret ke tempat yang Anda mau. Aplikasi dari daftar juga bisa dibawa ke sana dengan cara yang sama.</string>
     <string name="news_preview_size">Tarik garis di dekat pratinjau di setelan untuk memperbesar atau memperkecilnya.</string>
     <string name="news_sideways_letters">Huruf kini punya tinggi dan posisi sendiri juga saat ponsel dipegang mendatar.</string>

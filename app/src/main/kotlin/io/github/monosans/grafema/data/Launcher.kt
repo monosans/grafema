@@ -271,13 +271,8 @@ class Launcher(private val context: Context) {
         }
     }
 
-    fun changeWidget(widget: Widget, change: Widget.() -> Widget) =
-        changeWidgets(listOf(widget), change)
-
-    /** Changes all these [widgets] or none of them. */
-    fun changeWidgets(widgets: List<Widget>, change: Widget.() -> Widget) = edit { preferences ->
-        val ids = widgets.map(Widget::id)
-        val changed = preferences.widgets.map { if (it.id in ids) it.change() else it }
+    fun changeWidget(widget: Widget, change: Widget.() -> Widget) = edit { preferences ->
+        val changed = preferences.widgets.map { if (it.id == widget.id) it.change() else it }
         preferences.copy(widgets = changed)
     }
 

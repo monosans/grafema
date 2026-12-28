@@ -103,7 +103,7 @@
     <string name="widget_one_width">Овај виџет има само једну ширину.</string>
     <string name="widget_one_height">Овај виџет има само једну висину.</string>
     <string name="widget_full">На екрану нема места за виши.</string>
-    <string name="size_and_position">Величина и положај</string>
+    <string name="widget_size">Величина</string>
     <string name="width">Ширина</string>
     <string name="widget_page">Страница са виџетима</string>
     <string name="to_widget_page">На страницу са виџетима</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Користите више пакета икона одједном: оно што недостаје у првом долази из следећег.</string>
     <string name="news_uninstall">Задржите апликацију да бисте је деинсталирали из њеног менија.</string>
     <string name="news_icon_order">Пакети икона су сада на једној листи. Оно чега нема у горњем долази из следећег испод.</string>
+    <string name="news_widget_arrows">„Премести“ у менију виџета има стрелице за све смерове, и у страну.</string>
     <string name="news_moving">Задржите апликацију или виџет на почетном екрану и превуците где желите. Исто тако можете да превучете тамо и апликацију са листе.</string>
     <string name="news_preview_size">Повуците траку поред прегледа у подешавањима да га повећате или смањите.</string>
     <string name="news_sideways_letters">Слова сада имају своју висину и положај и када је телефон водораван.</string>

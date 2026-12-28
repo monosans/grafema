@@ -91,7 +91,7 @@ fun HomeScreen(
     ReportDrawn()
     val isSearching by
         remember(state) { derivedStateOf { state.query != null && state.openness == 1f } }
-    val isMoving = state.moving != null && state.carried == null
+    val isMoving = (state.moving ?: state.steeredWidget) != null && state.carried == null
     val hasLetters = !isSearching && !isMoving && main.letters.isNotEmpty()
     LettersKeepTheirEdges(launcher.gestures, if (hasLetters) sides else emptyList())
 
@@ -187,6 +187,7 @@ fun HomeScreen(
         }
         OpenedFolder(catalog, launcher, state, finger, open)
         WidgetResizer(catalog, launcher, state, onWallpaper)
+        WidgetMover(catalog.preferences, launcher, state, onWallpaper)
         CarriedItem(catalog, launcher, state)
     }
     AppMenu(

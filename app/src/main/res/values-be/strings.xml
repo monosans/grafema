@@ -103,7 +103,7 @@
     <string name="widget_one_width">Шырыня ў гэтага віджэта толькі адна.</string>
     <string name="widget_one_height">Вышыня ў гэтага віджэта толькі адна.</string>
     <string name="widget_full">Для вышэйшага на экране няма месца.</string>
-    <string name="size_and_position">Памер і размяшчэнне</string>
+    <string name="widget_size">Памер</string>
     <string name="width">Шырыня</string>
     <string name="widget_page">Старонка віджэтаў</string>
     <string name="to_widget_page">На старонку віджэтаў</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Можна карыстацца некалькімі наборамі значкоў адразу: чаго няма ў першым, бярэцца з наступнага.</string>
     <string name="news_uninstall">Выдаліць праграму можна проста з яе меню: утрымлівайце значок.</string>
     <string name="news_icon_order">Наборы значкоў цяпер у адным спісе. Чаго няма ў верхнім, бярэцца з наступнага ніжэй.</string>
+    <string name="news_widget_arrows">Пункт «Перамясціць» у меню віджэта паказвае стрэлкі ва ўсе бакі, у тым ліку ўлева і ўправа.</string>
     <string name="news_moving">Утрымлівайце праграму або віджэт на галоўным экране і адразу цягніце на новае месца. Гэтак жа можна перацягнуць на галоўны экран праграму са спіса.</string>
     <string name="news_preview_size">Пацягніце за палоску каля перадпрагляду ў наладах, каб павялічыць або паменшыць яго.</string>
     <string name="news_sideways_letters">Літары на гарызантальным экране тэлефона цяпер таксама маюць свае вышыню і становішча.</string>

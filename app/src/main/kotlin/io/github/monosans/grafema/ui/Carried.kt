@@ -101,11 +101,17 @@ class Carried(
 /** @property isLow Whether they all stand next to the apps. */
 data class WidgetOrder(val widgets: List<Widget>, val isLow: Boolean)
 
-/** Takes along what the finger has held to open its menu, once it moves on. */
+/**
+ * Takes along what the finger has held to open its menu, once it moves on, or the widget in the
+ * frame.
+ */
 fun Modifier.carries(state: HomeState): Modifier = pointerInput(state) {
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false, PointerEventPass.Initial)
-        if (state.canBeTaken || state.carried != null) return@awaitEachGesture
+        val isInFrame =
+            state.steeredWidget != null && state.widgetBounds?.contains(down.position) == true
+        // A menu that is open already is none of this finger's.
+        if ((state.canBeTaken && !isInFrame) || state.carried != null) return@awaitEachGesture
         val start = leaves(down) ?: return@awaitEachGesture
         val carried = state.take(down.position) ?: return@awaitEachGesture
         start.consume()

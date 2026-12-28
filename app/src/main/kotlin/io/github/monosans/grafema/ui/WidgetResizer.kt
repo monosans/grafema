@@ -62,14 +62,13 @@ fun WidgetResizer(
     color: Color,
     modifier: Modifier = Modifier
 ) {
-    val open = state.menuWidget?.takeIf { state.isResizing }
+    val open = state.resizedWidget
     BackHandler(open != null, state::closeWidgetMenu)
     Crossfade(open, modifier) { id ->
         val widget = catalog.preferences.widgets.find { it.id == id } ?: return@Crossfade
         val sizes =
             remember(id, catalog.apps) { launcher.widgets.sizesOf(widget.id) } ?: return@Crossfade
-        val (neighbors, places) = placesOf(widget, catalog, state)
-        val neighborSizes = rememberSizes(neighbors, launcher.widgets, catalog)
+        val (neighbors, places) = placesOf(widget, catalog.preferences, state)
         val index = neighbors.indexOfFirst { it.id == id }
         val row = places.flatten().find { index in it }.orEmpty().filter { it in neighbors.indices }
         val columns = sizes.columnsOf(widget)
@@ -82,8 +81,6 @@ fun WidgetResizer(
         val place =
             placeOf(row, neighbors)
                 ?: if (widget.isAside) Place.START else homeLayout(catalog.preferences).top
-        val isRowFull =
-            row.sumOf { neighborSizes[it].columnsOf(neighbors[it]) } == WidgetSizes.COLUMNS
         val onColumns = { chosen: Int -> launcher.changeWidget(widget) { copy(columns = chosen) } }
         val onRows = { chosen: Int ->
             launcher.changeWidget(widget) { copy(height = WidgetSizes.heightOf(chosen)) }
@@ -175,11 +172,6 @@ fun WidgetResizer(
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
-                    if (!isRowFull) {
-                        Choice(R.string.rail_position, placeNames(), place) { chosen ->
-                            launcher.changeWidgets(row.map(neighbors::get)) { copy(place = chosen) }
-                        }
-                    }
                 }
             }
         }
@@ -192,25 +184,14 @@ fun cellsText(columns: Int, rows: Int): String = stringResource(R.string.cells, 
 
 @Composable
 private fun CellChoice(title: Int, cells: Int, choices: IntRange, onChoose: (Int) -> Unit) {
-    if (choices.first < choices.last) {
-        Choice(title, choices.map { it to "$it" }, cells, onChoose)
-    }
-}
-
-@Composable
-private fun <T> Choice(
-    title: Int,
-    choices: List<Pair<T, String>>,
-    chosen: T,
-    onChoose: (T) -> Unit
-) {
+    if (choices.first == choices.last) return
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             stringResource(title),
             Modifier.weight(1f).padding(top = 8.dp, end = 8.dp),
             style = MaterialTheme.typography.bodyMedium
         )
-        Segments(choices, chosen, onChoose, Modifier.weight(2.5f))
+        Segments(choices.map { it to "$it" }, cells, onChoose, Modifier.weight(2.5f))
     }
 }
 
@@ -219,19 +200,16 @@ private fun <T> Choice(
 private fun Frame(bounds: Rect, color: Color, handles: @Composable (Rect) -> Unit) {
     val frame by animateRectAsState(bounds)
     Spacer(
-        Modifier.fillMaxSize().drawBehind {
-            val around = frame.inflate(FRAME_GAP.toPx())
-            val radius = CornerRadius(FRAME_CORNER.toPx())
-            drawRoundRect(
-                color,
-                around.topLeft,
-                around.size,
-                radius,
-                Stroke(FRAME_WIDTH.toPx())
-            )
-        }
+        Modifier.fillMaxSize().framed(color) { frame }
     )
     handles(frame)
+}
+
+/** Draws a frame around the [bounds] of a widget, which are in pixels. */
+fun Modifier.framed(color: Color, bounds: () -> Rect?): Modifier = drawBehind {
+    val around = bounds()?.inflate(FRAME_GAP.toPx()) ?: return@drawBehind
+    val radius = CornerRadius(FRAME_CORNER.toPx())
+    drawRoundRect(color, around.topLeft, around.size, radius, Stroke(FRAME_WIDTH.toPx()))
 }
 
 /**

@@ -103,7 +103,7 @@
     <string name="widget_one_width">این ابزاره فقط یک عرض دارد.</string>
     <string name="widget_one_height">این ابزاره فقط یک ارتفاع دارد.</string>
     <string name="widget_full">صفحه برای ارتفاع بیشتر جا ندارد.</string>
-    <string name="size_and_position">اندازه و موقعیت</string>
+    <string name="widget_size">اندازه</string>
     <string name="width">عرض</string>
     <string name="widget_page">صفحه ابزاره‌ها</string>
     <string name="to_widget_page">انتقال به صفحه ابزاره‌ها</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">از چند بسته نماد با هم استفاده کنید: آنچه اولی ندارد از بعدی می‌آید.</string>
     <string name="news_uninstall">برنامه را نگه دارید تا آن را مستقیم از منویش حذف نصب کنید.</string>
     <string name="news_icon_order">بسته‌های نماد حالا در یک فهرست‌اند. هرچه در بالایی نباشد از بسته بعدی در زیر آن می‌آید.</string>
+    <string name="news_widget_arrows">«جابه‌جایی» در منوی ابزاره پیکان‌هایی برای همه جهت‌ها دارد، از جمله چپ و راست.</string>
     <string name="news_moving">برنامه یا ابزاره‌ای را در صفحه اصلی نگه دارید و به هر جا که می‌خواهید بکشید. برنامه‌های فهرست را هم می‌توانید همین‌طور به آنجا بکشید.</string>
     <string name="news_preview_size">نوار کنار پیش‌نمایش در تنظیمات را بکشید تا بزرگ‌تر یا کوچک‌تر شود.</string>
     <string name="news_sideways_letters">حروف در حالت افقی گوشی هم ارتفاع و جای خود را دارند.</string>

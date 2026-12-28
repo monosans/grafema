@@ -81,6 +81,7 @@ import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.PREVIEW_SIZES
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
@@ -894,6 +895,7 @@ class HomeActivityTest {
                 initialLayout = android.R.layout.simple_list_item_1
                 minWidth = 300
                 minHeight = 200
+                resizeMode = AppWidgetProviderInfo.RESIZE_BOTH
             }
         val receiver = ActivityInfo().apply { nonLocalizedLabel = "Widget $id" }
         ReflectionHelpers.setField(info, "providerInfo", receiver)
@@ -1331,6 +1333,50 @@ class HomeActivityTest {
             // Only then does the main thread get to save it.
             compose.waitForIdle()
             compose.waitUntil(TIMEOUT) { order() == listOf(2, 1) }
+        }
+    }
+
+    @Test
+    fun `the arrows move a widget in every direction`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
+            for (id in 1..2) addWidget(id)
+            fun widgets() = launcher.catalog.value?.preferences?.widgets.orEmpty()
+            compose.waitUntil(TIMEOUT) { widgets().size == 2 }
+            launcher.changeWidget(widgets().first()) { copy(columns = 1) }
+            launcher.changeWidget(widgets().last()) { copy(columns = 4) }
+            compose.waitUntil(TIMEOUT) { widgets().map(Widget::columns) == listOf(1, 4) }
+            compose.waitForIdle()
+            it.onActivity { home ->
+                (home.window.decorView as ViewGroup)
+                    .descendants
+                    .filterIsInstance<WidgetView>()
+                    .single { view -> view.appWidgetId == 1 }
+                    .onHold()
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Move"), TIMEOUT)
+            compose.onNodeWithText("Move").performClick()
+            compose.waitUntilAtLeastOneExists(hasContentDescription("Move right"), TIMEOUT)
+            compose.onNodeWithContentDescription("Search").assertDoesNotExist()
+
+            fun tap(arrow: String) {
+                compose.onNodeWithContentDescription(arrow).performClick()
+                compose.waitForIdle()
+            }
+            compose.onNodeWithContentDescription("Move left").assertIsNotEnabled()
+            for (place in listOf(Place.CENTER, Place.END)) {
+                tap("Move right")
+                compose.waitUntil(TIMEOUT) { widgets().first().place == place }
+                compose.waitForIdle()
+            }
+            compose.onNodeWithContentDescription("Move right").assertIsNotEnabled()
+            tap("Move down")
+            compose.waitUntil(TIMEOUT) { widgets().map(Widget::id) == listOf(2, 1) }
+            assertEquals(Place.END, widgets().last().place)
+            tap("Done")
+            compose.waitUntilAtLeastOneExists(hasContentDescription("Search"), TIMEOUT)
         }
     }
 

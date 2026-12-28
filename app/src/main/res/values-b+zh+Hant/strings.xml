@@ -103,7 +103,7 @@
     <string name="widget_one_width">這個小工具只有一種寬度。</string>
     <string name="widget_one_height">這個小工具只有一種高度。</string>
     <string name="widget_full">螢幕沒有空間再調高了。</string>
-    <string name="size_and_position">大小和位置</string>
+    <string name="widget_size">大小</string>
     <string name="width">寬度</string>
     <string name="widget_page">小工具頁面</string>
     <string name="to_widget_page">移到小工具頁面</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">可同時使用多個圖示包：第一個缺少的圖示取自下一個。</string>
     <string name="news_uninstall">按住應用程式，即可直接從選單中解除安裝。</string>
     <string name="news_icon_order">圖示包現在都在同一個清單裡。最上面的沒有的圖示，取自它下面的下一個。</string>
+    <string name="news_widget_arrows">小工具選單中的「移動」現在有各個方向的箭頭，也可以左右移動。</string>
     <string name="news_moving">在主畫面上按住應用程式或小工具，直接拖到想要的位置。清單中的應用程式也可以這樣拖到主畫面。</string>
     <string name="news_preview_size">拖動設定中預覽旁的橫條，可以放大或縮小預覽。</string>
     <string name="news_sideways_letters">手機橫放時，字母也有單獨的高度和位置。</string>

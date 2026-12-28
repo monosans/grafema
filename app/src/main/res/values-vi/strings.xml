@@ -103,7 +103,7 @@
     <string name="widget_one_width">Tiện ích này chỉ có một chiều rộng.</string>
     <string name="widget_one_height">Tiện ích này chỉ có một chiều cao.</string>
     <string name="widget_full">Màn hình không còn chỗ cho chiều cao lớn hơn.</string>
-    <string name="size_and_position">Kích thước và vị trí</string>
+    <string name="widget_size">Kích thước</string>
     <string name="width">Chiều rộng</string>
     <string name="widget_page">Trang tiện ích</string>
     <string name="to_widget_page">Chuyển sang trang tiện ích</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Dùng nhiều gói biểu tượng cùng lúc: thiếu ở gói đầu thì lấy từ gói tiếp theo.</string>
     <string name="news_uninstall">Nhấn giữ một ứng dụng để gỡ cài đặt ngay từ menu của nó.</string>
     <string name="news_icon_order">Các gói biểu tượng giờ nằm trong một danh sách. Biểu tượng mà gói trên cùng không có sẽ lấy từ gói tiếp theo bên dưới.</string>
+    <string name="news_widget_arrows">Mục “Di chuyển” trong menu của tiện ích có mũi tên cho mọi hướng, cả sang hai bên.</string>
     <string name="news_moving">Giữ một ứng dụng hoặc tiện ích trên màn hình chính rồi kéo đến nơi bạn muốn. Ứng dụng trong danh sách cũng có thể kéo ra đó theo cách tương tự.</string>
     <string name="news_preview_size">Kéo thanh cạnh bản xem trước trong phần cài đặt để phóng to hoặc thu nhỏ.</string>
     <string name="news_sideways_letters">Các chữ cái cũng có chiều cao và vị trí riêng khi điện thoại nằm ngang.</string>

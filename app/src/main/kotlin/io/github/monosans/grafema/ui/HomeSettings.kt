@@ -182,7 +182,7 @@ fun PlaceChoices(title: String, place: Place, onChoose: (Place) -> Unit) {
 
 /** In the order they are on the screen. */
 @Composable
-fun placeNames(): List<Pair<Place, String>> {
+private fun placeNames(): List<Pair<Place, String>> {
     val left = stringResource(R.string.rail_left)
     val right = stringResource(R.string.rail_right)
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr

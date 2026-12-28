@@ -103,7 +103,7 @@
     <string name="widget_one_width">Бұл виджеттің тек бір ені бар.</string>
     <string name="widget_one_height">Бұл виджеттің тек бір биіктігі бар.</string>
     <string name="widget_full">Экранда бұдан биігіне орын жоқ.</string>
-    <string name="size_and_position">Өлшемі мен орны</string>
+    <string name="widget_size">Өлшемі</string>
     <string name="width">Ені</string>
     <string name="widget_page">Виджеттер беті</string>
     <string name="to_widget_page">Виджеттер бетіне жылжыту</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Бірнеше белгішелер жинағын қатар қолданыңыз: біріншісінде жоғы келесісінен алынады.</string>
     <string name="news_uninstall">Қолданбаны мәзірінен бірден жою үшін оны басып тұрыңыз.</string>
     <string name="news_icon_order">Белгіше жинақтары енді бір тізімде. Жоғарғысында жоғы төмендегі келесі жинақтан алынады.</string>
+    <string name="news_widget_arrows">Виджет мәзіріндегі «Жылжыту» барлық бағытқа, соның ішінде солға және оңға көрсеткілерді шығарады.</string>
     <string name="news_moving">Негізгі экрандағы қолданбаны немесе виджетті басып тұрып, қалаған жеріңізге сүйреңіз. Тізімдегі қолданбаны да негізгі экранға дәл солай сүйреуге болады.</string>
     <string name="news_preview_size">Баптаулардағы алдын ала көріністің жанындағы жолақты тартып, оны үлкейтіңіз немесе кішірейтіңіз.</string>
     <string name="news_sideways_letters">Телефон көлденең тұрғанда да әріптердің өз биіктігі мен орны бар.</string>

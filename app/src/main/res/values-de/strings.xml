@@ -103,7 +103,7 @@
     <string name="widget_one_width">Dieses Widget gibt es nur in einer Breite.</string>
     <string name="widget_one_height">Dieses Widget gibt es nur in einer Höhe.</string>
     <string name="widget_full">Für ein höheres ist auf dem Bildschirm kein Platz.</string>
-    <string name="size_and_position">Größe und Position</string>
+    <string name="widget_size">Größe</string>
     <string name="width">Breite</string>
     <string name="widget_page">Widget-Seite</string>
     <string name="to_widget_page">Auf die Widget-Seite</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Nutze mehrere Symbolpakete zugleich: Was im ersten fehlt, kommt aus dem nächsten.</string>
     <string name="news_uninstall">Halte eine App gedrückt, um sie direkt über ihr Menü zu deinstallieren.</string>
     <string name="news_icon_order">Symbolpakete stehen jetzt in einer Liste. Was dem obersten fehlt, kommt aus dem nächsten darunter.</string>
+    <string name="news_widget_arrows">„Verschieben“ im Menü eines Widgets zeigt Pfeile für alle Richtungen, auch zur Seite.</string>
     <string name="news_moving">Halte eine App oder ein Widget auf dem Startbildschirm und zieh es dorthin, wo du es haben willst. Genauso kommt eine App aus der Liste auf den Startbildschirm.</string>
     <string name="news_preview_size">Zieh an der Leiste bei der Vorschau in den Einstellungen, um sie größer oder kleiner zu machen.</string>
     <string name="news_sideways_letters">Auch im Querformat haben die Buchstaben auf dem Handy jetzt eine eigene Höhe und Position.</string>

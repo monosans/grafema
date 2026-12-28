@@ -4,6 +4,7 @@
 
 - An app can be uninstalled from its menu: hold it and tap "Uninstall". The system asks once more. Apps that came with the phone don't have it.
 - Icon packs are one list in the settings now. The ones in use are at the top in their order, and the apps' own icons come last. Tap a pack to add it, move it with the arrows or take it off with the cross. Each row shows how many apps get their icon from it.
+- A widget moves in every direction in the same way: hold it, tap "Move" and use the arrows, like for an app. Left and right used to be under its size, up and down in the menu. The widget stays in sight in a frame, and you can drag it right from there. Widgets of a fixed size can go to the side this way too.
 
 ## [0.7.0] - 2026-12-28
 

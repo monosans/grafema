@@ -103,7 +103,7 @@
     <string name="widget_one_width">Това приспособление има само една ширина.</string>
     <string name="widget_one_height">Това приспособление има само една височина.</string>
     <string name="widget_full">На екрана няма място за по-високо.</string>
-    <string name="size_and_position">Размер и положение</string>
+    <string name="widget_size">Размер</string>
     <string name="width">Ширина</string>
     <string name="widget_page">Страница с приспособления</string>
     <string name="to_widget_page">Към страницата с приспособления</string>
@@ -283,6 +283,7 @@
     <string name="news_icon_packs">Използвайте няколко пакета с икони наведнъж: каквото липсва в първия, идва от следващия.</string>
     <string name="news_uninstall">Задръжте приложение, за да го деинсталирате направо от менюто му.</string>
     <string name="news_icon_order">Пакетите с икони вече са в един списък. Каквото липсва в горния, идва от следващия надолу.</string>
+    <string name="news_widget_arrows">„Преместване“ в менюто на приспособление показва стрелки във всички посоки, също и настрани.</string>
     <string name="news_moving">Задръжте приложение или приспособление на началния екран и го плъзнете, където искате. По същия начин можете да плъзнете там и приложение от списъка.</string>
     <string name="news_preview_size">Дръпнете лентата до визуализацията в настройките, за да я увеличите или намалите.</string>
     <string name="news_sideways_letters">Буквите вече имат собствена височина и позиция и при хоризонтален телефон.</string>
