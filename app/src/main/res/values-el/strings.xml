@@ -221,6 +221,7 @@
     <string name="recommended_value">Προτείνεται: %s</string>
     <string name="recommended">Προτείνεται για αυτή την οθόνη</string>
     <string name="turn_preview">Περιστροφή προεπισκόπησης</string>
+    <string name="preview_size">Μέγεθος προεπισκόπησης</string>
     <string name="icons">Εικονίδια</string>
     <string name="icons_page_summary">Σχήμα, μέγεθος, πακέτα εικονιδίων και κουκκίδες ειδοποίησης.</string>
     <string name="icons_own">Τα εικονίδια των εφαρμογών</string>
@@ -265,6 +266,9 @@
     <string name="close">Κλείσιμο</string>
     <string name="all_changes">Όλες οι αλλαγές στο GitHub</string>
     <string name="news_whats_new">Μετά από μια ενημέρωση, οι ρυθμίσεις δείχνουν πλέον τι άλλαξε.</string>
+    <string name="news_moving">Κρατήστε πατημένη μια εφαρμογή στην αρχική οθόνη και σύρετέ την όπου θέλετε. Με τα βέλη όλα τα άλλα μένουν στη θέση τους.</string>
+    <string name="news_preview_size">Τραβήξτε τη γραμμή δίπλα στην προεπισκόπηση στις ρυθμίσεις για να τη μεγαλώσετε ή να τη μικρύνετε.</string>
+    <string name="news_sideways_letters">Τα γράμματα έχουν δικό τους ύψος και θέση και με το τηλέφωνο οριζόντια.</string>
     <string name="news_previews">Οι ρυθμίσεις δείχνουν μια μικρή ζωντανή εικόνα αυτού που αλλάζετε.</string>
     <string name="news_sideways">Βλέπετε τις ρυθμίσεις για οριζόντια οθόνη πριν ενεργοποιήσετε την περιστροφή. Ένα αστέρι δείχνει τις προτεινόμενες τιμές.</string>
     <string name="news_mixed">Στη μικτή λίστα εφαρμογών, τα εικονίδια των λιστών και των πλεγμάτων είναι πλέον ευθυγραμμισμένα και ίδιου μεγέθους.</string>

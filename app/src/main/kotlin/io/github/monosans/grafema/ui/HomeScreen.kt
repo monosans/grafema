@@ -91,7 +91,8 @@ fun HomeScreen(
     ReportDrawn()
     val isSearching by
         remember(state) { derivedStateOf { state.query != null && state.openness == 1f } }
-    val hasLetters = !isSearching && state.moving == null && main.letters.isNotEmpty()
+    val isMoving = state.moving != null && !state.isDragged
+    val hasLetters = !isSearching && !isMoving && main.letters.isNotEmpty()
     LettersKeepTheirEdges(launcher.gestures, if (hasLetters) sides else emptyList())
 
     // Going back from the home screen would only close it and open it again.

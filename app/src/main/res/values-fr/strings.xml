@@ -221,6 +221,7 @@
     <string name="recommended_value">Recommandé\u00A0: %s</string>
     <string name="recommended">Recommandé pour cet écran</string>
     <string name="turn_preview">Faire pivoter l’aperçu</string>
+    <string name="preview_size">Taille de l’aperçu</string>
     <string name="icons">Icônes</string>
     <string name="icons_page_summary">Forme, taille, packs d\'icônes et pastilles de notification.</string>
     <string name="icons_own">Icônes d\'origine des applis</string>
@@ -265,6 +266,9 @@
     <string name="close">Fermer</string>
     <string name="all_changes">Toutes les modifications sur GitHub</string>
     <string name="news_whats_new">Après une mise à jour, les paramètres montrent désormais ce qui a changé.</string>
+    <string name="news_moving">Maintenez une appli sur l’écran d’accueil et faites-la glisser où vous voulez. Avec les flèches, tout le reste garde sa place.</string>
+    <string name="news_preview_size">Tirez la barre près de l’aperçu dans les paramètres pour l’agrandir ou le réduire.</string>
+    <string name="news_sideways_letters">Les lettres ont aussi leur propre hauteur et position sur un téléphone à l’horizontale.</string>
     <string name="news_previews">Les paramètres montrent une petite image en direct de ce que vous modifiez.</string>
     <string name="news_sideways">Les réglages du mode paysage sont visibles avant d’activer la rotation. Une étoile signale les valeurs recommandées.</string>
     <string name="news_mixed">Dans la liste mixte, les icônes des listes et des grilles sont désormais alignées et de même taille.</string>

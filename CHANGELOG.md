@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+- Hold an app on the home screen and drag it to its new place right away. The menu still opens if you let go without moving.
+- When you move an app with the arrows, everything on the home screen stays where it is, widgets included. The arrows stand at the edge, in place of the letters.
+- In the settings the arrows for a grid stand the way they do on a keyboard.
+- A bar at the preview in the settings makes it larger or smaller: pull it or tap it. The size stays the way you leave it, on every page.
+- On a phone held sideways the letters have their own height and position too. They used to take the whole height there.
+
 ## [0.5.0] - 2026-12-28
 
 - The settings show a small live copy of the screen they change: the home screen, or the list of apps with its letters. It stays in sight while you scroll, above the choices or, on a screen on its side, next to them. If your home screen rotates, a button turns the copy.

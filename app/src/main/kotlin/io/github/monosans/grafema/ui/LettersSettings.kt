@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -53,7 +52,7 @@ fun LettersSettings(
     // What is under the finger, before it is chosen.
     var adjusted by remember(preferences) { mutableStateOf(preferences) }
     var isAdjusting by remember { mutableStateOf(false) }
-    val shownWay = rememberShownWay(preferences)
+    val previewState = rememberPreviewState(preferences)
     val isHeldSideways = isHeldSideways()
     val shown = remember(catalog, adjusted) { catalog.with(adjusted) }
     Box(modifier) {
@@ -61,8 +60,12 @@ fun LettersSettings(
             title = stringResource(R.string.letters),
             onBack = onBack,
             preview = {
-                ScreenPreview(preferences, shownWay) { ListMiniature(shown, launcher, it) }
-            }
+                ScreenPreview(preferences, previewState) {
+                    ListMiniature(shown, launcher, it)
+                }
+            },
+            previewState = previewState,
+            onResize = launcher::setPreviewSize
         ) {
             Header(stringResource(R.string.alphabet))
             AlphabetChoices(catalog, launcher::setLanguage)
@@ -75,23 +78,31 @@ fun LettersSettings(
             )
             Header(stringResource(R.string.rail))
             RailSides(catalog, launcher)
-            val window = LocalWindowInfo.current.containerDpSize
-            // A phone held sideways is too low to leave a choice.
-            val isLow = minOf(window.width, window.height) < LOW_WINDOW
-            val ways = if (isLow) listOf(false) else waysToHold(preferences)
-            for (isSideways in ways) {
-                if (ways.size > 1) Caption(wayName(isSideways))
+            val turns = turnsHome(preferences)
+            for (isSideways in listOf(false, true)) {
+                val isChangeable = turns || !isSideways
+                Caption(wayName(isSideways))
                 RailPlaceSettings(
                     catalog = catalog,
                     isSideways = isSideways,
                     launcher = launcher,
                     onPreview = { adjusted = it },
                     onAdjust = { isActive ->
-                        if (isActive) shownWay.isSideways = isSideways
+                        if (isActive) previewState.isSideways = isSideways
                         // Only what is on the edge now can be shown there as large as it is.
                         if (isSideways == isHeldSideways) isAdjusting = isActive
-                    }
+                    },
+                    enabled = isChangeable
                 )
+                if (isSideways) {
+                    TurnOffer(
+                        isNeeded = !isChangeable,
+                        onTurn = {
+                            launcher.setRotate(true)
+                            previewState.isSideways = true
+                        }
+                    )
+                }
             }
             StarNote()
         }
@@ -151,7 +162,8 @@ private fun RailPlaceSettings(
     isSideways: Boolean,
     launcher: Launcher,
     onPreview: (Preferences) -> Unit,
-    onAdjust: (Boolean) -> Unit
+    onAdjust: (Boolean) -> Unit,
+    enabled: Boolean
 ) {
     val interactions = remember { MutableInteractionSource() }
     val isSliding by interactions.collectIsDraggedAsState()
@@ -182,8 +194,9 @@ private fun RailPlaceSettings(
             marks = listOf(Mark(suited.height)),
             shape = ListItemDefaults.segmentedShapes(0, 2).shape,
             interactions = interactions,
+            enabled = enabled,
             onSlide = { onPreview(preferences.withFit(isSideways, fit.copy(railHeight = it))) },
-            notes = { LetterSizeNote(catalog, height.number, isSideways) }
+            notes = { if (enabled) LetterSizeNote(catalog, height.number, isSideways) }
         )
         // Letters as high as the screen have nowhere to go.
         val canMove = place.height < heights.last
@@ -207,7 +220,7 @@ private fun RailPlaceSettings(
             marks = listOf(Mark(suited.position)),
             shape = ListItemDefaults.segmentedShapes(1, 2).shape,
             interactions = interactions,
-            enabled = canMove,
+            enabled = enabled && canMove,
             onSlide = { onPreview(preferences.withFit(isSideways, fit.copy(railPosition = it))) }
         )
     }

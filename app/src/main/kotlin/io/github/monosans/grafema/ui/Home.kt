@@ -26,7 +26,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,7 +51,10 @@ import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Preferences
+import io.github.monosans.grafema.data.RailSide
 import io.github.monosans.grafema.data.isTablet
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** The home screen and, if the user has put widgets there, the page beside it. */
 @Composable
@@ -63,6 +71,20 @@ fun Home(
     val mover = rememberMover(catalog, launcher, state.moving) { state.moving = it }
     // The app that was being moved is gone.
     LaunchedEffect(mover == null) { if (mover == null) state.moving = null }
+    val currentMover by rememberUpdatedState(mover)
+    val currentFavorites by rememberUpdatedState(catalog.favorites)
+    var isDropped by remember { mutableStateOf(false) }
+    LaunchedEffect(isDropped) {
+        if (!isDropped) return@LaunchedEffect
+        // Until the new order is saved, the apps would go back to the old one.
+        withTimeoutOrNull(SAVING) {
+            snapshotFlow { currentMover?.apps?.map(App::key) to currentFavorites.map(App::key) }
+                .first { (moved, saved) -> moved == null || moved == saved }
+        }
+        state.moving = null
+        state.isDragged = false
+        isDropped = false
+    }
     val preferences = catalog.preferences
     val hasAside = preferences.asideWidgets.isNotEmpty()
     val pages = state.pages
@@ -116,6 +138,13 @@ fun Home(
                         color = color,
                         onOpen = onOpen,
                         mover = mover,
+                        onTake = {
+                            state.menuApp = null
+                            // With the arrows there may be more to move after it.
+                            if (state.moving == null) state.isDragged = true
+                            state.moving = it.key
+                        },
+                        onDrop = { isDropped = state.isDragged },
                         clockSpace = if (hasPages) CLOCK_SPACE - DOTS_HEIGHT else CLOCK_SPACE,
                         modifier = area
                     )
@@ -132,6 +161,19 @@ fun Home(
                     )
                 },
                 modifier = Modifier.weight(1f)
+            )
+        }
+        if (mover != null && !state.isDragged) {
+            val isAtEnd = preferences.sides.last() == RailSide.END
+            MoveStrip(
+                mover = mover,
+                columns = columnsIn(preferences, homeAppsWidth(preferences)),
+                onDone = { state.moving = null },
+                modifier =
+                    Modifier
+                        .align(if (isAtEnd) Alignment.BottomEnd else Alignment.BottomStart)
+                        .windowInsetsPadding(screenInsets)
+                        .padding(bottom = BOTTOM_PADDING)
             )
         }
     }
@@ -152,6 +194,8 @@ private fun HomePage(
     color: Color,
     onOpen: (App) -> Unit,
     mover: Mover?,
+    onTake: (App) -> Unit,
+    onDrop: () -> Unit,
     clockSpace: Dp,
     modifier: Modifier = Modifier
 ) {
@@ -189,20 +233,9 @@ private fun HomePage(
                         color = color,
                         onOpen = onOpen,
                         onMenu = { state.menuApp = it },
+                        onTake = onTake,
+                        onDrop = onDrop,
                         mover = mover
-                    )
-                }
-                mover?.let {
-                    MovePanel(
-                        mover = it,
-                        columns = columnsIn(
-                            catalog.preferences,
-                            homeAppsWidth(catalog.preferences)
-                        ),
-                        onDone = { state.moving = null },
-                        modifier = Modifier.widthIn(
-                            max = MAX_ROW
-                        ).padding(12.dp, 8.dp, 12.dp, 0.dp)
                     )
                 }
             }
@@ -252,18 +285,15 @@ private fun HomePage(
                 topAlignment
             ) {
                 header()
-                // The arrows need their space.
-                if (mover == null) {
-                    WidgetPages(
-                        catalog = catalog,
-                        widgets = launcher.widgets,
-                        state = state,
-                        color = color,
-                        place = layout.top,
-                        lack = lack,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                }
+                WidgetPages(
+                    catalog = catalog,
+                    widgets = launcher.widgets,
+                    state = state,
+                    color = color,
+                    place = layout.top,
+                    lack = lack,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
             }
         }
     if (catalog.hasOnlyWidgets) {
@@ -302,9 +332,7 @@ private fun HomePage(
             val least = minOf(rows, height * 0.3f)
             Column {
                 val most = height - least
-                // The arrows take the space of the widgets.
-                val free =
-                    if (isLowered && mover == null) (height - rows).coerceIn(0.dp, most) else 0.dp
+                val free = if (isLowered) (height - rows).coerceIn(0.dp, most) else 0.dp
                 top(
                     Modifier.fillMaxWidth().heightIn(min = free, max = most),
                     rows - least
@@ -433,6 +461,9 @@ fun HomeMenu(
 
 val MAX_ROW = 420.dp
 private val BOTTOM_PADDING = 16.dp
+
+/** In milliseconds. More than enough unless there is no space left on the device. */
+private const val SAVING = 1000L
 
 /** Above the clock. */
 private val CLOCK_SPACE = 32.dp

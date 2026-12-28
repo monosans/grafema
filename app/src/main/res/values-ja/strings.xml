@@ -221,6 +221,7 @@
     <string name="recommended_value">おすすめ：%s</string>
     <string name="recommended">この画面におすすめ</string>
     <string name="turn_preview">プレビューを回転</string>
+    <string name="preview_size">プレビューの大きさ</string>
     <string name="icons">アイコン</string>
     <string name="icons_page_summary">形、サイズ、アイコンパック、通知ドット。</string>
     <string name="icons_own">アプリのアイコン</string>
@@ -265,6 +266,9 @@
     <string name="close">閉じる</string>
     <string name="all_changes">GitHub ですべての変更を見る</string>
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
+    <string name="news_moving">ホーム画面のアプリを長押しして、そのまま好きな場所へドラッグできます。矢印で動かすときも、ほかの表示は動きません。</string>
+    <string name="news_preview_size">設定のプレビューの横にあるバーを引くと、大きさを変えられます。</string>
+    <string name="news_sideways_letters">スマートフォンを横にしたときも、文字の高さと位置を別に設定できます。</string>
     <string name="news_previews">設定に、変更中の内容が小さな画面でそのまま表示されます。</string>
     <string name="news_sideways">横向きの設定が、回転をオンにする前から見られます。おすすめの値には星が付きます。</string>
     <string name="news_mixed">混合のアプリ一覧で、リストとグリッドのアイコンが一列にそろい、同じ大きさになりました。</string>

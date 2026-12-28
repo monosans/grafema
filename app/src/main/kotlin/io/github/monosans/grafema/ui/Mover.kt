@@ -3,22 +3,27 @@ package io.github.monosans.grafema.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -87,17 +92,7 @@ fun MovePanel(
     modifier: Modifier = Modifier,
     onRemove: (() -> Unit)? = null
 ) {
-    val last = mover.apps.lastIndex
-    val index = mover.index
-    val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-    val left = if (isLtr) index - 1 else index + 1
-    val right = if (isLtr) index + 1 else index - 1
-    // The last row may be shorter than the others.
-    val below = (index + columns).takeIf { index / columns < last / columns }
-    val move = { to: Int ->
-        mover.onMove(to)
-        mover.onSave()
-    }
+    val ways = mover.waysIn(columns)
     Surface(
         modifier.fillMaxWidth(),
         MaterialTheme.shapes.extraLarge,
@@ -109,20 +104,28 @@ fun MovePanel(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (columns > 1) {
-                    // The row is mirrored along with the text, and the left one stays on the left.
-                    for (isLeft in listOf(isLtr, !isLtr)) {
-                        if (isLeft) {
-                            Arrow(R.string.move_left, -90f, left in 0..last) { move(left) }
+            // In a grid they stand the way they do on a keyboard.
+            val rows =
+                if (ways.along.isEmpty()) {
+                    listOf(listOf(ways.up, ways.down))
+                } else {
+                    listOf(
+                        listOf(null, ways.up, null),
+                        listOf(ways.along.first(), ways.down, ways.along.last())
+                    )
+                }
+            for (row in rows) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (way in row) {
+                        val modifier = Modifier.weight(1f).height(48.dp)
+                        if (way == null) {
+                            Spacer(modifier)
                         } else {
-                            Arrow(R.string.move_right, 90f, right in 0..last) { move(right) }
+                            FilledTonalIconButton({ mover.go(way) }, modifier, way.to != null) {
+                                Arrow(way)
+                            }
                         }
                     }
-                }
-                Arrow(R.string.move_up, 0f, index >= columns) { move(index - columns) }
-                Arrow(R.string.move_down, 180f, below != null) {
-                    move(minOf(below ?: index, last))
                 }
             }
             Button(onDone, Modifier.fillMaxWidth()) { Text(stringResource(R.string.done)) }
@@ -135,10 +138,83 @@ fun MovePanel(
     }
 }
 
-/** @param turn Degrees from pointing up. */
+/**
+ * The same buttons one below the other. They fit where the letters are at other times, so that
+ * everything on the home screen stays where it is.
+ */
 @Composable
-private fun RowScope.Arrow(name: Int, turn: Float, enabled: Boolean, onClick: () -> Unit) {
-    FilledTonalIconButton(onClick, Modifier.weight(1f).height(48.dp), enabled) {
-        Icon(painterResource(R.drawable.ic_up), stringResource(name), Modifier.rotate(turn))
+fun MoveStrip(mover: Mover, columns: Int, onDone: () -> Unit, modifier: Modifier = Modifier) {
+    val ways = mover.waysIn(columns)
+    Surface(
+        modifier.width(RAIL_WIDTH),
+        MaterialTheme.shapes.extraLarge,
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            for (way in listOf(ways.up) + ways.along + ways.down) {
+                IconButton({ mover.go(way) }, enabled = way.to != null) { Arrow(way) }
+            }
+            FilledIconButton(onDone) {
+                Icon(painterResource(R.drawable.ic_check), stringResource(R.string.done))
+            }
+        }
     }
+}
+
+/**
+ * Where an arrow leads.
+ *
+ * @property turn Degrees from pointing up.
+ * @property to The new index of the app, or null if it can't go there.
+ */
+private class Way(val name: Int, val turn: Float, val to: Int?)
+
+/** @property along Those within a row, in the order of the text. */
+private class Ways(val up: Way, val down: Way, val along: List<Way>)
+
+@Composable
+@ReadOnlyComposable
+private fun Mover.waysIn(columns: Int): Ways {
+    val last = apps.lastIndex
+    val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    // The last row may be shorter than the others.
+    val below = minOf(index + columns, last).takeIf { index / columns < last / columns }
+    val before = (index - 1).takeIf { it >= 0 }
+    val after = (index + 1).takeIf { it <= last }
+    val along =
+        listOf(
+            if (isLtr) {
+                Way(
+                    R.string.move_left,
+                    -90f,
+                    before
+                )
+            } else {
+                Way(R.string.move_right, 90f, before)
+            },
+            if (isLtr) {
+                Way(
+                    R.string.move_right,
+                    90f,
+                    after
+                )
+            } else {
+                Way(R.string.move_left, -90f, after)
+            }
+        )
+    return Ways(
+        up = Way(R.string.move_up, 0f, (index - columns).takeIf { it >= 0 }),
+        down = Way(R.string.move_down, 180f, below),
+        along = if (columns > 1) along else emptyList()
+    )
+}
+
+private fun Mover.go(way: Way) {
+    onMove(way.to ?: return)
+    onSave()
+}
+
+@Composable
+private fun Arrow(way: Way) {
+    Icon(painterResource(R.drawable.ic_up), stringResource(way.name), Modifier.rotate(way.turn))
 }

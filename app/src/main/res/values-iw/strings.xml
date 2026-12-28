@@ -221,6 +221,7 @@
     <string name="recommended_value">מומלץ: %s</string>
     <string name="recommended">מומלץ למסך הזה</string>
     <string name="turn_preview">סיבוב התצוגה המקדימה</string>
+    <string name="preview_size">גודל התצוגה המקדימה</string>
     <string name="icons">סמלים</string>
     <string name="icons_page_summary">צורה, גודל, חבילות סמלים וסימני התראות.</string>
     <string name="icons_own">הסמלים של האפליקציות</string>
@@ -265,6 +266,9 @@
     <string name="close">סגירה</string>
     <string name="all_changes">כל השינויים ב-GitHub</string>
     <string name="news_whats_new">אחרי עדכון, ההגדרות מציגות עכשיו מה השתנה.</string>
+    <string name="news_moving">אפשר להחזיק אפליקציה במסך הבית ולגרור אותה למקום החדש. עם החצים, כל השאר נשאר במקומו.</string>
+    <string name="news_preview_size">אפשר למשוך את הפס שליד התצוגה המקדימה בהגדרות כדי להגדיל או להקטין אותה.</string>
+    <string name="news_sideways_letters">גם כשהטלפון מוחזק לרוחב יש לאותיות גובה ומיקום משלהן.</string>
     <string name="news_previews">ההגדרות מציגות תמונה חיה קטנה של מה שמשנים.</string>
     <string name="news_sideways">אפשר לראות את ההגדרות למסך לרוחב עוד לפני שמפעילים סיבוב. כוכב מסמן את הערכים המומלצים.</string>
     <string name="news_mixed">ברשימה המעורבת, הסמלים של הרשימות והרשתות נמצאים עכשיו בקו אחד ובאותו גודל.</string>

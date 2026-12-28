@@ -53,18 +53,22 @@ fun HomeSettings(
     modifier: Modifier = Modifier
 ) {
     val preferences = catalog.preferences
-    val shownWay = rememberShownWay(preferences)
+    val previewState = rememberPreviewState(preferences)
     val rotate = { rotates: Boolean ->
         launcher.setRotate(rotates)
-        shownWay.isSideways = rotates
+        previewState.isSideways = rotates
     }
     Page(
         title = stringResource(R.string.home_screen),
         onBack = onBack,
         modifier = modifier,
         preview = {
-            ScreenPreview(preferences, shownWay) { HomeMiniature(catalog, launcher, it) }
-        }
+            ScreenPreview(preferences, previewState) {
+                HomeMiniature(catalog, launcher, it)
+            }
+        },
+        previewState = previewState,
+        onResize = launcher::setPreviewSize
     ) {
         val context = LocalContext.current
         // A tablet always rotates.
@@ -110,7 +114,7 @@ fun HomeSettings(
                 Caption(wayName(isSideways))
                 ColumnChoices(preferences, isSideways, isChangeable) { columns ->
                     launcher.setFit(isSideways) { copy(columns = columns) }
-                    shownWay.isSideways = isSideways
+                    previewState.isSideways = isSideways
                 }
                 if (isSideways) TurnOffer(!isChangeable, onTurn = { rotate(true) })
             }
@@ -237,6 +241,8 @@ private fun ColumnScope.AppsOnHome(catalog: Catalog, launcher: Launcher) {
             color = MaterialTheme.colorScheme.onSurface,
             onOpen = { moving = it.key },
             onMenu = { moving = it.key },
+            onTake = { moving = it.key },
+            onDrop = {},
             modifier =
                 Modifier
                     .padding(vertical = 8.dp)

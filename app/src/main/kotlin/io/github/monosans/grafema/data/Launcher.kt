@@ -216,6 +216,8 @@ class Launcher(private val context: Context) {
 
     fun setListSide(side: RailSide) = edit { it.copy(listSide = side) }
 
+    fun setPreviewSize(size: Int) = edit { it.copy(previewSize = size) }
+
     fun setClock(change: Clock.() -> Clock) = edit { it.copy(clock = it.clock.change()) }
 
     fun setFavorite(key: String, favorite: Boolean) = edit {

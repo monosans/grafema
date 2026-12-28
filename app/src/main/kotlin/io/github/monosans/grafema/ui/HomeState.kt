@@ -109,6 +109,9 @@ class HomeState {
     /** The key of the app on the home screen that is being moved. */
     var moving by mutableStateOf<String?>(null)
 
+    /** Whether it follows the finger that has held it, and stays where that lets go. */
+    var isDragged by mutableStateOf(false)
+
     /** The app whose menu is open. */
     var menuApp by mutableStateOf<App?>(null)
 
@@ -284,6 +287,7 @@ class HomeState {
         }
         menuOpen = false
         moving = null
+        isDragged = false
         menuApp = null
         folder = null
         closeWidgetMenu()

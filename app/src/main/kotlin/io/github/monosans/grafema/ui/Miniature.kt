@@ -2,12 +2,22 @@ package io.github.monosans.grafema.ui
 
 import android.app.WallpaperColors
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,9 +30,11 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -40,68 +52,201 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.PREVIEW_SIZES
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /**
- * Which way of holding the device a page shows: the one the user has changed something for last, and
- * at first the one it is held.
+ * How a page shows what it changes.
+ *
+ * @param isSideways The way the device is held.
+ * @param size One of the [PREVIEW_SIZES].
  */
 @Stable
-class ShownWay(isSideways: Boolean) {
+class PreviewState(isSideways: Boolean, size: Int) {
+    /** The way of holding the device that the user has changed something for last. */
     var isSideways by mutableStateOf(isSideways)
 
-    companion object {
-        val Saver = Saver<ShownWay, Boolean>({ it.isSideways }, ::ShownWay)
-    }
+    /** One of the [PREVIEW_SIZES], or between two of them under a finger. */
+    var size by mutableFloatStateOf(size.toFloat())
+
+    /** Whether the preview would be larger in a larger space. */
+    var canGrow by mutableStateOf(true)
 }
 
 @Composable
-fun rememberShownWay(preferences: Preferences): ShownWay {
+fun rememberPreviewState(preferences: Preferences): PreviewState {
     val isNow = isSideways(preferences)
-    return rememberSaveable(isNow, saver = ShownWay.Saver) { ShownWay(isNow) }
+    val saver =
+        Saver<PreviewState, Boolean>(
+            { it.isSideways },
+            { PreviewState(it, preferences.previewPoints) }
+        )
+    return rememberSaveable(isNow, saver = saver) {
+        PreviewState(isNow, preferences.previewPoints)
+    }
 }
 
 /**
  * What a page of the settings changes, as large as there is space for.
  *
- * @param shownWay From [rememberShownWay]. It can be turned as well.
+ * @param previewState From [rememberPreviewState]. The preview can be turned as well.
  */
 @Composable
 fun ScreenPreview(
     preferences: Preferences,
-    shownWay: ShownWay,
+    previewState: PreviewState,
     modifier: Modifier = Modifier,
     miniature: @Composable (isSideways: Boolean) -> Unit
 ) {
     val turns = turnsHome(preferences)
+    val isBeside = isPreviewBeside()
+    val shown = previewState.isSideways && turns
+    val button = if (turns) BUTTON else 0.dp
     Box(modifier.fillMaxSize()) {
-        Crossfade(shownWay.isSideways && turns) { isSideways ->
-            Box(Modifier.fillMaxSize(), Alignment.Center) { miniature(isSideways) }
+        Crossfade(shown) { isSideways ->
+            Box(
+                Modifier.clearOfButton(button, isBeside) {
+                    if (isSideways == shown) previewState.canGrow = it
+                }
+            ) { miniature(isSideways) }
         }
         if (turns) {
+            // At the corner that stays where it is while the size changes.
             IconButton(
-                { shownWay.isSideways = !shownWay.isSideways },
-                Modifier.align(Alignment.BottomEnd)
+                { previewState.isSideways = !previewState.isSideways },
+                Modifier.align(if (isBeside) Alignment.TopStart else Alignment.TopEnd)
             ) {
                 Icon(painterResource(R.drawable.ic_rotate), stringResource(R.string.turn_preview))
             }
         }
     }
 }
+
+/**
+ * In the middle of all the space, or as close to it as a [button] at the side leaves.
+ *
+ * @param isAtStart Whether that is the start.
+ * @param onRoom Gets whether the content would be larger in a larger space. That grows in width
+ * when the button is at the start, and else in height.
+ */
+private fun Modifier.clearOfButton(button: Dp, isAtStart: Boolean, onRoom: (Boolean) -> Unit) =
+    layout { measurable, constraints ->
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val room = (width - button.roundToPx()).coerceAtLeast(0)
+        val content = measurable.measure(Constraints(maxWidth = room, maxHeight = height))
+        layout(width, height) {
+            onRoom(if (isAtStart) content.height < height else content.width < room)
+            val middle = (width - content.width) / 2
+            val x =
+                if (isAtStart) {
+                    maxOf(middle, width - room)
+                } else {
+                    minOf(middle, room - content.width)
+                }
+            content.placeRelative(x, (height - content.height) / 2)
+        }
+    }
+
+/**
+ * The bar between the preview and the choices. A finger takes it along, and a tap goes from one
+ * size to the next, for whom that is easier.
+ *
+ * @param isBeside Whether the preview is next to the choices rather than above them.
+ * @param point How far a finger goes for one of the [PREVIEW_SIZES].
+ */
+@Composable
+fun PreviewHandle(
+    state: PreviewState,
+    isBeside: Boolean,
+    point: Dp,
+    onResize: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val scope = rememberCoroutineScope()
+    val pixels = with(LocalDensity.current) { point.toPx() }
+    val currentPixels by rememberUpdatedState(pixels)
+    val drag =
+        rememberDraggableState {
+            // Without the check only the space around the preview would grow.
+            if (it < 0f || state.canGrow) {
+                state.size = (state.size + it / currentPixels).coerceIn(LEAST_SIZE, LARGEST_SIZE)
+            }
+        }
+    val save = { onResize(state.size.roundToInt()) }
+
+    fun goTo(size: Float) {
+        scope.launch {
+            drag.drag {
+                animate(state.size, size) { now, _ -> dragBy((now - state.size) * pixels) }
+            }
+            save()
+        }
+    }
+    val description = stringResource(R.string.preview_size)
+    val interactions = remember { MutableInteractionSource() }
+    val isTouched by interactions.collectIsDraggedAsState()
+    val color = MaterialTheme.colorScheme.run { if (isTouched) onSurface else outline }
+    Box(
+        modifier
+            .semantics {
+                contentDescription = description
+                progressBarRangeInfo =
+                    ProgressBarRangeInfo(state.size, LEAST_SIZE..LARGEST_SIZE)
+                setProgress {
+                    goTo(it.coerceIn(LEAST_SIZE, LARGEST_SIZE))
+                    true
+                }
+            }.draggable(
+                drag,
+                if (isBeside) Orientation.Horizontal else Orientation.Vertical,
+                interactionSource = interactions,
+                onDragStopped = { save() },
+                reverseDirection =
+                    isBeside && LocalLayoutDirection.current == LayoutDirection.Rtl
+            ).clickable(null, indication = null) {
+                goTo(
+                    when {
+                        state.size < LARGEST_SIZE && state.canGrow -> LARGEST_SIZE
+                        state.size > 0f -> 0f
+                        else -> LEAST_SIZE
+                    }
+                )
+            },
+        Alignment.Center
+    ) {
+        val (width, height) = if (isBeside) 4.dp to 32.dp else 32.dp to 4.dp
+        Spacer(Modifier.size(width, height).background(color, CircleShape))
+    }
+}
+
+private val LEAST_SIZE = PREVIEW_SIZES.first.toFloat()
+private val LARGEST_SIZE = PREVIEW_SIZES.last.toFloat()
+private val BUTTON = 48.dp
 
 /** The home screen the way it is with the preferences of the [catalog]. */
 @Composable
@@ -136,7 +281,7 @@ private fun ShowChangedPage(preferences: Preferences, pages: HomePages) {
     var known by remember { mutableStateOf(preferences) }
     LaunchedEffect(preferences) {
         val hasChangedAside = preferences.asideWidgets != known.asideWidgets
-        val hasChanged = preferences != known
+        val hasChanged = preferences != known.copy(previewSize = preferences.previewSize)
         // The next change may come before the page has turned.
         known = preferences
         if (hasChanged) pages.turnTo(if (hasChangedAside) 1 else 0)

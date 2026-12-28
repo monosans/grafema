@@ -24,14 +24,18 @@ fun ListSettings(
     modifier: Modifier = Modifier
 ) {
     val preferences = catalog.preferences
-    val shownWay = rememberShownWay(preferences)
+    val previewState = rememberPreviewState(preferences)
     Page(
         title = stringResource(R.string.app_list),
         onBack = onBack,
         modifier = modifier,
         preview = {
-            ScreenPreview(preferences, shownWay) { ListMiniature(catalog, launcher, it) }
-        }
+            ScreenPreview(preferences, previewState) {
+                ListMiniature(catalog, launcher, it)
+            }
+        },
+        previewState = previewState,
+        onResize = launcher::setPreviewSize
     ) {
         Header(stringResource(R.string.list_layout))
         val layouts =
@@ -42,7 +46,7 @@ fun ListSettings(
             )
         Segments(layouts, preferences.listLayout, launcher::setListLayout)
         Note(stringResource(R.string.list_layout_summary))
-        ListRows(catalog, launcher, onShow = { shownWay.isSideways = it })
+        ListRows(catalog, launcher, onShow = { previewState.isSideways = it })
         Header(stringResource(R.string.list_place))
         Segments(sideNames(), preferences.listSide, launcher::setListSide)
         Note(stringResource(R.string.list_place_summary))

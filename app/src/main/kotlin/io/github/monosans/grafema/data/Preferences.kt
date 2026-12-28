@@ -60,6 +60,7 @@ import kotlinx.serialization.json.JsonNames
  * @property switchesApps Whether a swipe along the bottom edge goes from one app to another.
  * @property withoutGestures Keys of the apps that don't work along with the gestures.
  * @property gesturesPaused Whether the gestures are off for one of them and have to come back.
+ * @property previewSize How large the previews in the settings are, see [previewPoints].
  * @property introduced Whether the introduction has been shown.
  * @property seenVersion The code of the last version whose news the settings have shown, or null if
  * it was one that didn't have any.
@@ -114,6 +115,7 @@ data class Preferences(
     val switchesApps: Boolean = false,
     val withoutGestures: Set<String> = emptySet(),
     val gesturesPaused: Boolean = false,
+    val previewSize: Int = 0,
     val introduced: Boolean = false,
     val seenVersion: Int? = null,
     val furnished: Boolean = false
@@ -122,6 +124,9 @@ data class Preferences(
     val sides: List<RailSide> get() = rails.sorted().ifEmpty { listOf(RailSide.END) }
 
     val backEdge: Int get() = edge?.coerceIn(EDGE_WIDTHS) ?: XIAOMI_EDGE
+
+    /** One of the [PREVIEW_SIZES]. */
+    val previewPoints: Int get() = previewSize.coerceIn(PREVIEW_SIZES)
 
     fun iconOn(isTablet: Boolean): Int = icon?.coerceIn(ICON_SIZES) ?: suitedIcon(isTablet, grid)
 

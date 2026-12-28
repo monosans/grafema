@@ -42,7 +42,7 @@ fun LookSettings(
     modifier: Modifier = Modifier
 ) {
     val preferences = catalog.preferences
-    val shownWay = rememberShownWay(preferences)
+    val previewState = rememberPreviewState(preferences)
     // The page shows the color under the finger before it is chosen.
     val hue = rememberSliderState(preferences.hue, HUES)
     GrafemaTheme(preferences.copy(hue = hue.number)) {
@@ -51,8 +51,12 @@ fun LookSettings(
             onBack = onBack,
             modifier = modifier,
             preview = {
-                ScreenPreview(preferences, shownWay) { ListMiniature(catalog, launcher, it) }
-            }
+                ScreenPreview(preferences, previewState) {
+                    ListMiniature(catalog, launcher, it)
+                }
+            },
+            previewState = previewState,
+            onResize = launcher::setPreviewSize
         ) {
             Header(stringResource(R.string.theme))
             Segments(

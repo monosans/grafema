@@ -221,6 +221,7 @@
     <string name="recommended_value">Рекомендуємо: %s</string>
     <string name="recommended">Рекомендуємо для цього екрана</string>
     <string name="turn_preview">Повернути перегляд</string>
+    <string name="preview_size">Розмір перегляду</string>
     <string name="icons">Значки</string>
     <string name="icons_page_summary">Форма, розмір, набори значків і сповіщення.</string>
     <string name="icons_own">Значки самих додатків</string>
@@ -265,6 +266,9 @@
     <string name="close">Закрити</string>
     <string name="all_changes">Усі зміни на GitHub</string>
     <string name="news_whats_new">Після оновлення налаштування тепер показують, що змінилося.</string>
+    <string name="news_moving">Утримуйте застосунок на головному екрані й одразу тягніть на нове місце. А якщо рухати стрілками, усе інше лишається на своїх місцях.</string>
+    <string name="news_preview_size">Потягніть за смужку біля перегляду в налаштуваннях, щоб збільшити або зменшити його.</string>
+    <string name="news_sideways_letters">Літери на горизонтальному екрані телефону тепер теж мають власні висоту й положення.</string>
     <string name="news_previews">Налаштування одразу показують маленьку копію екрана, який ви змінюєте.</string>
     <string name="news_sideways">Налаштування для горизонтального екрана видно ще до ввімкнення повороту. Рекомендовані значення позначено зірочкою.</string>
     <string name="news_mixed">У змішаному списку застосунків іконки рядків і сітки тепер стоять на одній лінії та однакового розміру.</string>

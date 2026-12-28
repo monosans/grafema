@@ -29,11 +29,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -62,6 +64,8 @@ import io.github.monosans.grafema.data.isTablet
  * The apps on the home screen, one below the other or in a grid. They glide to their
  * new places when the order changes.
  *
+ * @param onTake Gets an app that a finger has held and now takes elsewhere.
+ * @param onDrop Is called when that lets go. The order is on its way to be saved then.
  * @param mover Lets the user change the order instead of opening the apps.
  * @param columns How many stand side by side, or null for as many as fit.
  */
@@ -72,6 +76,8 @@ fun Apps(
     color: Color,
     onOpen: (App) -> Unit,
     onMenu: (App) -> Unit,
+    onTake: (App) -> Unit,
+    onDrop: () -> Unit,
     modifier: Modifier = Modifier,
     mover: Mover? = null,
     columns: Int? = null
@@ -86,7 +92,12 @@ fun Apps(
         val iconSize = minOf(icons.size.dp, iconRoom(count, maxWidth))
         val cells = AppCells(count, width, appHeight(catalog, iconSize))
         val drag = if (mover == null) Modifier else Modifier.dragWith(mover, cells)
-        Box(Modifier.size(width, cells.height * cells.rowsOf(apps.size)).then(drag)) {
+        Box(
+            Modifier
+                .size(width, cells.height * cells.rowsOf(apps.size))
+                .takesHeld(apps, mover, cells, onTake, onDrop)
+                .then(drag)
+        ) {
             apps.forEachIndexed { index, app ->
                 key(app.key) {
                     val place by animateValueAsState(cells.placeOf(index), DpOffset.VectorConverter)
@@ -130,11 +141,7 @@ private fun Modifier.lookOf(app: App, mover: Mover): Modifier {
     return zIndex(if (isMoving) 1f else 0f)
         .semantics { selected = isMoving }
         .then(
-            if (isMoving) {
-                Modifier.background(plate, MaterialTheme.shapes.large)
-            } else {
-                Modifier.alpha(0.6f)
-            }
+            if (isMoving) Modifier.clip(MaterialTheme.shapes.large).background(plate) else Modifier
         )
 }
 
@@ -169,6 +176,81 @@ private fun Modifier.dragWith(mover: Mover, cells: AppCells): Modifier {
         }
     }
 }
+
+/** Takes an app along with the finger that has held it, without a stop at its menu. */
+@Composable
+private fun Modifier.takesHeld(
+    apps: List<App>,
+    mover: Mover?,
+    cells: AppCells,
+    onTake: (App) -> Unit,
+    onDrop: () -> Unit
+): Modifier {
+    val currentApps by rememberUpdatedState(apps)
+    val currentMover by rememberUpdatedState(mover)
+    val currentOnTake by rememberUpdatedState(onTake)
+    val currentOnDrop by rememberUpdatedState(onDrop)
+    val haptics = LocalHapticFeedback.current
+    val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    return pointerInput(cells, isLtr) {
+        fun cellAt(position: Offset): Int {
+            val x = if (isLtr) position.x else size.width - position.x
+            return cells.indexAt(x.toDp(), position.y.toDp(), Int.MAX_VALUE)
+        }
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, PointerEventPass.Final)
+            val first = cellAt(down.position)
+            val app = currentApps.getOrNull(first) ?: return@awaitEachGesture
+            if (app.key == currentMover?.key || !isHeld(down)) return@awaitEachGesture
+            // The menu is open now. The app itself would take the finger for its own.
+            if (!leaves(down)) return@awaitEachGesture
+            currentOnTake(app)
+            try {
+                var last = first
+                while (true) {
+                    val change = nextOf(down) ?: break
+                    change.consume()
+                    val mover = currentMover?.takeIf { it.key == app.key } ?: continue
+                    val cell = cellAt(change.position).coerceAtMost(mover.apps.lastIndex)
+                    if (cell == last) continue
+                    last = cell
+                    haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                    mover.onMove(cell)
+                }
+                currentMover?.takeIf { it.key == app.key }?.onSave()
+            } finally {
+                currentOnDrop()
+            }
+        }
+    }
+}
+
+/** Whether the finger stays where it came [down] for as long as a long press takes. */
+private suspend fun AwaitPointerEventScope.isHeld(down: PointerInputChange): Boolean =
+    withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+        while (true) {
+            val change = nextOf(down, PointerEventPass.Final) ?: break
+            if (change.isConsumed || isAway(change, down)) break
+        }
+    } == null
+
+/** Whether the finger goes elsewhere before it lets go. */
+private suspend fun AwaitPointerEventScope.leaves(down: PointerInputChange): Boolean {
+    while (true) {
+        val change = nextOf(down) ?: return false
+        if (isAway(change, down)) return true
+    }
+}
+
+private fun AwaitPointerEventScope.isAway(change: PointerInputChange, down: PointerInputChange) =
+    (change.position - down.position).getDistance() > viewConfiguration.touchSlop
+
+/** What the finger does next, or null when it lets go. */
+private suspend fun AwaitPointerEventScope.nextOf(
+    down: PointerInputChange,
+    pass: PointerEventPass = PointerEventPass.Initial
+): PointerInputChange? =
+    awaitPointerEvent(pass).changes.find { it.id == down.id }?.takeIf { it.pressed }
 
 /** Where the apps are. */
 private data class AppCells(val columns: Int, val total: Dp, val height: Dp) {
