@@ -34,6 +34,7 @@ class PreferencesTest {
         assertEquals(listOf("a", "b", "c"), preferences.iconSources)
         fun sourcesOf(change: Preferences.() -> Preferences) = preferences.change().iconSources
         assertEquals(listOf("b", "a", "c"), sourcesOf { withSwappedIconSources("b", "a") })
+        assertEquals(listOf("a", "b", "c"), sourcesOf { withSwappedIconSources("b", "gone") })
         assertEquals(listOf("b", "c"), sourcesOf { withIconSource("a", false) })
         assertEquals(listOf("a", "c", "b"), sourcesOf { withIconSource("b", true) })
         // The ones of a version that kept them for later don't come back.

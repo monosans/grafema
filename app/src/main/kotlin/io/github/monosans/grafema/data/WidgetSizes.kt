@@ -13,8 +13,7 @@ import kotlin.math.ceil
  * rounded up to whole cells. So this goes by the same cells.
  */
 data class WidgetSizes(val columns: CellRange, val rows: CellRange) {
-    /** Whether there is nothing to choose, not even a place in a row. */
-    val isFixed: Boolean get() = columns.choices.first == COLUMNS && !rows.hasChoice
+    val isFixed: Boolean get() = !columns.hasChoice && !rows.hasChoice
 
     fun columnsOf(widget: Widget): Int = widget.columns.coerceIn(columns.choices)
 

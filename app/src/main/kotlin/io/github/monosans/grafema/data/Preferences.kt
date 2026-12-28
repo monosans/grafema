@@ -304,10 +304,12 @@ val Context.preferences: DataStore<Preferences> by dataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { Preferences() }
 )
 
+/** One of them may be gone by now. The other then stays where it is. */
 private fun <T> List<T>.swap(one: T, other: T): List<T> = map {
-    when (it) {
-        one -> other
-        other -> one
+    when {
+        one !in this || other !in this -> it
+        it == one -> other
+        it == other -> one
         else -> it
     }
 }

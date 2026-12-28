@@ -47,8 +47,11 @@ fun IconPacks(catalog: Catalog, launcher: Launcher, modifier: Modifier = Modifie
         }
     val used = sourcesOf(catalog)
     val others = names.keys.filter { it !in used }
-    // The rest have icons of their own.
-    val apps = catalog.apps.filter { it.icon == null }.mapNotNull { it.installed as? InstalledApp }
+    // The rest have icons of their own, unless the pack of such an icon is gone.
+    val apps =
+        catalog.apps
+            .filter { app -> app.icon.let { it == null || (it.pack != null && it.pack !in names) } }
+            .mapNotNull { it.installed as? InstalledApp }
     val covered by
         produceState(
             emptyMap<String, Set<String>>(),
