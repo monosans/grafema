@@ -52,7 +52,7 @@
     <string name="in_folders">Dans les dossiers\u00A0: %s</string>
     <string name="delete_folder">Supprimer le dossier</string>
     <string name="delete_folder_summary">Les applis restent sur le téléphone.</string>
-    <string name="name_and_letters">Nom et lettres</string>
+    <string name="name_and_letters">Icône, nom et lettres</string>
     <string name="hide">Masquer</string>
     <string name="hide_done">Appli masquée. Vous pouvez la réafficher dans les paramètres.</string>
     <string name="app_info">Infos sur l\'appli</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">Icônes d\'origine des applis</string>
     <string name="icons_themed">Aux couleurs du thème</string>
     <string name="icons_summary">Les packs d\'icônes que vous installez, quelle que soit la boutique, apparaissent ici.</string>
+    <string name="icon">Icône</string>
+    <string name="icon_like_others">Comme les autres</string>
+    <string name="icon_of_app">De l’appli</string>
+    <string name="icon_more">Toutes les icônes des packs</string>
+    <string name="icon_picture">Image</string>
+    <string name="icon_changed">Avec une icône de votre choix</string>
+    <string name="icons_changed_count">Avec leur propre icône\u00A0: %d</string>
+    <string name="icons_single">Pour changer l’icône d’une seule appli, maintenez le doigt dessus et appuyez sur «\u00A0%s\u00A0».</string>
     <string name="icon_shape">Forme des icônes</string>
     <string name="icon_size">Taille des icônes</string>
     <string name="icons_row">Par ligne sur l\'écran d\'accueil\u00A0: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">Fermer</string>
     <string name="all_changes">Toutes les modifications sur GitHub</string>
     <string name="news_whats_new">Après une mise à jour, les paramètres montrent désormais ce qui a changé.</string>
+    <string name="news_own_icons">Donnez une autre icône à une application : maintenez-la appuyée et choisissez dans un pack d’icônes ou parmi vos images.</string>
     <string name="news_moving">Maintenez une appli ou un widget sur l’écran d’accueil et faites glisser l’élément où vous voulez. Une appli de la liste peut y aller de la même façon.</string>
     <string name="news_preview_size">Tirez la barre près de l’aperçu dans les paramètres pour l’agrandir ou le réduire.</string>
     <string name="news_sideways_letters">Les lettres ont aussi leur propre hauteur et position sur un téléphone à l’horizontale.</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">Il faudra ajouter à nouveau les widgets sur l\'autre téléphone.</string>
     <string name="cancel">Annuler</string>
     <string name="changed_apps">Applis modifiées</string>
-    <string name="changed_apps_count">Avec un nom ou des lettres personnalisés\u00A0: %d</string>
-    <string name="changed_apps_summary">Pour modifier une autre appli, maintenez le doigt dessus dans la liste et appuyez sur «\u00A0Nom et lettres\u00A0».</string>
+    <string name="changed_apps_count">Avec une icône, un nom ou des lettres personnalisés\u00A0: %d</string>
+    <string name="changed_apps_summary">Pour modifier une autre appli, maintenez le doigt dessus dans la liste et appuyez sur «\u00A0Icône, nom et lettres\u00A0».</string>
     <string name="hidden_apps">Applis masquées</string>
     <string name="hidden_apps_count">Absentes de la liste, de l\'écran d\'accueil et de la recherche\u00A0: %d</string>
     <string name="hidden_apps_summary">Appuyez sur une appli pour l\'ouvrir. Pour en masquer une autre, maintenez le doigt dessus dans la liste et appuyez sur «\u00A0Masquer\u00A0».</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">Non installée</string>
     <string name="original_name">Nom d\'origine\u00A0: %s</string>
     <string name="reset_all">Tout réinitialiser</string>
-    <string name="reset_all_summary">Toutes les applis retrouvent leur nom d\'origine et leurs lettres automatiques.</string>
+    <string name="reset_all_summary">Toutes les applis retrouvent leur nom d’origine, l’icône habituelle et leurs lettres automatiques.</string>
     <string name="reset_all_title">Réinitialiser toutes les applis\u00A0?</string>
 </resources>

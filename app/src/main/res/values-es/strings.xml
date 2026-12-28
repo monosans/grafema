@@ -52,7 +52,7 @@
     <string name="in_folders">En carpetas: %s</string>
     <string name="delete_folder">Eliminar carpeta</string>
     <string name="delete_folder_summary">Las aplicaciones se quedan en el teléfono.</string>
-    <string name="name_and_letters">Nombre y letras</string>
+    <string name="name_and_letters">Icono, nombre y letras</string>
     <string name="hide">Ocultar</string>
     <string name="hide_done">Oculta. Puedes recuperarla en los ajustes.</string>
     <string name="app_info">Información de aplicación</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">Iconos originales de las aplicaciones</string>
     <string name="icons_themed">Con los colores del tema</string>
     <string name="icons_summary">Aquí aparecen los paquetes de iconos que instales desde cualquier tienda.</string>
+    <string name="icon">Icono</string>
+    <string name="icon_like_others">Como las demás</string>
+    <string name="icon_of_app">De la aplicación</string>
+    <string name="icon_more">Todos los iconos de los paquetes</string>
+    <string name="icon_picture">Imagen</string>
+    <string name="icon_changed">Con un icono elegido por ti</string>
+    <string name="icons_changed_count">Con icono propio: %d</string>
+    <string name="icons_single">Para cambiar el icono de una sola aplicación, mantenla pulsada y toca «%s».</string>
     <string name="icon_shape">Forma de los iconos</string>
     <string name="icon_size">Tamaño de los iconos</string>
     <string name="icons_row">Por fila en la pantalla de inicio: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">Cerrar</string>
     <string name="all_changes">Todos los cambios en GitHub</string>
     <string name="news_whats_new">Tras una actualización, los ajustes muestran ahora qué ha cambiado.</string>
+    <string name="news_own_icons">Dale otro icono a cualquier aplicación: mantenla pulsada y elige uno de un paquete de iconos o una imagen tuya.</string>
     <string name="news_moving">Mantén pulsada una app o un widget en la pantalla de inicio y arrástralo a donde quieras. También puedes llevar allí una app de la lista de la misma manera.</string>
     <string name="news_preview_size">Tira de la barra junto a la vista previa de los ajustes para agrandarla o reducirla.</string>
     <string name="news_sideways_letters">Las letras también tienen su propia altura y posición con el teléfono en horizontal.</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">En el otro teléfono tendrás que volver a añadir los widgets.</string>
     <string name="cancel">Cancelar</string>
     <string name="changed_apps">Aplicaciones modificadas</string>
-    <string name="changed_apps_count">Con nombre o letras personalizados: %d</string>
-    <string name="changed_apps_summary">Para cambiar otra aplicación, mantenla pulsada en la lista y toca «Nombre y letras».</string>
+    <string name="changed_apps_count">Con icono, nombre o letras personalizados: %d</string>
+    <string name="changed_apps_summary">Para cambiar otra aplicación, mantenla pulsada en la lista y toca «Icono, nombre y letras».</string>
     <string name="hidden_apps">Aplicaciones ocultas</string>
     <string name="hidden_apps_count">No aparecen en la lista, en la pantalla de inicio ni en la búsqueda: %d</string>
     <string name="hidden_apps_summary">Toca una aplicación para abrirla. Para ocultar otra, mantenla pulsada en la lista y toca «Ocultar».</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">No instalada</string>
     <string name="original_name">Nombre original: %s</string>
     <string name="reset_all">Restablecer todo</string>
-    <string name="reset_all_summary">Todas las aplicaciones recuperarán su nombre original y sus letras automáticas.</string>
+    <string name="reset_all_summary">Todas las aplicaciones recuperarán su nombre original, el icono habitual y sus letras automáticas.</string>
     <string name="reset_all_title">¿Restablecer todas las aplicaciones?</string>
 </resources>

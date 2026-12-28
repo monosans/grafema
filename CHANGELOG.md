@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Any app, shortcut or folder can have an icon of its own: hold it, tap "Icon, name and letters" and choose one from any installed icon pack or a picture of yours. "Apps you changed" in the settings takes it back, for one app or for all.
+- "Icon, name and letters" is in the menu on the home screen too, not only in the list.
+
 ## [0.6.0] - 2026-12-28
 
 - Hold an app or a widget on the home screen and drag it to its new place right away. The menu still opens if you let go without moving.

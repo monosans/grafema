@@ -13,7 +13,11 @@ class BackupTest {
                 everyWord = false,
                 favorites = listOf("a/a#0"),
                 widgets = listOf(Widget(7, 120)),
-                customizations = mapOf("a/a#0" to Customization("Карта", mapOf("ru" to setOf("К"))))
+                customizations =
+                    mapOf(
+                        "a/a#0" to Customization("Карта", mapOf("ru" to setOf("К"))),
+                        "b/b#0" to Customization(icon = IconChoice(picture = "AAAA"))
+                    )
             )
         assertEquals(
             preferences.copy(widgets = emptyList()),

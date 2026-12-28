@@ -72,6 +72,7 @@ import io.github.monosans.grafema.gestures.mayBeRestricted
 fun IconSettings(
     catalog: Catalog,
     launcher: Launcher,
+    onOpenChanged: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -84,6 +85,7 @@ fun IconSettings(
         preview = { PreviewCard { IconPreview(catalog, size.number.dp) } }
     ) {
         IconPacks(catalog, launcher)
+        OwnIcons(catalog, onOpenChanged)
         IconSize(catalog, launcher, size)
         Dots()
     }
@@ -125,6 +127,21 @@ private fun IconPacks(catalog: Catalog, launcher: Launcher) {
     if (chosen == null || chosen == THEMED_ICONS) {
         ShapeChoices(catalog.preferences.iconShape, launcher::setIconShape)
     }
+}
+
+/** Leads to the apps that don't go by these settings. */
+@Composable
+private fun OwnIcons(catalog: Catalog, onOpenChanged: () -> Unit) {
+    val count = catalog.preferences.customizations.values.count { it.icon != null }
+    if (count > 0) {
+        LinkRow(
+            title = stringResource(R.string.changed_apps),
+            onClick = onOpenChanged,
+            modifier = Modifier.padding(top = 24.dp),
+            summary = stringResource(R.string.icons_changed_count, count)
+        )
+    }
+    Note(stringResource(R.string.icons_single, stringResource(R.string.name_and_letters)))
 }
 
 @Composable

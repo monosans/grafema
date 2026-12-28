@@ -52,7 +52,7 @@
     <string name="in_folders">У папках: %s</string>
     <string name="delete_folder">Выдаліць папку</string>
     <string name="delete_folder_summary">Праграмы застануцца на тэлефоне.</string>
-    <string name="name_and_letters">Назва і літары</string>
+    <string name="name_and_letters">Значок, назва і літары</string>
     <string name="hide">Схаваць</string>
     <string name="hide_done">Схавана. Вярнуць можна ў наладах.</string>
     <string name="app_info">Звесткі аб праграме</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">Значкі саміх праграм</string>
     <string name="icons_themed">У колерах тэмы</string>
     <string name="icons_summary">Тут з\'явяцца наборы значкоў, усталяваныя з якой заўгодна крамы.</string>
+    <string name="icon">Значок</string>
+    <string name="icon_like_others">Як у іншых</string>
+    <string name="icon_of_app">Самой праграмы</string>
+    <string name="icon_more">Усе значкі з набораў</string>
+    <string name="icon_picture">Малюнак</string>
+    <string name="icon_changed">З вашым значком</string>
+    <string name="icons_changed_count">З асобным значком: %d</string>
+    <string name="icons_single">Каб змяніць значок адной праграмы, утрымлівайце яе і націсніце \"%s\".</string>
     <string name="icon_shape">Форма значкоў</string>
     <string name="icon_size">Памер значкоў</string>
     <string name="icons_row">У радзе на галоўным экране: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">Закрыць</string>
     <string name="all_changes">Усе змены на GitHub</string>
     <string name="news_whats_new">Пасля абнаўлення налады цяпер паказваюць, што змянілася.</string>
+    <string name="news_own_icons">Любой праграме можна даць іншы значок: утрымлівайце яе і выберыце значок з набору або свой малюнак.</string>
     <string name="news_moving">Утрымлівайце праграму або віджэт на галоўным экране і адразу цягніце на новае месца. Гэтак жа можна перацягнуць на галоўны экран праграму са спіса.</string>
     <string name="news_preview_size">Пацягніце за палоску каля перадпрагляду ў наладах, каб павялічыць або паменшыць яго.</string>
     <string name="news_sideways_letters">Літары на гарызантальным экране тэлефона цяпер таксама маюць свае вышыню і становішча.</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">Віджэты на іншым тэлефоне давядзецца дадаць нанова.</string>
     <string name="cancel">Скасаваць</string>
     <string name="changed_apps">Змененыя праграмы</string>
-    <string name="changed_apps_count">Са змененай назвай або літарамі: %d</string>
-    <string name="changed_apps_summary">Каб змяніць іншую праграму, утрымлівайце яе ў спісе і націсніце \"Назва і літары\".</string>
+    <string name="changed_apps_count">Са зменам значка, назвы або літар: %d</string>
+    <string name="changed_apps_summary">Каб змяніць іншую праграму, утрымлівайце яе ў спісе і націсніце \"Значок, назва і літары\".</string>
     <string name="hidden_apps">Схаваныя праграмы</string>
     <string name="hidden_apps_count">Іх няма ні ў спісе, ні на галоўным экране, ні ў пошуку: %d</string>
     <string name="hidden_apps_summary">Націсніце на праграму, каб адкрыць яе. Каб схаваць іншую, утрымлівайце яе ў спісе і націсніце \"Схаваць\".</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">Не ўсталявана</string>
     <string name="original_name">Першапачатковая назва: %s</string>
     <string name="reset_all">Скінуць усё</string>
-    <string name="reset_all_summary">Да ўсіх праграм вернуцца іх назвы і аўтаматычныя літары.</string>
+    <string name="reset_all_summary">Да ўсіх праграм вернуцца іх назвы, звычайныя значкі і аўтаматычныя літары.</string>
     <string name="reset_all_title">Скінуць усе праграмы?</string>
 </resources>

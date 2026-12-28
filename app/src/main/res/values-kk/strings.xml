@@ -52,7 +52,7 @@
     <string name="in_folders">Қалталарда: %s</string>
     <string name="delete_folder">Қалтаны жою</string>
     <string name="delete_folder_summary">Қолданбалар телефонда қалады.</string>
-    <string name="name_and_letters">Атауы мен әріптері</string>
+    <string name="name_and_letters">Белгішесі, атауы мен әріптері</string>
     <string name="hide">Жасыру</string>
     <string name="hide_done">Жасырылды. Параметрлерден қайтаруға болады.</string>
     <string name="app_info">Қолданба ақпараты</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">Қолданбалардың өз белгішелері</string>
     <string name="icons_themed">Тақырып түстерімен</string>
     <string name="icons_summary">Кез келген дүкеннен орнатқан белгішелер жинағы осы жерде шығады.</string>
+    <string name="icon">Белгішесі</string>
+    <string name="icon_like_others">Басқалардікіндей</string>
+    <string name="icon_of_app">Қолданбаның өзінікі</string>
+    <string name="icon_more">Жинақтардағы барлық белгіше</string>
+    <string name="icon_picture">Сурет</string>
+    <string name="icon_changed">Белгішесін өзіңіз таңдағансыз</string>
+    <string name="icons_changed_count">Белгішесі бөлек: %d</string>
+    <string name="icons_single">Бір ғана қолданбаның белгішесін өзгерту үшін оны басып тұрып, \"%s\" түймесін түртіңіз.</string>
     <string name="icon_shape">Белгішелер пішіні</string>
     <string name="icon_size">Белгішелер өлшемі</string>
     <string name="icons_row">Негізгі экрандағы бір қатарда: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">Жабу</string>
     <string name="all_changes">GitHub сайтындағы барлық өзгерістер</string>
     <string name="news_whats_new">Жаңартудан кейін параметрлер енді не өзгергенін көрсетеді.</string>
+    <string name="news_own_icons">Кез келген қолданбаға басқа белгіше беруге болады: оны басып тұрып, белгішелер жинағынан немесе өз суретіңізді таңдаңыз.</string>
     <string name="news_moving">Негізгі экрандағы қолданбаны немесе виджетті басып тұрып, қалаған жеріңізге сүйреңіз. Тізімдегі қолданбаны да негізгі экранға дәл солай сүйреуге болады.</string>
     <string name="news_preview_size">Баптаулардағы алдын ала көріністің жанындағы жолақты тартып, оны үлкейтіңіз немесе кішірейтіңіз.</string>
     <string name="news_sideways_letters">Телефон көлденең тұрғанда да әріптердің өз биіктігі мен орны бар.</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">Басқа телефонда виджеттерді қайта қосу керек болады.</string>
     <string name="cancel">Бас тарту</string>
     <string name="changed_apps">Өзіңіз өзгерткен қолданбалар</string>
-    <string name="changed_apps_count">Атауын немесе әріптерін өзіңіз таңдағандар: %d</string>
-    <string name="changed_apps_summary">Басқа қолданбаны өзгерту үшін оны тізімде басып тұрып, \"Атауы мен әріптері\" түймесін түртіңіз.</string>
+    <string name="changed_apps_count">Белгішесін, атауын немесе әріптерін өзіңіз таңдағандар: %d</string>
+    <string name="changed_apps_summary">Басқа қолданбаны өзгерту үшін оны тізімде басып тұрып, \"Белгішесі, атауы мен әріптері\" түймесін түртіңіз.</string>
     <string name="hidden_apps">Жасырылған қолданбалар</string>
     <string name="hidden_apps_count">Тізімде де, негізгі экранда да, іздеуде де жоқ: %d</string>
     <string name="hidden_apps_summary">Қолданбаны ашу үшін оны түртіңіз. Басқасын жасыру үшін оны тізімде басып тұрып, \"Жасыру\" түймесін түртіңіз.</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">Орнатылмаған</string>
     <string name="original_name">Бастапқы атауы: %s</string>
     <string name="reset_all">Барлығын қалпына келтіру</string>
-    <string name="reset_all_summary">Барлық қолданбаның өз атауы мен автоматты әріптері қайтарылады.</string>
+    <string name="reset_all_summary">Барлық қолданбаның өз атауы, әдеттегі белгішесі мен автоматты әріптері қайтарылады.</string>
     <string name="reset_all_title">Барлық қолданба қалпына келтірілсін бе?</string>
 </resources>

@@ -52,7 +52,7 @@
     <string name="in_folders">所在資料夾：%s</string>
     <string name="delete_folder">刪除資料夾</string>
     <string name="delete_folder_summary">應用程式仍會保留在手機上。</string>
-    <string name="name_and_letters">名稱和字母</string>
+    <string name="name_and_letters">圖示、名稱和字母</string>
     <string name="hide">隱藏</string>
     <string name="hide_done">已隱藏。你可以在設定中恢復顯示。</string>
     <string name="app_info">應用程式資訊</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">應用程式原本的圖示</string>
     <string name="icons_themed">使用主題顏色</string>
     <string name="icons_summary">不管從哪個商店安裝的圖示包，都會顯示在這裡。</string>
+    <string name="icon">圖示</string>
+    <string name="icon_like_others">與其他應用程式相同</string>
+    <string name="icon_of_app">應用程式原本的</string>
+    <string name="icon_more">圖示包中的所有圖示</string>
+    <string name="icon_picture">圖片</string>
+    <string name="icon_changed">使用您選擇的圖示</string>
+    <string name="icons_changed_count">使用個別圖示的應用程式：%d</string>
+    <string name="icons_single">如要變更單一應用程式的圖示，請長按該應用程式，然後輕觸「%s」。</string>
     <string name="icon_shape">圖示形狀</string>
     <string name="icon_size">圖示大小</string>
     <string name="icons_row">主畫面每列應用程式數：%d</string>
@@ -266,6 +274,7 @@
     <string name="close">關閉</string>
     <string name="all_changes">GitHub 上的所有變更</string>
     <string name="news_whats_new">更新後，設定中會顯示有哪些變化。</string>
+    <string name="news_own_icons">可以為任何應用程式更換圖示：長按應用程式，從圖示包中選擇，或使用自己的圖片。</string>
     <string name="news_moving">在主畫面上按住應用程式或小工具，直接拖到想要的位置。清單中的應用程式也可以這樣拖到主畫面。</string>
     <string name="news_preview_size">拖動設定中預覽旁的橫條，可以放大或縮小預覽。</string>
     <string name="news_sideways_letters">手機橫放時，字母也有單獨的高度和位置。</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">在另一部手機上需要重新新增小工具。</string>
     <string name="cancel">取消</string>
     <string name="changed_apps">你變更過的應用程式</string>
-    <string name="changed_apps_count">自訂名稱或字母的應用程式：%d</string>
-    <string name="changed_apps_summary">如要變更其他應用程式，請在清單中長按該應用程式，然後輕觸「名稱和字母」。</string>
+    <string name="changed_apps_count">自訂圖示、名稱或字母的應用程式：%d</string>
+    <string name="changed_apps_summary">如要變更其他應用程式，請在清單中長按該應用程式，然後輕觸「圖示、名稱和字母」。</string>
     <string name="hidden_apps">已隱藏的應用程式</string>
     <string name="hidden_apps_count">不在清單、主畫面和搜尋中顯示的應用程式：%d</string>
     <string name="hidden_apps_summary">輕觸應用程式即可開啟。如要隱藏其他應用程式，請在清單中長按該應用程式，然後輕觸「隱藏」。</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">未安裝</string>
     <string name="original_name">原始名稱：%s</string>
     <string name="reset_all">全部重設</string>
-    <string name="reset_all_summary">所有應用程式都會恢復原始名稱，並重新自動選擇字母。</string>
+    <string name="reset_all_summary">所有應用程式都會恢復原始名稱和一般圖示，並重新自動選擇字母。</string>
     <string name="reset_all_title">要重設所有應用程式嗎？</string>
 </resources>

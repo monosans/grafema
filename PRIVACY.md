@@ -26,7 +26,9 @@ Grafema can do the same without Shizuku once you grant it `WRITE_SECURE_SETTINGS
 
 Android 15 and later can keep apps in a private space. Grafema comes with the permission to show it, `ACCESS_HIDDEN_PROFILES`, but does so only if you turn it on in the settings. The apps in it are listed only there while it is unlocked, and nothing about them is stored.
 
-Your settings (the alphabet, the look, the apps and widgets on the home screen, the hidden apps, the names and letters you gave them) are stored on the device. If backups are on in Android, the system adds the settings to your encrypted backup and moves them to a new device. Uninstalling Grafema deletes them from the device. You can also save the settings to a file of your choice.
+Your settings (the alphabet, the look, the apps and widgets on the home screen, the hidden apps, the names, letters and icons you gave them) are stored on the device. If backups are on in Android, the system adds the settings to your encrypted backup and moves them to a new device. Uninstalling Grafema deletes them from the device. You can also save the settings to a file of your choice.
+
+If you choose a picture as an icon, the system shows you your pictures and hands Grafema only the one you pick. A small copy of it is kept with the settings. Grafema has no access to the rest.
 
 The links to the source code, to the feedback form and to this page, "Check for updates" and the download of Shizuku open in your browser or an app store, which have their own privacy policies.
 
@@ -36,7 +38,7 @@ If Grafema crashes or freezes, it keeps a technical record of what it was doing 
 
 Questions and requests: <hsyqixco@protonmail.com> or <https://github.com/monosans/grafema/issues>.
 
-Last updated on December 27, 2026.
+Last updated on December 28, 2026.
 
 ## Политика конфиденциальности
 
@@ -64,7 +66,9 @@ Last updated on December 27, 2026.
 
 Android 15 и новее может держать приложения в частном пространстве. У Графемы есть разрешение его показывать, `ACCESS_HIDDEN_PROFILES`, но делает она это, только если вы включите его в настройках. Приложения из него видны только в нём самом и только пока оно разблокировано, и ничего о них не сохраняется.
 
-Настройки (алфавит, внешний вид, приложения и виджеты на главном экране, скрытые приложения, названия и буквы, которые вы задали) хранятся на устройстве. Если в Android включено резервное копирование, система добавит их в вашу зашифрованную копию и перенесёт на новое устройство. При удалении Графемы они удаляются с устройства. Настройки можно также сохранить в файл там, где вы укажете.
+Настройки (алфавит, внешний вид, приложения и виджеты на главном экране, скрытые приложения, названия, буквы и иконки, которые вы задали) хранятся на устройстве. Если в Android включено резервное копирование, система добавит их в вашу зашифрованную копию и перенесёт на новое устройство. При удалении Графемы они удаляются с устройства. Настройки можно также сохранить в файл там, где вы укажете.
+
+Если вы выберете картинку для иконки, ваши картинки покажет система, а Графема получит только выбранную. Её уменьшенная копия хранится вместе с настройками. К остальным у Графемы доступа нет.
 
 Ссылки на исходный код, форму обратной связи и эту страницу, "Проверить обновления" и загрузка Shizuku открываются в браузере или магазине приложений, у которых своя политика конфиденциальности.
 
@@ -74,4 +78,4 @@ Android 15 и новее может держать приложения в ча�
 
 Вопросы и обращения: <hsyqixco@protonmail.com> или <https://github.com/monosans/grafema/issues>.
 
-Обновлено 27 декабря 2026 года.
+Обновлено 28 декабря 2026 года.

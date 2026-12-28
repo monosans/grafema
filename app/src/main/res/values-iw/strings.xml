@@ -52,7 +52,7 @@
     <string name="in_folders">בתיקיות: %s</string>
     <string name="delete_folder">מחיקת התיקייה</string>
     <string name="delete_folder_summary">האפליקציות יישארו בטלפון.</string>
-    <string name="name_and_letters">שם ואותיות</string>
+    <string name="name_and_letters">סמל, שם ואותיות</string>
     <string name="hide">הסתרה</string>
     <string name="hide_done">האפליקציה הוסתרה. אפשר להחזיר אותה בהגדרות.</string>
     <string name="app_info">פרטי האפליקציה</string>
@@ -227,6 +227,14 @@
     <string name="icons_own">הסמלים של האפליקציות</string>
     <string name="icons_themed">בצבעי העיצוב</string>
     <string name="icons_summary">חבילות סמלים שמתקינים מכל חנות יופיעו כאן.</string>
+    <string name="icon">סמל</string>
+    <string name="icon_like_others">כמו לשאר</string>
+    <string name="icon_of_app">של האפליקציה</string>
+    <string name="icon_more">כל הסמלים מהחבילות</string>
+    <string name="icon_picture">תמונה</string>
+    <string name="icon_changed">עם סמל לבחירתך</string>
+    <string name="icons_changed_count">עם סמל משלהן: %d</string>
+    <string name="icons_single">כדי לשנות סמל של אפליקציה אחת, לוחצים עליה לחיצה ארוכה ואז לוחצים על \"%s\".</string>
     <string name="icon_shape">צורת הסמלים</string>
     <string name="icon_size">גודל הסמלים</string>
     <string name="icons_row">בשורה במסך הבית: %d</string>
@@ -266,6 +274,7 @@
     <string name="close">סגירה</string>
     <string name="all_changes">כל השינויים ב-GitHub</string>
     <string name="news_whats_new">אחרי עדכון, ההגדרות מציגות עכשיו מה השתנה.</string>
+    <string name="news_own_icons">אפשר לתת לכל אפליקציה סמל אחר: לוחצים עליה לחיצה ארוכה ובוחרים מחבילת סמלים או תמונה משלכם.</string>
     <string name="news_moving">אפשר להחזיק אפליקציה או ווידג׳ט במסך הבית ולגרור לכל מקום שרוצים. באותה דרך אפשר לגרור לשם גם אפליקציה מהרשימה.</string>
     <string name="news_preview_size">אפשר למשוך את הפס שליד התצוגה המקדימה בהגדרות כדי להגדיל או להקטין אותה.</string>
     <string name="news_sideways_letters">גם כשהטלפון מוחזק לרוחב יש לאותיות גובה ומיקום משלהן.</string>
@@ -288,8 +297,8 @@
     <string name="backup_widgets">את הווידג\'טים צריך להוסיף מחדש בטלפון האחר.</string>
     <string name="cancel">ביטול</string>
     <string name="changed_apps">אפליקציות ששינית</string>
-    <string name="changed_apps_count">עם שם או אותיות משלך: %d</string>
-    <string name="changed_apps_summary">כדי לשנות אפליקציה אחרת, לוחצים עליה לחיצה ארוכה ברשימה ואז לוחצים על \"שם ואותיות\".</string>
+    <string name="changed_apps_count">עם סמל, שם או אותיות משלך: %d</string>
+    <string name="changed_apps_summary">כדי לשנות אפליקציה אחרת, לוחצים עליה לחיצה ארוכה ברשימה ואז לוחצים על \"סמל, שם ואותיות\".</string>
     <string name="hidden_apps">אפליקציות מוסתרות</string>
     <string name="hidden_apps_count">לא ברשימה, לא במסך הבית ולא בחיפוש: %d</string>
     <string name="hidden_apps_summary">לוחצים על אפליקציה כדי לפתוח אותה. כדי להסתיר אפליקציה אחרת, לוחצים עליה לחיצה ארוכה ברשימה ואז לוחצים על \"הסתרה\".</string>
@@ -318,6 +327,6 @@
     <string name="not_installed">לא מותקנת</string>
     <string name="original_name">השם המקורי: %s</string>
     <string name="reset_all">איפוס הכול</string>
-    <string name="reset_all_summary">כל האפליקציות יחזרו לשמות המקוריים ולאותיות האוטומטיות.</string>
+    <string name="reset_all_summary">כל האפליקציות יחזרו לשמות המקוריים, לסמלים הרגילים ולאותיות האוטומטיות.</string>
     <string name="reset_all_title">לאפס את כל האפליקציות?</string>
 </resources>

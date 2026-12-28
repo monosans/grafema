@@ -26,6 +26,7 @@ import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toDrawable
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
@@ -126,10 +127,13 @@ class Icons(
     /** [size] in pixels. */
     private val drawnSize =
         (size * style.density / DisplayMetrics.DENSITY_DEFAULT.toFloat()).roundToInt()
-    private val packUpdate = context.updateTimeOf(pack)
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
-    private val iconPack by lazy { pack?.let { IconPack.load(context, it) } }
+    private val packs = ConcurrentHashMap<String, LoadedPack>()
+    private val iconPack get() = pack?.takeIf { it != THEMED_ICONS }?.let(::packOf)
     private val cache = LruCache<String, ImageBitmap>(CAPACITY)
+
+    /** Those one looks through to choose, so that they don't push out the ones of the apps. */
+    private val previews = LruCache<IconChoice, ImageBitmap>(CAPACITY)
 
     /** See [IconShape.corner]. Icon packs don't tell theirs, but few differ much from the system. */
     val corner by lazy {
@@ -139,25 +143,55 @@ class Icons(
     private val dispatcher = Dispatchers.IO.limitedParallelism(PARALLELISM)
 
     /** Whether [style] still gives these icons. A pack may be updated or removed. */
-    fun isCurrent(style: IconStyle): Boolean =
-        style == this.style && context.updateTimeOf(pack) == packUpdate
+    fun isCurrent(style: IconStyle): Boolean = style == this.style &&
+        packs.all { (name, loaded) -> context.updateTimeOf(name) == loaded.updated }
 
-    fun cached(app: Installed): ImageBitmap? = cache[app.iconKey]
+    private fun packOf(name: String): IconPack? = packs
+        .computeIfAbsent(name) {
+            LoadedPack(IconPack.load(context, it), context.updateTimeOf(it))
+        }.pack
 
-    suspend fun load(app: Installed): ImageBitmap = cached(app) ?: when (app) {
-        is InstalledApp -> loadIcon(app, app.info.componentName) { app.info.getIcon(0) }
+    fun cached(app: App): ImageBitmap? = cache[app.iconKey]
+
+    suspend fun load(app: App): ImageBitmap = cached(app) ?: when (val installed = app.installed) {
+        is InstalledApp ->
+            loadIcon(app, installed.info.componentName) { installed.info.getIcon(0) }
 
         is PinnedShortcut ->
-            loadIcon(app, ComponentName(app.info.`package`, app.info.id)) {
-                launcherApps.iconOf(app.info, style.density)
+            loadIcon(app, ComponentName(installed.info.`package`, installed.info.id)) {
+                launcherApps.iconOf(installed.info, style.density)
             }
 
-        is AppFolder -> loadFolder(app)
+        is AppFolder -> loadFolder(app, installed)
     }
+
+    /** What the icon packs with these [names] have for [app]. */
+    suspend fun choicesFor(app: InstalledApp, names: List<String>): List<IconChoice> =
+        withContext(dispatcher) {
+            names.mapNotNull { name ->
+                packOf(name)?.nameFor(app.info.componentName)?.let { IconChoice(name, it) }
+            }
+        }
+
+    /** Everything in the icon pack with this [name]. */
+    suspend fun choicesIn(name: String): List<IconChoice> = withContext(dispatcher) {
+        packOf(name)?.icons.orEmpty().map { IconChoice(name, it) }
+    }
+
+    fun cachedPreview(choice: IconChoice): ImageBitmap? = previews[choice]
+
+    /** Null if the icon pack lists something it doesn't have. */
+    suspend fun preview(choice: IconChoice): ImageBitmap? = cachedPreview(choice)
+        ?: withContext(dispatcher) {
+            chosen(choice)?.asImageBitmap()?.also {
+                it.prepareToDraw()
+                previews.put(choice, it)
+            }
+        }
 
     /** @param own Null for a shortcut whose icon the system doesn't give at the moment. */
     private suspend fun loadIcon(
-        app: Installed,
+        app: App,
         component: ComponentName,
         own: () -> Drawable?
     ): ImageBitmap = withContext(dispatcher) {
@@ -169,8 +203,12 @@ class Icons(
     }
 
     /** The icons of the first apps in it, on a plate of the same shape as the icons. */
-    private suspend fun loadFolder(folder: AppFolder): ImageBitmap {
-        val icons = folder.content.take(AppFolder.ICONS).map { load(it.installed) }
+    private suspend fun loadFolder(app: App, folder: AppFolder): ImageBitmap {
+        withContext(dispatcher) { app.icon?.let(::chosen)?.asImageBitmap() }?.let {
+            cache.put(app.iconKey, it)
+            return it
+        }
+        val icons = folder.content.take(AppFolder.ICONS).map { load(it) }
         return withContext(dispatcher) {
             val size = drawnSize
             val side = size * if (icons.size == 1) SINGLE_ICON else SMALL_ICON
@@ -194,30 +232,54 @@ class Icons(
                 .also {
                     it.prepareToDraw()
                     // One of the icons may be missing for now.
-                    val isComplete = folder.content.take(AppFolder.ICONS).all { app ->
-                        cached(app.installed) != null
+                    val isComplete = folder.content.take(AppFolder.ICONS).all { inside ->
+                        cached(inside) != null
                     }
-                    if (isComplete) cache.put(folder.iconKey, it)
+                    if (isComplete) cache.put(app.iconKey, it)
                 }
         }
     }
 
     /** Draws the icons ahead of time, so they are there as soon as the list opens. */
     suspend fun loadAll(apps: List<App>) {
-        for (app in apps.take(CAPACITY)) load(app.installed)
+        for (app in apps.take(CAPACITY)) load(app)
     }
 
-    private fun draw(app: Installed, component: ComponentName, own: Drawable): Bitmap {
+    /** Null if it can't be had, like one from an icon pack that is gone. */
+    private fun chosen(choice: IconChoice): Bitmap? {
+        val size = drawnSize
+        choice.picture?.let { picture ->
+            val bitmap = bitmapOf(picture) ?: return null
+            if (!bitmap.hasOutline) return bitmap.croppedTo(size).cutOut()
+            // All of it, as large as it can be.
+            val scale = size / maxOf(bitmap.width, bitmap.height).toFloat()
+            val (width, height) = bitmap.width * scale to bitmap.height * scale
+            val place =
+                RectF(
+                    (size - width) / 2,
+                    (size - height) / 2,
+                    (size + width) / 2,
+                    (size + height) / 2
+                )
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+            return createBitmap(size, size).applyCanvas { drawBitmap(bitmap, null, place, paint) }
+        }
+        val pack = choice.pack?.let(::packOf) ?: return null
+        return choice.drawable?.let { pack.drawable(it, style.density) }?.toBitmap(size, size)
+    }
+
+    private fun draw(app: App, component: ComponentName, own: Drawable): Bitmap {
         val size = drawnSize
         val icon =
-            themed(own)?.cutOut(size)
+            app.icon?.let { chosen(it) ?: own.takeIf { _ -> it == IconChoice() }?.cutOut(size) }
+                ?: themed(own)?.cutOut(size)
                 ?: iconPack?.iconFor(component, style.density)?.toBitmap(size, size)
                 ?: own.cutOut(size).let {
                     iconPack?.dress(it, component, style.density) ?: it
                 }
         // The mark of the work profile.
         return context.packageManager
-            .getUserBadgedIcon(icon.toDrawable(context.resources), app.user)
+            .getUserBadgedIcon(icon.toDrawable(context.resources), app.installed.user)
             .toBitmap(size, size)
     }
 
@@ -240,13 +302,21 @@ class Icons(
                     layer.draw(this)
                 }
             }
-        val scale = size / IconShape.SIZE
+        return layers.cutOut()
+    }
+
+    /** Cuts a square to the chosen shape. */
+    private fun Bitmap.cutOut(): Bitmap {
+        val scale = width / IconShape.SIZE
         val outline = shape.path().apply { transform(Matrix().apply { setScale(scale, scale) }) }
         // Filling the outline, unlike clipping to it, gives smooth edges.
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.shader = BitmapShader(layers, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-        return createBitmap(size, size).applyCanvas { drawPath(outline, paint) }
+        paint.shader = BitmapShader(this, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        return createBitmap(width, height).applyCanvas { drawPath(outline, paint) }
     }
+
+    /** @property updated When the pack was last updated, or null if there is no such app. */
+    private class LoadedPack(val pack: IconPack?, val updated: Long?)
 
     private companion object {
         /** Enough for every app most people have. Medium icons take up to 20 MB on a dense screen. */
