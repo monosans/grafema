@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.Preferences
-import io.github.monosans.grafema.data.RAIL_HEIGHTS
 import io.github.monosans.grafema.data.RailSide
 import io.github.monosans.grafema.data.isTablet
 import kotlin.math.abs
@@ -249,8 +248,6 @@ fun LetterRail(
 /**
  * The edge of the screen with the letters and, below them, the search.
  *
- * A phone lying on its side is too low to leave anything out.
- *
  * @param rail The letters, for which this has the place.
  */
 @Composable
@@ -262,8 +259,7 @@ fun BoxScope.Edge(
     modifier: Modifier = Modifier,
     rail: @Composable (Modifier) -> Unit
 ) {
-    val isLow = LocalWindowInfo.current.containerDpSize.height < LOW_WINDOW
-    val height = if (isLow) 1f else place.height / 100f
+    val height = place.height / 100f
     val below = (1f - height) * place.position / 100f
     Column(
         modifier
@@ -301,15 +297,44 @@ class RailPlace(val height: Int, val position: Int)
 /**
  * What the user has chosen, or else what suits the device: as long as a thumb reaches, at the bottom
  * of a phone, which rests on the fingers, and in the middle of a tablet, which is held by the sides.
+ * A phone held sideways is too low to leave anything out.
  */
 @Composable
 @ReadOnlyComposable
-fun railPlace(preferences: Preferences): RailPlace {
-    val window = LocalWindowInfo.current.containerDpSize
+fun railPlace(preferences: Preferences, isSideways: Boolean = isSideways(preferences)): RailPlace {
+    val window = homeWindow(preferences, isSideways)
+    if (window.height < LOW_WINDOW) return RailPlace(100, 0)
     val isTablet = LocalConfiguration.current.isTablet
-    val height = preferences.railHeight ?: (THUMB_REACH / window.height * 100).roundToInt()
-    val position = preferences.railPosition ?: if (isTablet) 50 else 0
-    return RailPlace(height.coerceIn(RAIL_HEIGHTS), position.coerceIn(0, 100))
+    val fit = preferences.fitOn(isSideways)
+    val height = fit.railHeight ?: (THUMB_REACH / window.height * 100).roundToInt()
+    val position = fit.railPosition ?: if (isTablet) 50 else 0
+    return RailPlace(
+        height.coerceIn(railHeights(preferences, isSideways)),
+        position.coerceIn(0, 100)
+    )
+}
+
+/** The heights to choose from: a thumb barely has to move for half of what it reaches. */
+@Composable
+@ReadOnlyComposable
+fun railHeights(preferences: Preferences, isSideways: Boolean): IntRange {
+    val least = THUMB_REACH / 2 / homeWindow(preferences, isSideways).height * 100
+    return (ceil(least / 5) * 5).toInt().coerceAtMost(95)..100
+}
+
+/**
+ * The heights between which [count] letters grow, in percent. Below them dots stand in for some of
+ * the letters, and above them there is only more space around.
+ */
+@Composable
+fun growthOf(
+    count: Int,
+    preferences: Preferences,
+    isSideways: Boolean
+): ClosedFloatingPointRange<Float> {
+    val taken = homeBars(isSideways).height + SEARCH_HEIGHT
+    val percent = (homeWindow(preferences, isSideways).height - taken) / 100
+    return MIN_CELL * count / percent..MAX_CELL * count / percent
 }
 
 /** Keeps everything else clear of the [Edge]. Follows a change at once, unlike [LetterEdges]. */
@@ -340,6 +365,9 @@ val LOW_WINDOW = 480.dp
 
 /** About 10 cm, the search and the navigation bar below the letters included. */
 private val THUMB_REACH = 640.dp
+
+/** That of an [IconButton] with the space around it. */
+private val SEARCH_HEIGHT = 48.dp
 private val MAX_CELL = 28.dp
 private val MIN_CELL = 13.dp
 private val DOT_RADIUS = 1.5.dp

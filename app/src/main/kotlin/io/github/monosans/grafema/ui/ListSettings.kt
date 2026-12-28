@@ -21,22 +21,25 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.Catalog
+import io.github.monosans.grafema.data.Fit
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Preferences
-import io.github.monosans.grafema.data.RAIL_HEIGHTS
 import io.github.monosans.grafema.data.RailSide
 import java.util.Locale
+import kotlin.math.ceil
 
 /** Which letters there are, and what is listed under them. */
 @Composable
@@ -52,17 +55,26 @@ fun ListSettings(
     val slider = remember { MutableInteractionSource() }
     val isSliding by slider.collectIsDraggedAsState()
     var isTyping by remember { mutableStateOf(false) }
+    // A phone held sideways is too low to leave a choice.
+    val window = LocalWindowInfo.current.containerDpSize
+    val canChoose =
+        turnsHome(preferences) && minOf(window.width, window.height) >= LOW_WINDOW
+    val isNow = canChoose && isHeldSideways()
+    var isSideways by rememberSaveable(isNow) { mutableStateOf(isNow) }
+    val turn = { sideways: Boolean -> isSideways = sideways }
     Box(modifier) {
         Contents(
             catalog = catalog,
             launcher = launcher,
             slider = slider,
+            isSideways = isSideways,
+            onTurn = turn.takeIf { canChoose },
             onPreview = { preview = it },
             onType = { isTyping = it },
             onOpen = onOpen,
             onBack = onBack
         )
-        EdgePreview(isSliding || isTyping, catalog, preview)
+        EdgePreview(isSliding || isTyping, catalog, preview, isSideways)
     }
 }
 
@@ -71,6 +83,8 @@ private fun Contents(
     catalog: Catalog,
     launcher: Launcher,
     slider: MutableInteractionSource,
+    isSideways: Boolean,
+    onTurn: ((Boolean) -> Unit)?,
     onPreview: (Preferences) -> Unit,
     onType: (Boolean) -> Unit,
     onOpen: (SettingsPage) -> Unit,
@@ -98,8 +112,12 @@ private fun Contents(
         Note(stringResource(R.string.list_layout_summary))
         Header(stringResource(R.string.rail))
         RailSides(catalog, launcher)
+        onTurn?.let {
+            WayChoices(isSideways, it, Modifier.padding(top = 16.dp))
+        }
         RailPlaceSettings(
-            preferences = catalog.preferences,
+            catalog = catalog,
+            isSideways = isSideways,
             launcher = launcher,
             interactions = slider,
             onPreview = onPreview,
@@ -188,43 +206,75 @@ private fun ColumnScope.RailSides(catalog: Catalog, launcher: Launcher) {
 
 @Composable
 private fun RailPlaceSettings(
-    preferences: Preferences,
+    catalog: Catalog,
+    isSideways: Boolean,
     launcher: Launcher,
     interactions: MutableInteractionSource,
     onPreview: (Preferences) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val place = railPlace(preferences)
-    val suited = railPlace(preferences.copy(railHeight = null, railPosition = null))
+    val preferences = catalog.preferences
+    val fit = preferences.fitOn(isSideways)
+    val place = railPlace(preferences, isSideways)
+    val suited = railPlace(preferences.withFit(isSideways, Fit()), isSideways)
+    val heights = railHeights(preferences, isSideways)
+    val height = rememberSliderState(place.height, heights)
     val recommended = stringResource(R.string.recommended)
     Column(modifier.padding(top = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         NumberSlider(
             title = stringResource(R.string.height),
-            state = rememberSliderState(place.height, RAIL_HEIGHTS),
-            range = RAIL_HEIGHTS,
+            state = height,
+            range = heights,
             // What is recommended goes on following the screen.
-            onChoose = { height -> launcher.setRailHeight(height.takeIf { it != suited.height }) },
+            onChoose = { chosen ->
+                launcher.setFit(isSideways) {
+                    copy(railHeight = chosen.takeIf { it != suited.height })
+                }
+            },
             summary = stringResource(R.string.rail_height_summary),
             marks = listOf(Mark(suited.height, recommended)),
             shape = ListItemDefaults.segmentedShapes(0, 2).shape,
             interactions = interactions,
-            onSlide = { onPreview(preferences.copy(railHeight = it)) }
+            onSlide = { onPreview(preferences.withFit(isSideways, fit.copy(railHeight = it))) },
+            notes = { LetterSizeNote(catalog, height.number, isSideways) }
         )
+        // Letters as high as the screen have nowhere to go.
+        val canMove = place.height < heights.last
         NumberSlider(
             title = stringResource(R.string.rail_position),
             state = rememberSliderState(place.position, RAIL_POSITIONS),
             range = RAIL_POSITIONS,
             onChoose = { position ->
-                launcher.setRailPosition(position.takeIf { it != suited.position })
+                launcher.setFit(isSideways) {
+                    copy(railPosition = position.takeIf { it != suited.position })
+                }
             },
-            summary = stringResource(R.string.rail_position_summary),
+            summary =
+                stringResource(
+                    if (canMove) {
+                        R.string.rail_position_summary
+                    } else {
+                        R.string.rail_position_none
+                    }
+                ),
             marks = listOf(Mark(suited.position, recommended)),
             shape = ListItemDefaults.segmentedShapes(1, 2).shape,
             interactions = interactions,
-            // Letters as high as the screen have nowhere to go.
-            enabled = place.height < RAIL_HEIGHTS.last,
-            onSlide = { onPreview(preferences.copy(railPosition = it)) }
+            enabled = canMove,
+            onSlide = { onPreview(preferences.withFit(isSideways, fit.copy(railPosition = it))) }
         )
+    }
+}
+
+/** What becomes of the letters when they take that much of the [height]. */
+@Composable
+private fun LetterSizeNote(catalog: Catalog, height: Int, isSideways: Boolean) {
+    val count = maxOf(catalog.sections.size, catalog.secondSections?.size ?: 0)
+    val growth = growthOf(count, catalog.preferences, isSideways)
+    val (least, most) = growth.run { ceil(start).toInt() to ceil(endInclusive).toInt() }
+    when {
+        height < least && least <= 100 -> SliderNote(stringResource(R.string.rail_dots, least))
+        height > most -> SliderNote(stringResource(R.string.rail_full, most))
     }
 }
 
@@ -232,7 +282,12 @@ private val RAIL_POSITIONS = 0..100
 
 /** The letters where they will be on the home screen. */
 @Composable
-private fun BoxScope.EdgePreview(visible: Boolean, catalog: Catalog, preferences: Preferences) {
+private fun BoxScope.EdgePreview(
+    visible: Boolean,
+    catalog: Catalog,
+    preferences: Preferences,
+    isSideways: Boolean
+) {
     if (catalog.sections.isEmpty()) return
     AnimatedVisibility(visible, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
         Box(Modifier.fillMaxSize()) {
@@ -240,7 +295,9 @@ private fun BoxScope.EdgePreview(visible: Boolean, catalog: Catalog, preferences
             val background = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
             val hold = remember { RailHold() }
             for (side in preferences.sides) {
-                Edge(side, railPlace(preferences), { color }, onSearch = {}, background) { place ->
+                Edge(side, railPlace(preferences, isSideways), {
+                    color
+                }, onSearch = {}, background) { place ->
                     val second = catalog.secondSections?.takeIf { side == RailSide.START }
                     LetterRail(
                         letters = (second ?: catalog.sections).map { it.letter },

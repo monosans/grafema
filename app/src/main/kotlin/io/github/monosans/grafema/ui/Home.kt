@@ -200,7 +200,10 @@ private fun HomePage(
                 mover?.let {
                     MovePanel(
                         mover = it,
-                        columns = columnsIn(catalog, homeAppsWidth(catalog.preferences)),
+                        columns = columnsIn(
+                            catalog.preferences,
+                            homeAppsWidth(catalog.preferences)
+                        ),
                         onDone = { state.moving = null },
                         modifier = Modifier.widthIn(
                             max = MAX_ROW
@@ -308,22 +311,30 @@ private fun HomePage(
 
 /** How much of the width the apps have there. */
 @Composable
-fun homeAppsWidth(preferences: Preferences): Dp {
-    val width = widthBesideLetters(preferences)
-    return if (homeLayout(preferences).isSideBySide) width / 2 else width
+fun homeAppsWidth(preferences: Preferences, isSideways: Boolean = isSideways(preferences)): Dp {
+    val width = widthBesideLetters(preferences, isSideways)
+    return if (homeLayout(preferences, isSideways).isSideBySide) width / 2 else width
+}
+
+/** How much of the width the digits of the clock can take. */
+@Composable
+fun clockWidth(preferences: Preferences): Dp {
+    val layout = homeLayout(preferences)
+    // In the middle of the screen it has as much space on the side without letters.
+    val isBesideLetters =
+        layout.top == HomePlace.CENTER && !layout.isSideBySide && preferences.sides.size == 1
+    val beside = if (isBesideLetters) RAIL_WIDTH else 0.dp
+    return homeAppsWidth(preferences) - beside - SIDE_PADDING * 2
 }
 
 /** What the system bars and the letters on the edges leave of the width. */
 @Composable
-fun widthBesideLetters(preferences: Preferences): Dp {
-    val edges = edgePadding(preferences)
-    val bars = WindowInsets.safeDrawing.asPaddingValues()
-    val direction = LocalLayoutDirection.current
-    val taken =
-        listOf(edges, bars).fold(0.dp) { sum, padding ->
-            sum + padding.calculateStartPadding(direction) + padding.calculateEndPadding(direction)
-        }
-    return LocalWindowInfo.current.containerDpSize.width - taken
+fun widthBesideLetters(
+    preferences: Preferences,
+    isSideways: Boolean = isSideways(preferences)
+): Dp {
+    val letters = RAIL_WIDTH * preferences.sides.size
+    return homeWindow(preferences, isSideways).width - homeBars(isSideways).width - letters
 }
 
 /**

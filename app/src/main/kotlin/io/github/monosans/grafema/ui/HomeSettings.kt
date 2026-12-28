@@ -1,5 +1,6 @@
 package io.github.monosans.grafema.ui
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,8 +35,8 @@ import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.Widget
-import io.github.monosans.grafema.data.columnsOn
 import io.github.monosans.grafema.data.isTablet
 
 /** Everything on the home screen. */
@@ -73,6 +74,8 @@ fun HomeSettings(
                 shapes = ListItemDefaults.segmentedShapes(2, count)
             )
         }
+        val isNow = isSideways(catalog.preferences)
+        var isSideways by rememberSaveable(isNow) { mutableStateOf(isNow) }
         Header(stringResource(R.string.apps))
         val layouts =
             listOf(
@@ -82,15 +85,8 @@ fun HomeSettings(
         Segments(layouts, catalog.preferences.grid, launcher::setGrid)
         if (catalog.preferences.grid) {
             Header(stringResource(R.string.columns))
-            val range = columnsOn(isTablet = !isPhone)
-            val width = homeAppsWidth(catalog.preferences)
-            val suited = suitedColumns(catalog.preferences, width).coerceIn(range)
-            Segments(
-                range.map { it to "$it" },
-                catalog.preferences.columns?.coerceIn(range) ?: suited,
-                // What suits the screen goes on following it.
-                { columns -> launcher.setColumns(columns.takeIf { it != suited }) }
-            )
+            if (turnsHome(catalog.preferences)) WayChoices(isSideways, { isSideways = it })
+            ColumnChoices(catalog.preferences, launcher, isSideways)
             Toggle(
                 title = stringResource(R.string.grid_names),
                 checked = catalog.preferences.gridNames,
@@ -102,7 +98,7 @@ fun HomeSettings(
             val place = homeLayout(catalog.preferences).apps
             PlaceChoices(stringResource(R.string.rail_position), place, launcher::setPlace)
         }
-        AppsOnHome(catalog, launcher)
+        AppsOnHome(catalog, launcher, isSideways)
         LinkRow(
             title = stringResource(R.string.add_apps),
             modifier = Modifier.padding(top = 8.dp),
@@ -110,6 +106,35 @@ fun HomeSettings(
         )
         WidgetSettings(catalog, launcher)
     }
+}
+
+/** How many apps are in a row, and what else that changes. */
+@Composable
+private fun ColumnChoices(preferences: Preferences, launcher: Launcher, isSideways: Boolean) {
+    val width = homeAppsWidth(preferences, isSideways)
+    val columns = columnsIn(preferences, width, isSideways)
+    val suited = suitedColumns(preferences, width)
+    val icon = iconSize(preferences)
+    val room = iconRoom(columns, width)
+    Segments(
+        columnsOn(width).map { it to "$it" },
+        columns,
+        // What suits the screen goes on following it.
+        { chosen ->
+            launcher.setFit(isSideways) { copy(columns = chosen.takeIf { it != suited }) }
+        }
+    )
+    val notes =
+        listOfNotNull(
+            stringResource(R.string.recommended_number, suited),
+            stringResource(R.string.row_icons, icon.value.toInt(), room.value.toInt())
+                .takeIf { room < icon },
+            stringResource(R.string.row_names)
+                .takeIf {
+                    preferences.gridNames && columns > suited && !hasNameRoom(columns, width)
+                }
+        )
+    Note(notes.joinToString("\n"), Modifier.animateContentSize())
 }
 
 @Composable
@@ -155,11 +180,12 @@ fun FavoritesSettings(
 
 /** The apps the way they are on the home screen. A tap picks the one to move or remove. */
 @Composable
-private fun ColumnScope.AppsOnHome(catalog: Catalog, launcher: Launcher) {
+private fun ColumnScope.AppsOnHome(catalog: Catalog, launcher: Launcher, isSideways: Boolean) {
     if (catalog.favorites.isEmpty()) return
     var moving by rememberSaveable { mutableStateOf<String?>(null) }
     val mover = rememberMover(catalog, launcher, moving) { moving = it }
-    val columns = columnsIn(catalog, homeAppsWidth(catalog.preferences))
+    val width = homeAppsWidth(catalog.preferences, isSideways)
+    val columns = columnsIn(catalog.preferences, width, isSideways)
     Surface(
         Modifier.fillMaxWidth().padding(top = 16.dp),
         MaterialTheme.shapes.extraLarge,
@@ -175,7 +201,7 @@ private fun ColumnScope.AppsOnHome(catalog: Catalog, launcher: Launcher) {
                 Modifier
                     .padding(vertical = 8.dp)
                     .wrapContentWidth()
-                    .width(homeAppsWidth(catalog.preferences)),
+                    .width(width),
             mover = mover,
             // A page is narrower than a tablet, but the rows are the same.
             columns = columns

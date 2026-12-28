@@ -5,6 +5,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PreferencesTest {
@@ -43,7 +44,7 @@ class PreferencesTest {
     @Test
     fun `sizes are read by number and by the names they once had`() = runBlocking {
         val large =
-            Preferences(iconSizes = IconSizes(56, 64), edge = 30, clock = Clock(digits = 112))
+            Preferences(icon = 56, edge = 30, clock = Clock(digits = 112))
         assertEquals(
             large,
             read("""{"iconSize":"LARGE","edgeWidth":"WIDE","clock":{"size":"LARGE"}}""")
@@ -51,7 +52,7 @@ class PreferencesTest {
         assertEquals(
             large,
             read(
-                """{"iconSizes":{"list":56,"grid":64},"edge":30,"clock":{"digits":112}}"""
+                """{"icon":56,"edge":30,"clock":{"digits":112}}"""
             )
         )
         assertEquals(
@@ -61,22 +62,42 @@ class PreferencesTest {
     }
 
     @Test
+    fun `the two sizes icons once had become one`() = runBlocking {
+        fun sizes(list: Int?, grid: Int?) = """{"iconSizes":{"list":$list,"grid":$grid}}"""
+        assertEquals(40, read(sizes(40, 64)).icon)
+        assertEquals(64, read(sizes(null, 64)).icon)
+        assertNull(read(sizes(null, null)).icon)
+        assertEquals(64, read("""{"iconSizes":{"grid":64}}""").icon)
+    }
+
+    @Test
+    fun `each way of holding the device has settings of its own`() {
+        val upright = Preferences(columns = 5, railHeight = 60)
+        val sideways = Fit(columns = 9, railPosition = 20)
+        val both = upright.withFit(isSideways = true, sideways)
+        assertEquals(Fit(columns = 5, railHeight = 60), both.fitOn(isSideways = false))
+        assertEquals(sideways, both.fitOn(isSideways = true))
+        assertEquals(both, Preferences(sideways = sideways).withFit(false, Fit(5, 60)))
+    }
+
+    @Test
     fun `version 0_1_0 finds none of the numbers where it expects names`() = runBlocking {
         val output = ByteArrayOutputStream()
         PreferencesSerializer.writeTo(
-            Preferences(iconSizes = IconSizes(56, 64), edge = 30, clock = Clock(digits = 112)),
+            Preferences(icon = 56, edge = 30, clock = Clock(digits = 112)),
             output
         )
         val json = Json.parseToJsonElement("$output").jsonObject
-        assertEquals(setOf("iconSizes", "edge", "clock"), json.keys)
+        assertEquals(setOf("icon", "edge", "clock"), json.keys)
         assertEquals(setOf("digits"), json.getValue("clock").jsonObject.keys)
     }
 
     @Test
     fun `a size stays within its limits`() {
-        assertEquals(48, IconSizes().listOn(isTablet = false))
-        assertEquals(60, IconSizes().gridOn(isTablet = true))
-        assertEquals(LIST_ICONS.first, IconSizes(list = 1).listOn(isTablet = false))
-        assertEquals(GRID_ICONS.last, IconSizes(grid = 900).gridOn(isTablet = false))
+        assertEquals(48, Preferences().iconOn(isTablet = false))
+        assertEquals(56, Preferences(grid = true).iconOn(isTablet = false))
+        assertEquals(60, Preferences().iconOn(isTablet = true))
+        assertEquals(ICON_SIZES.first, Preferences(icon = 1).iconOn(isTablet = false))
+        assertEquals(ICON_SIZES.last, Preferences(icon = 900).iconOn(isTablet = false))
     }
 }

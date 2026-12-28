@@ -1,9 +1,11 @@
 package io.github.monosans.grafema.ui
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -76,6 +78,7 @@ val SliderState.number: Int get() = value.roundToInt()
  *
  * @param state From [rememberSliderState], for a preview of what is under the finger.
  * @param onSlide Gets every value under the finger on the way to the chosen one.
+ * @param notes What else the value changes or what limits it, see [SliderNote].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,7 +94,8 @@ fun NumberSlider(
     shape: Shape = MaterialTheme.shapes.large,
     interactions: MutableInteractionSource = remember { MutableInteractionSource() },
     enabled: Boolean = true,
-    onSlide: (Int) -> Unit = {}
+    onSlide: (Int) -> Unit = {},
+    notes: @Composable ColumnScope.() -> Unit = {}
 ) {
     val focus = LocalFocusManager.current
     Surface(modifier, shape, MaterialTheme.colorScheme.surfaceBright) {
@@ -177,8 +181,20 @@ fun NumberSlider(
                     Modifier.padding(top = 8.dp, bottom = 4.dp)
                 )
             }
+            // Below everything a finger might be on.
+            Column(Modifier.fillMaxWidth().animateContentSize(), content = notes)
         }
     }
+}
+
+@Composable
+fun SliderNote(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier.padding(top = 8.dp),
+        MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.bodyMedium
+    )
 }
 
 /** The [marks] as buttons, since a finger rarely stops a slider at an exact number. */

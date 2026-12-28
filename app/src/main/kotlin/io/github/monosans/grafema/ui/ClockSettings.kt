@@ -35,8 +35,10 @@ fun ClockSettings(
     val clock = preferences.clock
     val place = homeLayout(preferences).top
     val isTablet = LocalConfiguration.current.isTablet
-    val sizes = clockSizesOn(isTablet)
-    val suited = suitedClockSize(isTablet)
+    val all = clockSizesOn(isTablet)
+    val room = digitRoom(clockWidth(preferences))
+    val sizes = if (room < all.last) minOf(all.first, room / 2)..room else all
+    val suited = suitedClockSize(isTablet).coerceIn(sizes)
     val size = rememberSliderState(clock.digits?.coerceIn(sizes) ?: suited, sizes)
     val preview =
         @Composable { _: ColumnScope ->
@@ -92,8 +94,14 @@ fun ClockSettings(
                     listOfNotNull(
                         Mark(64, stringResource(R.string.mark_clock_app)),
                         Mark(LOCK_SCREEN_CLOCK, stringResource(R.string.mark_lock_screen)),
-                        Mark(suited, stringResource(R.string.recommended)).takeIf { isTablet }
-                    )
+                        Mark(suited, stringResource(R.string.recommended))
+                            .takeIf { it.value != LOCK_SCREEN_CLOCK }
+                    ).filter { it.value in sizes },
+                notes = {
+                    if (sizes.last < all.last && size.number == sizes.last) {
+                        SliderNote(stringResource(R.string.clock_limit))
+                    }
+                }
             )
         }
         if (clock.time || clock.date) {

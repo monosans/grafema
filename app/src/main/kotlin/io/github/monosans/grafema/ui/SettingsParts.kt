@@ -117,6 +117,17 @@ fun <T> Segments(
     }
 }
 
+/** For which way of holding the device the choices below are. */
+@Composable
+fun WayChoices(isSideways: Boolean, onChoose: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    val ways =
+        listOf(
+            false to stringResource(R.string.held_upright),
+            true to stringResource(R.string.held_sideways)
+        )
+    Segments(ways, isSideways, onChoose, modifier)
+}
+
 @Composable
 fun Toggle(
     title: String,

@@ -59,7 +59,6 @@ import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Icons
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Preferences
-import io.github.monosans.grafema.data.columnsOn
 import io.github.monosans.grafema.data.isTablet
 
 /**
@@ -82,12 +81,15 @@ fun Apps(
 ) {
     val grid = catalog.preferences.grid
     val icons = catalog.icons
-    val iconSize = gridIconSize(catalog.preferences)
     val hasName = catalog.preferences.gridNames
-    BoxWithConstraints(modifier.widthIn(max = if (grid) maxGrid() else MAX_LIST).fillMaxWidth()) {
-        val cells = AppCells(columns ?: columnsIn(catalog, maxWidth), maxWidth, appHeight(catalog))
+    BoxWithConstraints(modifier) {
+        val count = columns ?: columnsIn(catalog.preferences, maxWidth)
+        val width = minOf(maxWidth, if (grid) gridWidth(count) else MAX_LIST)
+        // Many columns on a narrow screen leave less than the icons ask for.
+        val iconSize = minOf(icons.size.dp, iconRoom(count, maxWidth))
+        val cells = AppCells(count, width, appHeight(catalog, iconSize))
         val drag = if (mover == null) Modifier else Modifier.dragWith(mover, cells)
-        Box(Modifier.fillMaxWidth().height(cells.height * cells.rowsOf(apps.size)).then(drag)) {
+        Box(Modifier.size(width, cells.height * cells.rowsOf(apps.size)).then(drag)) {
             apps.forEachIndexed { index, app ->
                 key(app.key) {
                     val place by animateValueAsState(cells.placeOf(index), DpOffset.VectorConverter)
@@ -99,9 +101,7 @@ fun Apps(
                     val hold = { if (mover == null) onMenu(app) else mover.onPick(app) }
                     val looks = if (mover == null) modifier else modifier.lookOf(app, mover)
                     if (grid) {
-                        // Many columns on a narrow screen leave less than the icons ask for.
-                        val size = minOf(iconSize, cells.width - TILE_PADDING * 2)
-                        AppTile(app, icons, size, color, click, hold, looks, hasName)
+                        AppTile(app, icons, iconSize, color, click, hold, looks, hasName)
                     } else {
                         AppRow(app, icons, color, click, hold, looks)
                     }
@@ -193,15 +193,15 @@ private data class AppCells(val columns: Int, val total: Dp, val height: Dp) {
 @Composable
 @ReadOnlyComposable
 fun appsHeight(count: Int, catalog: Catalog, width: Dp): Dp {
-    val columns = columnsIn(catalog, width)
-    return appHeight(catalog) * ((count + columns - 1) / columns)
+    val columns = columnsIn(catalog.preferences, width)
+    val iconSize = minOf(catalog.icons.size.dp, iconRoom(columns, width))
+    return appHeight(catalog, iconSize) * ((count + columns - 1) / columns)
 }
 
 @Composable
 @ReadOnlyComposable
-private fun appHeight(catalog: Catalog): Dp {
+private fun appHeight(catalog: Catalog, iconSize: Dp): Dp {
     if (!catalog.preferences.grid) return rowHeight(catalog.icons)
-    val iconSize = gridIconSize(catalog.preferences)
     return if (catalog.preferences.gridNames) tileHeight(iconSize) else iconSize + TILE_GAP
 }
 
@@ -229,25 +229,54 @@ private fun minNameWidth(): Dp {
     return name * scale
 }
 
-/**
- * How many apps stand side by side. Unless the user has chosen, there are fewer with large text, so
- * that more of the names fits.
- */
+/** How many apps of the home screen stand side by side on that much of the [width]. */
 @Composable
 @ReadOnlyComposable
-fun columnsIn(catalog: Catalog, width: Dp): Int {
-    val preferences = catalog.preferences
+fun columnsIn(
+    preferences: Preferences,
+    width: Dp,
+    isSideways: Boolean = isSideways(preferences)
+): Int {
     if (!preferences.grid) return 1
-    val range = columnsOn(LocalConfiguration.current.isTablet)
-    return (preferences.columns ?: suitedColumns(preferences, width)).coerceIn(range)
+    val chosen = preferences.fitOn(isSideways).columns
+    return chosen?.coerceIn(columnsOn(width)) ?: suitedColumns(preferences, width)
 }
 
+/** With large text or icons there are fewer, so that more of the names fits. */
 @Composable
 @ReadOnlyComposable
 fun suitedColumns(preferences: Preferences, width: Dp): Int {
-    val tile = minTileWidth(gridIconSize(preferences))
-    return ((minOf(width, maxGrid()) - GRID_PADDING * 2) / tile).toInt().coerceAtLeast(3)
+    val tile = minTileWidth(iconSize(preferences))
+    val fitting = ((minOf(width, maxGrid()) - GRID_PADDING * 2) / tile).toInt()
+    return fitting.coerceIn(columnsOn(width))
 }
+
+/**
+ * The numbers of columns to choose from: from those that leave twice the space a name needs to those
+ * that are just wide enough for a finger.
+ */
+@Composable
+@ReadOnlyComposable
+fun columnsOn(width: Dp): IntRange {
+    val least = (minOf(width, maxGrid()) / (minNameWidth() * 2)).toInt().coerceAtLeast(3)
+    val most = ((width - GRID_PADDING * 2) / MIN_TOUCH).toInt()
+    return least..most.coerceIn(least, MOST_COLUMNS)
+}
+
+/** The largest icons that many [columns] have space for. */
+@Composable
+@ReadOnlyComposable
+fun iconRoom(columns: Int, width: Dp): Dp = cellWidth(columns, width) - TILE_PADDING * 2
+
+/** Whether the names have as much space as they need. */
+@Composable
+@ReadOnlyComposable
+fun hasNameRoom(columns: Int, width: Dp): Boolean = cellWidth(columns, width) >= minNameWidth()
+
+@Composable
+@ReadOnlyComposable
+private fun cellWidth(columns: Int, width: Dp): Dp =
+    (minOf(width, gridWidth(columns)) - GRID_PADDING * 2) / columns
 
 /** See [ListRoom.gridColumns]. */
 @Composable
@@ -256,17 +285,16 @@ fun letterColumns(preferences: Preferences): IntRange =
 
 /**
  * An icon in a grid under a letter. The grid is there to keep the apps within reach, so a large icon
- * gets smaller rather than takes the place of a column. Among the rows of a list it is as large as
- * the icons there.
+ * gets smaller rather than takes the place of a column.
  */
 @Composable
-fun letterIconSize(catalog: Catalog): Dp {
-    val preferences = catalog.preferences
-    val isGrid = preferences.listLayout == ListLayoutChoice.GRID
-    val chosen = catalog.icons.run { if (isGrid) gridSize else size }.dp
-    val cell = lettersWidth(preferences) / letterColumns(preferences).last
-    return minOf(chosen, cell - TILE_PADDING * 2)
-}
+fun letterIconSize(catalog: Catalog): Dp =
+    minOf(catalog.icons.size.dp, letterIconRoom(catalog.preferences))
+
+/** The largest icon with space in such a grid. */
+@Composable
+fun letterIconRoom(preferences: Preferences): Dp =
+    lettersWidth(preferences) / letterColumns(preferences).last - TILE_PADDING * 2
 
 /** What a letter leaves of the width for its apps. */
 @Composable
@@ -275,8 +303,14 @@ private fun lettersWidth(preferences: Preferences): Dp =
 
 @Composable
 @ReadOnlyComposable
-fun gridIconSize(preferences: Preferences): Dp =
-    preferences.iconSizes.gridOn(LocalConfiguration.current.isTablet).dp
+fun iconSize(preferences: Preferences): Dp =
+    preferences.iconOn(LocalConfiguration.current.isTablet).dp
+
+/** Many columns may take more of the screen than suits it, so that the names fit. */
+@Composable
+@ReadOnlyComposable
+private fun gridWidth(columns: Int): Dp =
+    maxOf(maxGrid(), minNameWidth() * columns + GRID_PADDING * 2)
 
 @Composable
 @ReadOnlyComposable
@@ -343,6 +377,10 @@ private val MAX_TABLET_GRID = 840.dp
 private val MIN_NAME = 72.dp
 private val MIN_TABLET_NAME = 100.dp
 val TILE_GAP = 16.dp
+
+/** What Android recommends for everything a finger has to hit. */
+private val MIN_TOUCH = 48.dp
+private const val MOST_COLUMNS = 12
 private val TILE_PADDING = 4.dp
 private val NAME_GAP = 8.dp
 

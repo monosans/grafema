@@ -26,20 +26,19 @@ import kotlinx.serialization.json.JsonNames
  * @property black Whether the dark theme has a pure black background, which saves power on OLED.
  * @property iconPack Package of the icon pack, [THEMED_ICONS], or null for the apps' own icons.
  * @property iconShape What the apps' own icons are cut out to.
- * @property iconSizes How big icons are, on the home screen and in the list.
+ * @property icon How big icons are, in dp, see [iconOn]. Null for what suits the device.
  * @property rails The sides of the screen with letters, see [sides].
  * @property secondLanguage The alphabet of the letters at the start of the screen when they are on both
  * sides, or null for the same one.
- * @property railHeight How much of the screen's height the letters take, in percent, see
- * [RAIL_HEIGHTS]. Null for what suits the device.
- * @property railPosition Where they are in what is left of the height, in percent from the bottom.
- * Null for what suits the device.
+ * @property railHeight See [Fit.railHeight]. This is for a device held upright, see [fitOn].
+ * @property railPosition See [Fit.railPosition], likewise.
  * @property privateSpace Whether Grafema shows the private space of the phone.
  * @property rotate Whether the home screen turns with a phone. On a tablet it always does.
  * @property favorites Keys of the apps on the home screen, in order.
  * @property onlyOnHome The [favorites] that are left out of the list.
  * @property grid Whether they are in a grid rather than one below the other.
- * @property columns How many are in a row of the grid, or null for as many as fit well.
+ * @property columns See [Fit.columns], likewise.
+ * @property sideways What is chosen for a device held sideways.
  * @property gridNames Whether the names stand below the icons there.
  * @property listLayout How the apps stand under one letter and in a folder.
  * @property place Where the apps on the home screen of a tablet stand, or null for what suits it.
@@ -72,9 +71,9 @@ data class Preferences(
     val black: Boolean = false,
     val iconPack: String? = null,
     val iconShape: IconShape = IconShape.SYSTEM,
-    @JsonNames("iconSize")
-    @Serializable(IconSizesSerializer::class)
-    val iconSizes: IconSizes = IconSizes(),
+    @JsonNames("iconSizes", "iconSize")
+    @Serializable(IconSerializer::class)
+    val icon: Int? = null,
     val rails: Set<RailSide> = setOf(RailSide.END),
     val secondLanguage: String? = null,
     val railHeight: Int? = null,
@@ -85,6 +84,7 @@ data class Preferences(
     val favorites: List<String> = emptyList(),
     val grid: Boolean = false,
     val columns: Int? = null,
+    val sideways: Fit = Fit(),
     val gridNames: Boolean = true,
     val listLayout: ListLayoutChoice = ListLayoutChoice.AUTO,
     val place: HomePlace? = null,
@@ -112,6 +112,21 @@ data class Preferences(
     val sides: List<RailSide> get() = rails.sorted().ifEmpty { listOf(RailSide.END) }
 
     val backEdge: Int get() = edge?.coerceIn(EDGE_WIDTHS) ?: XIAOMI_EDGE
+
+    fun iconOn(isTablet: Boolean): Int = icon?.coerceIn(ICON_SIZES) ?: suitedIcon(isTablet, grid)
+
+    fun fitOn(isSideways: Boolean): Fit =
+        if (isSideways) sideways else Fit(columns, railHeight, railPosition)
+
+    fun withFit(isSideways: Boolean, fit: Fit): Preferences = if (isSideways) {
+        copy(sideways = fit)
+    } else {
+        copy(
+            columns = fit.columns,
+            railHeight = fit.railHeight,
+            railPosition = fit.railPosition
+        )
+    }
 
     val homeWidgets: List<Widget> get() = widgets.filterNot(Widget::isAside)
 
@@ -161,9 +176,6 @@ enum class HomePlace { START, CENTER, END }
 
 /** Where lines of text begin, or where they end. */
 enum class RailSide { START, END }
-
-/** Any lower, and the letters of a long alphabet are too close to each other to pick one. */
-val RAIL_HEIGHTS = 40..100
 
 /**
  * @property time Whether the time is on the home screen.

@@ -6,13 +6,15 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherActivityInfo
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.os.Parcel
 import android.os.Process
 import android.os.UserHandle
 import androidx.core.graphics.drawable.toDrawable
 import io.github.monosans.grafema.data.InstalledApp
 import org.robolectric.RuntimeEnvironment
-import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
 
 fun fakeApp(label: String): InstalledApp {
     val info = launcherActivity(label)
@@ -31,16 +33,12 @@ fun launcherActivity(
             name = component.className
             packageName = component.packageName
             nonLocalizedLabel = label
-            icon = ICON
             applicationInfo =
                 ApplicationInfo().apply {
                     packageName = component.packageName
                     sourceDir = "/data/app/${component.packageName}"
                 }
         }
-    // Without one of its own the app would get the default icon, which loads from a file and may
-    // still do so when the next test takes the files away.
-    shadowOf(context.packageManager).addDrawableResolution(app, ICON, Color.GRAY.toDrawable())
     return construct(
         LauncherActivityInfo::class.java,
         listOf(context, activity, user)
@@ -70,4 +68,12 @@ private fun construct(type: Class<*>, parts: List<Any>): Any {
     return constructor.newInstance(*arguments.toTypedArray())
 }
 
-private const val ICON = 1
+/**
+ * Gives every app a plain icon. Icons load in the background and may still do so when the next test
+ * takes away the resources a real one is read from.
+ */
+@Implements(LauncherActivityInfo::class)
+class ShadowLauncherActivityInfo {
+    @Implementation
+    fun getIcon(density: Int): Drawable = Color.GRAY.toDrawable()
+}

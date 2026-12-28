@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertAll
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -30,6 +31,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isSelected
@@ -57,7 +59,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
-import io.github.monosans.grafema.data.GRID_ICONS
+import io.github.monosans.grafema.data.ICON_SIZES
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Placement
@@ -349,6 +351,7 @@ class HomeActivityTest {
     }
 
     @Test
+    @Config(qualifiers = "w375dp-h834dp")
     fun `the letters show their new height before it is chosen`() {
         install("Atlas", "Lucky App")
         skipIntroduction()
@@ -373,6 +376,118 @@ class HomeActivityTest {
                 .performScrollTo()
                 .performClick()
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == null }
+
+            compose.onNodeWithText("From the bottom of the screen to the top.").assertExists()
+            launcher.setFit(isSideways = false) { copy(railHeight = 100) }
+            val stuck = "At full height the letters have nowhere to move. Make them shorter first."
+            compose.waitUntilAtLeastOneExists(hasText(stuck), TIMEOUT)
+            compose.onAllNodesWithContentDescription("Position").assertAll(isNotEnabled())
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `the settings tell when letters turn into dots`() {
+        install(*('A'..'Z').map { "$it" }.toTypedArray())
+        skipIntroduction()
+        launcher.setFit(isSideways = false) { copy(railHeight = 40) }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            val dots = hasText("Some letters are only dots now", substring = true)
+            compose.waitUntilAtLeastOneExists(dots, TIMEOUT)
+            launcher.setFit(isSideways = false) { copy(railHeight = 60) }
+            compose.waitUntilDoesNotExist(dots, TIMEOUT)
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `a home screen that turns has a choice for both ways without turning the phone`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setGrid(true)
+        launcher.setFit(isSideways = false) { copy(columns = 6) }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.HOME)).use {
+            compose.waitUntilAtLeastOneExists(hasText("6") and isSelected(), TIMEOUT)
+            compose.onNodeWithText("Sideways").assertDoesNotExist()
+            launcher.setRotate(true)
+            compose.waitUntilAtLeastOneExists(hasText("Sideways"), TIMEOUT)
+            compose.onNodeWithText("Sideways").performScrollTo().performClick()
+            // It has its own number until one is chosen.
+            compose.waitUntilAtLeastOneExists(hasText("5") and isSelected(), TIMEOUT)
+            compose.onNodeWithText("3").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.sideways?.columns == 3
+            }
+            assertEquals(6, launcher.catalog.value?.preferences?.columns)
+            compose.onNodeWithText("Upright").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("6") and isSelected(), TIMEOUT)
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp")
+    fun `the letters of a tablet are set for both ways without turning it`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            compose.waitUntilAtLeastOneExists(hasText("50%\nRecommended"), TIMEOUT)
+            compose.onNodeWithText("Sideways").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("80%\nRecommended"), TIMEOUT)
+            launcher.setFit(isSideways = true) { copy(railHeight = 60) }
+            compose.waitUntilAtLeastOneExists(
+                hasContentDescription("Height") and hasText("60"),
+                TIMEOUT
+            )
+            compose.onNodeWithText("80%\nRecommended").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.sideways?.railHeight == null
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `a long row tells how small it makes the icons`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setGrid(true)
+        launcher.setIcon(ICON_SIZES.last)
+        launcher.setFit(isSideways = false) { copy(columns = 5) }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.HOME)).use {
+            val shrinks = hasText("Icons shrink from 84 to 54 dp to fit.", substring = true)
+            compose.waitUntilAtLeastOneExists(shrinks, TIMEOUT)
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `large icons offer the row that has room for them`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setGrid(true)
+        launcher.setIcon(ICON_SIZES.last)
+        launcher.setFit(isSideways = false) { copy(columns = 5) }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.ICONS)).use {
+            val room = hasText("That leaves room for 54 dp at most.", substring = true)
+            compose.waitUntilAtLeastOneExists(room, TIMEOUT)
+            compose.onNodeWithText("Change to 3 in a row").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("In a row on the home screen: 3"), TIMEOUT)
+            compose.onNode(room).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h640dp")
+    fun `the digits of the clock go as far as the screen is wide`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setClock { copy(digits = 112) }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.CLOCK)).use {
+            compose.waitUntilAtLeastOneExists(
+                hasText("Larger digits don't fit on this screen."),
+                TIMEOUT
+            )
+            compose.onNodeWithText("80 sp\nRecommended").assertExists()
         }
     }
 
@@ -467,7 +582,7 @@ class HomeActivityTest {
             compose.waitUntilAtLeastOneExists(hasText("60 dp\niPhone"), TIMEOUT)
             compose.onNodeWithText("Icons of the apps").assertIsDisplayed()
             compose.onNodeWithText("60 dp\niPhone").performScrollTo().performClick()
-            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.icons?.gridSize == 60 }
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.icons?.size == 60 }
             compose.onNodeWithText("Icons of the apps").assertIsNotDisplayed()
             compose.onNodeWithTag(PREVIEW).assertIsDisplayed()
         }
@@ -672,6 +787,26 @@ class HomeActivityTest {
             compose.onNodeWithText("4").performClick()
             compose.waitUntilAtLeastOneExists(hasText("4") and isSelected(), TIMEOUT)
             assertNull(columns())
+            compose.onNodeWithText("Recommended: 4").assertExists()
+            compose.onNodeWithText("7").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land")
+    fun `a wide tablet has space for twelve apps in a row`() {
+        val names = (1..12).map { "Zoom $it" }
+        install(*names.toTypedArray())
+        skipIntroduction()
+        launcher.setGrid(true)
+        launcher.setFit(isSideways = true) { copy(columns = 12) }
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == names.size }
+            for (app in launcher.catalog.value!!.apps) launcher.setFavorite(app.key, true)
+            compose.waitUntil(TIMEOUT) { favorites()?.size == names.size }
+            compose.waitForIdle()
+            val tops = names.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+            assertEquals(1, tops.distinct().size)
         }
     }
 
@@ -683,12 +818,12 @@ class HomeActivityTest {
         skipIntroduction()
         launcher.setRails(RailSide.entries.toSet())
         launcher.setListLayout(ListLayoutChoice.GRID)
-        launcher.setGridIcon(GRID_ICONS.last)
+        launcher.setIcon(ICON_SIZES.last)
         ActivityScenario.launch(HomeActivity::class.java).use {
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.run {
                     apps.size == 3 &&
-                        icons.gridSize == GRID_ICONS.last &&
+                        icons.size == ICON_SIZES.last &&
                         preferences.sides.size == 2
                 } ?: false
             }
@@ -1008,8 +1143,8 @@ class HomeActivityTest {
         SettingsActivity.intent(RuntimeEnvironment.getApplication(), page)
 
     private fun install(vararg labels: String) {
-        val launcherApps =
-            RuntimeEnvironment.getApplication().getSystemService(LauncherApps::class.java)
+        val context = RuntimeEnvironment.getApplication()
+        val launcherApps = context.getSystemService(LauncherApps::class.java)
         for (label in labels) {
             shadowOf(launcherApps).addActivity(Process.myUserHandle(), launcherActivity(label))
         }
