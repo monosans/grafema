@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.0] - 2026-12-28
 
 - An app can be uninstalled from its menu: hold it and tap "Uninstall". The system asks once more. Apps that came with the phone don't have it.
 - Icon packs are one list in the settings now. The ones in use are at the top in their order, and the apps' own icons come last. Tap a pack to add it, move it with the arrows or take it off with the cross. Each row shows how many apps get their icon from the pack or would get it.
