@@ -49,7 +49,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
 import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.CellRange
-import io.github.monosans.grafema.data.HomePlace
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.WidgetFrame
 import io.github.monosans.grafema.data.WidgetSizes
@@ -70,7 +70,7 @@ fun WidgetPages(
     widgets: Widgets,
     state: HomeState,
     color: Color,
-    place: HomePlace,
+    place: Place,
     lack: Dp,
     modifier: Modifier = Modifier
 ) {
@@ -381,7 +381,7 @@ fun spotsOf(
     columns: WidgetPlaces,
     boxes: List<DpSize>,
     width: Dp,
-    placeOf: (List<Int>) -> HomePlace
+    placeOf: (List<Int>) -> Place
 ): Map<Int, DpOffset> = buildMap {
     columns.forEachIndexed { column, rows ->
         var y = 0.dp
@@ -390,9 +390,9 @@ fun spotsOf(
             val spare = width - WIDGET_PADDING * 2 - taken
             val before =
                 when (placeOf(row)) {
-                    HomePlace.START -> 0.dp
-                    HomePlace.CENTER -> spare / 2
-                    HomePlace.END -> spare
+                    Place.START -> 0.dp
+                    Place.CENTER -> spare / 2
+                    Place.END -> spare
                 }
             var x = width * column + WIDGET_PADDING + before
             for (index in row) {
@@ -414,7 +414,7 @@ fun spansOf(spots: Map<Int, DpOffset>, boxes: List<DpSize>): List<ClosedRange<Dp
 private fun heightOf(row: List<Int>, boxes: List<DpSize>): Dp = row.maxOf { boxes[it].height }
 
 /** Where a [row] that isn't full stands, or null if the user hasn't chosen that. */
-fun placeOf(row: List<Int>, widgets: List<Widget>): HomePlace? =
+fun placeOf(row: List<Int>, widgets: List<Widget>): Place? =
     row.firstNotNullOfOrNull { widgets[it].place }
 
 /**

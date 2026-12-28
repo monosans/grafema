@@ -16,7 +16,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import io.github.monosans.grafema.data.HomePlace
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
 import io.github.monosans.grafema.data.TABLET_WIDTH_DP
@@ -29,7 +29,7 @@ import io.github.monosans.grafema.data.isTablet
  * @property apps The place of the apps.
  * @property isSideBySide Whether they share the width instead of standing one above the other.
  */
-data class HomeLayout(val top: HomePlace, val apps: HomePlace, val isSideBySide: Boolean) {
+data class HomeLayout(val top: Place, val apps: Place, val isSideBySide: Boolean) {
     val appsComeFirst: Boolean get() = apps < top
 }
 
@@ -117,8 +117,8 @@ fun homeLayout(preferences: Preferences, window: DpSize, isTablet: Boolean): Hom
     val isLow = window.height < TABLET_WIDTH_DP.dp
     val hasWidgets = preferences.homeWidgets.isNotEmpty()
     val isAtEnd = isTablet && preferences.sides == listOf(RailSide.START)
-    val away = if (isAtEnd) HomePlace.END else HomePlace.START
-    val opposite = if (isAtEnd) HomePlace.START else HomePlace.END
+    val away = if (isAtEnd) Place.END else Place.START
+    val opposite = if (isAtEnd) Place.START else Place.END
     val top = preferences.topPlace ?: away
     val apps =
         preferences.place ?: when {
@@ -136,8 +136,8 @@ fun homeLayout(preferences: Preferences, window: DpSize, isTablet: Boolean): Hom
 val screenInsets: WindowInsets
     @Composable get() = WindowInsets.systemBars.union(WindowInsets.displayCutout)
 
-fun HomePlace.toAlignment(): Alignment.Horizontal = when (this) {
-    HomePlace.START -> Alignment.Start
-    HomePlace.CENTER -> Alignment.CenterHorizontally
-    HomePlace.END -> Alignment.End
+fun Place.toAlignment(): Alignment.Horizontal = when (this) {
+    Place.START -> Alignment.Start
+    Place.CENTER -> Alignment.CenterHorizontally
+    Place.END -> Alignment.End
 }

@@ -26,7 +26,7 @@ data class Widget(
     val id: Int,
     val height: Int,
     val columns: Int = WidgetSizes.COLUMNS,
-    val place: HomePlace? = null,
+    val place: Place? = null,
     val isAside: Boolean = false
 ) {
     val rows: Int get() = WidgetSizes.rowsFor(height.toFloat())

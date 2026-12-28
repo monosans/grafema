@@ -77,7 +77,9 @@
     <string name="layout_mixed">Змішано</string>
     <string name="columns">Додатків у ряду</string>
     <string name="row_icons">Щоб поміститися, значки зменшуються з %1$d до %2$d dp.</string>
-    <string name="row_names">Назви обрізаються раніше. Нижче їх можна вимкнути.</string>
+    <string name="row_names">Назви обрізаються раніше.</string>
+    <string name="row_names_off">Нижче їх можна вимкнути.</string>
+    <string name="row_scrolls">Літера, під якою найбільше застосунків, не поміститься повністю. Решту доведеться гортати.</string>
     <string name="held_upright">Вертикально</string>
     <string name="held_sideways">Горизонтально</string>
     <string name="grid_names">Назви під значками</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Додаток є під кожною великою літерою, з якої починаються слова його назви: Розклад Поїздів і під Р, і під П</string>
     <string name="list_layout">Додатки під літерою</string>
     <string name="list_layout_summary">Працює і в папках. \"Змішано\" – це список, а коли додатків багато, то сітка.</string>
-    <string name="list_columns_summary">У сітці кількість застосунків у ряду добирається сама, щоб великий палець діставав до якомога більшої їх кількості.</string>
+    <string name="list_place">Вирівнювання</string>
+    <string name="list_place_summary">Де стоять неповні ряди. З боку великого пальця до них легше дотягнутися.</string>
     <string name="rail">Літери біля краю екрана</string>
     <string name="rail_left">Ліворуч</string>
     <string name="rail_right">Праворуч</string>
@@ -256,6 +259,7 @@
     <string name="close">Закрити</string>
     <string name="all_changes">Усі зміни на GitHub</string>
     <string name="news_whats_new">Після оновлення налаштування тепер показують, що змінилося.</string>
+    <string name="news_list_rows">У списку застосунків можна вибрати, скільки їх у ряду та до якого краю вони притиснуті.</string>
     <string name="news_widget_moves">Віджети плавно переїжджають на нове місце, куди б ви їх не пересували.</string>
     <string name="news_widget_pages">Віджети зайняли кілька сторінок? Утримуйте віджет, щоб перенести його на наступну або попередню.</string>
     <string name="news_only_widgets">На головному екрані можуть бути лише віджети, без застосунків.</string>

@@ -204,15 +204,17 @@ class Launcher(private val context: Context) {
 
     fun setGrid(enabled: Boolean) = edit { it.copy(grid = enabled) }
 
-    fun setPlace(place: HomePlace) = edit { it.copy(place = place) }
+    fun setPlace(place: Place) = edit { it.copy(place = place) }
 
-    fun setTopPlace(place: HomePlace) = edit { it.copy(topPlace = place) }
+    fun setTopPlace(place: Place) = edit { it.copy(topPlace = place) }
 
     fun setWidgetsLow(low: Boolean) = edit { it.copy(widgetsLow = low) }
 
     fun setGridNames(shown: Boolean) = edit { it.copy(gridNames = shown) }
 
     fun setListLayout(layout: ListLayoutChoice) = edit { it.copy(listLayout = layout) }
+
+    fun setListPlace(place: Place) = edit { it.copy(listPlace = place) }
 
     fun setClock(change: Clock.() -> Clock) = edit { it.copy(clock = it.clock.change()) }
 

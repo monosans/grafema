@@ -77,7 +77,9 @@
     <string name="layout_mixed">Аралас</string>
     <string name="columns">Қатардағы қолданбалар</string>
     <string name="row_icons">Сыюы үшін белгішелер %1$d dp-ден %2$d dp-ге дейін кішірейеді.</string>
-    <string name="row_names">Атаулар ертерек қысқарады. Оларды төменде өшіруге болады.</string>
+    <string name="row_names">Атаулар ертерек қысқарады.</string>
+    <string name="row_names_off">Оларды төменде өшіруге болады.</string>
+    <string name="row_scrolls">Қолданбасы ең көп әріп толық сыймайды. Қалғанын көру үшін айналдыру керек болады.</string>
     <string name="held_upright">Тігінен</string>
     <string name="held_sideways">Көлденең</string>
     <string name="grid_names">Белгішелер астындағы атаулар</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Қолданба атауындағы сөздер басталатын әр бас әріптің астында тұрады: Ауа Райы А әрпінде де, Р әрпінде де бар</string>
     <string name="list_layout">Әріп астындағы қолданбалар</string>
     <string name="list_layout_summary">Қалталарда да жұмыс істейді. \"Аралас\" – тізім, ал қолданба көп болса, тор.</string>
-    <string name="list_columns_summary">Торда бір қатардағы қолданбалар саны бас бармақ барынша көбіне жететіндей өзі реттеледі.</string>
+    <string name="list_place">Туралау</string>
+    <string name="list_place_summary">Толмаған қатарлардың орны. Бас бармақ жағында оларға жету оңайырақ.</string>
     <string name="rail">Экран шетіндегі әріптер</string>
     <string name="rail_left">Сол жақта</string>
     <string name="rail_right">Оң жақта</string>
@@ -256,6 +259,7 @@
     <string name="close">Жабу</string>
     <string name="all_changes">GitHub сайтындағы барлық өзгерістер</string>
     <string name="news_whats_new">Жаңартудан кейін параметрлер енді не өзгергенін көрсетеді.</string>
+    <string name="news_list_rows">Қолданбалар тізімінде бір қатарда неше қолданба болатынын және олардың қай жақта тұратынын таңдаңыз.</string>
     <string name="news_widget_moves">Виджеттерді қай жаққа жылжытсаңыз да, олар жаңа орнына бірқалыпты сырғиды.</string>
     <string name="news_widget_pages">Виджеттер бірнеше бетті алып тұр ма? Біреуін басып тұрып, келесі немесе алдыңғы бетке жылжытыңыз.</string>
     <string name="news_only_widgets">Негізгі экранда қолданбаларсыз тек виджеттер тұра алады.</string>

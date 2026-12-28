@@ -53,6 +53,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.waitUntilExactlyOneExists
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
@@ -65,6 +66,7 @@ import io.github.monosans.grafema.data.ICON_SIZES
 import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
@@ -427,7 +429,8 @@ class HomeActivityTest {
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.railHeight == 40 }
             compose.waitUntilDoesNotExist(letters, TIMEOUT)
 
-            compose.onAllNodesWithText("Recommended", substring = true)
+            // The one of the height comes first, the number of apps in a row has none to tap.
+            compose.onAllNodes(hasText("Recommended", substring = true) and hasClickAction())
                 .onFirst()
                 .performScrollTo()
                 .performClick()
@@ -495,6 +498,64 @@ class HomeActivityTest {
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.sideways?.railHeight == null
             }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp")
+    fun `a list on a tablet has as many apps in a row as chosen and on that side`() {
+        val names = listOf("Acorn", "Amber", "Anchor", "Atlas", "Aurora")
+        install(*names.toTypedArray())
+        skipIntroduction()
+        launcher.setListLayout(ListLayoutChoice.GRID)
+        launcher.setFit(isSideways = true) { copy(listGridColumns = 4) }
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+
+            fun boundsOf(name: String) = compose.onNodeWithText(name).getUnclippedBoundsInRoot()
+
+            fun middleOf(name: String) = boundsOf(name).run { (left + right) / 2 }
+
+            fun assertFourInARow() {
+                val tops = names.map { boundsOf(it).top }
+                assertEquals(1, tops.take(4).distinct().size)
+                assertTrue(tops.last() > tops.first())
+            }
+            assertFourInARow()
+            // The four stay together instead of spreading over the whole width.
+            assertEquals(150f, (middleOf("Amber") - middleOf("Acorn")).value, 1f)
+            assertTrue(middleOf("Aurora") < 200.dp)
+            launcher.setListPlace(Place.END)
+            // The last one is next to the letters.
+            compose.waitUntil(TIMEOUT) { middleOf("Aurora") > 1050.dp }
+            assertFourInARow()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `the app list has its own number of apps in a row for both ways to hold a phone`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            compose.waitUntilAtLeastOneExists(hasText("Apps in a row"), TIMEOUT)
+            // Upright there is space for a single name beside its icon.
+            compose.onAllNodesWithText("Grid").assertCountEquals(2)
+            compose.onAllNodesWithText("List").assertCountEquals(1)
+            launcher.setRotate(true)
+            compose.waitUntilAtLeastOneExists(hasText("Sideways · List"), TIMEOUT)
+            compose.onNodeWithText("Upright · List").assertDoesNotExist()
+            compose.onNodeWithText("Upright · Grid").assertExists()
+            compose.onNodeWithText("12").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.sideways?.listGridColumns == 12
+            }
+            assertNull(launcher.catalog.value?.preferences?.listGridColumns)
+            launcher.setListLayout(ListLayoutChoice.LIST)
+            compose.waitUntilAtLeastOneExists(hasText("Sideways"), TIMEOUT)
+            compose.onNodeWithText("Upright").assertDoesNotExist()
         }
     }
 

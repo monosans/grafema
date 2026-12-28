@@ -1,5 +1,6 @@
 package io.github.monosans.grafema.ui
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -117,11 +118,43 @@ fun <T> Segments(
     }
 }
 
+/**
+ * How many apps are in a row.
+ *
+ * @param notes What else that changes, a line each.
+ * @param onChoose Gets null for the [suited] number, which goes on following the screen.
+ */
+@Composable
+fun ColumnScope.RowChoices(
+    numbers: IntRange,
+    chosen: Int,
+    suited: Int,
+    notes: List<String>,
+    onChoose: (Int?) -> Unit
+) {
+    Segments(
+        numbers.map { it to "$it" },
+        chosen,
+        { number -> onChoose(number.takeIf { it != suited }) }
+    )
+    val lines = listOf(stringResource(R.string.recommended_number, suited)) + notes
+    Note(lines.joinToString("\n"), Modifier.animateContentSize())
+}
+
 /** For which way of holding the device the choices below are. */
 @Composable
 fun WayName(isSideways: Boolean, modifier: Modifier = Modifier) {
-    Text(
+    Caption(
         stringResource(if (isSideways) R.string.held_sideways else R.string.held_upright),
+        modifier
+    )
+}
+
+/** What the choices below are for, where a [Header] has several. */
+@Composable
+fun Caption(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
         modifier.padding(16.dp, 16.dp, 16.dp, 0.dp),
         MaterialTheme.colorScheme.onSurface,
         style = MaterialTheme.typography.bodyLarge

@@ -42,8 +42,8 @@ import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.isTablet
 
@@ -160,7 +160,7 @@ private fun HomePage(
     val topAlignment = rememberGlidingAlignment(layout.top)
     val appsAlignment = rememberGlidingAlignment(layout.apps)
     val centering = if (layout.isSideBySide) Modifier else Modifier.padding(edges.centering)
-    val isTopCentered = layout.top == HomePlace.CENTER
+    val isTopCentered = layout.top == Place.CENTER
     val favorites =
         @Composable { modifier: Modifier ->
             Column(
@@ -170,7 +170,7 @@ private fun HomePage(
                 // A grid takes nearly all of the width.
                 val isCentered =
                     isTablet &&
-                        layout.apps == HomePlace.CENTER &&
+                        layout.apps == Place.CENTER &&
                         !catalog.preferences.grid
                 Column(
                     Modifier
@@ -288,7 +288,7 @@ private fun HomePage(
             Row {
                 if (layout.appsComeFirst) favorites(Modifier.weight(1f).fillMaxHeight())
                 // Next to a clock alone the apps can come closer.
-                val fill = widgets.isNotEmpty() || layout.top != HomePlace.START
+                val fill = widgets.isNotEmpty() || layout.top != Place.START
                 top(Modifier.weight(1f, fill).heightIn(min = if (isLowered) height else 0.dp), 0.dp)
                 if (!layout.appsComeFirst) favorites(Modifier.weight(1f).fillMaxHeight())
             }
@@ -328,7 +328,7 @@ fun clockWidth(catalog: Catalog): Dp {
     val width = widthBesideLetters(preferences)
     // In the middle of the screen it has as much space on the side without letters.
     val isBesideLetters =
-        layout.top == HomePlace.CENTER && !isSideBySide && preferences.sides.size == 1
+        layout.top == Place.CENTER && !isSideBySide && preferences.sides.size == 1
     val beside = if (isBesideLetters) RAIL_WIDTH else 0.dp
     return (if (isSideBySide) width / 2 else width) - beside - SIDE_PADDING * 2
 }

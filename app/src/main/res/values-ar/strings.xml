@@ -77,7 +77,9 @@
     <string name="layout_mixed">مختلط</string>
     <string name="columns">التطبيقات في الصف</string>
     <string name="row_icons">لتتسع الرموز، تصغر من %1$d إلى %2$d dp.</string>
-    <string name="row_names">تُقتطع الأسماء في وقت أبكر. يمكنك إيقافها أدناه.</string>
+    <string name="row_names">تُقتطع الأسماء في وقت أبكر.</string>
+    <string name="row_names_off">يمكنك إيقافها أدناه.</string>
+    <string name="row_scrolls">لن يتسع المكان للحرف الذي يضم أكبر عدد من التطبيقات كاملًا. ستحتاج إلى التمرير لرؤية الباقي.</string>
     <string name="held_upright">عمودي</string>
     <string name="held_sideways">أفقي</string>
     <string name="grid_names">الأسماء تحت الرموز</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">يظهر التطبيق تحت كل حرف تبدأ به كلماته: \"مترجم فوري\" تحت م وتحت ف أيضًا</string>
     <string name="list_layout">التطبيقات تحت الحرف</string>
     <string name="list_layout_summary">ينطبق على المجلدات أيضًا. \"مختلط\" يعني قائمة، وشبكة عند كثرة التطبيقات.</string>
-    <string name="list_columns_summary">في الشبكة يُضبط عدد التطبيقات في الصف تلقائيًا ليصل إبهامك إلى أكبر عدد ممكن منها.</string>
+    <string name="list_place">المحاذاة</string>
+    <string name="list_place_summary">مكان الصفوف غير الممتلئة. يسهل الوصول إليها إذا كانت في جهة إبهامك.</string>
     <string name="rail">الحروف عند حافة الشاشة</string>
     <string name="rail_left">اليسار</string>
     <string name="rail_right">اليمين</string>
@@ -256,6 +259,7 @@
     <string name="close">إغلاق</string>
     <string name="all_changes">جميع التغييرات على GitHub</string>
     <string name="news_whats_new">بعد كل تحديث تعرض الإعدادات الآن ما الذي تغيّر.</string>
+    <string name="news_list_rows">اختر عدد التطبيقات في الصف في قائمة التطبيقات والجانب الذي تقف عليه.</string>
     <string name="news_widget_moves">تنزلق التطبيقات المصغّرة إلى مكانها الجديد في أي اتجاه تنقلها.</string>
     <string name="news_widget_pages">هل تشغل التطبيقات المصغّرة عدة صفحات؟ انقر مع الاستمرار على أحدها لنقله إلى الصفحة التالية أو السابقة.</string>
     <string name="news_only_widgets">يمكن أن تحتوي الشاشة الرئيسية على تطبيقات مصغّرة فقط، بدون تطبيقات.</string>

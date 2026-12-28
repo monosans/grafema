@@ -77,7 +77,9 @@
     <string name="layout_mixed">Kết hợp</string>
     <string name="columns">Số ứng dụng mỗi hàng</string>
     <string name="row_icons">Để vừa chỗ, biểu tượng thu nhỏ từ %1$d xuống %2$d dp.</string>
-    <string name="row_names">Tên bị cắt sớm hơn. Bạn có thể tắt tên ở bên dưới.</string>
+    <string name="row_names">Tên bị cắt sớm hơn.</string>
+    <string name="row_names_off">Bạn có thể tắt tên ở bên dưới.</string>
+    <string name="row_scrolls">Chữ cái có nhiều ứng dụng nhất sẽ không vừa hết. Bạn sẽ phải cuộn để xem phần còn lại.</string>
     <string name="held_upright">Dọc</string>
     <string name="held_sideways">Ngang</string>
     <string name="grid_names">Tên dưới biểu tượng</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Ứng dụng nằm ở mỗi chữ cái viết hoa đứng đầu các từ trong tên: Bản Đồ có ở cả B và Đ</string>
     <string name="list_layout">Ứng dụng dưới một chữ cái</string>
     <string name="list_layout_summary">Áp dụng cả trong thư mục. \"Kết hợp\" là danh sách, và là lưới khi có nhiều ứng dụng.</string>
-    <string name="list_columns_summary">Trong lưới, số ứng dụng mỗi hàng tự điều chỉnh để ngón cái với tới được nhiều nhất có thể.</string>
+    <string name="list_place">Căn lề</string>
+    <string name="list_place_summary">Vị trí của các hàng chưa đầy. Ở phía ngón cái thì dễ với tới hơn.</string>
     <string name="rail">Chữ cái ở cạnh màn hình</string>
     <string name="rail_left">Bên trái</string>
     <string name="rail_right">Bên phải</string>
@@ -256,6 +259,7 @@
     <string name="close">Đóng</string>
     <string name="all_changes">Mọi thay đổi trên GitHub</string>
     <string name="news_whats_new">Sau khi cập nhật, phần cài đặt nay cho biết có gì thay đổi.</string>
+    <string name="news_list_rows">Chọn số ứng dụng mỗi hàng trong danh sách và phía mà chúng nằm.</string>
     <string name="news_widget_moves">Tiện ích trượt đến chỗ mới dù bạn chuyển theo hướng nào.</string>
     <string name="news_widget_pages">Tiện ích chiếm nhiều trang? Nhấn giữ một tiện ích để chuyển sang trang sau hoặc trang trước.</string>
     <string name="news_only_widgets">Màn hình chính có thể chỉ có tiện ích, không có ứng dụng.</string>

@@ -77,7 +77,9 @@
     <string name="layout_mixed">मिला-जुला</string>
     <string name="columns">एक लाइन में ऐप</string>
     <string name="row_icons">जगह में आने के लिए आइकॉन %1$d से घटकर %2$d dp के हो जाते हैं.</string>
-    <string name="row_names">नाम जल्दी कट जाते हैं. उन्हें नीचे बंद किया जा सकता है.</string>
+    <string name="row_names">नाम जल्दी कट जाते हैं.</string>
+    <string name="row_names_off">उन्हें नीचे बंद किया जा सकता है.</string>
+    <string name="row_scrolls">सबसे ज़्यादा ऐप्लिकेशन वाला अक्षर पूरा नहीं आएगा। बाकी देखने के लिए स्क्रोल करना होगा।</string>
     <string name="held_upright">वर्टिकल</string>
     <string name="held_sideways">हॉरिज़ॉन्टल</string>
     <string name="grid_names">आइकॉन के नीचे नाम</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">ऐप उन सभी अक्षरों में दिखता है जिनसे उसके नाम के शब्द शुरू होते हैं: सिटी मैप, स और म दोनों में</string>
     <string name="list_layout">अक्षर के नीचे के ऐप</string>
     <string name="list_layout_summary">फ़ोल्डर में भी लागू. \"मिला-जुला\" में सूची रहती है और ज़्यादा ऐप होने पर ग्रिड.</string>
-    <string name="list_columns_summary">ग्रिड में एक पंक्ति के ऐप्लिकेशन की संख्या अपने आप तय होती है, ताकि अंगूठा ज़्यादा से ज़्यादा तक पहुंच सके।</string>
+    <string name="list_place">अलाइनमेंट</string>
+    <string name="list_place_summary">अधूरी पंक्तियां कहां रहें। अंगूठे की तरफ़ होने पर उन तक पहुंचना आसान होता है।</string>
     <string name="rail">किनारे के अक्षर</string>
     <string name="rail_left">बाईं ओर</string>
     <string name="rail_right">दाईं ओर</string>
@@ -256,6 +259,7 @@
     <string name="close">बंद करें</string>
     <string name="all_changes">GitHub पर सभी बदलाव</string>
     <string name="news_whats_new">अपडेट के बाद अब सेटिंग में दिखता है कि क्या बदला है।</string>
+    <string name="news_list_rows">चुनें कि सूची की एक पंक्ति में कितने ऐप्लिकेशन हों और वे किस तरफ़ रहें।</string>
     <string name="news_widget_moves">विजेट को किसी भी दिशा में ले जाएं, वह सरककर अपनी नई जगह पहुंचता है।</string>
     <string name="news_widget_pages">विजेट कई पेजों पर हैं? किसी एक को दबाकर रखें और उसे अगले या पिछले पेज पर ले जाएं।</string>
     <string name="news_only_widgets">होम स्क्रीन पर सिर्फ़ विजेट रखे जा सकते हैं, बिना ऐप्लिकेशन के।</string>

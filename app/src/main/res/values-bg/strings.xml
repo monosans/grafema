@@ -77,7 +77,9 @@
     <string name="layout_mixed">Смесено</string>
     <string name="columns">Приложения на ред</string>
     <string name="row_icons">За да се поберат, иконите се смаляват от %1$d на %2$d dp.</string>
-    <string name="row_names">Имената се съкращават по-рано. Можете да ги изключите по-долу.</string>
+    <string name="row_names">Имената се съкращават по-рано.</string>
+    <string name="row_names_off">Можете да ги изключите по-долу.</string>
+    <string name="row_scrolls">Буквата с най-много приложения няма да се побере цялата. Останалите ще се виждат с превъртане.</string>
     <string name="held_upright">Вертикално</string>
     <string name="held_sideways">Хоризонтално</string>
     <string name="grid_names">Имена под иконите</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Приложението е под всяка главна буква, с която започват думите в името му: Градски Транспорт е и под Г, и под Т</string>
     <string name="list_layout">Приложения под буква</string>
     <string name="list_layout_summary">Важи и за папките. „Смесено“ е списък, а при много приложения – мрежа.</string>
-    <string name="list_columns_summary">В мрежата броят на приложенията на ред се нагласява сам, за да стига палецът до възможно най-много от тях.</string>
+    <string name="list_place">Подравняване</string>
+    <string name="list_place_summary">Къде стоят непълните редове. От страната на палеца се достигат по-лесно.</string>
     <string name="rail">Букви в края на екрана</string>
     <string name="rail_left">Отляво</string>
     <string name="rail_right">Отдясно</string>
@@ -256,6 +259,7 @@
     <string name="close">Затваряне</string>
     <string name="all_changes">Всички промени в GitHub</string>
     <string name="news_whats_new">След актуализация настройките вече показват какво се е променило.</string>
+    <string name="news_list_rows">Изберете колко приложения има на ред в списъка и от коя страна застават.</string>
     <string name="news_widget_moves">Приспособленията се плъзгат плавно до новото си място, накъдето и да ги местите.</string>
     <string name="news_widget_pages">Приспособленията заемат няколко страници? Задръжте някое, за да го преместите на следващата или предишната.</string>
     <string name="news_only_widgets">На началния екран може да има само приспособления, без приложения.</string>

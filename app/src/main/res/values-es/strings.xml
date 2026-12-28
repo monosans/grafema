@@ -77,7 +77,9 @@
     <string name="layout_mixed">Mixto</string>
     <string name="columns">Aplicaciones por fila</string>
     <string name="row_icons">Para que quepan, los iconos se reducen de %1$d a %2$d dp.</string>
-    <string name="row_names">Los nombres se cortan antes. Puedes desactivarlos más abajo.</string>
+    <string name="row_names">Los nombres se cortan antes.</string>
+    <string name="row_names_off">Puedes desactivarlos más abajo.</string>
+    <string name="row_scrolls">La letra con más aplicaciones no cabrá entera. Tendrás que desplazarte para ver el resto.</string>
     <string name="held_upright">Vertical</string>
     <string name="held_sideways">Horizontal</string>
     <string name="grid_names">Nombres bajo los iconos</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Una aplicación aparece en cada mayúscula con la que empiezan sus palabras: Recetas Fáciles, en la R y en la F</string>
     <string name="list_layout">Aplicaciones bajo una letra</string>
     <string name="list_layout_summary">También en las carpetas. «Mixto» es una lista, y una cuadrícula cuando hay muchas aplicaciones.</string>
-    <string name="list_columns_summary">En la cuadrícula, el número de aplicaciones por fila se ajusta solo para que el pulgar llegue a tantas como sea posible.</string>
+    <string name="list_place">Alineación</string>
+    <string name="list_place_summary">Dónde se colocan las filas incompletas. Del lado del pulgar es más fácil alcanzarlas.</string>
     <string name="rail">Letras en el borde</string>
     <string name="rail_left">Izquierda</string>
     <string name="rail_right">Derecha</string>
@@ -256,6 +259,7 @@
     <string name="close">Cerrar</string>
     <string name="all_changes">Todos los cambios en GitHub</string>
     <string name="news_whats_new">Tras una actualización, los ajustes muestran ahora qué ha cambiado.</string>
+    <string name="news_list_rows">Elige cuántas aplicaciones hay por fila en la lista y a qué lado se colocan.</string>
     <string name="news_widget_moves">Los widgets se deslizan a su nuevo lugar en cualquier dirección que los muevas.</string>
     <string name="news_widget_pages">¿Tus widgets ocupan varias páginas? Mantén uno pulsado para moverlo a la página siguiente o anterior.</string>
     <string name="news_only_widgets">La pantalla de inicio puede tener solo widgets, sin aplicaciones.</string>

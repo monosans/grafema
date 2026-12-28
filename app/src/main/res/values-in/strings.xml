@@ -77,7 +77,9 @@
     <string name="layout_mixed">Campuran</string>
     <string name="columns">Aplikasi per baris</string>
     <string name="row_icons">Agar muat, ikon mengecil dari %1$d ke %2$d dp.</string>
-    <string name="row_names">Nama terpotong lebih awal. Anda bisa mematikannya di bawah.</string>
+    <string name="row_names">Nama terpotong lebih awal.</string>
+    <string name="row_names_off">Anda bisa mematikannya di bawah.</string>
+    <string name="row_scrolls">Huruf dengan aplikasi terbanyak tidak akan muat seluruhnya. Gulir untuk melihat sisanya.</string>
     <string name="held_upright">Potret</string>
     <string name="held_sideways">Lanskap</string>
     <string name="grid_names">Nama di bawah ikon</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Aplikasi muncul di setiap huruf kapital yang mengawali kata dalam namanya: Peta Kota ada di P dan K</string>
     <string name="list_layout">Aplikasi di bawah huruf</string>
     <string name="list_layout_summary">Berlaku juga di folder. \"Campuran\" berupa daftar, dan kisi saat aplikasi banyak.</string>
-    <string name="list_columns_summary">Dalam kisi, jumlah aplikasi per baris menyesuaikan sendiri agar ibu jari menjangkau sebanyak mungkin.</string>
+    <string name="list_place">Perataan</string>
+    <string name="list_place_summary">Letak baris yang tidak penuh. Di sisi ibu jari, baris lebih mudah dijangkau.</string>
     <string name="rail">Huruf di tepi layar</string>
     <string name="rail_left">Kiri</string>
     <string name="rail_right">Kanan</string>
@@ -256,6 +259,7 @@
     <string name="close">Tutup</string>
     <string name="all_changes">Semua perubahan di GitHub</string>
     <string name="news_whats_new">Setelah pembaruan, setelan kini menampilkan apa yang berubah.</string>
+    <string name="news_list_rows">Pilih jumlah aplikasi per baris di daftar aplikasi dan di sisi mana letaknya.</string>
     <string name="news_widget_moves">Widget meluncur ke tempat barunya ke arah mana pun Anda memindahkannya.</string>
     <string name="news_widget_pages">Widget Anda memakan beberapa halaman? Tahan salah satunya untuk memindahkannya ke halaman berikutnya atau sebelumnya.</string>
     <string name="news_only_widgets">Layar utama bisa berisi widget saja, tanpa aplikasi.</string>

@@ -2,9 +2,9 @@ package io.github.monosans.grafema.ui
 
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import io.github.monosans.grafema.data.HomePlace.CENTER
-import io.github.monosans.grafema.data.HomePlace.END
-import io.github.monosans.grafema.data.HomePlace.START
+import io.github.monosans.grafema.data.Place.CENTER
+import io.github.monosans.grafema.data.Place.END
+import io.github.monosans.grafema.data.Place.START
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
 import io.github.monosans.grafema.data.Widget

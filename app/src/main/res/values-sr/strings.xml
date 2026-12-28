@@ -77,7 +77,9 @@
     <string name="layout_mixed">Мешовито</string>
     <string name="columns">Апликација у реду</string>
     <string name="row_icons">Да би стале, иконе се смањују са %1$d на %2$d dp.</string>
-    <string name="row_names">Називи се раније скраћују. Можете да их искључите испод.</string>
+    <string name="row_names">Називи се раније скраћују.</string>
+    <string name="row_names_off">Можете да их искључите испод.</string>
+    <string name="row_scrolls">Слово са највише апликација неће стати цело. До осталих ћете морати да скролујете.</string>
     <string name="held_upright">Усправно</string>
     <string name="held_sideways">Положено</string>
     <string name="grid_names">Називи испод икона</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Апликација је под сваким великим словом којим почињу речи у њеном називу: Градски Превоз је и под Г и под П</string>
     <string name="list_layout">Апликације под словом</string>
     <string name="list_layout_summary">Важи и у фасциклама. „Мешовито“ је листа, а кад је апликација много, мрежа.</string>
-    <string name="list_columns_summary">У мрежи се број апликација у реду подешава сам, да би палац дохватио што више њих.</string>
+    <string name="list_place">Поравнање</string>
+    <string name="list_place_summary">Где стоје непопуњени редови. На страни палца лакше их је дохватити.</string>
     <string name="rail">Слова уз ивицу екрана</string>
     <string name="rail_left">Лево</string>
     <string name="rail_right">Десно</string>
@@ -256,6 +259,7 @@
     <string name="close">Затвори</string>
     <string name="all_changes">Све измене на GitHub-у</string>
     <string name="news_whats_new">После ажурирања подешавања сада показују шта се променило.</string>
+    <string name="news_list_rows">Изаберите колико је апликација у реду на листи и на којој страни стоје.</string>
     <string name="news_widget_moves">Виџети глатко клизе на ново место, куда год да их померите.</string>
     <string name="news_widget_pages">Виџети заузимају више страница? Задржите један да бисте га преместили на следећу или претходну.</string>
     <string name="news_only_widgets">На почетном екрану могу да буду само виџети, без апликација.</string>

@@ -84,7 +84,7 @@ fun IconSettings(
         preview = { IconPreview(catalog, size.number.dp) }
     ) {
         IconPacks(catalog, launcher)
-        IconSize(catalog.preferences, launcher, size)
+        IconSize(catalog, launcher, size)
         Dots()
     }
 }
@@ -128,7 +128,8 @@ private fun IconPacks(catalog: Catalog, launcher: Launcher) {
 }
 
 @Composable
-private fun IconSize(preferences: Preferences, launcher: Launcher, size: SliderState) {
+private fun IconSize(catalog: Catalog, launcher: Launcher, size: SliderState) {
+    val preferences = catalog.preferences
     val isTablet = LocalConfiguration.current.isTablet
     val suited = suitedIcon(isTablet, preferences.grid)
     val known =
@@ -153,7 +154,10 @@ private fun IconSize(preferences: Preferences, launcher: Launcher, size: SliderS
                     HomeRow(preferences, launcher, size.number, isSideways)
                 }
             }
-            val room = letterIconRoom(preferences)
+            val room =
+                waysToHold(preferences).minOf {
+                    listIconRoom(preferences, listGridColumns(catalog, it), it)
+                }
             if (preferences.listLayout != ListLayoutChoice.LIST && size.number.dp > room) {
                 SliderNote(stringResource(R.string.icons_list_room, room.value.toInt()))
             }

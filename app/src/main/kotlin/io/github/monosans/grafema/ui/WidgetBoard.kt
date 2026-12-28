@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.HomePlace
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.Widgets
 import kotlin.math.roundToInt
@@ -47,8 +47,8 @@ fun WidgetBoard(
     state: HomeState,
     color: Color,
     modifier: Modifier = Modifier,
-    columnPlace: HomePlace = HomePlace.CENTER,
-    rowPlace: HomePlace = HomePlace.START,
+    columnPlace: Place = Place.CENTER,
+    rowPlace: Place = Place.START,
     arrangement: Lowered = MIDDLE,
     header: @Composable () -> Unit = {}
 ) {

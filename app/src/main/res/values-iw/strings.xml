@@ -77,7 +77,9 @@
     <string name="layout_mixed">משולב</string>
     <string name="columns">אפליקציות בשורה</string>
     <string name="row_icons">כדי להיכנס, הסמלים קטנים מ-%1$d ל-%2$d dp.</string>
-    <string name="row_names">השמות נחתכים מוקדם יותר. אפשר לכבות אותם למטה.</string>
+    <string name="row_names">השמות נחתכים מוקדם יותר.</string>
+    <string name="row_names_off">אפשר לכבות אותם למטה.</string>
+    <string name="row_scrolls">האות עם הכי הרבה אפליקציות לא תיכנס במלואה. כדי לראות את השאר צריך לגלול.</string>
     <string name="held_upright">לאורך</string>
     <string name="held_sideways">לרוחב</string>
     <string name="grid_names">שמות מתחת לסמלים</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">האפליקציה מופיעה תחת כל אות שהמילים שלה מתחילות בה: \"מזג אוויר\" גם תחת מ\' וגם תחת א\'</string>
     <string name="list_layout">אפליקציות מתחת לאות</string>
     <string name="list_layout_summary">תקף גם בתיקיות. \"משולב\" הוא רשימה, ורשת כשיש הרבה אפליקציות.</string>
-    <string name="list_columns_summary">ברשת, מספר האפליקציות בשורה מותאם מעצמו כדי שהאגודל יגיע לכמה שיותר מהן.</string>
+    <string name="list_place">יישור</string>
+    <string name="list_place_summary">המקום של שורות לא מלאות. בצד של האגודל קל יותר להגיע אליהן.</string>
     <string name="rail">האותיות בקצה המסך</string>
     <string name="rail_left">שמאל</string>
     <string name="rail_right">ימין</string>
@@ -256,6 +259,7 @@
     <string name="close">סגירה</string>
     <string name="all_changes">כל השינויים ב-GitHub</string>
     <string name="news_whats_new">אחרי עדכון, ההגדרות מציגות עכשיו מה השתנה.</string>
+    <string name="news_list_rows">אפשר לבחור כמה אפליקציות יהיו בשורה ברשימה ולאיזה צד הן ייצמדו.</string>
     <string name="news_widget_moves">ווידג\'טים מחליקים למקומם החדש לכל כיוון שמזיזים אותם.</string>
     <string name="news_widget_pages">הווידג\'טים תופסים כמה דפים? אפשר ללחוץ לחיצה ארוכה על אחד מהם ולהעביר אותו לדף הבא או הקודם.</string>
     <string name="news_only_widgets">במסך הבית יכולים להיות רק ווידג\'טים, בלי אפליקציות.</string>

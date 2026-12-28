@@ -77,7 +77,9 @@
     <string name="layout_mixed">混合</string>
     <string name="columns">每列應用程式數</string>
     <string name="row_icons">為了放得下，圖示從 %1$d 縮小為 %2$d dp。</string>
-    <string name="row_names">名稱會更早被截斷。可在下方關閉名稱。</string>
+    <string name="row_names">名稱會更早被截斷。</string>
+    <string name="row_names_off">可在下方關閉名稱。</string>
+    <string name="row_scrolls">應用程式最多的字母無法完整顯示，其餘的需要捲動查看。</string>
     <string name="held_upright">直向</string>
     <string name="held_sideways">橫向</string>
     <string name="grid_names">圖示下顯示名稱</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">應用程式會列在名稱中每個字詞的第一個字母下，例如「PDF 閱讀器」會同時列在 P 和 Y 下</string>
     <string name="list_layout">字母下的應用程式</string>
     <string name="list_layout_summary">也用於資料夾。「混合」為清單，應用程式多時變為格狀。</string>
-    <string name="list_columns_summary">在格狀版面中，每列的應用程式數量會自動調整，讓拇指碰得到最多應用程式。</string>
+    <string name="list_place">對齊</string>
+    <string name="list_place_summary">未排滿的列所在的位置。靠拇指一側更容易碰到。</string>
     <string name="rail">螢幕邊緣的字母</string>
     <string name="rail_left">左側</string>
     <string name="rail_right">右側</string>
@@ -256,6 +259,7 @@
     <string name="close">關閉</string>
     <string name="all_changes">GitHub 上的所有變更</string>
     <string name="news_whats_new">更新後，設定中會顯示有哪些變化。</string>
+    <string name="news_list_rows">可以選擇應用程式清單中每列的應用程式數量，以及靠哪一側。</string>
     <string name="news_widget_moves">無論往哪個方向移動，小工具都會平順地滑到新位置。</string>
     <string name="news_widget_pages">小工具佔了好幾頁？長按其中一個即可移到下一頁或上一頁。</string>
     <string name="news_only_widgets">主畫面可以只放小工具，不放應用程式。</string>

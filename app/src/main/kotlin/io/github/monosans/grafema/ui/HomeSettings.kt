@@ -1,6 +1,5 @@
 package io.github.monosans.grafema.ui
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -37,8 +36,8 @@ import androidx.compose.ui.zIndex
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.isTablet
@@ -125,46 +124,43 @@ fun HomeSettings(
  * @param onChoose Gets null for what suits the screen, which goes on following it.
  */
 @Composable
-private fun ColumnChoices(preferences: Preferences, isSideways: Boolean, onChoose: (Int?) -> Unit) {
+private fun ColumnScope.ColumnChoices(
+    preferences: Preferences,
+    isSideways: Boolean,
+    onChoose: (Int?) -> Unit
+) {
     val width = homeAppsWidth(preferences, isSideways)
     val columns = columnsIn(preferences, width, isSideways)
     val suited = suitedColumns(preferences, width)
     val icon = iconSize(preferences)
     val room = iconRoom(columns, width)
-    Segments(
-        columnsOn(width).map { it to "$it" },
-        columns,
-        { chosen -> onChoose(chosen.takeIf { it != suited }) }
-    )
+    val isCut = preferences.gridNames && columns > suited && !hasNameRoom(columns, width)
     val notes =
         listOfNotNull(
-            stringResource(R.string.recommended_number, suited),
             stringResource(R.string.row_icons, icon.value.toInt(), room.value.toInt())
                 .takeIf { room < icon },
-            stringResource(R.string.row_names)
-                .takeIf {
-                    preferences.gridNames && columns > suited && !hasNameRoom(columns, width)
-                }
+            stringResource(R.string.row_names).takeIf { isCut },
+            stringResource(R.string.row_names_off).takeIf { isCut }
         )
-    Note(notes.joinToString("\n"), Modifier.animateContentSize())
+    RowChoices(columnsOn(width), columns, suited, notes, onChoose)
 }
 
 @Composable
-fun PlaceChoices(title: String, place: HomePlace, onChoose: (HomePlace) -> Unit) {
+fun PlaceChoices(title: String, place: Place, onChoose: (Place) -> Unit) {
     Header(title)
     Segments(placeNames(), place, onChoose)
 }
 
 /** In the order they are on the screen. */
 @Composable
-fun placeNames(): List<Pair<HomePlace, String>> {
+fun placeNames(): List<Pair<Place, String>> {
     val left = stringResource(R.string.rail_left)
     val right = stringResource(R.string.rail_right)
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     return listOf(
-        HomePlace.START to if (isLtr) left else right,
-        HomePlace.CENTER to stringResource(R.string.place_center),
-        HomePlace.END to if (isLtr) right else left
+        Place.START to if (isLtr) left else right,
+        Place.CENTER to stringResource(R.string.place_center),
+        Place.END to if (isLtr) right else left
     )
 }
 

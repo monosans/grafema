@@ -77,7 +77,9 @@
     <string name="layout_mixed">Смешанно</string>
     <string name="columns">Приложений в ряду</string>
     <string name="row_icons">Чтобы поместиться, иконки уменьшаются с %1$d до %2$d dp.</string>
-    <string name="row_names">Названия обрезаются раньше. Ниже их можно выключить.</string>
+    <string name="row_names">Названия обрезаются раньше.</string>
+    <string name="row_names_off">Ниже их можно выключить.</string>
+    <string name="row_scrolls">Буква, под которой больше всего приложений, не поместится целиком. Остальное придётся листать.</string>
     <string name="held_upright">Вертикально</string>
     <string name="held_sideways">Горизонтально</string>
     <string name="grid_names">Названия под иконками</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Приложение есть под каждой заглавной буквой, с которой начинаются его слова: АЗС Рядом и под А, и под Р</string>
     <string name="list_layout">Приложения под буквой</string>
     <string name="list_layout_summary">Работает и в папках. \"Смешанно\" показывает список, а когда приложений много, сетку.</string>
-    <string name="list_columns_summary">В сетке число приложений в ряду подбирается само, чтобы до них было легко достать большим пальцем.</string>
+    <string name="list_place">Выравнивание</string>
+    <string name="list_place_summary">Где стоят неполные ряды. Со стороны большого пальца до них легче достать.</string>
     <string name="rail">Буквы у края экрана</string>
     <string name="rail_left">Слева</string>
     <string name="rail_right">Справа</string>
@@ -256,6 +259,7 @@
     <string name="close">Закрыть</string>
     <string name="all_changes">Все изменения на GitHub</string>
     <string name="news_whats_new">После обновления настройки теперь показывают, что изменилось.</string>
+    <string name="news_list_rows">В списке приложений можно выбрать, сколько их в ряду и к какому краю они прижаты.</string>
     <string name="news_widget_moves">Виджеты плавно переезжают на новое место, куда бы вы их ни двигали.</string>
     <string name="news_widget_pages">Виджеты заняли несколько страниц? Удерживайте виджет, чтобы перенести его на следующую или предыдущую.</string>
     <string name="news_only_widgets">На главном экране могут быть только виджеты, без приложений.</string>
