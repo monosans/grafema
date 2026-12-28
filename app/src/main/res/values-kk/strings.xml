@@ -221,6 +221,7 @@
     <string name="recommended_value">Ұсынылады: %s</string>
     <string name="recommended">Осы экранға ұсынылады</string>
     <string name="turn_preview">Алдын ала көріністі бұру</string>
+    <string name="preview_size">Алдын ала көрініс өлшемі</string>
     <string name="icons">Белгішелер</string>
     <string name="icons_page_summary">Пішіні, өлшемі, белгішелер жинақтары және хабарландыру белгілері.</string>
     <string name="icons_own">Қолданбалардың өз белгішелері</string>
@@ -265,6 +266,9 @@
     <string name="close">Жабу</string>
     <string name="all_changes">GitHub сайтындағы барлық өзгерістер</string>
     <string name="news_whats_new">Жаңартудан кейін параметрлер енді не өзгергенін көрсетеді.</string>
+    <string name="news_moving">Негізгі экрандағы қолданбаны немесе виджетті басып тұрып, қалаған жеріңізге сүйреңіз. Тізімдегі қолданбаны да негізгі экранға дәл солай сүйреуге болады.</string>
+    <string name="news_preview_size">Баптаулардағы алдын ала көріністің жанындағы жолақты тартып, оны үлкейтіңіз немесе кішірейтіңіз.</string>
+    <string name="news_sideways_letters">Телефон көлденең тұрғанда да әріптердің өз биіктігі мен орны бар.</string>
     <string name="news_previews">Параметрлер сіз өзгертіп жатқан экранның шағын көшірмесін бірден көрсетеді.</string>
     <string name="news_sideways">Көлденең экран параметрлері бұруды қоспай тұрып-ақ көрінеді. Ұсынылған мәндер жұлдызшамен белгіленген.</string>
     <string name="news_mixed">Аралас қолданбалар тізімінде жолдар мен тордың белгішелері енді бір сызықта және бірдей өлшемде.</string>

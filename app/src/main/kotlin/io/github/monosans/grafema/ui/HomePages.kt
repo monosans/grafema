@@ -60,6 +60,8 @@ class HomePages {
     /** Whether the user has turned to the second page. */
     val isAside: Boolean by derivedStateOf { position.roundToInt().mod(2) == 1 }
 
+    val isTurning: Boolean get() = scroll.isScrollInProgress
+
     /** Whether there are two. The second one stays until it is out of sight. */
     val areTwo: Boolean by derivedStateOf { hasAside || isAside || scroll.isScrollInProgress }
 

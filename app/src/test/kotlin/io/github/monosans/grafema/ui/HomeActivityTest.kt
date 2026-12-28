@@ -7,12 +7,15 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ActivityInfo
 import android.content.pm.LauncherApps
 import android.net.MailTo
 import android.net.Uri
 import android.os.Build
+import android.os.Looper
 import android.os.Process
 import android.provider.Settings
+import android.view.ViewGroup
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -22,6 +25,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertAll
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -29,7 +33,6 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -38,6 +41,7 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.longClick
@@ -57,9 +61,11 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.waitUntilExactlyOneExists
+import androidx.compose.ui.test.waitUntilNodeCount
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
 import androidx.core.view.WindowCompat
+import androidx.core.view.descendants
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
@@ -71,15 +77,19 @@ import io.github.monosans.grafema.data.ICON_SIZES
 import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
+import io.github.monosans.grafema.data.PREVIEW_SIZES
 import io.github.monosans.grafema.data.Placement
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.RailSide
+import io.github.monosans.grafema.data.Widget
+import io.github.monosans.grafema.data.WidgetView
 import io.github.monosans.grafema.data.backupOf
 import io.github.monosans.grafema.data.preferences
 import io.github.monosans.grafema.gestures.CAN_OWN_SETTINGS
 import io.github.monosans.grafema.gestures.GestureService
 import io.github.monosans.grafema.gestures.areGesturesOffered
 import io.github.monosans.grafema.launcherActivity
+import java.time.Duration
 import kotlin.math.abs
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -98,6 +108,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowRoleManager
 import org.robolectric.shadows.ShadowToast
+import org.robolectric.util.ReflectionHelpers
 
 /** Goes through the screens on the oldest and a recent Android. */
 @OptIn(ExperimentalTestApi::class)
@@ -425,7 +436,7 @@ class HomeActivityTest {
             compose.waitUntilAtLeastOneExists(hasText("Letters at the edge"), TIMEOUT)
             val letters = hasContentDescription("All apps")
             compose.onNode(letters).assertDoesNotExist()
-            val slider = compose.onNode(isSliderFor("Height")).performScrollTo()
+            val slider = compose.onAllNodes(isSliderFor("Height")).onFirst().performScrollTo()
             slider.performTouchInput {
                 down(center)
                 moveBy(Offset(-width / 4f, 0f))
@@ -446,7 +457,8 @@ class HomeActivityTest {
             compose.onNodeWithText("From the bottom of the screen to the top.").assertExists()
             launcher.setFit(isSideways = false) { copy(railHeight = 100) }
             val stuck = "At full height the letters have nowhere to move. Make them shorter first."
-            compose.waitUntilAtLeastOneExists(hasText(stuck), TIMEOUT)
+            // So it is from the start for a phone held sideways.
+            compose.waitUntilNodeCount(hasText(stuck), 2, TIMEOUT)
             compose.onAllNodesWithContentDescription("Position").assertAll(isNotEnabled())
         }
     }
@@ -489,6 +501,39 @@ class HomeActivityTest {
                 launcher.catalog.value?.preferences?.sideways?.columns == 3
             }
             assertEquals(6, launcher.catalog.value?.preferences?.columns)
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `the letters of a phone held sideways can be shorter`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LETTERS)).use {
+            compose.waitUntilNodeCount(isSliderFor("Height"), 2, TIMEOUT)
+            val heights = compose.onAllNodes(isSliderFor("Height"))
+            val positions = compose.onAllNodes(isSliderFor("Position"))
+            heights.onLast().assertIsNotEnabled()
+            compose.onNodeWithText("Turn on").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.rotate == true }
+            compose.waitUntil(TIMEOUT) {
+                compose
+                    .onAllNodes(isSliderFor("Height") and isEnabled())
+                    .fetchSemanticsNodes()
+                    .size == 2
+            }
+            positions.onLast().assertIsNotEnabled()
+            heights.onLast().performScrollTo().performTouchInput {
+                down(center)
+                moveBy(Offset(-width / 4f, 0f))
+                moveBy(Offset(-width.toFloat(), 0f))
+                up()
+            }
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.sideways?.railHeight == 70
+            }
+            positions.onLast().assertIsEnabled()
+            assertNull(launcher.catalog.value?.preferences?.railHeight)
         }
     }
 
@@ -560,6 +605,10 @@ class HomeActivityTest {
 
             fun nameOf(app: String) =
                 compose.onNodeWithText(app, useUnmergedTree = true).getUnclippedBoundsInRoot()
+            compose.waitUntil(TIMEOUT) {
+                nameOf("Aurora").right - nameOf("Atlas").right > 100.dp &&
+                    nameOf("Aurora").right > 1000.dp
+            }
             // What is left of the width beside the letters is an icon and the space around it.
             assertEquals(1172f - 24 - 60 - 16, nameOf("Aurora").right.value, 1f)
             assertEquals(420f, (nameOf("Aurora").right - nameOf("Atlas").right).value, 1f)
@@ -615,6 +664,47 @@ class HomeActivityTest {
             compose.onNodeWithTag(PREVIEW).assertIsDisplayed()
             // It is only there to look at.
             compose.onNodeWithText("Atlas").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `the preview gets larger until it has no more space`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setRotate(true)
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            compose.waitUntilAtLeastOneExists(hasContentDescription("Preview size"), TIMEOUT)
+            val bar = compose.onNodeWithContentDescription("Preview size")
+
+            fun height() = compose.onNodeWithTag(PREVIEW).fetchSemanticsNode().size.height
+
+            fun waitFor(size: Int) = compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.previewSize == size
+            }
+
+            fun pull(distance: Float) = bar.performTouchInput {
+                down(center)
+                repeat(20) { moveBy(Offset(0f, distance / 20)) }
+                up()
+            }
+            val usual = height()
+            pull(600f)
+            waitFor(PREVIEW_SIZES.last)
+            assertTrue(height() > usual * 3 / 2)
+            pull(-900f)
+            waitFor(PREVIEW_SIZES.first)
+            assertTrue(height() < usual)
+            // Those who find it hard to pull can tap.
+            bar.performClick()
+            waitFor(PREVIEW_SIZES.last)
+            bar.performClick()
+            waitFor(0)
+            // The other way of holding the phone is as wide as the page already.
+            compose.onNodeWithContentDescription("Turn the preview").performClick()
+            compose.waitForIdle()
+            bar.performClick()
+            waitFor(PREVIEW_SIZES.first)
         }
     }
 
@@ -793,32 +883,34 @@ class HomeActivityTest {
         }
     }
 
+    private fun addWidget(id: Int) {
+        val application = RuntimeEnvironment.getApplication()
+        val info =
+            AppWidgetProviderInfo().apply {
+                provider = ComponentName(application, "Widget$id")
+                initialLayout = android.R.layout.simple_list_item_1
+                minWidth = 300
+                minHeight = 200
+            }
+        val receiver = ActivityInfo().apply { nonLocalizedLabel = "Widget $id" }
+        ReflectionHelpers.setField(info, "providerInfo", receiver)
+        shadowOf(AppWidgetManager.getInstance(application)).addBoundWidget(id, info)
+        launcher.addWidget(id)
+    }
+
     @Test
     fun `widgets without apps scroll one below the other before the list opens`() {
         install("Atlas")
         skipIntroduction()
-        val application = RuntimeEnvironment.getApplication()
-        val manager = shadowOf(AppWidgetManager.getInstance(application))
         ActivityScenario.launch(HomeActivity::class.java).use {
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
-            fun add(id: Int) {
-                val info =
-                    AppWidgetProviderInfo().apply {
-                        provider = ComponentName(application, "Widget$id")
-                        initialLayout = android.R.layout.simple_list_item_1
-                        minWidth = 300
-                        minHeight = 200
-                    }
-                manager.addBoundWidget(id, info)
-                launcher.addWidget(id)
-            }
             val board =
                 SemanticsMatcher("scrolls down") {
                     it.config
                         .getOrNull(SemanticsProperties.VerticalScrollAxisRange)
                         ?.let { range -> range.maxValue() > 0 } == true
                 }
-            for (id in 1..3) add(id)
+            for (id in 1..3) addWidget(id)
             compose.waitUntilAtLeastOneExists(board, TIMEOUT)
             fun range() = compose
                 .onNode(board)
@@ -828,7 +920,7 @@ class HomeActivityTest {
             // All three are there and need more than the screen.
             compose.waitUntil(TIMEOUT) { range().maxValue() > 220 }
             // A new one comes into sight by itself.
-            add(4)
+            addWidget(4)
             compose.waitUntil(TIMEOUT) { range().maxValue() > 220 * 2 && left() == 0f }
             val inList = hasText("A") and isHeading()
 
@@ -990,6 +1082,7 @@ class HomeActivityTest {
             // The other row is for a phone held sideways.
             compose.onAllNodesWithText("5").onFirst().performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) { columns() == 5 }
+            compose.waitUntilAtLeastOneExists(hasText("4"), TIMEOUT)
             compose.onAllNodesWithText("4").onFirst().performClick()
             compose.waitUntil(TIMEOUT) { columns() == null }
             compose
@@ -1102,7 +1195,7 @@ class HomeActivityTest {
                 up()
             }
             compose.waitUntil(TIMEOUT) { favorites() == listOf("Travel", "Lucky App") }
-            compose.onNodeWithText("Done").performClick()
+            compose.onNodeWithContentDescription("Done").performClick()
             compose.waitUntilDoesNotExist(hasContentDescription("Move right"), TIMEOUT)
 
             compose.onNodeWithText("Travel").performTouchInput { longClick() }
@@ -1112,6 +1205,129 @@ class HomeActivityTest {
             compose.onNodeWithText("Delete folder").performClick()
             compose.waitUntil(TIMEOUT) { favorites() == listOf("Atlas", "Lucky App") }
             assertEquals(3, launcher.catalog.value?.apps?.size)
+        }
+    }
+
+    @Test
+    fun `an app that is held goes along with the finger`() {
+        val names = listOf("Atlas", "Lucky App", "Maps")
+        install(*names.toTypedArray())
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 3 }
+            for (app in launcher.catalog.value!!.apps) launcher.setFavorite(app.key, true)
+            compose.waitUntil(TIMEOUT) { favorites() == names }
+            compose.waitUntilAtLeastOneExists(hasText("Maps"), TIMEOUT)
+            val atlas = compose.onNodeWithText("Atlas")
+            atlas.performTouchInput {
+                down(center)
+                advanceEventTime(viewConfiguration.longPressTimeoutMillis + 100)
+                move()
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Remove from home screen"), TIMEOUT)
+            compose.onNodeWithText("Maps").performTouchInput {
+                repeat(2) { moveBy(Offset(0f, height.toFloat())) }
+            }
+            compose.waitUntilDoesNotExist(hasText("Remove from home screen"), TIMEOUT)
+            // The letters stay, since there are no arrows to make room for.
+            compose.onNodeWithContentDescription("All apps").assertExists()
+            compose.onNodeWithContentDescription("Move up").assertDoesNotExist()
+            compose.onNodeWithText("Maps").performTouchInput {
+                moveBy(Offset(0f, 1f))
+                up()
+            }
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Lucky App", "Maps", "Atlas") }
+            compose.waitUntilDoesNotExist(isSelected(), TIMEOUT)
+        }
+    }
+
+    /** Without the menu in front of it. */
+    private fun screen() = compose.onAllNodes(isRoot()).onFirst()
+
+    @Test
+    fun `an app from the list can be dragged to the home screen`() {
+        install("Atlas", "Lucky", "Maps")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 3 }
+            for (app in launcher.catalog.value!!.apps) {
+                if (app.name != "Lucky") launcher.setFavorite(app.key, true)
+            }
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Atlas", "Maps") }
+            compose.onNodeWithContentDescription("All apps").performClick()
+            val inList = hasText("L") and isHeading()
+            compose.waitUntilAtLeastOneExists(inList, TIMEOUT)
+            compose.waitForIdle()
+            val start = compose.onNodeWithText("Lucky").fetchSemanticsNode().boundsInRoot.center
+            screen().performTouchInput {
+                down(start)
+                advanceEventTime(viewConfiguration.longPressTimeoutMillis + 100)
+                move()
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Add to home screen"), TIMEOUT)
+            screen().performTouchInput { moveBy(Offset(0f, 200f)) }
+            compose.waitUntilDoesNotExist(inList, TIMEOUT)
+            compose.waitForIdle()
+            val maps = compose.onNodeWithText("Maps").fetchSemanticsNode().boundsInRoot.center
+            screen().performTouchInput { moveTo(maps) }
+            compose.waitForIdle()
+            // Nothing is saved before the finger lets go.
+            assertEquals(listOf("Atlas", "Maps"), favorites())
+            screen().performTouchInput { up() }
+            // Only then does the main thread get to save it.
+            compose.waitForIdle()
+            compose.waitUntil(TIMEOUT) { favorites()?.contains("Lucky") == true }
+            assertEquals(3, favorites()?.size)
+            compose.waitUntilDoesNotExist(isSelected(), TIMEOUT)
+            compose.onNodeWithText("Lucky").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `a widget that is held goes along with the finger`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
+            for (id in 1..2) addWidget(id)
+            fun order() = launcher.catalog.value?.preferences?.widgets?.map(Widget::id)
+            compose.waitUntil(TIMEOUT) { order() == listOf(1, 2) }
+            compose.waitForIdle()
+            val views = mutableMapOf<Int, WidgetView>()
+
+            fun carryTo(target: Int, from: Int) {
+                it.onActivity { home ->
+                    (home.window.decorView as ViewGroup)
+                        .descendants
+                        .filterIsInstance<WidgetView>()
+                        .associateByTo(views, WidgetView::getAppWidgetId)
+                }
+
+                fun placeOf(id: Int): Offset {
+                    val view = views.getValue(id)
+                    val (x, y) = IntArray(2).also(view::getLocationInWindow)
+                    return Offset(x + view.width / 2f, y + view.height / 2f)
+                }
+                val end = placeOf(target)
+                screen().performTouchInput { down(placeOf(from)) }
+                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+                compose.waitUntilAtLeastOneExists(hasText("Remove from home screen"), TIMEOUT)
+                screen().performTouchInput { moveTo(end) }
+                compose.waitUntilDoesNotExist(hasText("Remove from home screen"), TIMEOUT)
+                compose.waitForIdle()
+                assertEquals(listOf(1, 2), order())
+            }
+            carryTo(2, from = 1)
+            // As when the system takes over the finger.
+            screen().performTouchInput { cancel() }
+            compose.waitForIdle()
+            assertEquals(listOf(1, 2), order())
+
+            carryTo(2, from = 1)
+            screen().performTouchInput { up() }
+            // Only then does the main thread get to save it.
+            compose.waitForIdle()
+            compose.waitUntil(TIMEOUT) { order() == listOf(2, 1) }
         }
     }
 
@@ -1370,5 +1586,6 @@ class HomeActivityTest {
     }
 
     /** The number next to it has the same name. */
-    private fun isSliderFor(title: String) = hasContentDescription(title) and !hasSetTextAction()
+    private fun isSliderFor(title: String) = hasContentDescription(title) and
+        SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)
 }

@@ -221,6 +221,7 @@
     <string name="recommended_value">Recomendado: %s</string>
     <string name="recommended">Recomendado para esta pantalla</string>
     <string name="turn_preview">Girar la vista previa</string>
+    <string name="preview_size">Tamaño de la vista previa</string>
     <string name="icons">Iconos</string>
     <string name="icons_page_summary">Forma, tamaño, paquetes de iconos y puntos de notificación.</string>
     <string name="icons_own">Iconos originales de las aplicaciones</string>
@@ -265,6 +266,9 @@
     <string name="close">Cerrar</string>
     <string name="all_changes">Todos los cambios en GitHub</string>
     <string name="news_whats_new">Tras una actualización, los ajustes muestran ahora qué ha cambiado.</string>
+    <string name="news_moving">Mantén pulsada una app o un widget en la pantalla de inicio y arrástralo a donde quieras. También puedes llevar allí una app de la lista de la misma manera.</string>
+    <string name="news_preview_size">Tira de la barra junto a la vista previa de los ajustes para agrandarla o reducirla.</string>
+    <string name="news_sideways_letters">Las letras también tienen su propia altura y posición con el teléfono en horizontal.</string>
     <string name="news_previews">Los ajustes muestran una pequeña imagen en vivo de lo que cambias.</string>
     <string name="news_sideways">Puedes ver los ajustes para el modo horizontal antes de activar el giro. Una estrella marca los valores recomendados.</string>
     <string name="news_mixed">En la lista mixta de apps, los iconos de listas y cuadrículas ahora están alineados y tienen el mismo tamaño.</string>

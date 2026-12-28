@@ -6,8 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -25,16 +23,23 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -45,6 +50,7 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
@@ -57,6 +63,8 @@ import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Icons
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.isTablet
+import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.filterNotNull
 
 /**
  * The apps on the home screen, one below the other or in a grid. They glide to their
@@ -64,6 +72,7 @@ import io.github.monosans.grafema.data.isTablet
  *
  * @param mover Lets the user change the order instead of opening the apps.
  * @param columns How many stand side by side, or null for as many as fit.
+ * @param carried What a finger takes along. The [mover] is for the same app then.
  */
 @Composable
 fun Apps(
@@ -74,7 +83,8 @@ fun Apps(
     onMenu: (App) -> Unit,
     modifier: Modifier = Modifier,
     mover: Mover? = null,
-    columns: Int? = null
+    columns: Int? = null,
+    carried: Carried? = null
 ) {
     val grid = catalog.preferences.grid
     val icons = catalog.icons
@@ -85,8 +95,12 @@ fun Apps(
         // Many columns on a narrow screen leave less than the icons ask for.
         val iconSize = minOf(icons.size.dp, iconRoom(count, maxWidth))
         val cells = AppCells(count, width, appHeight(catalog, iconSize))
-        val drag = if (mover == null) Modifier else Modifier.dragWith(mover, cells)
-        Box(Modifier.size(width, cells.height * cells.rowsOf(apps.size)).then(drag)) {
+        Box(
+            Modifier
+                .size(width, cells.height * cells.rowsOf(apps.size))
+                .dragWith(mover.takeIf { carried == null }, cells)
+                .makesWayFor(carried, mover, cells)
+        ) {
             apps.forEachIndexed { index, app ->
                 key(app.key) {
                     val place by animateValueAsState(cells.placeOf(index), DpOffset.VectorConverter)
@@ -96,11 +110,26 @@ fun Apps(
                             .size(cells.width, cells.height)
                     val click = { if (mover == null) onOpen(app) else mover.onPick(app) }
                     val hold = { if (mover == null) onMenu(app) else mover.onPick(app) }
-                    val looks = if (mover == null) modifier else modifier.lookOf(app, mover)
+                    val taken = carried?.takeIf { app.key == mover?.key }
+                    val looks = if (mover == null) modifier else modifier.lookOf(app, mover, taken)
+                    val onIconPlaced =
+                        taken?.let {
+                            { icon: LayoutCoordinates -> it.slot = icon.boundsWithoutClip() }
+                        }
                     if (grid) {
-                        AppTile(app, icons, iconSize, color, click, hold, looks, hasName)
+                        AppTile(
+                            app,
+                            icons,
+                            iconSize,
+                            color,
+                            click,
+                            hold,
+                            looks,
+                            hasName,
+                            onIconPlaced
+                        )
                     } else {
-                        AppRow(app, icons, color, click, hold, looks)
+                        AppRow(app, icons, color, click, hold, looks, onIconPlaced = onIconPlaced)
                     }
                 }
             }
@@ -122,52 +151,85 @@ private fun KeepInSight(place: DpOffset, cells: AppCells) {
     LaunchedEffect(place) { requester.bringIntoView() }
 }
 
-/** The app that moves stands out from the others. */
+/**
+ * The app that moves stands out from the others.
+ *
+ * @param taken The app itself in the hand, which leaves only a trace here.
+ */
 @Composable
-private fun Modifier.lookOf(app: App, mover: Mover): Modifier {
+private fun Modifier.lookOf(app: App, mover: Mover, taken: Carried?): Modifier {
     val isMoving = app.key == mover.key
     val plate = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
     return zIndex(if (isMoving) 1f else 0f)
         .semantics { selected = isMoving }
         .then(
-            if (isMoving) {
-                Modifier.background(plate, MaterialTheme.shapes.large)
+            if (isMoving) Modifier.clip(MaterialTheme.shapes.large).background(plate) else Modifier
+        ).then(
+            if (taken == null) {
+                Modifier
             } else {
-                Modifier.alpha(0.6f)
+                Modifier.graphicsLayer { alpha = 1f - (1f - TRACE) * taken.share }
             }
         )
 }
 
-/** Only the picked app follows a finger, so that a finger on the others still scrolls. */
+/**
+ * Takes the picked app along with a finger that begins on it or has held it to pick it. A finger on
+ * the others still scrolls.
+ */
 @Composable
-private fun Modifier.dragWith(mover: Mover, cells: AppCells): Modifier {
+private fun Modifier.dragWith(mover: Mover?, cells: AppCells): Modifier {
     val currentMover by rememberUpdatedState(mover)
     val haptics = LocalHapticFeedback.current
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     return pointerInput(cells, isLtr) {
         awaitEachGesture {
-            fun cellAt(position: Offset): Int {
-                val x = if (isLtr) position.x else size.width - position.x
-                return cells.indexAt(x.toDp(), position.y.toDp(), currentMover.apps.size)
-            }
-
-            val down = awaitFirstDown(requireUnconsumed = false)
-            if (cellAt(down.position) != currentMover.index) return@awaitEachGesture
-            val start =
-                awaitTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
-                    ?: return@awaitEachGesture
-            var last = currentMover.index
-            drag(start.id) {
-                it.consume()
-                val cell = cellAt(it.position)
-                if (cell == last) return@drag
+            val down = awaitFirstDown(requireUnconsumed = false, PointerEventPass.Initial)
+            val start = leaves(down) ?: return@awaitEachGesture
+            val first = cells.indexAt(down.position, size.width, isLtr, this)
+            if (first != currentMover?.index) return@awaitEachGesture
+            start.consume()
+            var last = first
+            while (true) {
+                val change = nextOf(down) ?: break
+                change.consume()
+                val mover = currentMover ?: continue
+                val cell =
+                    cells
+                        .indexAt(change.position, size.width, isLtr, this)
+                        .coerceAtMost(mover.apps.lastIndex)
+                if (cell == last) continue
                 last = cell
                 haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-                currentMover.onMove(cell)
+                mover.onMove(cell)
             }
-            currentMover.onSave()
+            currentMover?.onSave()
         }
     }
+}
+
+/** Has the app that a finger [carried] here stand below that finger. */
+@Composable
+private fun Modifier.makesWayFor(carried: Carried?, mover: Mover?, cells: AppCells): Modifier {
+    if (carried == null || mover == null) return this
+    val currentMover by rememberUpdatedState(mover)
+    val haptics = LocalHapticFeedback.current
+    val density = LocalDensity.current
+    val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    var bounds by remember { mutableStateOf<Rect?>(null) }
+    LaunchedEffect(carried, cells, density, isLtr) {
+        snapshotFlow {
+            bounds?.takeUnless { carried.isDropped }?.let {
+                cells.indexAt(carried.at - it.topLeft, it.width.roundToInt(), isLtr, density)
+            }
+        }.filterNotNull().collect { wanted ->
+            val cell = wanted.coerceAtMost(currentMover.apps.lastIndex)
+            if (cell == currentMover.index) return@collect
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+            currentMover.onMove(cell)
+        }
+    }
+    return onGloballyPositioned { bounds = it.boundsWithoutClip() }
 }
 
 /** Where the apps are. */
@@ -179,11 +241,14 @@ private data class AppCells(val columns: Int, val total: Dp, val height: Dp) {
 
     fun placeOf(index: Int) = DpOffset(side + width * (index % columns), height * (index / columns))
 
-    fun indexAt(x: Dp, y: Dp, count: Int): Int {
-        val column = ((x - side) / width).toInt().coerceIn(0, columns - 1)
-        val row = (y / height).toInt().coerceAtLeast(0)
-        return (row * columns + column).coerceAtMost(count - 1)
-    }
+    /** @param total How wide all of it is, in pixels like the [position]. */
+    fun indexAt(position: Offset, total: Int, isLtr: Boolean, density: Density): Int =
+        with(density) {
+            val x = if (isLtr) position.x else total - position.x
+            val column = ((x.toDp() - side) / width).toInt().coerceIn(0, columns - 1)
+            val row = (position.y.toDp() / height).toInt().coerceAtLeast(0)
+            row * columns + column
+        }
 }
 
 /** How high [count] apps get in [Apps] of this [width]. */
@@ -301,7 +366,10 @@ private fun nameStyle(): TextStyle = MaterialTheme.typography.run {
     }
 }
 
-/** @param hasName Whether its name stands below the icon for all to see. */
+/**
+ * @param hasName Whether its name stands below the icon for all to see.
+ * @param onIconPlaced Gets to know where the icon is whenever that changes.
+ */
 @Composable
 fun AppTile(
     app: App,
@@ -311,7 +379,8 @@ fun AppTile(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
-    hasName: Boolean = true
+    hasName: Boolean = true,
+    onIconPlaced: ((LayoutCoordinates) -> Unit)? = null
 ) {
     val description = if (hasName) {
         Modifier
@@ -329,7 +398,7 @@ fun AppTile(
             .padding(TILE_PADDING, TILE_GAP / 2),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        AppIcon(app, icons, size = size)
+        AppIcon(app, icons, onIconPlaced?.let(Modifier::onGloballyPositioned) ?: Modifier, size)
         if (hasName) {
             Text(
                 app.name,
@@ -344,6 +413,9 @@ fun AppTile(
 }
 
 val MAX_LIST = 420.dp
+
+/** How much of an app shows in the place it would take. */
+private const val TRACE = 0.4f
 private val MAX_GRID = 640.dp
 private val MAX_TABLET_GRID = 840.dp
 

@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Widget
+import io.github.monosans.grafema.data.WidgetSizes
 import io.github.monosans.grafema.data.Widgets
 import kotlin.math.roundToInt
 
@@ -58,24 +60,33 @@ fun WidgetBoard(
         val room = maxHeight
         val isWide = maxWidth >= MAX_ROW * 2
         val width = minOf(maxWidth, MAX_ROW)
-        val heights = heightsOf(shown, sizes)
+        val sizeOf = shown.map(Widget::id).zip(sizes).toMap()
         val rows = rowsOf(shown, sizes)
-        val rowHeights = rows.map { it.maxOf(heights::get) }
+        val rowHeights = rowHeightsOf(shown, sizes)
         val columns = columnsOf(rowHeights, isWide)
-        val places = columns.map { it.map(rows::get) }
-        val boxes = boxesOf(shown, sizes, heights, width)
-        val spots = spotsOf(places, boxes, width) { placeOf(it, shown) ?: rowPlace }
-        val currentSpots = rememberGlidingSpots(shown, boxes, spots, width)
         val density = LocalDensity.current
-        val taken =
-            with(density) { headerHeight.toDp() } + PADDING_ABOVE + PADDING_BELOW +
-                columns.maxOf { column -> column.fold(0.dp) { sum, row -> sum + rowHeights[row] } }
+        val free = room - with(density) { headerHeight.toDp() } - PADDING_ABOVE - PADDING_BELOW
+        val arrange = { order: List<Widget>, orderSizes: List<WidgetSizes> ->
+            arrangedInColumns(order, orderSizes, room, free, width, isWide, rowPlace)
+        }
+        val arranged = arrange(shown, sizes)
+        val places = arranged.places
+        val boxes = arranged.boxes
+        val spots = arranged.spots
+        val currentSpots = rememberGlidingSpots(shown, boxes, spots, width)
         SideEffect {
-            area.room = room - WIDGET_GAP
+            area.room = arranged.most - WIDGET_GAP
             area.places = places
             area.spans = spansOf(spots, boxes)
             area.pagesFor = null
-            if (area === state.homeWidgets) state.hasSpareHeight = room - taken > WIDGET_GAP
+            area.arrange = { order ->
+                order.mapNotNull { sizeOf[it.id] }.takeIf { it.size == order.size }?.let {
+                    arrange(order, it)
+                }
+            }
+            area.pageInSight = { 0 }
+            area.turn = { false }
+            if (area === state.homeWidgets) state.hasSpareHeight = arranged.spare > WIDGET_GAP
         }
         val scroll = area.scroll
         val resized = state.menuWidget?.takeIf { state.isResizing }
@@ -91,7 +102,7 @@ fun WidgetBoard(
         LaunchedEffect(followed, topPixels) { topPixels?.let { scroll.animateScrollTo(it) } }
         var known by remember { mutableIntStateOf(shown.size) }
         LaunchedEffect(shown.size) {
-            if (shown.size > known) {
+            if (shown.size > known && state.carried == null) {
                 // The new widget has to be there first.
                 withFrameNanos {}
                 // It comes last, but the other column may reach further down.
@@ -105,12 +116,19 @@ fun WidgetBoard(
             Modifier
                 .fillMaxSize()
                 .showsMore(scroll, color)
+                .scrollsFor(state.carried, scroll)
                 // Without the check a page that fits would still stretch under a finger.
                 .verticalScroll(scroll, enabled = scroll.maxValue > 0),
             arrangement
         ) {
             Column(
-                Modifier.fillMaxWidth().onSizeChanged { headerHeight = it.height },
+                Modifier
+                    .fillMaxWidth()
+                    .onSizeChanged { headerHeight = it.height }
+                    .onGloballyPositioned {
+                        area.top =
+                            it.boundsWithoutClip().bottom + with(density) { PADDING_ABOVE.toPx() }
+                    },
                 horizontalAlignment = rememberGlidingAlignment(columnPlace)
             ) { header() }
             Column(
@@ -128,11 +146,47 @@ fun WidgetBoard(
                     widgets = widgets,
                     state = state,
                     modifier =
-                        Modifier.padding(top = PADDING_ABOVE, bottom = PADDING_BELOW + sheetSpace)
+                        Modifier
+                            .padding(top = PADDING_ABOVE, bottom = PADDING_BELOW + sheetSpace)
+                            .onGloballyPositioned { area.bounds = it.boundsWithoutClip() }
                 )
             }
         }
     }
+}
+
+private fun rowHeightsOf(shown: List<Widget>, sizes: List<WidgetSizes>): List<Dp> {
+    val heights = heightsOf(shown, sizes)
+    return rowsOf(shown, sizes).map { it.maxOf(heights::get) }
+}
+
+/**
+ * @param most How high one of the widgets [shown] can be.
+ * @param room How much of the height they can take without a need to scroll.
+ */
+private fun arrangedInColumns(
+    shown: List<Widget>,
+    sizes: List<WidgetSizes>,
+    most: Dp,
+    room: Dp,
+    width: Dp,
+    isWide: Boolean,
+    place: Place
+): Arranged {
+    val rows = rowsOf(shown, sizes)
+    val heights = rowHeightsOf(shown, sizes)
+    val columns = columnsOf(heights, isWide)
+    val places = columns.map { it.map(rows::get) }
+    val boxes = boxesOf(shown, sizes, heightsOf(shown, sizes), width)
+    val height = columns.maxOf { column -> column.fold(0.dp) { sum, row -> sum + heights[row] } }
+    return Arranged(
+        places = places,
+        boxes = boxes,
+        spots = spotsOf(places, boxes, width) { placeOf(it, shown) ?: place },
+        height = height,
+        most = most,
+        spare = room - height
+    )
 }
 
 /** The first item stays at the top, the second goes [lowness] of the way from it to the bottom. */

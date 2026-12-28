@@ -221,6 +221,7 @@
     <string name="recommended_value">Recomendado: %s</string>
     <string name="recommended">Recomendado para esta tela</string>
     <string name="turn_preview">Girar a prévia</string>
+    <string name="preview_size">Tamanho da prévia</string>
     <string name="icons">Ícones</string>
     <string name="icons_page_summary">Formato, tamanho, pacotes de ícones e pontos de notificação.</string>
     <string name="icons_own">Ícones originais dos apps</string>
@@ -265,6 +266,9 @@
     <string name="close">Fechar</string>
     <string name="all_changes">Todas as mudanças no GitHub</string>
     <string name="news_whats_new">Depois de uma atualização, as configurações agora mostram o que mudou.</string>
+    <string name="news_moving">Segure um app ou widget na tela inicial e arraste para onde quiser. Um app da lista também pode ir para lá do mesmo jeito.</string>
+    <string name="news_preview_size">Puxe a barra perto da prévia nas configurações para aumentar ou diminuir o tamanho dela.</string>
+    <string name="news_sideways_letters">As letras também têm altura e posição próprias com o celular na horizontal.</string>
     <string name="news_previews">As configurações mostram uma pequena imagem ao vivo do que você muda.</string>
     <string name="news_sideways">Você vê as configurações para a tela na horizontal antes de ativar a rotação. Uma estrela marca os valores recomendados.</string>
     <string name="news_mixed">Na lista mista de apps, os ícones das listas e das grades agora estão alinhados e têm o mesmo tamanho.</string>

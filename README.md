@@ -36,7 +36,7 @@ Most phones have apps named in more than one language, and an A–Z list splits 
 - **Folders.** Each one goes on the home screen, in the app list or both. The list can leave out the apps that are in a folder.
 - **Hidden apps.** They stay on the phone and open from the settings.
 - **Shortcuts.** Web pages, chats and anything else your apps add to the home screen get their own letters. Each one goes on the home screen, in the list or both.
-- **Moving apps.** Right on the home screen, with plain buttons or by dragging.
+- **Moving things.** Hold an app or a widget and drag it, also from the list to the home screen. Plain buttons do the same.
 - **Widgets.** Side by side or one below the other, with or without apps. Hold one to pull it to the size you like.
 - **A page for widgets.** Swipe the home screen left or right to see it. It appears once you put a widget there and holds as many as you like.
 - **Clock.** In the size and weight you like, on the left, in the middle or on the right.

@@ -221,6 +221,7 @@
     <string name="recommended_value">แนะนำ: %s</string>
     <string name="recommended">แนะนำสำหรับหน้าจอนี้</string>
     <string name="turn_preview">หมุนตัวอย่าง</string>
+    <string name="preview_size">ขนาดตัวอย่าง</string>
     <string name="icons">ไอคอน</string>
     <string name="icons_page_summary">รูปทรง ขนาด ชุดไอคอน และเครื่องหมายจุดแสดงการแจ้งเตือน</string>
     <string name="icons_own">ไอคอนของแอปเอง</string>
@@ -265,6 +266,9 @@
     <string name="close">ปิด</string>
     <string name="all_changes">การเปลี่ยนแปลงทั้งหมดบน GitHub</string>
     <string name="news_whats_new">หลังอัปเดต การตั้งค่าจะแสดงว่ามีอะไรเปลี่ยนไป</string>
+    <string name="news_moving">แตะแอปหรือวิดเจ็ตบนหน้าจอหลักค้างไว้แล้วลากไปยังที่ที่ต้องการ แอปจากรายการก็ลากมาไว้ที่หน้าจอหลักได้แบบเดียวกัน</string>
+    <string name="news_preview_size">ดึงแถบข้างตัวอย่างในการตั้งค่าเพื่อขยายหรือย่อตัวอย่าง</string>
+    <string name="news_sideways_letters">ตัวอักษรมีความสูงและตำแหน่งของตัวเองเมื่อถือโทรศัพท์แนวนอนด้วย</string>
     <string name="news_previews">การตั้งค่าแสดงภาพสดขนาดเล็กของสิ่งที่คุณเปลี่ยน</string>
     <string name="news_sideways">คุณเห็นการตั้งค่าสำหรับแนวนอนได้ก่อนเปิดการหมุน ดาวแสดงค่าที่แนะนำ</string>
     <string name="news_mixed">ในรายการแอปแบบผสม ไอคอนของรายการและตารางอยู่ในแนวเดียวกันและมีขนาดเท่ากันแล้ว</string>

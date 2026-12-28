@@ -221,6 +221,7 @@
     <string name="recommended_value">建議：%s</string>
     <string name="recommended">適合此螢幕的建議值</string>
     <string name="turn_preview">旋轉預覽</string>
+    <string name="preview_size">預覽大小</string>
     <string name="icons">圖示</string>
     <string name="icons_page_summary">形狀、大小、圖示包和通知圓點。</string>
     <string name="icons_own">應用程式原本的圖示</string>
@@ -265,6 +266,9 @@
     <string name="close">關閉</string>
     <string name="all_changes">GitHub 上的所有變更</string>
     <string name="news_whats_new">更新後，設定中會顯示有哪些變化。</string>
+    <string name="news_moving">在主畫面上按住應用程式或小工具，直接拖到想要的位置。清單中的應用程式也可以這樣拖到主畫面。</string>
+    <string name="news_preview_size">拖動設定中預覽旁的橫條，可以放大或縮小預覽。</string>
+    <string name="news_sideways_letters">手機橫放時，字母也有單獨的高度和位置。</string>
     <string name="news_previews">設定中會即時顯示您所變更內容的縮圖。</string>
     <string name="news_sideways">開啟旋轉之前就能看到橫向設定。星號標示建議值。</string>
     <string name="news_mixed">在混合應用程式清單中，清單和格狀的圖示現在對齊且大小一致。</string>

@@ -221,6 +221,7 @@
     <string name="recommended_value">Empfohlen: %s</string>
     <string name="recommended">Für diesen Bildschirm empfohlen</string>
     <string name="turn_preview">Vorschau drehen</string>
+    <string name="preview_size">Größe der Vorschau</string>
     <string name="icons">Symbole</string>
     <string name="icons_page_summary">Form, Größe, Symbolpakete und Benachrichtigungspunkte.</string>
     <string name="icons_own">Originalsymbole der Apps</string>
@@ -265,6 +266,9 @@
     <string name="close">Schließen</string>
     <string name="all_changes">Alle Änderungen auf GitHub</string>
     <string name="news_whats_new">Nach einem Update zeigen die Einstellungen jetzt, was sich geändert hat.</string>
+    <string name="news_moving">Halte eine App oder ein Widget auf dem Startbildschirm und zieh es dorthin, wo du es haben willst. Genauso kommt eine App aus der Liste auf den Startbildschirm.</string>
+    <string name="news_preview_size">Zieh an der Leiste bei der Vorschau in den Einstellungen, um sie größer oder kleiner zu machen.</string>
+    <string name="news_sideways_letters">Auch im Querformat haben die Buchstaben auf dem Handy jetzt eine eigene Höhe und Position.</string>
     <string name="news_previews">Die Einstellungen zeigen ein kleines Live-Bild von dem, was du änderst.</string>
     <string name="news_sideways">Du siehst die Einstellungen für das Querformat, bevor du das Drehen aktivierst. Ein Stern markiert die empfohlenen Werte.</string>
     <string name="news_mixed">In der gemischten App-Liste stehen die Symbole von Listen und Rastern jetzt in einer Linie und sind gleich groß.</string>

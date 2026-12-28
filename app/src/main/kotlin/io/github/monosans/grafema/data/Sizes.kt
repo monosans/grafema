@@ -55,6 +55,12 @@ const val LOCK_SCREEN_CLOCK = 86
 /** How much of the screen may catch a swipe back, in dp. The setting of Android ends at 40 as well. */
 val EDGE_WIDTHS = 12..40
 
+/**
+ * How much larger than usual the previews in the settings can be, in percent of the height of the
+ * screen.
+ */
+val PREVIEW_SIZES = -16..24
+
 /** What people know from Xiaomi's own gestures. */
 const val XIAOMI_EDGE = 18
 

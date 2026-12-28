@@ -221,6 +221,7 @@
     <string name="recommended_value">موصى به: %s</string>
     <string name="recommended">موصى به لهذه الشاشة</string>
     <string name="turn_preview">تدوير المعاينة</string>
+    <string name="preview_size">حجم المعاينة</string>
     <string name="icons">الرموز</string>
     <string name="icons_page_summary">الشكل والحجم وحِزم الرموز ونقاط الإشعارات.</string>
     <string name="icons_own">رموز التطبيقات الأصلية</string>
@@ -265,6 +266,9 @@
     <string name="close">إغلاق</string>
     <string name="all_changes">جميع التغييرات على GitHub</string>
     <string name="news_whats_new">بعد كل تحديث تعرض الإعدادات الآن ما الذي تغيّر.</string>
+    <string name="news_moving">اضغط مطولًا على تطبيق أو تطبيق مصغّر في الشاشة الرئيسية واسحبه إلى المكان الذي تريده. ويمكنك سحب تطبيق من القائمة إليها بالطريقة نفسها.</string>
+    <string name="news_preview_size">اسحب الشريط بجانب المعاينة في الإعدادات لتكبيرها أو تصغيرها.</string>
+    <string name="news_sideways_letters">للحروف الآن ارتفاع وموضع خاصان أيضًا عندما يكون الهاتف أفقيًا.</string>
     <string name="news_previews">تعرض الإعدادات صورة حية مصغرة لما تغيّره.</string>
     <string name="news_sideways">يمكنك رؤية إعدادات الوضع الأفقي قبل تفعيل الدوران. تشير النجمة إلى القيم الموصى بها.</string>
     <string name="news_mixed">في قائمة التطبيقات المختلطة، أصبحت أيقونات القوائم والشبكات على خط واحد وبالحجم نفسه.</string>

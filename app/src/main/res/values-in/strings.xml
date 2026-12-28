@@ -221,6 +221,7 @@
     <string name="recommended_value">Disarankan: %s</string>
     <string name="recommended">Disarankan untuk layar ini</string>
     <string name="turn_preview">Putar pratinjau</string>
+    <string name="preview_size">Ukuran pratinjau</string>
     <string name="icons">Ikon</string>
     <string name="icons_page_summary">Bentuk, ukuran, paket ikon, dan titik notifikasi.</string>
     <string name="icons_own">Ikon asli aplikasi</string>
@@ -265,6 +266,9 @@
     <string name="close">Tutup</string>
     <string name="all_changes">Semua perubahan di GitHub</string>
     <string name="news_whats_new">Setelah pembaruan, setelan kini menampilkan apa yang berubah.</string>
+    <string name="news_moving">Tahan aplikasi atau widget di layar utama lalu seret ke tempat yang Anda mau. Aplikasi dari daftar juga bisa dibawa ke sana dengan cara yang sama.</string>
+    <string name="news_preview_size">Tarik garis di dekat pratinjau di setelan untuk memperbesar atau memperkecilnya.</string>
+    <string name="news_sideways_letters">Huruf kini punya tinggi dan posisi sendiri juga saat ponsel dipegang mendatar.</string>
     <string name="news_previews">Setelan menampilkan gambar kecil langsung dari yang Anda ubah.</string>
     <string name="news_sideways">Setelan untuk layar mendatar terlihat sebelum rotasi diaktifkan. Bintang menandai nilai yang disarankan.</string>
     <string name="news_mixed">Dalam daftar campuran, ikon daftar dan kisi kini sejajar dan berukuran sama.</string>

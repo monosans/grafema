@@ -221,6 +221,7 @@
     <string name="recommended_value">Препоручено: %s</string>
     <string name="recommended">Препоручено за овај екран</string>
     <string name="turn_preview">Ротирај преглед</string>
+    <string name="preview_size">Величина прегледа</string>
     <string name="icons">Иконе</string>
     <string name="icons_page_summary">Облик, величина, пакети икона и тачке за обавештења.</string>
     <string name="icons_own">Иконе самих апликација</string>
@@ -265,6 +266,9 @@
     <string name="close">Затвори</string>
     <string name="all_changes">Све измене на GitHub-у</string>
     <string name="news_whats_new">После ажурирања подешавања сада показују шта се променило.</string>
+    <string name="news_moving">Задржите апликацију или виџет на почетном екрану и превуците где желите. Исто тако можете да превучете тамо и апликацију са листе.</string>
+    <string name="news_preview_size">Повуците траку поред прегледа у подешавањима да га повећате или смањите.</string>
+    <string name="news_sideways_letters">Слова сада имају своју висину и положај и када је телефон водораван.</string>
     <string name="news_previews">Подешавања уживо приказују малу слику онога што мењате.</string>
     <string name="news_sideways">Подешавања за водоравни екран видите и пре него што укључите ротирање. Звездица означава препоручене вредности.</string>
     <string name="news_mixed">У мешовитој листи апликација иконе листа и мрежа сада су у једној линији и исте величине.</string>

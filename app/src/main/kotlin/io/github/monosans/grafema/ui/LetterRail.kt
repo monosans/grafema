@@ -296,13 +296,14 @@ class RailPlace(val height: Int, val position: Int)
 /**
  * What the user has chosen, or else what suits the device: as long as a thumb reaches, at the bottom
  * of a phone, which rests on the fingers, and in the middle of a tablet, which is held by the sides.
- * A phone held sideways is too low to leave anything out.
+ * On a phone held sideways that is all of the height.
  */
 @Composable
 @ReadOnlyComposable
 fun railPlace(preferences: Preferences, isSideways: Boolean = isSideways(preferences)): RailPlace {
     val window = homeWindow(preferences, isSideways)
-    if (window.height < LOW_WINDOW) return RailPlace(100, 0)
+    // Next to another app there is no height to leave out.
+    if (!isSideways && window.height < LOW_WINDOW) return RailPlace(100, 0)
     val isTablet = LocalConfiguration.current.isTablet
     val fit = preferences.fitOn(isSideways)
     val height = fit.railHeight ?: (THUMB_REACH / window.height * 100).roundToInt()
@@ -313,12 +314,15 @@ fun railPlace(preferences: Preferences, isSideways: Boolean = isSideways(prefere
     )
 }
 
-/** The heights to choose from: a thumb barely has to move for half of what it reaches. */
+/**
+ * The heights to choose from: a thumb barely has to move for half of what it reaches. A phone held
+ * sideways is lower than that, and there the letters only have to be high enough to pick one.
+ */
 @Composable
 @ReadOnlyComposable
 fun railHeights(preferences: Preferences, isSideways: Boolean): IntRange {
     val least = THUMB_REACH / 2 / homeWindow(preferences, isSideways).height * 100
-    return (ceil(least / 5) * 5).toInt().coerceAtMost(95)..100
+    return (ceil(least / 5) * 5).toInt().coerceAtMost(LEAST_HEIGHT)..100
 }
 
 /** How far it is from the first letter to the bottom of the screen, where a thumb rests. */
@@ -374,6 +378,9 @@ val LOW_WINDOW = 480.dp
 
 /** About 10 cm, the search and the navigation bar below the letters included. */
 private val THUMB_REACH = 640.dp
+
+/** In percent of a low screen. */
+private const val LEAST_HEIGHT = 70
 
 /** That of an [IconButton] with the space around it. */
 private val SEARCH_HEIGHT = 48.dp

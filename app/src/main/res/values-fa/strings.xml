@@ -221,6 +221,7 @@
     <string name="recommended_value">پیشنهادی: %s</string>
     <string name="recommended">پیشنهادی برای این صفحه</string>
     <string name="turn_preview">چرخاندن پیش‌نمایش</string>
+    <string name="preview_size">اندازه پیش‌نمایش</string>
     <string name="icons">نمادها</string>
     <string name="icons_page_summary">شکل، اندازه، بسته‌های نماد و نقطه‌های اعلان.</string>
     <string name="icons_own">نماد خود برنامه‌ها</string>
@@ -265,6 +266,9 @@
     <string name="close">بستن</string>
     <string name="all_changes">همه تغییرات در GitHub</string>
     <string name="news_whats_new">پس از به‌روزرسانی، تنظیمات اکنون نشان می‌دهد چه چیزی تغییر کرده است.</string>
+    <string name="news_moving">برنامه یا ابزاره‌ای را در صفحه اصلی نگه دارید و به هر جا که می‌خواهید بکشید. برنامه‌های فهرست را هم می‌توانید همین‌طور به آنجا بکشید.</string>
+    <string name="news_preview_size">نوار کنار پیش‌نمایش در تنظیمات را بکشید تا بزرگ‌تر یا کوچک‌تر شود.</string>
+    <string name="news_sideways_letters">حروف در حالت افقی گوشی هم ارتفاع و جای خود را دارند.</string>
     <string name="news_previews">تنظیمات تصویر زنده و کوچکی از آنچه تغییر می‌دهید نشان می‌دهد.</string>
     <string name="news_sideways">تنظیمات حالت افقی را پیش از روشن کردن چرخش می‌بینید. ستاره مقدارهای پیشنهادی را نشان می‌دهد.</string>
     <string name="news_mixed">در فهرست ترکیبی، نمادهای فهرست و شبکه اکنون در یک خط و هم‌اندازه‌اند.</string>

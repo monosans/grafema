@@ -9,16 +9,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -75,6 +78,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.monosans.grafema.R
+import io.github.monosans.grafema.data.PREVIEW_SIZES
 
 /** Values to choose one of, with the names they go by. */
 @Composable
@@ -273,6 +277,8 @@ fun Toggle(
 /**
  * @param preview What the choices on the page come to. It stays in sight while they scroll: above
  * them, or next to them on a screen that is wider than high.
+ * @param previewState Lets the user resize the preview, unless it is null.
+ * @param onResize Gets one of the [PREVIEW_SIZES].
  */
 @Composable
 fun Page(
@@ -280,11 +286,14 @@ fun Page(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     preview: @Composable (() -> Unit)? = null,
+    previewState: PreviewState? = null,
+    onResize: (Int) -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
     val scroll = rememberScrollState()
     val window = LocalWindowInfo.current.containerDpSize
-    val isBeside = preview != null && window.width > window.height
+    val isBeside = preview != null && isPreviewBeside()
+    val size = previewState?.size ?: 0f
     val margin = marginFor(if (isBeside) MAX_PAGE * 2 else MAX_PAGE)
     // Neither a preview nor a phone on its side leaves height for a large title.
     val isCompact = preview != null || window.height < LOW_WINDOW
@@ -309,32 +318,61 @@ fun Page(
                 .padding(start = margin, end = margin, bottom = LINE_MARGIN)
         if (isBeside) {
             Row(area) {
+                val point = (window.width - margin * 2) * WIDTH_POINT
+                val share = 0.5f + size * WIDTH_POINT
                 Box(
                     Modifier
-                        .weight(1f)
+                        .weight(share)
                         .fillMaxHeight()
                         .padding(start = 16.dp, bottom = 16.dp)
                         .testTag(PREVIEW),
                     Alignment.Center
                 ) { preview() }
-                choices(Modifier.weight(1f).fillMaxHeight())
+                previewState?.let {
+                    PreviewHandle(it, true, point, onResize, Modifier.width(HANDLE).fillMaxHeight())
+                }
+                choices(Modifier.weight(1 - share).fillMaxHeight())
             }
         } else {
             Column(area) {
                 if (preview != null) {
+                    val usual = minOf(window.height * PREVIEW_SHARE, MAX_PREVIEW)
+                    val point = usual / (PREVIEW_SHARE * 100)
+                    val bars = padding.run { calculateTopPadding() + calculateBottomPadding() }
+                    val room = window.height - bars - LINE_MARGIN - HANDLE - LEAST_CHOICES
+                    // In a low window the choices need the space more.
+                    val largest =
+                        ((room - usual) / point).coerceIn(LEAST_SIZE, LARGEST_SIZE)
                     Box(
                         Modifier
                             .fillMaxWidth()
-                            .heightIn(max = minOf(window.height * PREVIEW_SHARE, MAX_PREVIEW))
-                            .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
+                            .heightIn(max = usual + point * size.coerceAtMost(largest))
+                            .padding(horizontal = 16.dp)
                             .testTag(PREVIEW)
                     ) { preview() }
+                    if (previewState == null) {
+                        Spacer(Modifier.height(8.dp))
+                    } else {
+                        PreviewHandle(
+                            state = previewState,
+                            isBeside = false,
+                            point = point,
+                            onResize = onResize,
+                            modifier = Modifier.fillMaxWidth().height(HANDLE),
+                            largest = largest
+                        )
+                    }
                 }
                 choices(Modifier.weight(1f))
             }
         }
     }
 }
+
+/** Whether the preview of a page is next to the choices rather than above them. */
+@Composable
+@ReadOnlyComposable
+fun isPreviewBeside(): Boolean = LocalWindowInfo.current.containerDpSize.run { width > height }
 
 /** For a preview that isn't a whole screen. */
 @Composable
@@ -445,6 +483,15 @@ private val MAX_PAGE = 640.dp
 /** How much of a screen that is higher than wide the preview takes. */
 private const val PREVIEW_SHARE = 0.38f
 private val MAX_PREVIEW = 420.dp
+
+/** How much of the width of a page one of the [PREVIEW_SIZES] adds to it. */
+private const val WIDTH_POINT = 0.0075f
+
+/** How much of the choices always stays in sight below a preview. */
+private val LEAST_CHOICES = 120.dp
+
+/** The space of a [PreviewHandle]. */
+private val HANDLE = 24.dp
 
 /** Keeps the arrow that points at more clear of a line for gestures over the page. */
 private val LINE_MARGIN = 8.dp

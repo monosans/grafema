@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.RailSide
+import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.WidgetView
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -36,6 +37,21 @@ class WidgetArea {
     var room by mutableStateOf(0.dp)
 
     var places by mutableStateOf<WidgetPlaces>(emptyList())
+
+    /** Where on the screen the widgets are, whole and in pixels, but with [top] for themselves. */
+    var bounds by mutableStateOf(Rect.Zero)
+
+    /** Where the widgets begin if they don't stand next to the apps. */
+    var top by mutableFloatStateOf(0f)
+
+    /** How the widgets would stand in some other order, or null for one it knows nothing about. */
+    var arrange by mutableStateOf<(List<Widget>) -> Arranged?>({ null })
+
+    /** Which page shows, or null while the pages turn. */
+    var pageInSight by mutableStateOf<() -> Int?>({ 0 })
+
+    /** Turns to the next page or the one before, or returns false if there is none. */
+    var turn by mutableStateOf<suspend (isForth: Boolean) -> Boolean>({ false })
 
     /** How much of the width each widget takes there. */
     var spans by mutableStateOf<List<ClosedRange<Dp>>>(emptyList())
@@ -108,6 +124,17 @@ class HomeState {
 
     /** The key of the app on the home screen that is being moved. */
     var moving by mutableStateOf<String?>(null)
+
+    /** What a finger takes to another place on the home screen. */
+    var carried by mutableStateOf<Carried?>(null)
+        private set
+
+    /** How the widgets stand while one of them is carried, ahead of the preferences. */
+    var widgetOrder by mutableStateOf<WidgetOrder?>(null)
+
+    /** Whether a finger that has opened a menu can go on with what it holds. */
+    val canBeTaken: Boolean
+        get() = (menuApp != null && folder == null) || (menuWidget != null && !isResizing)
 
     /** The app whose menu is open. */
     var menuApp by mutableStateOf<App?>(null)
@@ -260,6 +287,41 @@ class HomeState {
         menuWidget = null
     }
 
+    /** Goes on with what the open menu is about, or returns null if there is no such thing. */
+    fun take(at: Offset): Carried? {
+        if (!canBeTaken) return null
+        val app = menuApp
+        val widget = menuWidget
+        val bounds = widgetBounds
+        val taken =
+            when {
+                // From the list it comes to the home screen in the hand.
+                app != null -> Carried(at, app = app, share = if (listOpen) 1f else 0f)
+
+                bounds != null ->
+                    Carried(at, widget = widget, grip = at - bounds.topLeft, size = bounds.size)
+
+                else -> return null
+            }
+        if (listOpen) {
+            pages.jumpTo(0)
+            goHome()
+        }
+        menuApp = null
+        closeWidgetMenu()
+        movedWidget = null
+        moving = app?.key
+        carried = taken
+        return taken
+    }
+
+    /** Leaves what was carried where it is now. */
+    fun letGo() {
+        carried = null
+        widgetOrder = null
+        moving = null
+    }
+
     fun openSearch() {
         isSearchOverList = listOpen
         query = ""
@@ -283,7 +345,7 @@ class HomeState {
             query = null
         }
         menuOpen = false
-        moving = null
+        letGo()
         menuApp = null
         folder = null
         closeWidgetMenu()

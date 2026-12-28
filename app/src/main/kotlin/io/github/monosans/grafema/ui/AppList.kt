@@ -52,6 +52,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -402,6 +404,7 @@ private fun SearchField(
 /**
  * @param side Where the icon is, so that those of several rows are in line.
  * @param iconMargin How far it is from there.
+ * @param onIconPlaced Gets to know where the icon is whenever that changes.
  */
 @Composable
 fun AppRow(
@@ -413,9 +416,11 @@ fun AppRow(
     modifier: Modifier = Modifier,
     side: RailSide = RailSide.START,
     iconSize: Dp = icons.size.dp,
-    iconMargin: Dp = ROW_PADDING
+    iconMargin: Dp = ROW_PADDING,
+    onIconPlaced: ((LayoutCoordinates) -> Unit)? = null
 ) {
     val isFirst = side == RailSide.START
+    val iconModifier = onIconPlaced?.let(Modifier::onGloballyPositioned) ?: Modifier
     Row(
         modifier
             .fillMaxWidth()
@@ -429,7 +434,7 @@ fun AppRow(
         horizontalArrangement = Arrangement.spacedBy(ICON_GAP, side.alignment),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (isFirst) AppIcon(app, icons, size = iconSize)
+        if (isFirst) AppIcon(app, icons, iconModifier, iconSize)
         Text(
             app.name,
             Modifier.weight(1f, fill = false),
@@ -438,7 +443,7 @@ fun AppRow(
             maxLines = 1,
             style = MaterialTheme.typography.titleMedium.copy(shadow = shadowFor(color))
         )
-        if (!isFirst) AppIcon(app, icons, size = iconSize)
+        if (!isFirst) AppIcon(app, icons, iconModifier, iconSize)
     }
 }
 

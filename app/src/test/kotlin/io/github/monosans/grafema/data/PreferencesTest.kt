@@ -42,6 +42,54 @@ class PreferencesTest {
     }
 
     @Test
+    fun `an app that comes to the home screen can stand anywhere`() {
+        val folder = Folder("f", "Folder", apps = setOf("new"))
+        val preferences =
+            Preferences(favorites = listOf("a", "locked", "b", "f"), folders = listOf(folder))
+        val arranged =
+            preferences.withArrangedFavorites(listOf("new", "a", "b", "f"), "new")
+        assertEquals(listOf("new", "locked", "a", "b", "f"), arranged.favorites)
+        // It stays there although its folder is there too.
+        assertEquals(setOf("new"), arranged.folders.single().kept)
+        assertEquals(preferences.folders, arranged.withFavorite("new", false).folders)
+    }
+
+    @Test
+    fun `an app in a folder on the home screen gets out of it without moving the hidden ones`() {
+        val folder = Folder("f", "Folder", apps = setOf("new", "hidden"))
+        val preferences =
+            Preferences(favorites = listOf("new", "hidden", "a", "f"), folders = listOf(folder))
+        val arranged = preferences.withArrangedFavorites(listOf("a", "new", "f"), "new")
+        assertEquals(listOf("a", "hidden", "new", "f"), arranged.favorites)
+        assertEquals(setOf("new"), arranged.folders.single().kept)
+    }
+
+    @Test
+    fun `widgets that are arranged keep what has changed meanwhile`() {
+        val (one, other) = List(2) { Widget(it, 102) }
+        val resized = one.copy(height = 220)
+        val preferences = Preferences(widgets = listOf(resized, other))
+        assertEquals(
+            listOf(other, resized.copy(place = Place.END, isAside = true)),
+            preferences
+                .withArrangedWidgets(
+                    listOf(other, one.copy(place = Place.END, isAside = true)),
+                    isLow = false
+                ).widgets
+        )
+    }
+
+    @Test
+    fun `widgets that come or go while others are arranged stay that way`() {
+        val (gone, one, other, new) = List(4) { Widget(it, 102) }
+        val preferences = Preferences(widgets = listOf(one, other, new))
+        assertEquals(
+            listOf(other, one, new),
+            preferences.withArrangedWidgets(listOf(gone, other, one), isLow = true).widgets
+        )
+    }
+
+    @Test
     fun `sizes are read by number and by the names they once had`() = runBlocking {
         val large =
             Preferences(icon = 56, edge = 30, clock = Clock(digits = 112))

@@ -221,6 +221,7 @@
     <string name="recommended_value">Consigliato: %s</string>
     <string name="recommended">Consigliato per questo schermo</string>
     <string name="turn_preview">Ruota l’anteprima</string>
+    <string name="preview_size">Dimensioni dell’anteprima</string>
     <string name="icons">Icone</string>
     <string name="icons_page_summary">Forma, dimensioni, pacchetti di icone e indicatori di notifica.</string>
     <string name="icons_own">Icone originali delle app</string>
@@ -265,6 +266,9 @@
     <string name="close">Chiudi</string>
     <string name="all_changes">Tutte le modifiche su GitHub</string>
     <string name="news_whats_new">Dopo un aggiornamento, le impostazioni ora mostrano che cosa è cambiato.</string>
+    <string name="news_moving">Tieni premuta un’app o un widget nella schermata Home e trascina l’elemento dove vuoi. Allo stesso modo puoi portarci un’app dall’elenco.</string>
+    <string name="news_preview_size">Trascina la barra accanto all’anteprima nelle impostazioni per ingrandirla o ridurla.</string>
+    <string name="news_sideways_letters">Le lettere hanno altezza e posizione proprie anche con il telefono in orizzontale.</string>
     <string name="news_previews">Le impostazioni mostrano una piccola immagine dal vivo di ciò che modifichi.</string>
     <string name="news_sideways">Vedi le impostazioni per lo schermo orizzontale prima di attivare la rotazione. Una stella indica i valori consigliati.</string>
     <string name="news_mixed">Nell’elenco misto, le icone di elenchi e griglie ora sono allineate e della stessa dimensione.</string>

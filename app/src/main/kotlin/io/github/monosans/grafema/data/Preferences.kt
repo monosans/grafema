@@ -60,6 +60,7 @@ import kotlinx.serialization.json.JsonNames
  * @property switchesApps Whether a swipe along the bottom edge goes from one app to another.
  * @property withoutGestures Keys of the apps that don't work along with the gestures.
  * @property gesturesPaused Whether the gestures are off for one of them and have to come back.
+ * @property previewSize How large the previews in the settings are, see [previewPoints].
  * @property introduced Whether the introduction has been shown.
  * @property seenVersion The code of the last version whose news the settings have shown, or null if
  * it was one that didn't have any.
@@ -114,6 +115,7 @@ data class Preferences(
     val switchesApps: Boolean = false,
     val withoutGestures: Set<String> = emptySet(),
     val gesturesPaused: Boolean = false,
+    val previewSize: Int = 0,
     val introduced: Boolean = false,
     val seenVersion: Int? = null,
     val furnished: Boolean = false
@@ -122,6 +124,9 @@ data class Preferences(
     val sides: List<RailSide> get() = rails.sorted().ifEmpty { listOf(RailSide.END) }
 
     val backEdge: Int get() = edge?.coerceIn(EDGE_WIDTHS) ?: XIAOMI_EDGE
+
+    /** One of the [PREVIEW_SIZES]. */
+    val previewPoints: Int get() = previewSize.coerceIn(PREVIEW_SIZES)
 
     fun iconOn(isTablet: Boolean): Int = icon?.coerceIn(ICON_SIZES) ?: suitedIcon(isTablet, grid)
 
@@ -163,6 +168,47 @@ data class Preferences(
             },
         onlyOnHome = if (placement == Placement.HOME) onlyOnHome + key else onlyOnHome - key
     )
+
+    /** What is new to the home screen comes last there. */
+    fun withFavorite(key: String, favorite: Boolean): Preferences {
+        val others = favorites - key
+        return copy(
+            favorites = if (favorite) others + key else others,
+            onlyOnHome = if (favorite) onlyOnHome else onlyOnHome - key,
+            folders =
+                folders.map { folder ->
+                    val keeps = favorite && key in folder.apps
+                    folder.copy(kept = if (keeps) folder.kept + key else folder.kept - key)
+                }
+        )
+    }
+
+    /**
+     * Puts the apps with these [keys] in this order. Others, like those of a locked profile, stay.
+     *
+     * @param added The key of the one that is new to the home screen, if any.
+     */
+    fun withArrangedFavorites(keys: List<String>, added: String? = null): Preferences {
+        val all = if (added == null || added in favorites) favorites else favorites + added
+        val arranged = all.intersect(keys.toSet())
+        val next = keys.filter(arranged::contains).iterator()
+        val preferences = added?.let { withFavorite(it, true) } ?: this
+        return preferences.copy(
+            favorites = all.map { key -> if (key in arranged) next.next() else key }
+        )
+    }
+
+    /** Has the widgets stand like the [arranged] ones. Some may have come or gone meanwhile. */
+    fun withArrangedWidgets(arranged: List<Widget>, isLow: Boolean): Preferences {
+        val current = widgets.associateBy(Widget::id)
+        val known = arranged.map(Widget::id).toSet()
+        val placed =
+            arranged.mapNotNull { current[it.id]?.copy(place = it.place, isAside = it.isAside) }
+        return copy(
+            widgets = placed + widgets.filterNot { it.id in known },
+            widgetsLow = isLow
+        )
+    }
 
     /** Puts the widgets with these ids in each other's place unless they are on different pages. */
     fun withSwappedWidgets(one: Int, other: Int): Preferences {

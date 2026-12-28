@@ -221,6 +221,7 @@
     <string name="recommended_value">推荐：%s</string>
     <string name="recommended">适合此屏幕的推荐值</string>
     <string name="turn_preview">旋转预览</string>
+    <string name="preview_size">预览大小</string>
     <string name="icons">图标</string>
     <string name="icons_page_summary">形状、大小、图标包和通知圆点。</string>
     <string name="icons_own">应用自带图标</string>
@@ -265,6 +266,9 @@
     <string name="close">关闭</string>
     <string name="all_changes">GitHub 上的全部更改</string>
     <string name="news_whats_new">更新后，设置里会显示有哪些变化。</string>
+    <string name="news_moving">在主屏幕上按住应用或微件，直接拖到想要的位置。列表中的应用也可以这样拖到主屏幕。</string>
+    <string name="news_preview_size">拖动设置中预览旁的横条，可以放大或缩小预览。</string>
+    <string name="news_sideways_letters">手机横放时，字母也有单独的高度和位置。</string>
     <string name="news_previews">设置中会实时显示您所更改内容的缩略图。</string>
     <string name="news_sideways">开启旋转之前就能看到横屏设置。星号标出推荐值。</string>
     <string name="news_mixed">在混合应用列表中，列表和网格的图标现在对齐且大小一致。</string>

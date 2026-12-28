@@ -91,7 +91,8 @@ fun HomeScreen(
     ReportDrawn()
     val isSearching by
         remember(state) { derivedStateOf { state.query != null && state.openness == 1f } }
-    val hasLetters = !isSearching && state.moving == null && main.letters.isNotEmpty()
+    val isMoving = state.moving != null && state.carried == null
+    val hasLetters = !isSearching && !isMoving && main.letters.isNotEmpty()
     LettersKeepTheirEdges(launcher.gestures, if (hasLetters) sides else emptyList())
 
     // Going back from the home screen would only close it and open it again.
@@ -113,10 +114,10 @@ fun HomeScreen(
             layout?.let { state.startPull(it, shown) }
             layout != null
         }
-    Box(modifier.fillMaxSize().noteTouches(state)) {
+    Box(modifier.fillMaxSize().noteTouches(state).carries(state)) {
         if (showsHome) {
             Home(
-                catalog = catalog,
+                current = catalog,
                 launcher = launcher,
                 state = state,
                 edges = edges,
@@ -186,6 +187,7 @@ fun HomeScreen(
         }
         OpenedFolder(catalog, launcher, state, finger, open)
         WidgetResizer(catalog, launcher, state, onWallpaper)
+        CarriedItem(catalog, launcher, state)
     }
     AppMenu(
         app = state.menuApp,
