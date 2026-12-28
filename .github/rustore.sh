@@ -5,6 +5,7 @@
 set -euo pipefail
 
 apk=$1
+: "${RUSTORE_PRIVATE_KEY:?is not set in the release environment}"
 site=${RUSTORE_API:-https://public-api.rustore.ru}/public
 app=$site/v1/application/io.github.monosans.grafema/version
 code=$(grep -oP 'versionCode = \K\d+' app/build.gradle.kts)
@@ -48,8 +49,8 @@ token=$(jq --null-input --arg id "$RUSTORE_KEY_ID" --arg now "$now" --arg signat
 # A rerun finds the version already sent.
 status=$(send "$app?size=100" | jq --raw-output --argjson code "$code" '
   [.content[] | select(.versionCode == $code) | .versionStatus
-    | select(IN("DRAFT", "DELETED_DRAFT", "AUTO_CHECK_FAILED", "REJECTED_BY_MODERATOR",
-      "REJECTED_BY_SECURITY") | not)][0] // empty')
+    | select(IN("DRAFT", "DELETED_DRAFT", "ARCHIVED", "AUTO_CHECK_FAILED",
+      "REJECTED_BY_MODERATOR", "REJECTED_BY_SECURITY") | not)][0] // empty')
 if [[ -n $status ]]; then
   echo "Version $code is already there: $status"
   exit

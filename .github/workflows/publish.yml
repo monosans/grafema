@@ -100,6 +100,11 @@ jobs:
     # Skipped until the repository has the ID of the API key.
     if: ${{ vars.RUSTORE_KEY_ID }}
     needs: build
+    # An app has a single draft there, so releases go one after another.
+    concurrency:
+      group: rustore
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-26.04
     environment: release
     steps:
