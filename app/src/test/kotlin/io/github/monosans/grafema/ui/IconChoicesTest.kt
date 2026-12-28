@@ -13,9 +13,11 @@ import io.github.monosans.grafema.data.hasOutline
 import io.github.monosans.grafema.data.readPicture
 import io.github.monosans.grafema.fakeApp
 import java.io.File
+import java.util.Base64
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -66,7 +68,7 @@ class IconChoicesTest {
     @Test
     fun `a picture is kept in the size of an icon`() {
         val picture = bitmapOf(read(imageOf(1000, 500, Color.RED))!!)!!
-        assertEquals(512 to 256, picture.width to picture.height)
+        assertEquals(256 to 256, picture.width to picture.height)
         assertFalse(picture.hasOutline)
         val icon = picture.croppedTo(100)
         assertEquals(100 to 100, icon.width to icon.height)
@@ -78,6 +80,29 @@ class IconChoicesTest {
         val picture = bitmapOf(read(imageOf(40, 40, Color.TRANSPARENT))!!)!!
         assertEquals(40, picture.width)
         assertTrue(picture.hasOutline)
+    }
+
+    @Test
+    fun `a long picture keeps its proportions`() {
+        val outlined = bitmapOf(read(imageOf(2000, 200, Color.TRANSPARENT))!!)!!
+        assertEquals(256 to 26, outlined.width to outlined.height)
+        val filled = bitmapOf(read(imageOf(2000, 200, Color.RED))!!)!!
+        assertEquals(200 to 200, filled.width to filled.height)
+    }
+
+    @Test
+    fun `a huge picture in a backup is not decoded in full`() {
+        val bytes = imageOf(4000, 3000, Color.RED).readBytes()
+        val picture = bitmapOf(Base64.getEncoder().encodeToString(bytes))!!
+        assertTrue(maxOf(picture.width, picture.height) <= 512)
+    }
+
+    @Test
+    fun `another icon is another key even if the hashes are the same`() {
+        val maps = fakeApp("Maps")
+        val (one, other) = listOf("an", "c0").map { App(maps, maps.label, icon(it)) }
+        assertEquals(one.icon.hashCode(), other.icon.hashCode())
+        assertNotEquals(one.iconKey, other.iconKey)
     }
 
     @Test

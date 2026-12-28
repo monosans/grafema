@@ -17,7 +17,7 @@ class App(val installed: Installed, val name: String, val icon: IconChoice? = nu
     val key: String get() = installed.key
 
     /** Changes whenever the icon may have changed. */
-    val iconKey = if (icon == null) installed.iconKey else "${installed.iconKey}#${icon.hashCode()}"
+    val iconKey: Any = icon?.let { installed.iconKey to it } ?: installed.iconKey
 }
 
 class Section(val letter: String, val apps: List<App>)

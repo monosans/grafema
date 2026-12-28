@@ -154,11 +154,14 @@ data class Preferences(
     val iconSources: List<String>
         get() = iconPack?.let { (listOf(it) + moreIconPacks).distinct() }.orEmpty()
 
-    /** With no sources the others wait for the next [iconPack]. */
-    fun withIconSources(sources: List<String>): Preferences = if (sources.isEmpty()) {
-        copy(iconPack = null)
-    } else {
-        copy(iconPack = sources.first(), moreIconPacks = sources.drop(1))
+    /** The others stay, and without a [pack] they wait for the next one. */
+    fun withIconPack(pack: String?): Preferences =
+        copy(iconPack = pack, moreIconPacks = moreIconPacks.filter { it != pack })
+
+    /** Makes [pack] the last of the [iconSources] or takes it off them. */
+    fun withMoreIconPack(pack: String, isUsed: Boolean): Preferences {
+        val others = moreIconPacks - pack
+        return copy(moreIconPacks = if (isUsed) others + pack else others)
     }
 
     val homeWidgets: List<Widget> get() = widgets.filterNot(Widget::isAside)

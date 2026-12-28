@@ -9,6 +9,8 @@ import android.os.Build
 import android.util.Size
 import androidx.core.graphics.get
 import androidx.core.graphics.scale
+import androidx.core.util.component1
+import androidx.core.util.component2
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.util.Base64
@@ -32,15 +34,22 @@ data class IconChoice(
     val picture: String? = null
 )
 
-/** Null for something that is no image. */
+/** Null for something that is no image. One from a file edited by hand may be of any size. */
 fun bitmapOf(picture: String): Bitmap? = try {
     val bytes = Base64.getDecoder().decode(picture)
-    BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+    val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+    options.inSampleSize = maxOf(options.outWidth, options.outHeight) / PICTURE_SIZE
+    options.inJustDecodeBounds = false
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
 } catch (_: IllegalArgumentException) {
     null
 }
 
-/** The image at [uri] in the size of an icon and as an [IconChoice.picture], or null. */
+/**
+ * The image at [uri] as an [IconChoice.picture], or null. It gets the size of an icon and loses what
+ * the icon wouldn't show anyway.
+ */
 suspend fun Context.readPicture(uri: Uri): String? = withContext(Dispatchers.IO) {
     try {
         val image =
@@ -50,11 +59,20 @@ suspend fun Context.readPicture(uri: Uri): String? = withContext(Dispatchers.IO)
                     _
                 ->
                 decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                val size = info.size.shrunkTo(PICTURE_SIZE)
+                val size = info.size.run { shrunkBy(PICTURE_SIZE / minOf(width, height).toFloat()) }
                 decoder.setTargetSize(size.width, size.height)
             }
+        val picture =
+            if (image.hasOutline) {
+                val size = Size(image.width, image.height)
+                val (width, height) =
+                    size.shrunkBy(PICTURE_SIZE / maxOf(image.width, image.height).toFloat())
+                image.scale(width, height)
+            } else {
+                image.croppedTo(minOf(image.width, image.height, PICTURE_SIZE))
+            }
         val bytes = ByteArrayOutputStream()
-        image.compress(pictureFormat, PICTURE_QUALITY, bytes)
+        picture.compress(pictureFormat, PICTURE_QUALITY, bytes)
         Base64.getEncoder().encodeToString(bytes.toByteArray())
     } catch (_: IOException) {
         null
@@ -64,12 +82,12 @@ suspend fun Context.readPicture(uri: Uri): String? = withContext(Dispatchers.IO)
     }
 }
 
-/** Makes the shorter side as long as [side] unless it is shorter. */
-private fun Size.shrunkTo(side: Int): Size {
-    val scale = (side / minOf(width, height).toFloat()).coerceAtMost(1f)
+/** The same proportions in another size, unless that is larger. */
+private fun Size.shrunkBy(scale: Float): Size {
+    val least = scale.coerceAtMost(1f)
     return Size(
-        (width * scale).roundToInt().coerceIn(1, side * MOST_STRETCHED),
-        (height * scale).roundToInt().coerceIn(1, side * MOST_STRETCHED)
+        (width * least).roundToInt().coerceAtLeast(1),
+        (height * least).roundToInt().coerceAtLeast(1)
     )
 }
 
@@ -98,7 +116,5 @@ private val pictureFormat =
 private const val PICTURE_SIZE = 256
 private const val PICTURE_QUALITY = 90
 
-/** The longer side of a picture in shorter ones. The rest wouldn't show anyway. */
-private const val MOST_STRETCHED = 4
 private const val ALPHA_SHIFT = 24
 private const val OPAQUE = 0xFF

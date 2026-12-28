@@ -34,17 +34,19 @@ sealed interface Installed {
     val user: UserHandle
 
     /** Changes whenever the icon may have changed. */
-    val iconKey: String
+    val iconKey: Any
 }
 
+/** @property isOnly Whether the package has nothing else to open. */
 class InstalledApp(
     override val key: String,
     override val label: String,
-    val info: LauncherActivityInfo
+    val info: LauncherActivityInfo,
+    val isOnly: Boolean
 ) : Installed {
     override val user: UserHandle get() = info.user
     val owner = AppOwner(info.componentName.packageName, info.user)
-    override val iconKey: String get() = key + info.applicationInfo.sourceDir
+    override val iconKey = Triple(key, info.applicationInfo.sourceDir, isOnly)
 }
 
 class InstalledApps(val apps: List<InstalledApp>, val iconPacks: List<IconPackInfo>)
@@ -78,8 +80,9 @@ fun installedApps(context: Context): Flow<InstalledApps> {
 
 suspend fun Context.appsOf(user: UserHandle): List<InstalledApp> = coroutineScope {
     val serial = getSystemService(UserManager::class.java).getSerialNumberForUser(user)
-    getSystemService(LauncherApps::class.java)
-        .getActivityList(null, user)
+    val activities = getSystemService(LauncherApps::class.java).getActivityList(null, user)
+    val counts = activities.groupingBy { it.componentName.packageName }.eachCount()
+    activities
         .map { info ->
             // A label is read from the app's own APK, so the reads run side by side.
             async {
@@ -87,7 +90,8 @@ suspend fun Context.appsOf(user: UserHandle): List<InstalledApp> = coroutineScop
                 // The icon of this app opens the settings, and that is what one looks for.
                 val isOwn = info.componentName.packageName == packageName
                 val label = if (isOwn) getString(R.string.own_settings) else info.label
-                InstalledApp(key, label.toString().trim(), info)
+                val isOnly = counts[info.componentName.packageName] == 1
+                InstalledApp(key, label.toString().trim(), info, isOnly)
             }
         }.awaitAll()
 }

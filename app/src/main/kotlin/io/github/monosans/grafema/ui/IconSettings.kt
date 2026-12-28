@@ -129,16 +129,17 @@ private fun IconPacks(catalog: Catalog, launcher: Launcher) {
     val apps = catalog.apps.mapNotNull { it.installed as? InstalledApp }
     // An empty line until it is counted, or the rows would jump.
     val covered by
-        produceState(emptyMap<String, Set<String>>(), catalog.iconPacks) {
+        produceState(
+            emptyMap<String, Set<String>>(),
+            catalog.iconPacks,
+            apps.map(InstalledApp::iconKey)
+        ) {
             for ((pack) in packs) value += pack to catalog.icons.coveredBy(pack, apps)
         }
     Choices(
         listOf(null to stringResource(R.string.icons_own)) + packs,
         chosen,
-        { pack ->
-            val others = catalog.preferences.moreIconPacks
-            launcher.setIconSources(pack?.let { listOf(it) + (others - it) }.orEmpty())
-        },
+        launcher::setIconPack,
         summaries =
             packs.associate { (pack) ->
                 val count = covered[pack]?.size
@@ -148,7 +149,7 @@ private fun IconPacks(catalog: Catalog, launcher: Launcher) {
     )
     Note(stringResource(R.string.icons_summary))
     if (chosen != null && packs.size > 1) {
-        MorePacks(packs.filter { it.first != chosen }, sources, covered, launcher::setIconSources)
+        MorePacks(packs.filter { it.first != chosen }, sources, covered, launcher::setMoreIconPack)
     }
     // Icon packs have shapes of their own.
     if (chosen == null || chosen == THEMED_ICONS) {
@@ -162,7 +163,7 @@ private fun MorePacks(
     packs: List<Pair<String, String>>,
     sources: List<String>,
     covered: Map<String, Set<String>>,
-    onChoose: (List<String>) -> Unit
+    onChoose: (String, Boolean) -> Unit
 ) {
     Header(stringResource(R.string.icons_more_packs))
     Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
@@ -174,7 +175,7 @@ private fun MorePacks(
             }
             SegmentedListItem(
                 checked = place >= 0,
-                onCheckedChange = { onChoose(if (it) sources + pack else sources - pack) },
+                onCheckedChange = { onChoose(pack, it) },
                 shapes = ListItemDefaults.segmentedShapes(index, packs.size),
                 leadingContent = { PlaceMark(place) },
                 supportingContent = {

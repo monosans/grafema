@@ -109,10 +109,10 @@ class Launcher(private val context: Context) {
             }.stateIn(scope, SharingStarted.Lazily, null)
 
     /** By [Installed.iconKey], which an update of the app changes. */
-    private var otherNames = emptyMap<String, Set<String>>()
+    private var otherNames = emptyMap<Any, Set<String>>()
     private var otherLocales = emptyList<Locale>()
 
-    private suspend fun readOtherNames(apps: List<App>): Map<String, Set<String>> =
+    private suspend fun readOtherNames(apps: List<App>): Map<Any, Set<String>> =
         withContext(Dispatchers.IO) {
             val locales = (systemLocales() + Locale.ENGLISH).distinct()
             val known = if (locales == otherLocales) otherNames else emptyMap()
@@ -188,7 +188,9 @@ class Launcher(private val context: Context) {
 
     fun setEveryWord(enabled: Boolean) = edit { it.copy(everyWord = enabled) }
 
-    fun setIconSources(sources: List<String>) = edit { it.withIconSources(sources) }
+    fun setIconPack(pack: String?) = edit { it.withIconPack(pack) }
+
+    fun setMoreIconPack(pack: String, isUsed: Boolean) = edit { it.withMoreIconPack(pack, isUsed) }
 
     fun setSecondLanguage(language: String?) = edit { it.copy(secondLanguage = language) }
 
@@ -428,7 +430,7 @@ class Launcher(private val context: Context) {
 
     /** Takes over the settings from a file. */
     suspend fun import(uri: Uri): Boolean = withContext(Dispatchers.IO) {
-        val imported = context.readText(uri)?.let(::preferencesFrom) ?: return@withContext false
+        val imported = context.read(uri, ::preferencesFrom) ?: return@withContext false
         save {
             imported.withStateOf(it).copy(introduced = true, seenVersion = seenBy(it))
         }

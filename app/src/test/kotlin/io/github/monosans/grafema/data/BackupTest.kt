@@ -21,7 +21,7 @@ class BackupTest {
             )
         assertEquals(
             preferences.copy(widgets = emptyList()),
-            preferencesFrom(backupOf(preferences))
+            read(backupOf(preferences))
         )
     }
 
@@ -35,7 +35,7 @@ class BackupTest {
                 gesturesPaused = true,
                 seenVersion = 3
             )
-        assertEquals(Preferences(), preferencesFrom(backupOf(state)))
+        assertEquals(Preferences(), read(backupOf(state)))
         assertEquals(state.copy(language = "ru"), Preferences(language = "ru").withStateOf(state))
     }
 
@@ -49,8 +49,17 @@ class BackupTest {
             )
         assertEquals(
             Preferences(favorites = listOf("a/a#0"), folders = listOf(folder)),
-            preferencesFrom(backupOf(edited))
+            read(backupOf(edited))
         )
+    }
+
+    @Test
+    fun `a backup with many pictures comes back whole`() {
+        val picture = "A".repeat(100_000)
+        val customizations =
+            (1..100).associate { "a/$it#0" to Customization(icon = IconChoice(picture = picture)) }
+        val preferences = Preferences(customizations = customizations)
+        assertEquals(preferences, read(backupOf(preferences)))
     }
 
     @Test
@@ -64,7 +73,9 @@ class BackupTest {
             """{"grafema":1}""",
             """{"grafema":2,"preferences":{}}"""
         )) {
-            assertNull(text, preferencesFrom(text))
+            assertNull(text, read(text))
         }
     }
+
+    private fun read(backup: String) = preferencesFrom(backup.byteInputStream())
 }

@@ -34,7 +34,7 @@ class AppFolder(val folder: Folder, val content: List<App>) : Installed {
     override val key get() = folder.key
     override val label get() = folder.name
     override val user: UserHandle get() = Process.myUserHandle()
-    override val iconKey = key + content.take(ICONS).joinToString("") { it.iconKey }
+    override val iconKey = listOf(key) + content.take(ICONS).map(App::iconKey)
 
     companion object {
         /** How many of its apps the icon shows. */

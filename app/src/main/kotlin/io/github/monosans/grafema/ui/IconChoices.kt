@@ -203,10 +203,9 @@ fun IconSheet(
     modifier: Modifier = Modifier
 ) = FullSheet(onDismiss, modifier, isScrollable = false) {
     val packs = catalog.iconPacks
-    var name by rememberSaveable {
-        val used = packs.find { it.packageName == catalog.preferences.iconPack }
-        mutableStateOf((used ?: packs.firstOrNull())?.packageName)
-    }
+    var picked by rememberSaveable { mutableStateOf(catalog.preferences.iconPack) }
+    // The one picked may have been removed.
+    val name = (packs.find { it.packageName == picked } ?: packs.firstOrNull())?.packageName
     var query by rememberSaveable { mutableStateOf("") }
     val all by
         produceState<List<IconChoice>?>(null, name, catalog.icons) {
@@ -233,7 +232,7 @@ fun IconSheet(
             for (pack in packs) {
                 FilterChip(
                     selected = pack.packageName == name,
-                    onClick = { name = pack.packageName },
+                    onClick = { picked = pack.packageName },
                     label = { Text(pack.label) }
                 )
             }

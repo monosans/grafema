@@ -127,7 +127,7 @@ class Icons(
         (size * style.density / DisplayMetrics.DENSITY_DEFAULT.toFloat()).roundToInt()
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val packs = ConcurrentHashMap<String, LoadedPack>()
-    private val cache = LruCache<String, ImageBitmap>(CAPACITY)
+    private val cache = LruCache<Any, ImageBitmap>(CAPACITY)
 
     /** Those one looks through to choose, so that they don't push out the ones of the apps. */
     private val previews = LruCache<IconChoice, ImageBitmap>(CAPACITY)
@@ -312,9 +312,7 @@ class Icons(
         // Some apps change the activity they open with, often together with their own icon. One with
         // several of them, such as calls and contacts, could get the icon of the wrong one.
         return nameFor(component)
-            ?: nameFor(component.packageName)?.takeIf {
-                launcherApps.getActivityList(component.packageName, app.user).size == 1
-            }
+            ?: nameFor(component.packageName)?.takeIf { app.isOnly }
     }
 
     private val Drawable.monochrome: Drawable?

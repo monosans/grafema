@@ -32,10 +32,13 @@ class PreferencesTest {
     fun `icon packs fill in for each other in their order`() {
         val preferences = Preferences(iconPack = "a", moreIconPacks = listOf("b", "a", "c"))
         assertEquals(listOf("a", "b", "c"), preferences.iconSources)
-        assertEquals(listOf("c", "b"), preferences.withIconSources(listOf("c", "b")).iconSources)
-        val own = preferences.withIconSources(emptyList())
+        assertEquals(listOf("c", "b", "a"), preferences.withIconPack("c").iconSources)
+        assertEquals(listOf("a", "c"), preferences.withMoreIconPack("b", false).iconSources)
+        val moved = preferences.withMoreIconPack("b", false).withMoreIconPack("b", true)
+        assertEquals(listOf("a", "c", "b"), moved.iconSources)
+        val own = preferences.withIconPack(null)
         assertEquals(emptyList<String>(), own.iconSources)
-        assertEquals(preferences.moreIconPacks, own.moreIconPacks)
+        assertEquals(listOf("a", "b", "c"), own.withIconPack("a").iconSources)
     }
 
     @Test
