@@ -200,6 +200,7 @@
     <string name="every_word_summary">Приложението е под всяка главна буква, с която започват думите в името му: Градски Транспорт е и под Г, и под Т</string>
     <string name="list_layout">Приложения под буква</string>
     <string name="list_layout_summary">Важи и за папките. „Смесено“ е списък, а при много приложения – мрежа.</string>
+    <string name="list_columns_summary">В мрежата броят на приложенията на ред се нагласява сам, за да стига палецът до възможно най-много от тях.</string>
     <string name="rail">Букви в края на екрана</string>
     <string name="rail_left">Отляво</string>
     <string name="rail_right">Отдясно</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Версия %s е на повече от три месеца. Може да има по-нова.</string>
     <string name="check_updates">Проверка за актуализации</string>
     <string name="installed">Инсталирана: %s</string>
+    <string name="whats_new">Какво ново</string>
+    <string name="close">Затваряне</string>
+    <string name="all_changes">Всички промени в GitHub</string>
+    <string name="news_whats_new">След актуализация настройките вече показват какво се е променило.</string>
+    <string name="news_widget_moves">Приспособленията се плъзгат плавно до новото си място, накъдето и да ги местите.</string>
+    <string name="news_widget_pages">Приспособленията заемат няколко страници? Задръжте някое, за да го преместите на следващата или предишната.</string>
+    <string name="news_only_widgets">На началния екран може да има само приспособления, без приложения.</string>
+    <string name="news_icons">Иконите са с един размер навсякъде и имат своя страница в настройките.</string>
+    <string name="news_limits">Настройките предлагат само това, което се побира на екрана ви, и казват какво ограничава останалото.</string>
     <string name="source_code">Изходен код в GitHub</string>
     <string name="privacy_policy">Декларация за поверителност</string>
     <string name="licenses">Лицензи за отворен код</string>

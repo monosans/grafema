@@ -57,10 +57,12 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.monosans.grafema.BuildConfig
 import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
 import io.github.monosans.grafema.data.ICON_SIZES
+import io.github.monosans.grafema.data.LAST_WITHOUT_NEWS
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.Placement
@@ -72,6 +74,7 @@ import io.github.monosans.grafema.gestures.CAN_OWN_SETTINGS
 import io.github.monosans.grafema.gestures.GestureService
 import io.github.monosans.grafema.gestures.areGesturesOffered
 import io.github.monosans.grafema.launcherActivity
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -312,6 +315,58 @@ class HomeActivityTest {
                 shadowOf(context).nextStartedActivity.action
             )
         }
+    }
+
+    @Test
+    fun `the settings tell once what is new after an update`() {
+        install("Atlas")
+        runBlocking {
+            RuntimeEnvironment.getApplication().preferences.updateData {
+                it.copy(introduced = true, seenVersion = 3)
+            }
+        }
+        val old = hasText("Version 0.3.0")
+        val news = hasText("Version 0.3.1")
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
+            compose.waitUntilAtLeastOneExists(news, TIMEOUT)
+            compose.onNode(old).assertDoesNotExist()
+            // It is written down, but the news stay in sight.
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.seenVersion == BuildConfig.VERSION_CODE
+            }
+            compose.onNode(news).assertExists()
+            compose.onNodeWithContentDescription("Close").performClick()
+            compose.waitUntilDoesNotExist(news, TIMEOUT)
+        }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
+            compose.waitUntilAtLeastOneExists(hasText("App list"), TIMEOUT)
+            compose.onNode(news).assertDoesNotExist()
+        }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.NEWS)).use {
+            compose.waitUntilAtLeastOneExists(news, TIMEOUT)
+            compose.onNode(old).assertExists()
+        }
+    }
+
+    @Test
+    fun `the introduction leaves the news to one who has been here before`() {
+        install("Atlas")
+        launcher.setIntroduced(true)
+        compose.waitUntil(TIMEOUT) { stored().seenVersion == BuildConfig.VERSION_CODE }
+        runBlocking {
+            RuntimeEnvironment.getApplication().preferences.updateData {
+                it.copy(introduced = true, seenVersion = null)
+            }
+        }
+        launcher.setIntroduced(false)
+        compose.waitUntil(TIMEOUT) { !stored().introduced }
+        launcher.setIntroduced(true)
+        compose.waitUntil(TIMEOUT) { stored().introduced }
+        assertEquals(LAST_WITHOUT_NEWS, stored().seenVersion)
+    }
+
+    private fun stored() = runBlocking {
+        RuntimeEnvironment.getApplication().preferences.data.first()
     }
 
     @Test

@@ -200,6 +200,7 @@
     <string name="every_word_summary">Ứng dụng nằm ở mỗi chữ cái viết hoa đứng đầu các từ trong tên: Bản Đồ có ở cả B và Đ</string>
     <string name="list_layout">Ứng dụng dưới một chữ cái</string>
     <string name="list_layout_summary">Áp dụng cả trong thư mục. \"Kết hợp\" là danh sách, và là lưới khi có nhiều ứng dụng.</string>
+    <string name="list_columns_summary">Trong lưới, số ứng dụng mỗi hàng tự điều chỉnh để ngón cái với tới được nhiều nhất có thể.</string>
     <string name="rail">Chữ cái ở cạnh màn hình</string>
     <string name="rail_left">Bên trái</string>
     <string name="rail_right">Bên phải</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Phiên bản %s đã hơn ba tháng. Có thể đã có bản mới hơn.</string>
     <string name="check_updates">Kiểm tra bản cập nhật</string>
     <string name="installed">Đã cài đặt: %s</string>
+    <string name="whats_new">Có gì mới</string>
+    <string name="close">Đóng</string>
+    <string name="all_changes">Mọi thay đổi trên GitHub</string>
+    <string name="news_whats_new">Sau khi cập nhật, phần cài đặt nay cho biết có gì thay đổi.</string>
+    <string name="news_widget_moves">Tiện ích trượt đến chỗ mới dù bạn chuyển theo hướng nào.</string>
+    <string name="news_widget_pages">Tiện ích chiếm nhiều trang? Nhấn giữ một tiện ích để chuyển sang trang sau hoặc trang trước.</string>
+    <string name="news_only_widgets">Màn hình chính có thể chỉ có tiện ích, không có ứng dụng.</string>
+    <string name="news_icons">Biểu tượng có cùng kích thước ở mọi nơi và có trang riêng trong phần cài đặt.</string>
+    <string name="news_limits">Phần cài đặt chỉ đưa ra những gì vừa với màn hình của bạn và cho biết điều gì giới hạn phần còn lại.</string>
     <string name="source_code">Mã nguồn trên GitHub</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
     <string name="licenses">Giấy phép nguồn mở</string>

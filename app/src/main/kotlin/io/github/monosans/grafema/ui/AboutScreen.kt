@@ -17,6 +17,7 @@ import io.github.monosans.grafema.data.libraries
 
 @Composable
 fun AboutScreen(
+    onNews: () -> Unit,
     onIntroduction: () -> Unit,
     onLicenses: () -> Unit,
     onBack: () -> Unit,
@@ -41,8 +42,14 @@ fun AboutScreen(
         LinkRow(
             title = stringResource(R.string.check_updates),
             summary = stringResource(R.string.installed, installed),
-            modifier = Modifier.padding(bottom = 16.dp),
+            shapes = ListItemDefaults.segmentedShapes(0, 2),
             onClick = context::openUpdates
+        )
+        LinkRow(
+            title = stringResource(R.string.whats_new),
+            modifier = Modifier.padding(bottom = 16.dp),
+            shapes = ListItemDefaults.segmentedShapes(1, 2),
+            onClick = onNews
         )
         links.forEachIndexed { index, (title, open) ->
             LinkRow(

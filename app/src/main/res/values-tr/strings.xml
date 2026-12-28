@@ -200,6 +200,7 @@
     <string name="every_word_summary">Uygulama, adındaki kelimelerin başladığı her büyük harfin altında yer alır: Hava Durumu hem H hem de D altında</string>
     <string name="list_layout">Harfin altındaki uygulamalar</string>
     <string name="list_layout_summary">Klasörlerde de geçerli. \"Karma\" bir listedir, uygulama çoksa ızgara olur.</string>
+    <string name="list_columns_summary">Izgarada bir sıradaki uygulama sayısı, başparmağın olabildiğince çoğuna ulaşması için kendiliğinden ayarlanır.</string>
     <string name="rail">Kenardaki harfler</string>
     <string name="rail_left">Solda</string>
     <string name="rail_right">Sağda</string>
@@ -251,6 +252,15 @@
     <string name="version_old">%s sürümü üç aydan eski. Daha yenisi çıkmış olabilir.</string>
     <string name="check_updates">Güncellemeleri denetle</string>
     <string name="installed">Yüklenme tarihi: %s</string>
+    <string name="whats_new">Yenilikler</string>
+    <string name="close">Kapat</string>
+    <string name="all_changes">GitHub\'daki tüm değişiklikler</string>
+    <string name="news_whats_new">Ayarlar artık her güncellemeden sonra nelerin değiştiğini gösteriyor.</string>
+    <string name="news_widget_moves">Widget\'lar, hangi yöne taşırsanız taşıyın yeni yerlerine kayarak gidiyor.</string>
+    <string name="news_widget_pages">Widget\'larınız birkaç sayfa mı kaplıyor? Birini basılı tutup sonraki veya önceki sayfaya taşıyın.</string>
+    <string name="news_only_widgets">Ana ekranda uygulama olmadan yalnızca widget bulunabilir.</string>
+    <string name="news_icons">Simgeler her yerde aynı boyutta ve ayarlarda kendi sayfaları var.</string>
+    <string name="news_limits">Ayarlar yalnızca ekranınıza sığanları sunuyor ve geri kalanı neyin sınırladığını söylüyor.</string>
     <string name="source_code">GitHub\'daki kaynak kodu</string>
     <string name="privacy_policy">Gizlilik politikası</string>
     <string name="licenses">Açık kaynak lisansları</string>

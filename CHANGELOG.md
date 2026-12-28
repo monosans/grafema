@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The settings show what is new the first time you open them after an update. "What's new" under "About" keeps it.
+
 ## [0.3.1] - 2026-12-28
 
 - Widgets glide to their new place the same way whichever direction you move them. Going down and going up used to look different.

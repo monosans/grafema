@@ -200,6 +200,7 @@
     <string name="every_word_summary">برنامه زیر هر حرفی می‌آید که کلمه‌هایش با آن شروع می‌شوند: «نقشه شهر» هم زیر ن و هم زیر ش</string>
     <string name="list_layout">برنامه‌های زیر حرف</string>
     <string name="list_layout_summary">در پوشه‌ها هم کار می‌کند. «ترکیبی» یعنی فهرست، و وقتی برنامه‌ها زیاد باشند شبکه.</string>
+    <string name="list_columns_summary">در شبکه، تعداد برنامه‌ها در هر ردیف خودکار تنظیم می‌شود تا شست به بیشترین تعداد ممکن برسد.</string>
     <string name="rail">حرف‌های کنار صفحه</string>
     <string name="rail_left">چپ</string>
     <string name="rail_right">راست</string>
@@ -251,6 +252,15 @@
     <string name="version_old">بیش از سه ماه از نسخهٔ %s می‌گذرد. شاید نسخهٔ جدیدتری باشد.</string>
     <string name="check_updates">بررسی به‌روزرسانی</string>
     <string name="installed">تاریخ نصب: %s</string>
+    <string name="whats_new">تازه‌ها</string>
+    <string name="close">بستن</string>
+    <string name="all_changes">همه تغییرات در GitHub</string>
+    <string name="news_whats_new">پس از به‌روزرسانی، تنظیمات اکنون نشان می‌دهد چه چیزی تغییر کرده است.</string>
+    <string name="news_widget_moves">ابزاره‌ها به هر سو که جابه‌جا شوند، نرم به جای تازه‌شان می‌لغزند.</string>
+    <string name="news_widget_pages">ابزاره‌ها چند صفحه را گرفته‌اند؟ یکی را نگه دارید تا به صفحه بعدی یا قبلی برود.</string>
+    <string name="news_only_widgets">صفحه اصلی می‌تواند فقط ابزاره داشته باشد، بدون برنامه.</string>
+    <string name="news_icons">نمادها همه‌جا یک اندازه دارند و در تنظیمات صفحه خودشان را دارند.</string>
+    <string name="news_limits">تنظیمات فقط آنچه را در صفحه‌نمایش شما جا می‌شود پیشنهاد می‌کند و می‌گوید چه چیزی بقیه را محدود می‌کند.</string>
     <string name="source_code">کد منبع در GitHub</string>
     <string name="privacy_policy">خط‌مشی رازداری</string>
     <string name="licenses">پروانه‌های متن‌باز</string>

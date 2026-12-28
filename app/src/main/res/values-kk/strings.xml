@@ -200,6 +200,7 @@
     <string name="every_word_summary">Қолданба атауындағы сөздер басталатын әр бас әріптің астында тұрады: Ауа Райы А әрпінде де, Р әрпінде де бар</string>
     <string name="list_layout">Әріп астындағы қолданбалар</string>
     <string name="list_layout_summary">Қалталарда да жұмыс істейді. \"Аралас\" – тізім, ал қолданба көп болса, тор.</string>
+    <string name="list_columns_summary">Торда бір қатардағы қолданбалар саны бас бармақ барынша көбіне жететіндей өзі реттеледі.</string>
     <string name="rail">Экран шетіндегі әріптер</string>
     <string name="rail_left">Сол жақта</string>
     <string name="rail_right">Оң жақта</string>
@@ -251,6 +252,15 @@
     <string name="version_old">%s нұсқасына үш айдан асты. Жаңасы шыққан болуы мүмкін.</string>
     <string name="check_updates">Жаңартуларды тексеру</string>
     <string name="installed">Орнатылған күні: %s</string>
+    <string name="whats_new">Не жаңалық</string>
+    <string name="close">Жабу</string>
+    <string name="all_changes">GitHub сайтындағы барлық өзгерістер</string>
+    <string name="news_whats_new">Жаңартудан кейін параметрлер енді не өзгергенін көрсетеді.</string>
+    <string name="news_widget_moves">Виджеттерді қай жаққа жылжытсаңыз да, олар жаңа орнына бірқалыпты сырғиды.</string>
+    <string name="news_widget_pages">Виджеттер бірнеше бетті алып тұр ма? Біреуін басып тұрып, келесі немесе алдыңғы бетке жылжытыңыз.</string>
+    <string name="news_only_widgets">Негізгі экранда қолданбаларсыз тек виджеттер тұра алады.</string>
+    <string name="news_icons">Белгішелердің өлшемі барлық жерде бірдей, әрі параметрлерде өз беті бар.</string>
+    <string name="news_limits">Параметрлер экраныңызға сыятынын ғана ұсынады және қалғанын не шектейтінін айтады.</string>
     <string name="source_code">GitHub сайтындағы бастапқы код</string>
     <string name="privacy_policy">Құпиялық саясаты</string>
     <string name="licenses">Ашық бастапқы код лицензиялары</string>

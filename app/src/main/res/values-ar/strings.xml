@@ -200,6 +200,7 @@
     <string name="every_word_summary">يظهر التطبيق تحت كل حرف تبدأ به كلماته: \"مترجم فوري\" تحت م وتحت ف أيضًا</string>
     <string name="list_layout">التطبيقات تحت الحرف</string>
     <string name="list_layout_summary">ينطبق على المجلدات أيضًا. \"مختلط\" يعني قائمة، وشبكة عند كثرة التطبيقات.</string>
+    <string name="list_columns_summary">في الشبكة يُضبط عدد التطبيقات في الصف تلقائيًا ليصل إبهامك إلى أكبر عدد ممكن منها.</string>
     <string name="rail">الحروف عند حافة الشاشة</string>
     <string name="rail_left">اليسار</string>
     <string name="rail_right">اليمين</string>
@@ -251,6 +252,15 @@
     <string name="version_old">مضى على الإصدار %s أكثر من ثلاثة أشهر. ربما يوجد إصدار أحدث.</string>
     <string name="check_updates">التحقق من التحديثات</string>
     <string name="installed">تاريخ التثبيت: %s</string>
+    <string name="whats_new">ما الجديد</string>
+    <string name="close">إغلاق</string>
+    <string name="all_changes">جميع التغييرات على GitHub</string>
+    <string name="news_whats_new">بعد كل تحديث تعرض الإعدادات الآن ما الذي تغيّر.</string>
+    <string name="news_widget_moves">تنزلق التطبيقات المصغّرة إلى مكانها الجديد في أي اتجاه تنقلها.</string>
+    <string name="news_widget_pages">هل تشغل التطبيقات المصغّرة عدة صفحات؟ انقر مع الاستمرار على أحدها لنقله إلى الصفحة التالية أو السابقة.</string>
+    <string name="news_only_widgets">يمكن أن تحتوي الشاشة الرئيسية على تطبيقات مصغّرة فقط، بدون تطبيقات.</string>
+    <string name="news_icons">للرموز حجم واحد في كل مكان وصفحة خاصة بها في الإعدادات.</string>
+    <string name="news_limits">تعرض الإعدادات ما يناسب شاشتك فقط، وتوضّح ما الذي يحدّ من الباقي.</string>
     <string name="source_code">الكود المصدري على GitHub</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="licenses">تراخيص البرامج المفتوحة المصدر</string>

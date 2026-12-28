@@ -200,6 +200,7 @@
     <string name="every_word_summary">Праграма ёсць пад кожнай вялікай літарай, з якой пачынаюцца словы яе назвы: Расклад Цягнікоў і пад Р, і пад Ц</string>
     <string name="list_layout">Праграмы пад літарай</string>
     <string name="list_layout_summary">Працуе і ў папках. \"Змешана\" – гэта спіс, а калі праграм шмат, то сетка.</string>
+    <string name="list_columns_summary">У сетцы колькасць праграм у радзе падбіраецца сама, каб вялікі палец даставаў да як мага большай іх колькасці.</string>
     <string name="rail">Літары каля краю экрана</string>
     <string name="rail_left">Злева</string>
     <string name="rail_right">Справа</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Версіі %s больш за тры месяцы. Магчыма, ёсць навейшая.</string>
     <string name="check_updates">Праверыць абнаўленні</string>
     <string name="installed">Усталявана: %s</string>
+    <string name="whats_new">Што новага</string>
+    <string name="close">Закрыць</string>
+    <string name="all_changes">Усе змены на GitHub</string>
+    <string name="news_whats_new">Пасля абнаўлення налады цяпер паказваюць, што змянілася.</string>
+    <string name="news_widget_moves">Віджэты плаўна пераязджаюць на новае месца, куды б вы іх ні перасоўвалі.</string>
+    <string name="news_widget_pages">Віджэты занялі некалькі старонак? Утрымлівайце віджэт, каб перанесці яго на наступную або папярэднюю.</string>
+    <string name="news_only_widgets">На галоўным экране могуць быць толькі віджэты, без праграм.</string>
+    <string name="news_icons">Значкі ўсюды аднаго памеру, і ў наладах для іх ёсць асобная старонка.</string>
+    <string name="news_limits">Налады прапануюць толькі тое, што змяшчаецца на ваш экран, і падказваюць, што абмяжоўвае астатняе.</string>
     <string name="source_code">Зыходны код на GitHub</string>
     <string name="privacy_policy">Палітыка прыватнасці</string>
     <string name="licenses">Ліцэнзіі адкрытага кода</string>

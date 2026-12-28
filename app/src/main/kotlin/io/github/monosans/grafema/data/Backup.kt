@@ -26,7 +26,7 @@ fun backupOf(preferences: Preferences): String =
 
 /** These settings with what means something only on one device taken from [other]. */
 fun Preferences.withStateOf(other: Preferences): Preferences =
-    withGesturesOf(other).copy(widgets = other.widgets)
+    withGesturesOf(other).copy(widgets = other.widgets, seenVersion = other.seenVersion)
 
 /** Whether the gestures are paused and the buttons hidden is up to the device. */
 fun Preferences.withGesturesOf(other: Preferences): Preferences = copy(

@@ -200,6 +200,7 @@
     <string name="every_word_summary">應用程式會列在名稱中每個字詞的第一個字母下，例如「PDF 閱讀器」會同時列在 P 和 Y 下</string>
     <string name="list_layout">字母下的應用程式</string>
     <string name="list_layout_summary">也用於資料夾。「混合」為清單，應用程式多時變為格狀。</string>
+    <string name="list_columns_summary">在格狀版面中，每列的應用程式數量會自動調整，讓拇指碰得到最多應用程式。</string>
     <string name="rail">螢幕邊緣的字母</string>
     <string name="rail_left">左側</string>
     <string name="rail_right">右側</string>
@@ -251,6 +252,15 @@
     <string name="version_old">版本 %s 已超過三個月，可能有新版本。</string>
     <string name="check_updates">檢查更新</string>
     <string name="installed">安裝日期：%s</string>
+    <string name="whats_new">新功能</string>
+    <string name="close">關閉</string>
+    <string name="all_changes">GitHub 上的所有變更</string>
+    <string name="news_whats_new">更新後，設定中會顯示有哪些變化。</string>
+    <string name="news_widget_moves">無論往哪個方向移動，小工具都會平順地滑到新位置。</string>
+    <string name="news_widget_pages">小工具佔了好幾頁？長按其中一個即可移到下一頁或上一頁。</string>
+    <string name="news_only_widgets">主畫面可以只放小工具，不放應用程式。</string>
+    <string name="news_icons">圖示在各處大小一致，並在設定中有專屬頁面。</string>
+    <string name="news_limits">設定只提供適合您螢幕的選項，並說明其餘選項受什麼限制。</string>
     <string name="source_code">GitHub 上的原始碼</string>
     <string name="privacy_policy">隱私權政策</string>
     <string name="licenses">開放原始碼授權</string>

@@ -200,6 +200,7 @@
     <string name="every_word_summary">O app aparece em cada letra maiúscula que inicia uma palavra do nome: Receitas Fáceis no R e no F</string>
     <string name="list_layout">Apps sob uma letra</string>
     <string name="list_layout_summary">Vale também nas pastas. \"Misto\" é uma lista, e uma grade quando há muitos apps.</string>
+    <string name="list_columns_summary">Na grade, o número de apps por linha se ajusta sozinho para que o polegar alcance o máximo possível.</string>
     <string name="rail">Letras na borda</string>
     <string name="rail_left">Esquerda</string>
     <string name="rail_right">Direita</string>
@@ -251,6 +252,15 @@
     <string name="version_old">A versão %s tem mais de três meses. Pode haver uma mais recente.</string>
     <string name="check_updates">Verificar atualizações</string>
     <string name="installed">Instalada: %s</string>
+    <string name="whats_new">Novidades</string>
+    <string name="close">Fechar</string>
+    <string name="all_changes">Todas as mudanças no GitHub</string>
+    <string name="news_whats_new">Depois de uma atualização, as configurações agora mostram o que mudou.</string>
+    <string name="news_widget_moves">Os widgets deslizam para o novo lugar em qualquer direção que você os mova.</string>
+    <string name="news_widget_pages">Seus widgets ocupam várias páginas? Mantenha um pressionado para movê-lo para a próxima página ou a anterior.</string>
+    <string name="news_only_widgets">A tela inicial pode ter só widgets, sem apps.</string>
+    <string name="news_icons">Os ícones têm o mesmo tamanho em todo lugar e uma página própria nas configurações.</string>
+    <string name="news_limits">As configurações oferecem só o que cabe na sua tela e dizem o que limita o resto.</string>
     <string name="source_code">Código-fonte no GitHub</string>
     <string name="privacy_policy">Política de Privacidade</string>
     <string name="licenses">Licenças de código aberto</string>

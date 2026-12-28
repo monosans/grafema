@@ -2,6 +2,7 @@ package io.github.monosans.grafema.data
 
 import android.content.Context
 import android.net.Uri
+import io.github.monosans.grafema.BuildConfig
 import io.github.monosans.grafema.gestures.GestureLink
 import io.github.monosans.grafema.gestures.canPauseGestures
 import io.github.monosans.grafema.gestures.canWriteSettings
@@ -412,8 +413,17 @@ class Launcher(private val context: Context) {
     /** The letters stay those the user has seen, whether chosen or not. */
     fun setIntroduced(introduced: Boolean) {
         val alphabet = catalog.value?.alphabet?.toLanguageTag()
-        edit { it.copy(introduced = introduced, language = it.language ?: alphabet) }
+        edit {
+            it.copy(
+                introduced = introduced,
+                language = it.language ?: alphabet,
+                seenVersion = seenBy(it)
+            )
+        }
     }
+
+    /** The user has seen what is new up to this version. */
+    fun setNewsSeen() = edit { it.copy(seenVersion = BuildConfig.VERSION_CODE) }
 
     suspend fun export(uri: Uri): Boolean = withContext(Dispatchers.IO) {
         context.writeText(uri, backupOf(context.preferences.data.first()))
@@ -422,8 +432,14 @@ class Launcher(private val context: Context) {
     /** Takes over the settings from a file. */
     suspend fun import(uri: Uri): Boolean = withContext(Dispatchers.IO) {
         val imported = context.readText(uri)?.let(::preferencesFrom) ?: return@withContext false
-        save { imported.withStateOf(it).copy(introduced = true) }
+        save {
+            imported.withStateOf(it).copy(introduced = true, seenVersion = seenBy(it))
+        }
     }
+
+    /** To a new user nothing is news, unlike to one who has been here before there were any. */
+    private fun seenBy(user: Preferences): Int = user.seenVersion
+        ?: if (user.introduced) LAST_WITHOUT_NEWS else BuildConfig.VERSION_CODE
 
     private fun edit(change: (Preferences) -> Preferences) {
         // Starts at once, so that changes are saved in the order they are made.

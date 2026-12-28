@@ -58,6 +58,8 @@ import kotlinx.serialization.json.JsonNames
  * @property withoutGestures Keys of the apps that don't work along with the gestures.
  * @property gesturesPaused Whether the gestures are off for one of them and have to come back.
  * @property introduced Whether the introduction has been shown.
+ * @property seenVersion The code of the last version whose news the settings have shown, or null if
+ * it was one that didn't have any.
  * @property furnished Whether the home screen has been given its first apps.
  */
 @OptIn(ExperimentalSerializationApi::class)
@@ -106,6 +108,7 @@ data class Preferences(
     val withoutGestures: Set<String> = emptySet(),
     val gesturesPaused: Boolean = false,
     val introduced: Boolean = false,
+    val seenVersion: Int? = null,
     val furnished: Boolean = false
 ) {
     /** The sides with letters, in order and at least one, whatever a file edited by hand says. */
@@ -167,6 +170,9 @@ data class Preferences(
 
 /** With [AUTO] a grid takes over where a list would be too long for a thumb. */
 enum class ListLayoutChoice { LIST, AUTO, GRID }
+
+/** The code of version 0.3.1. */
+const val LAST_WITHOUT_NEWS = 4
 
 /** Where something shows. */
 enum class Placement { HOME, LIST, BOTH }
