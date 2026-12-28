@@ -79,7 +79,7 @@
     <string name="row_icons">ไอคอนจะย่อจาก %1$d เป็น %2$d dp เพื่อให้พอดี</string>
     <string name="row_names">ชื่อจะถูกตัดสั้นลง</string>
     <string name="row_names_off">ปิดชื่อได้ที่ด้านล่าง</string>
-    <string name="row_scrolls">ตัวอักษรที่มีแอปมากที่สุดจะแสดงบนหน้าจอไม่พอ</string>
+    <string name="row_scrolls">ตัวอักษรที่มีแอปมากที่สุดจะแสดงได้ไม่ครบ ต้องเลื่อนเพื่อดูที่เหลือ</string>
     <string name="held_upright">แนวตั้ง</string>
     <string name="held_sideways">แนวนอน</string>
     <string name="grid_names">ชื่อใต้ไอคอน</string>

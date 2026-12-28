@@ -79,7 +79,7 @@
     <string name="row_icons">Сыюы үшін белгішелер %1$d dp-ден %2$d dp-ге дейін кішірейеді.</string>
     <string name="row_names">Атаулар ертерек қысқарады.</string>
     <string name="row_names_off">Оларды төменде өшіруге болады.</string>
-    <string name="row_scrolls">Қолданбасы ең көп әріп экранға сыймайды.</string>
+    <string name="row_scrolls">Қолданбасы ең көп әріп толық сыймайды. Қалғанын көру үшін айналдыру керек болады.</string>
     <string name="held_upright">Тігінен</string>
     <string name="held_sideways">Көлденең</string>
     <string name="grid_names">Белгішелер астындағы атаулар</string>

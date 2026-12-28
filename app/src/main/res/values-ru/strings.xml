@@ -79,7 +79,7 @@
     <string name="row_icons">Чтобы поместиться, иконки уменьшаются с %1$d до %2$d dp.</string>
     <string name="row_names">Названия обрезаются раньше.</string>
     <string name="row_names_off">Ниже их можно выключить.</string>
-    <string name="row_scrolls">Буква, под которой больше всего приложений, не поместится на экране.</string>
+    <string name="row_scrolls">Буква, под которой больше всего приложений, не поместится целиком. Остальное придётся листать.</string>
     <string name="held_upright">Вертикально</string>
     <string name="held_sideways">Горизонтально</string>
     <string name="grid_names">Названия под иконками</string>

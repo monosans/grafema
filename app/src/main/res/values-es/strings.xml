@@ -79,7 +79,7 @@
     <string name="row_icons">Para que quepan, los iconos se reducen de %1$d a %2$d dp.</string>
     <string name="row_names">Los nombres se cortan antes.</string>
     <string name="row_names_off">Puedes desactivarlos más abajo.</string>
-    <string name="row_scrolls">La letra con más aplicaciones no cabrá en la pantalla.</string>
+    <string name="row_scrolls">La letra con más aplicaciones no cabrá entera. Tendrás que desplazarte para ver el resto.</string>
     <string name="held_upright">Vertical</string>
     <string name="held_sideways">Horizontal</string>
     <string name="grid_names">Nombres bajo los iconos</string>

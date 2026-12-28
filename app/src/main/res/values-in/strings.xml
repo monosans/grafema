@@ -79,7 +79,7 @@
     <string name="row_icons">Agar muat, ikon mengecil dari %1$d ke %2$d dp.</string>
     <string name="row_names">Nama terpotong lebih awal.</string>
     <string name="row_names_off">Anda bisa mematikannya di bawah.</string>
-    <string name="row_scrolls">Huruf dengan aplikasi terbanyak tidak akan muat di layar.</string>
+    <string name="row_scrolls">Huruf dengan aplikasi terbanyak tidak akan muat seluruhnya. Gulir untuk melihat sisanya.</string>
     <string name="held_upright">Potret</string>
     <string name="held_sideways">Lanskap</string>
     <string name="grid_names">Nama di bawah ikon</string>

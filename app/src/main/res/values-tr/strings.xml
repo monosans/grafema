@@ -79,7 +79,7 @@
     <string name="row_icons">Sığmak için simgeler %1$d dp\'den %2$d dp\'ye küçülür.</string>
     <string name="row_names">Adlar daha erken kesilir.</string>
     <string name="row_names_off">Aşağıdan kapatabilirsiniz.</string>
-    <string name="row_scrolls">En çok uygulaması olan harf ekrana sığmaz.</string>
+    <string name="row_scrolls">En çok uygulaması olan harf tamamen sığmaz. Gerisini görmek için kaydırmanız gerekir.</string>
     <string name="held_upright">Dikey</string>
     <string name="held_sideways">Yatay</string>
     <string name="grid_names">Simgelerin altında adlar</string>

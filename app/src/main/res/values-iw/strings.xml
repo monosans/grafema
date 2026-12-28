@@ -79,7 +79,7 @@
     <string name="row_icons">כדי להיכנס, הסמלים קטנים מ-%1$d ל-%2$d dp.</string>
     <string name="row_names">השמות נחתכים מוקדם יותר.</string>
     <string name="row_names_off">אפשר לכבות אותם למטה.</string>
-    <string name="row_scrolls">האות עם הכי הרבה אפליקציות לא תיכנס במסך.</string>
+    <string name="row_scrolls">האות עם הכי הרבה אפליקציות לא תיכנס במלואה. כדי לראות את השאר צריך לגלול.</string>
     <string name="held_upright">לאורך</string>
     <string name="held_sideways">לרוחב</string>
     <string name="grid_names">שמות מתחת לסמלים</string>

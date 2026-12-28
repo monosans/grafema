@@ -79,7 +79,7 @@
     <string name="row_icons">जगह में आने के लिए आइकॉन %1$d से घटकर %2$d dp के हो जाते हैं.</string>
     <string name="row_names">नाम जल्दी कट जाते हैं.</string>
     <string name="row_names_off">उन्हें नीचे बंद किया जा सकता है.</string>
-    <string name="row_scrolls">सबसे ज़्यादा ऐप्लिकेशन वाला अक्षर स्क्रीन पर पूरा नहीं आएगा।</string>
+    <string name="row_scrolls">सबसे ज़्यादा ऐप्लिकेशन वाला अक्षर पूरा नहीं आएगा। बाकी देखने के लिए स्क्रोल करना होगा।</string>
     <string name="held_upright">वर्टिकल</string>
     <string name="held_sideways">हॉरिज़ॉन्टल</string>
     <string name="grid_names">आइकॉन के नीचे नाम</string>

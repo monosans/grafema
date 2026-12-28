@@ -504,7 +504,8 @@ class HomeActivityTest {
     @Test
     @Config(qualifiers = "w1280dp-h800dp")
     fun `a list on a tablet has as many apps in a row as chosen and on that side`() {
-        install("Atlas", "Aurora", "Anchor")
+        val names = listOf("Acorn", "Amber", "Anchor", "Atlas", "Aurora")
+        install(*names.toTypedArray())
         skipIntroduction()
         launcher.setListLayout(ListLayoutChoice.GRID)
         launcher.setFit(isSideways = true) { copy(listGridColumns = 4) }
@@ -513,15 +514,23 @@ class HomeActivityTest {
             compose.onNodeWithContentDescription("All apps").performClick()
             compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
 
-            fun middleOf(name: String) =
-                compose.onNodeWithText(name).getUnclippedBoundsInRoot().run { (left + right) / 2 }
+            fun boundsOf(name: String) = compose.onNodeWithText(name).getUnclippedBoundsInRoot()
+
+            fun middleOf(name: String) = boundsOf(name).run { (left + right) / 2 }
+
+            fun assertFourInARow() {
+                val tops = names.map { boundsOf(it).top }
+                assertEquals(1, tops.take(4).distinct().size)
+                assertTrue(tops.last() > tops.first())
+            }
+            assertFourInARow()
             // The four stay together instead of spreading over the whole width.
-            assertEquals(150f, (middleOf("Atlas") - middleOf("Anchor")).value, 1f)
-            assertTrue(middleOf("Anchor") < 200.dp)
+            assertEquals(150f, (middleOf("Amber") - middleOf("Acorn")).value, 1f)
+            assertTrue(middleOf("Aurora") < 200.dp)
             launcher.setListPlace(Place.END)
-            compose.waitUntil(TIMEOUT) { middleOf("Anchor") > 700.dp }
             // The last one is next to the letters.
-            assertTrue(middleOf("Aurora") > 1050.dp)
+            compose.waitUntil(TIMEOUT) { middleOf("Aurora") > 1050.dp }
+            assertFourInARow()
         }
     }
 

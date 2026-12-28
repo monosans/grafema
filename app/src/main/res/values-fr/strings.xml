@@ -79,7 +79,7 @@
     <string name="row_icons">Pour tenir, les icônes passent de %1$d à %2$d dp.</string>
     <string name="row_names">Les noms sont coupés plus tôt.</string>
     <string name="row_names_off">Vous pouvez les désactiver ci-dessous.</string>
-    <string name="row_scrolls">La lettre qui a le plus d\'applications ne tiendra pas à l\'écran.</string>
+    <string name="row_scrolls">La lettre qui a le plus d\'applications ne tiendra pas en entier. Il faudra faire défiler pour voir le reste.</string>
     <string name="held_upright">Portrait</string>
     <string name="held_sideways">Paysage</string>
     <string name="grid_names">Noms sous les icônes</string>

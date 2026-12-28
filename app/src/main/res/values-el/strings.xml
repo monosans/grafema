@@ -79,7 +79,7 @@
     <string name="row_icons">Για να χωρέσουν, τα εικονίδια μικραίνουν από %1$d σε %2$d dp.</string>
     <string name="row_names">Τα ονόματα κόβονται νωρίτερα.</string>
     <string name="row_names_off">Μπορείτε να τα απενεργοποιήσετε παρακάτω.</string>
-    <string name="row_scrolls">Το γράμμα με τις περισσότερες εφαρμογές δεν θα χωρέσει στην οθόνη.</string>
+    <string name="row_scrolls">Το γράμμα με τις περισσότερες εφαρμογές δεν θα χωρέσει ολόκληρο. Για τις υπόλοιπες θα χρειαστεί κύλιση.</string>
     <string name="held_upright">Κατακόρυφα</string>
     <string name="held_sideways">Οριζόντια</string>
     <string name="grid_names">Ονόματα κάτω από τα εικονίδια</string>

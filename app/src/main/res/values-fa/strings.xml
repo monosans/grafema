@@ -79,7 +79,7 @@
     <string name="row_icons">برای جا شدن، نمادها از %1$d به %2$d dp کوچک می‌شوند.</string>
     <string name="row_names">نام‌ها زودتر بریده می‌شوند.</string>
     <string name="row_names_off">می‌توانید آن‌ها را در پایین خاموش کنید.</string>
-    <string name="row_scrolls">حرفی که بیشترین برنامه را دارد در صفحه جا نمی‌شود.</string>
+    <string name="row_scrolls">حرفی که بیشترین برنامه را دارد کامل جا نمی‌شود. برای دیدن بقیه باید پیمایش کنید.</string>
     <string name="held_upright">عمودی</string>
     <string name="held_sideways">افقی</string>
     <string name="grid_names">نام زیر نمادها</string>

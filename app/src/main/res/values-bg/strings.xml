@@ -79,7 +79,7 @@
     <string name="row_icons">За да се поберат, иконите се смаляват от %1$d на %2$d dp.</string>
     <string name="row_names">Имената се съкращават по-рано.</string>
     <string name="row_names_off">Можете да ги изключите по-долу.</string>
-    <string name="row_scrolls">Буквата с най-много приложения няма да се побере на екрана.</string>
+    <string name="row_scrolls">Буквата с най-много приложения няма да се побере цялата. Останалите ще се виждат с превъртане.</string>
     <string name="held_upright">Вертикално</string>
     <string name="held_sideways">Хоризонтално</string>
     <string name="grid_names">Имена под иконите</string>

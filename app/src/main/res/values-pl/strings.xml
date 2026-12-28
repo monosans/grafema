@@ -79,7 +79,7 @@
     <string name="row_icons">Aby się zmieścić, ikony zmniejszają się z %1$d do %2$d dp.</string>
     <string name="row_names">Nazwy są wcześniej ucinane.</string>
     <string name="row_names_off">Możesz je wyłączyć poniżej.</string>
-    <string name="row_scrolls">Litera z największą liczbą aplikacji nie zmieści się na ekranie.</string>
+    <string name="row_scrolls">Litera z największą liczbą aplikacji nie zmieści się w całości. Resztę trzeba będzie przewinąć.</string>
     <string name="held_upright">Pionowo</string>
     <string name="held_sideways">Poziomo</string>
     <string name="grid_names">Nazwy pod ikonami</string>

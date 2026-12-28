@@ -79,7 +79,7 @@
     <string name="row_icons">Để vừa chỗ, biểu tượng thu nhỏ từ %1$d xuống %2$d dp.</string>
     <string name="row_names">Tên bị cắt sớm hơn.</string>
     <string name="row_names_off">Bạn có thể tắt tên ở bên dưới.</string>
-    <string name="row_scrolls">Chữ cái có nhiều ứng dụng nhất sẽ không vừa màn hình.</string>
+    <string name="row_scrolls">Chữ cái có nhiều ứng dụng nhất sẽ không vừa hết. Bạn sẽ phải cuộn để xem phần còn lại.</string>
     <string name="held_upright">Dọc</string>
     <string name="held_sideways">Ngang</string>
     <string name="grid_names">Tên dưới biểu tượng</string>

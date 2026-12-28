@@ -79,7 +79,7 @@
     <string name="row_icons">Para caber, os ícones diminuem de %1$d para %2$d dp.</string>
     <string name="row_names">Os nomes são cortados antes.</string>
     <string name="row_names_off">Você pode desativá-los abaixo.</string>
-    <string name="row_scrolls">A letra com mais apps não vai caber na tela.</string>
+    <string name="row_scrolls">A letra com mais apps não vai caber inteira. Você vai precisar rolar para ver o resto.</string>
     <string name="held_upright">Vertical</string>
     <string name="held_sideways">Horizontal</string>
     <string name="grid_names">Nomes abaixo dos ícones</string>

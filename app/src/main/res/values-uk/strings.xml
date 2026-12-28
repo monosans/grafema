@@ -79,7 +79,7 @@
     <string name="row_icons">Щоб поміститися, значки зменшуються з %1$d до %2$d dp.</string>
     <string name="row_names">Назви обрізаються раніше.</string>
     <string name="row_names_off">Нижче їх можна вимкнути.</string>
-    <string name="row_scrolls">Літера, під якою найбільше застосунків, не поміститься на екрані.</string>
+    <string name="row_scrolls">Літера, під якою найбільше застосунків, не поміститься повністю. Решту доведеться гортати.</string>
     <string name="held_upright">Вертикально</string>
     <string name="held_sideways">Горизонтально</string>
     <string name="grid_names">Назви під значками</string>

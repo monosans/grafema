@@ -79,7 +79,7 @@
     <string name="row_icons">为了放得下，图标从 %1$d 缩小到 %2$d dp。</string>
     <string name="row_names">名称会更早被截断。</string>
     <string name="row_names_off">可在下方关闭名称。</string>
-    <string name="row_scrolls">应用最多的字母在屏幕上放不下。</string>
+    <string name="row_scrolls">应用最多的字母无法完整显示，其余的需要滚动查看。</string>
     <string name="held_upright">竖屏</string>
     <string name="held_sideways">横屏</string>
     <string name="grid_names">图标下显示名称</string>

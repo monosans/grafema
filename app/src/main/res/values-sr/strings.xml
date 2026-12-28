@@ -79,7 +79,7 @@
     <string name="row_icons">Да би стале, иконе се смањују са %1$d на %2$d dp.</string>
     <string name="row_names">Називи се раније скраћују.</string>
     <string name="row_names_off">Можете да их искључите испод.</string>
-    <string name="row_scrolls">Слово са највише апликација неће стати на екран.</string>
+    <string name="row_scrolls">Слово са највише апликација неће стати цело. До осталих ћете морати да скролујете.</string>
     <string name="held_upright">Усправно</string>
     <string name="held_sideways">Положено</string>
     <string name="grid_names">Називи испод икона</string>

@@ -79,7 +79,7 @@
     <string name="row_icons">Каб змясціцца, значкі памяншаюцца з %1$d да %2$d dp.</string>
     <string name="row_names">Назвы абразаюцца раней.</string>
     <string name="row_names_off">Ніжэй іх можна выключыць.</string>
-    <string name="row_scrolls">Літара, пад якой найбольш праграм, не змесціцца на экране.</string>
+    <string name="row_scrolls">Літара, пад якой найбольш праграм, не змесціцца цалкам. Астатняе давядзецца гартаць.</string>
     <string name="held_upright">Вертыкальна</string>
     <string name="held_sideways">Гарызантальна</string>
     <string name="grid_names">Назвы пад значкамі</string>

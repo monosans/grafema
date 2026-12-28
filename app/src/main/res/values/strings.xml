@@ -79,7 +79,7 @@
     <string name="row_icons">Icons shrink from %1$d to %2$d dp to fit.</string>
     <string name="row_names">Names get cut off sooner.</string>
     <string name="row_names_off">You can turn them off below.</string>
-    <string name="row_scrolls">The letter with the most apps won\'t fit on the screen.</string>
+    <string name="row_scrolls">The letter with the most apps won\'t fit as a whole. You\'ll scroll to see the rest.</string>
     <string name="held_upright">Upright</string>
     <string name="held_sideways">Sideways</string>
     <string name="grid_names">Names under the icons</string>

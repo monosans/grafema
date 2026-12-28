@@ -79,7 +79,7 @@
     <string name="row_icons">لتتسع الرموز، تصغر من %1$d إلى %2$d dp.</string>
     <string name="row_names">تُقتطع الأسماء في وقت أبكر.</string>
     <string name="row_names_off">يمكنك إيقافها أدناه.</string>
-    <string name="row_scrolls">لن يتسع الحرف الذي يضم أكبر عدد من التطبيقات على الشاشة.</string>
+    <string name="row_scrolls">لن يتسع المكان للحرف الذي يضم أكبر عدد من التطبيقات كاملًا. ستحتاج إلى التمرير لرؤية الباقي.</string>
     <string name="held_upright">عمودي</string>
     <string name="held_sideways">أفقي</string>
     <string name="grid_names">الأسماء تحت الرموز</string>

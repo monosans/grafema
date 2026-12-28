@@ -79,7 +79,7 @@
     <string name="row_icons">収まるように、アイコンは %1$d dp から %2$d dp に縮小されます。</string>
     <string name="row_names">名前が途中で切れやすくなります。</string>
     <string name="row_names_off">下でオフにできます。</string>
-    <string name="row_scrolls">アプリが最も多い文字は画面に収まりません。</string>
+    <string name="row_scrolls">アプリが最も多い文字は全部は収まりません。残りはスクロールして表示します。</string>
     <string name="held_upright">縦向き</string>
     <string name="held_sideways">横向き</string>
     <string name="grid_names">アイコンの下に名前</string>

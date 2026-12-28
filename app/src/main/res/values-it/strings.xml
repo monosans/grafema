@@ -79,7 +79,7 @@
     <string name="row_icons">Per starci, le icone si riducono da %1$d a %2$d dp.</string>
     <string name="row_names">I nomi vengono tagliati prima.</string>
     <string name="row_names_off">Puoi disattivarli qui sotto.</string>
-    <string name="row_scrolls">La lettera con più app non starà sullo schermo.</string>
+    <string name="row_scrolls">La lettera con più app non ci starà tutta. Dovrai scorrere per vedere il resto.</string>
     <string name="held_upright">Verticale</string>
     <string name="held_sideways">Orizzontale</string>
     <string name="grid_names">Nomi sotto le icone</string>
