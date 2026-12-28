@@ -210,7 +210,6 @@
     <string name="rail_position_none">Літери займають усю висоту, рухати їх нікуди. Спочатку зменште висоту.</string>
     <string name="rail_dots">Частину літер зараз показано крапками. Усі їх видно від %d%%.</string>
     <string name="rail_full">Після %d%% літери вже не ростуть.</string>
-    <string name="recommended">Радимо</string>
     <string name="recommended_number">Радимо: %d</string>
     <string name="icons">Значки</string>
     <string name="icons_page_summary">Форма, розмір, набори значків і сповіщення.</string>

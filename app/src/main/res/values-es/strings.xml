@@ -210,7 +210,6 @@
     <string name="rail_position_none">Con la altura completa, las letras no tienen adónde moverse. Primero reduce la altura.</string>
     <string name="rail_dots">Algunas letras son solo puntos. A partir del %d%% se ven todas.</string>
     <string name="rail_full">A partir del %d%% las letras ya no crecen.</string>
-    <string name="recommended">Recomendado</string>
     <string name="recommended_number">Recomendado: %d</string>
     <string name="icons">Iconos</string>
     <string name="icons_page_summary">Forma, tamaño, paquetes de iconos y puntos de notificación.</string>

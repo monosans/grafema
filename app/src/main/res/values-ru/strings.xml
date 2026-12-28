@@ -210,7 +210,6 @@
     <string name="rail_position_none">Буквы занимают всю высоту, двигать их некуда. Сначала уменьшите высоту.</string>
     <string name="rail_dots">Часть букв сейчас показана точками. Все они видны от %d%%.</string>
     <string name="rail_full">После %d%% буквы уже не растут.</string>
-    <string name="recommended">Советуем</string>
     <string name="recommended_number">Советуем: %d</string>
     <string name="icons">Иконки</string>
     <string name="icons_page_summary">Форма, размер, наборы иконок и значки уведомлений.</string>

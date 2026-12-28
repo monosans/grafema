@@ -210,7 +210,6 @@
     <string name="rail_position_none">Pada tinggi penuh, huruf tidak bisa digeser ke mana pun. Kurangi dulu tingginya.</string>
     <string name="rail_dots">Sebagian huruf kini hanya titik. Mulai %d%% semuanya terlihat.</string>
     <string name="rail_full">Di atas %d%% huruf tidak membesar lagi.</string>
-    <string name="recommended">Disarankan</string>
     <string name="recommended_number">Disarankan: %d</string>
     <string name="icons">Ikon</string>
     <string name="icons_page_summary">Bentuk, ukuran, paket ikon, dan titik notifikasi.</string>

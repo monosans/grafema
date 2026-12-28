@@ -146,12 +146,11 @@ private fun IconSize(preferences: Preferences, launcher: Launcher, size: SliderS
         modifier = Modifier.padding(top = 24.dp),
         unit = " dp",
         marks =
-            listOf(Mark(suited, stringResource(R.string.recommended))) +
+            listOf(Mark(suited)) +
                 known.filter { it.value != suited },
         notes = {
-            val ways = if (turnsHome(preferences)) listOf(false, true) else listOf(false)
             if (preferences.grid) {
-                for (isSideways in ways) {
+                for (isSideways in waysToHold(preferences)) {
                     HomeRow(preferences, launcher, size.number, isSideways)
                 }
             }

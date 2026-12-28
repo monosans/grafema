@@ -210,7 +210,6 @@
     <string name="rail_position_none">高さが最大だと見出しを動かす余地がありません。先に高さを下げてください。</string>
     <string name="rail_dots">一部の見出しが点になっています。%d%% 以上ですべて表示されます。</string>
     <string name="rail_full">%d%% を超えると見出しはそれ以上大きくなりません。</string>
-    <string name="recommended">おすすめ</string>
     <string name="recommended_number">おすすめ：%d</string>
     <string name="icons">アイコン</string>
     <string name="icons_page_summary">形、サイズ、アイコンパック、通知ドット。</string>

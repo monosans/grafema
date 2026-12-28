@@ -210,7 +210,6 @@
     <string name="rail_position_none">عند الارتفاع الكامل لا مكان تتحرك إليه الحروف. قلّل ارتفاعها أولاً.</string>
     <string name="rail_dots">بعض الحروف الآن مجرد نقاط. تظهر كلها بدءًا من %d%%.</string>
     <string name="rail_full">بعد %d%% لا تكبر الحروف أكثر.</string>
-    <string name="recommended">موصى به</string>
     <string name="recommended_number">موصى به: %d</string>
     <string name="icons">الرموز</string>
     <string name="icons_page_summary">الشكل والحجم وحِزم الرموز ونقاط الإشعارات.</string>

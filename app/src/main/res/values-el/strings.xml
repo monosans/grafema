@@ -210,7 +210,6 @@
     <string name="rail_position_none">Σε πλήρες ύψος τα γράμματα δεν έχουν πού να μετακινηθούν. Πρώτα μειώστε το ύψος.</string>
     <string name="rail_dots">Μερικά γράμματα είναι τώρα μόνο τελείες. Από %d%% και πάνω φαίνονται όλα.</string>
     <string name="rail_full">Πάνω από %d%% τα γράμματα δεν μεγαλώνουν άλλο.</string>
-    <string name="recommended">Προτείνεται</string>
     <string name="recommended_number">Προτείνεται: %d</string>
     <string name="icons">Εικονίδια</string>
     <string name="icons_page_summary">Σχήμα, μέγεθος, πακέτα εικονιδίων και κουκκίδες ειδοποίησης.</string>

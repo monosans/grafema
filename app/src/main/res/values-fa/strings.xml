@@ -210,7 +210,6 @@
     <string name="rail_position_none">در ارتفاع کامل، حرف‌ها جایی برای حرکت ندارند. اول ارتفاع را کم کنید.</string>
     <string name="rail_dots">بعضی حرف‌ها اکنون فقط نقطه‌اند. از %d%% به بالا همه دیده می‌شوند.</string>
     <string name="rail_full">از %d%% به بالا حرف‌ها بزرگ‌تر نمی‌شوند.</string>
-    <string name="recommended">پیشنهادی</string>
     <string name="recommended_number">پیشنهادی: %d</string>
     <string name="icons">نمادها</string>
     <string name="icons_page_summary">شکل، اندازه، بسته‌های نماد و نقطه‌های اعلان.</string>

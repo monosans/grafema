@@ -210,7 +210,6 @@
     <string name="rail_position_none">Ad altezza piena le lettere non hanno dove spostarsi. Prima riduci l\'altezza.</string>
     <string name="rail_dots">Alcune lettere ora sono solo punti. Dal %d%% in su le vedi tutte.</string>
     <string name="rail_full">Oltre il %d%% le lettere non crescono più.</string>
-    <string name="recommended">Consigliato</string>
     <string name="recommended_number">Consigliato: %d</string>
     <string name="icons">Icone</string>
     <string name="icons_page_summary">Forma, dimensioni, pacchetti di icone e indicatori di notifica.</string>

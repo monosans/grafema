@@ -133,7 +133,6 @@ private fun HueSlider(state: SliderState, dark: Boolean, onChoose: (Int) -> Unit
     Marks(
         listOf(Mark(LOGO_HUE, stringResource(R.string.app_name))),
         state.number,
-        "°",
         onChoose,
         Modifier.padding(horizontal = 16.dp)
     )

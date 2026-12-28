@@ -210,7 +210,6 @@
     <string name="rail_position_none">字母条已占满高度，无法移动。请先调低高度。</string>
     <string name="rail_dots">部分字母现在只显示为圆点。从 %d%% 起可看到全部字母。</string>
     <string name="rail_full">超过 %d%% 后字母不会再变大。</string>
-    <string name="recommended">推荐</string>
     <string name="recommended_number">推荐：%d</string>
     <string name="icons">图标</string>
     <string name="icons_page_summary">形状、大小、图标包和通知圆点。</string>

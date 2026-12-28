@@ -210,7 +210,6 @@
     <string name="rail_position_none">Tam yükseklikte harflerin gidecek yeri yok. Önce yüksekliği azaltın.</string>
     <string name="rail_dots">Bazı harfler şimdi yalnızca nokta. %%%d değerinden itibaren hepsi görünür.</string>
     <string name="rail_full">%%%d değerinden sonra harfler büyümez.</string>
-    <string name="recommended">Önerilen</string>
     <string name="recommended_number">Önerilen: %d</string>
     <string name="icons">Simgeler</string>
     <string name="icons_page_summary">Şekil, boyut, simge paketleri ve bildirim noktaları.</string>

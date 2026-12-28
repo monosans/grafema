@@ -91,12 +91,11 @@ fun ClockSettings(
                 modifier = Modifier.padding(top = 8.dp),
                 unit = " sp",
                 marks =
-                    listOfNotNull(
+                    listOf(
+                        Mark(suited),
                         Mark(64, stringResource(R.string.mark_clock_app)),
-                        Mark(LOCK_SCREEN_CLOCK, stringResource(R.string.mark_lock_screen)),
-                        Mark(suited, stringResource(R.string.recommended))
-                            .takeIf { it.value != LOCK_SCREEN_CLOCK }
-                    ).filter { it.value in sizes },
+                        Mark(LOCK_SCREEN_CLOCK, stringResource(R.string.mark_lock_screen))
+                    ).distinctBy(Mark::value).filter { it.value in sizes },
                 notes = {
                     if (sizes.last < all.last && size.number == sizes.last) {
                         SliderNote(stringResource(R.string.clock_limit))

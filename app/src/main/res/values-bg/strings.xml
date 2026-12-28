@@ -210,7 +210,6 @@
     <string name="rail_position_none">При пълна височина буквите няма накъде да се местят. Първо ги направете по-ниски.</string>
     <string name="rail_dots">Някои букви сега са само точки. От %d%% нагоре се виждат всички.</string>
     <string name="rail_full">Над %d%% буквите не стават по-големи.</string>
-    <string name="recommended">Препоръчано</string>
     <string name="recommended_number">Препоръчано: %d</string>
     <string name="icons">Икони</string>
     <string name="icons_page_summary">Форма, размер, пакети с икони и точки за известия.</string>

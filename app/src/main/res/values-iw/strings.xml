@@ -210,7 +210,6 @@
     <string name="rail_position_none">בגובה מלא אין לאותיות לאן לזוז. קודם צריך להקטין את הגובה.</string>
     <string name="rail_dots">חלק מהאותיות הן עכשיו רק נקודות. החל מ-%d%% רואים את כולן.</string>
     <string name="rail_full">מעל %d%% האותיות כבר לא גדלות.</string>
-    <string name="recommended">מומלץ</string>
     <string name="recommended_number">מומלץ: %d</string>
     <string name="icons">סמלים</string>
     <string name="icons_page_summary">צורה, גודל, חבילות סמלים וסימני התראות.</string>

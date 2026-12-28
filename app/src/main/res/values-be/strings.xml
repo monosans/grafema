@@ -210,7 +210,6 @@
     <string name="rail_position_none">Літары займаюць усю вышыню, рухаць іх няма куды. Спачатку паменшыце вышыню.</string>
     <string name="rail_dots">Частка літар зараз паказана кропкамі. Усе яны бачныя ад %d%%.</string>
     <string name="rail_full">Пасля %d%% літары ўжо не растуць.</string>
-    <string name="recommended">Раім</string>
     <string name="recommended_number">Раім: %d</string>
     <string name="icons">Значкі</string>
     <string name="icons_page_summary">Форма, памер, наборы значкоў і апавяшчэнні.</string>

@@ -210,7 +210,6 @@
     <string name="rail_position_none">เมื่อสูงเต็มที่ ตัวอักษรจะไม่มีที่ให้เลื่อน ลดความสูงก่อน</string>
     <string name="rail_dots">ตอนนี้ตัวอักษรบางตัวเป็นเพียงจุด ตั้งแต่ %d%% ขึ้นไปจะเห็นครบทุกตัว</string>
     <string name="rail_full">ตั้งแต่ %d%% ขึ้นไป ตัวอักษรจะไม่ใหญ่ขึ้นอีก</string>
-    <string name="recommended">แนะนำ</string>
     <string name="recommended_number">แนะนำ: %d</string>
     <string name="icons">ไอคอน</string>
     <string name="icons_page_summary">รูปทรง ขนาด ชุดไอคอน และเครื่องหมายจุดแสดงการแจ้งเตือน</string>

@@ -50,6 +50,12 @@ fun homeLayout(
 fun turnsHome(preferences: Preferences): Boolean =
     preferences.rotate || LocalConfiguration.current.isTablet
 
+/** The ways to hold the home screen, upright first. True is for sideways. */
+@Composable
+@ReadOnlyComposable
+fun waysToHold(preferences: Preferences): List<Boolean> =
+    if (turnsHome(preferences)) listOf(false, true) else listOf(false)
+
 /** Whether the home screen is on its side now, see [Preferences.fitOn]. */
 @Composable
 @ReadOnlyComposable

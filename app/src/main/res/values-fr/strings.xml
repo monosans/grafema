@@ -210,7 +210,6 @@
     <string name="rail_position_none">À pleine hauteur, les lettres ne peuvent pas bouger. Réduisez d\'abord la hauteur.</string>
     <string name="rail_dots">Certaines lettres ne sont que des points. À partir de %d%%, vous les voyez toutes.</string>
     <string name="rail_full">Au-delà de %d%%, les lettres ne grandissent plus.</string>
-    <string name="recommended">Recommandé</string>
     <string name="recommended_number">Recommandé\u00A0: %d</string>
     <string name="icons">Icônes</string>
     <string name="icons_page_summary">Forme, taille, packs d\'icônes et pastilles de notification.</string>

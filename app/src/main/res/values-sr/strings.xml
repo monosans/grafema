@@ -210,7 +210,6 @@
     <string name="rail_position_none">На пуној висини слова немају куда да се помере. Прво их смањите.</string>
     <string name="rail_dots">Нека слова су сада само тачке. Од %d%% видите сва.</string>
     <string name="rail_full">Од %d%% слова више не расту.</string>
-    <string name="recommended">Препоручено</string>
     <string name="recommended_number">Препоручено: %d</string>
     <string name="icons">Иконе</string>
     <string name="icons_page_summary">Облик, величина, пакети икона и тачке за обавештења.</string>

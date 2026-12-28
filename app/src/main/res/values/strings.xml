@@ -211,7 +211,6 @@
     <string name="rail_position_none">At full height the letters have nowhere to move. Make them shorter first.</string>
     <string name="rail_dots">Some letters are only dots now. From %d%% on you see them all.</string>
     <string name="rail_full">From %d%% on the letters don\'t get any larger.</string>
-    <string name="recommended">Recommended</string>
     <string name="recommended_number">Recommended: %d</string>
     <string name="icons">Icons</string>
     <string name="icons_page_summary">Shape, size, icon packs and notification dots.</string>

@@ -210,7 +210,6 @@
     <string name="rail_position_none">Bei voller Höhe können die Buchstaben nirgendwohin. Mach die Leiste zuerst kürzer.</string>
     <string name="rail_dots">Einige Buchstaben sind jetzt nur Punkte. Ab %d%% siehst du alle.</string>
     <string name="rail_full">Ab %d%% werden die Buchstaben nicht mehr größer.</string>
-    <string name="recommended">Empfohlen</string>
     <string name="recommended_number">Empfohlen: %d</string>
     <string name="icons">Symbole</string>
     <string name="icons_page_summary">Form, Größe, Symbolpakete und Benachrichtigungspunkte.</string>

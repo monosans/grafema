@@ -210,7 +210,6 @@
     <string name="rail_position_none">Әріптер бүкіл биіктікті алып тұр, жылжитын жер жоқ. Алдымен биіктігін азайтыңыз.</string>
     <string name="rail_dots">Кейбір әріптер қазір тек нүктелер. %d%% мәнінен бастап бәрі көрінеді.</string>
     <string name="rail_full">%d%% мәнінен кейін әріптер үлкеймейді.</string>
-    <string name="recommended">Ұсынылады</string>
     <string name="recommended_number">Ұсынылады: %d</string>
     <string name="icons">Белгішелер</string>
     <string name="icons_page_summary">Пішіні, өлшемі, белгішелер жинақтары және хабарландыру белгілері.</string>

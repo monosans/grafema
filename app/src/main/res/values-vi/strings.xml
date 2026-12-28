@@ -210,7 +210,6 @@
     <string name="rail_position_none">Ở chiều cao tối đa, dải chữ không còn chỗ để di chuyển. Hãy giảm chiều cao trước.</string>
     <string name="rail_dots">Một số chữ cái giờ chỉ là dấu chấm. Từ %d%% trở lên bạn sẽ thấy tất cả.</string>
     <string name="rail_full">Trên %d%% chữ cái không to thêm nữa.</string>
-    <string name="recommended">Khuyên dùng</string>
     <string name="recommended_number">Khuyên dùng: %d</string>
     <string name="icons">Biểu tượng</string>
     <string name="icons_page_summary">Hình dạng, kích thước, gói biểu tượng và dấu chấm thông báo.</string>

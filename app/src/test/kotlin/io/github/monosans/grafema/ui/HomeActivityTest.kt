@@ -40,6 +40,7 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -411,16 +412,14 @@ class HomeActivityTest {
             compose.onNodeWithText("Sideways").assertDoesNotExist()
             launcher.setRotate(true)
             compose.waitUntilAtLeastOneExists(hasText("Sideways"), TIMEOUT)
-            compose.onNodeWithText("Sideways").performScrollTo().performClick()
             // It has its own number until one is chosen.
             compose.waitUntilAtLeastOneExists(hasText("5") and isSelected(), TIMEOUT)
-            compose.onNodeWithText("3").performScrollTo().performClick()
+            compose.onNode(hasText("6") and isSelected()).assertExists()
+            compose.onAllNodesWithText("3").onLast().performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.sideways?.columns == 3
             }
             assertEquals(6, launcher.catalog.value?.preferences?.columns)
-            compose.onNodeWithText("Upright").performScrollTo().performClick()
-            compose.waitUntilAtLeastOneExists(hasText("6") and isSelected(), TIMEOUT)
         }
     }
 
@@ -430,15 +429,14 @@ class HomeActivityTest {
         install("Atlas")
         skipIntroduction()
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
-            compose.waitUntilAtLeastOneExists(hasText("50%\nRecommended"), TIMEOUT)
-            compose.onNodeWithText("Sideways").performScrollTo().performClick()
-            compose.waitUntilAtLeastOneExists(hasText("80%\nRecommended"), TIMEOUT)
+            compose.waitUntilAtLeastOneExists(hasText("Recommended: 50"), TIMEOUT)
+            compose.onNodeWithText("Recommended: 80").assertExists()
             launcher.setFit(isSideways = true) { copy(railHeight = 60) }
             compose.waitUntilAtLeastOneExists(
                 hasContentDescription("Height") and hasText("60"),
                 TIMEOUT
             )
-            compose.onNodeWithText("80%\nRecommended").performScrollTo().performClick()
+            compose.onNodeWithText("Recommended: 80").performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.sideways?.railHeight == null
             }
@@ -487,7 +485,7 @@ class HomeActivityTest {
                 hasText("Larger digits don't fit on this screen."),
                 TIMEOUT
             )
-            compose.onNodeWithText("80 sp\nRecommended").assertExists()
+            compose.onNodeWithText("Recommended: 80").assertExists()
         }
     }
 
@@ -579,9 +577,9 @@ class HomeActivityTest {
         install("Atlas")
         skipIntroduction()
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.ICONS)).use {
-            compose.waitUntilAtLeastOneExists(hasText("60 dp\niPhone"), TIMEOUT)
+            compose.waitUntilAtLeastOneExists(hasText("iPhone 60"), TIMEOUT)
             compose.onNodeWithText("Icons of the apps").assertIsDisplayed()
-            compose.onNodeWithText("60 dp\niPhone").performScrollTo().performClick()
+            compose.onNodeWithText("iPhone 60").performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) { launcher.catalog.value?.icons?.size == 60 }
             compose.onNodeWithText("Icons of the apps").assertIsNotDisplayed()
             compose.onNodeWithTag(PREVIEW).assertIsDisplayed()
@@ -973,7 +971,7 @@ class HomeActivityTest {
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use { page ->
             compose.waitUntilAtLeastOneExists(hasText("Turn on the gestures"), TIMEOUT)
             compose.onAllNodesWithContentDescription("Done").assertCountEquals(0)
-            compose.onNodeWithText("30 dp\nAndroid").assertDoesNotExist()
+            compose.onNodeWithText("Android 30").assertDoesNotExist()
             assertFalse(context.areGesturesOffered)
 
             compose.onNodeWithText("Turn on the gestures").performScrollTo().performClick()
@@ -1001,7 +999,7 @@ class HomeActivityTest {
             compose.onNodeWithText(context.getString(setupTitle)).assertExists()
             compose.onNodeWithText("Turn off the gestures").assertExists()
 
-            compose.onNodeWithText("30 dp\nAndroid").performScrollTo().performClick()
+            compose.onNodeWithText("Android 30").performScrollTo().performClick()
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.edge == 30
             }

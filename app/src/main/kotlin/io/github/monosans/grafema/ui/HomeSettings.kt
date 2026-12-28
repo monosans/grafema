@@ -75,7 +75,8 @@ fun HomeSettings(
             )
         }
         val isNow = isSideways(catalog.preferences)
-        var isSideways by rememberSaveable(isNow) { mutableStateOf(isNow) }
+        // The apps below show the row that was changed last.
+        var isShownSideways by rememberSaveable(isNow) { mutableStateOf(isNow) }
         Header(stringResource(R.string.apps))
         val layouts =
             listOf(
@@ -85,8 +86,14 @@ fun HomeSettings(
         Segments(layouts, catalog.preferences.grid, launcher::setGrid)
         if (catalog.preferences.grid) {
             Header(stringResource(R.string.columns))
-            if (turnsHome(catalog.preferences)) WayChoices(isSideways, { isSideways = it })
-            ColumnChoices(catalog.preferences, launcher, isSideways)
+            val ways = waysToHold(catalog.preferences)
+            for (isSideways in ways) {
+                if (ways.size > 1) WayName(isSideways)
+                ColumnChoices(catalog.preferences, isSideways) { columns ->
+                    launcher.setFit(isSideways) { copy(columns = columns) }
+                    isShownSideways = isSideways
+                }
+            }
             Toggle(
                 title = stringResource(R.string.grid_names),
                 checked = catalog.preferences.gridNames,
@@ -98,7 +105,7 @@ fun HomeSettings(
             val place = homeLayout(catalog.preferences).apps
             PlaceChoices(stringResource(R.string.rail_position), place, launcher::setPlace)
         }
-        AppsOnHome(catalog, launcher, isSideways)
+        AppsOnHome(catalog, launcher, isShownSideways)
         LinkRow(
             title = stringResource(R.string.add_apps),
             modifier = Modifier.padding(top = 8.dp),
@@ -108,9 +115,13 @@ fun HomeSettings(
     }
 }
 
-/** How many apps are in a row, and what else that changes. */
+/**
+ * How many apps are in a row, and what else that changes.
+ *
+ * @param onChoose Gets null for what suits the screen, which goes on following it.
+ */
 @Composable
-private fun ColumnChoices(preferences: Preferences, launcher: Launcher, isSideways: Boolean) {
+private fun ColumnChoices(preferences: Preferences, isSideways: Boolean, onChoose: (Int?) -> Unit) {
     val width = homeAppsWidth(preferences, isSideways)
     val columns = columnsIn(preferences, width, isSideways)
     val suited = suitedColumns(preferences, width)
@@ -119,10 +130,7 @@ private fun ColumnChoices(preferences: Preferences, launcher: Launcher, isSidewa
     Segments(
         columnsOn(width).map { it to "$it" },
         columns,
-        // What suits the screen goes on following it.
-        { chosen ->
-            launcher.setFit(isSideways) { copy(columns = chosen.takeIf { it != suited }) }
-        }
+        { chosen -> onChoose(chosen.takeIf { it != suited }) }
     )
     val notes =
         listOfNotNull(

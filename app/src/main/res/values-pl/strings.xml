@@ -210,7 +210,6 @@
     <string name="rail_position_none">Przy pełnej wysokości litery nie mają gdzie się przesunąć. Najpierw zmniejsz wysokość.</string>
     <string name="rail_dots">Niektóre litery są teraz tylko kropkami. Od %d%% widać wszystkie.</string>
     <string name="rail_full">Powyżej %d%% litery już nie rosną.</string>
-    <string name="recommended">Zalecane</string>
     <string name="recommended_number">Zalecane: %d</string>
     <string name="icons">Ikony</string>
     <string name="icons_page_summary">Kształt, rozmiar, pakiety ikon i kropki powiadomień.</string>

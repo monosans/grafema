@@ -210,7 +210,6 @@
     <string name="rail_position_none">पूरी ऊंचाई पर अक्षरों के खिसकने की जगह नहीं है. पहले ऊंचाई कम करें.</string>
     <string name="rail_dots">कुछ अक्षर अभी सिर्फ़ बिंदु हैं. %d%% से सभी दिखते हैं.</string>
     <string name="rail_full">%d%% के बाद अक्षर और बड़े नहीं होते.</string>
-    <string name="recommended">सुझाया गया</string>
     <string name="recommended_number">सुझाया गया: %d</string>
     <string name="icons">आइकॉन</string>
     <string name="icons_page_summary">आकार, साइज़, आइकॉन पैक और सूचनाएं बताने वाले डॉट.</string>

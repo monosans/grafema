@@ -119,13 +119,13 @@ fun <T> Segments(
 
 /** For which way of holding the device the choices below are. */
 @Composable
-fun WayChoices(isSideways: Boolean, onChoose: (Boolean) -> Unit, modifier: Modifier = Modifier) {
-    val ways =
-        listOf(
-            false to stringResource(R.string.held_upright),
-            true to stringResource(R.string.held_sideways)
-        )
-    Segments(ways, isSideways, onChoose, modifier)
+fun WayName(isSideways: Boolean, modifier: Modifier = Modifier) {
+    Text(
+        stringResource(if (isSideways) R.string.held_sideways else R.string.held_upright),
+        modifier.padding(16.dp, 16.dp, 16.dp, 0.dp),
+        MaterialTheme.colorScheme.onSurface,
+        style = MaterialTheme.typography.bodyLarge
+    )
 }
 
 @Composable

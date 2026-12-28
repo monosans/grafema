@@ -17,11 +17,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
@@ -52,29 +53,25 @@ fun ListSettings(
 ) {
     val preferences = catalog.preferences
     var preview by remember(preferences) { mutableStateOf(preferences) }
-    val slider = remember { MutableInteractionSource() }
-    val isSliding by slider.collectIsDraggedAsState()
-    var isTyping by remember { mutableStateOf(false) }
-    // A phone held sideways is too low to leave a choice.
-    val window = LocalWindowInfo.current.containerDpSize
-    val canChoose =
-        turnsHome(preferences) && minOf(window.width, window.height) >= LOW_WINDOW
-    val isNow = canChoose && isHeldSideways()
-    var isSideways by rememberSaveable(isNow) { mutableStateOf(isNow) }
-    val turn = { sideways: Boolean -> isSideways = sideways }
+    var isPreviewed by remember { mutableStateOf(false) }
+    var isSideways by remember { mutableStateOf(false) }
     Box(modifier) {
         Contents(
             catalog = catalog,
             launcher = launcher,
-            slider = slider,
-            isSideways = isSideways,
-            onTurn = turn.takeIf { canChoose },
             onPreview = { preview = it },
-            onType = { isTyping = it },
+            onAdjust = { way, isActive ->
+                if (isActive) {
+                    isSideways = way
+                    isPreviewed = true
+                } else if (way == isSideways) {
+                    isPreviewed = false
+                }
+            },
             onOpen = onOpen,
             onBack = onBack
         )
-        EdgePreview(isSliding || isTyping, catalog, preview, isSideways)
+        EdgePreview(isPreviewed, catalog, preview, isSideways)
     }
 }
 
@@ -82,11 +79,8 @@ fun ListSettings(
 private fun Contents(
     catalog: Catalog,
     launcher: Launcher,
-    slider: MutableInteractionSource,
-    isSideways: Boolean,
-    onTurn: ((Boolean) -> Unit)?,
     onPreview: (Preferences) -> Unit,
-    onType: (Boolean) -> Unit,
+    onAdjust: (isSideways: Boolean, isActive: Boolean) -> Unit,
     onOpen: (SettingsPage) -> Unit,
     onBack: () -> Unit
 ) {
@@ -112,17 +106,20 @@ private fun Contents(
         Note(stringResource(R.string.list_layout_summary))
         Header(stringResource(R.string.rail))
         RailSides(catalog, launcher)
-        onTurn?.let {
-            WayChoices(isSideways, it, Modifier.padding(top = 16.dp))
+        val window = LocalWindowInfo.current.containerDpSize
+        // A phone held sideways is too low to leave a choice.
+        val isLow = minOf(window.width, window.height) < LOW_WINDOW
+        val ways = if (isLow) listOf(false) else waysToHold(catalog.preferences)
+        for (isSideways in ways) {
+            if (ways.size > 1) WayName(isSideways)
+            RailPlaceSettings(
+                catalog = catalog,
+                isSideways = isSideways,
+                launcher = launcher,
+                onPreview = onPreview,
+                onAdjust = { onAdjust(isSideways, it) }
+            )
         }
-        RailPlaceSettings(
-            catalog = catalog,
-            isSideways = isSideways,
-            launcher = launcher,
-            interactions = slider,
-            onPreview = onPreview,
-            modifier = Modifier.onFocusChanged { onType(it.hasFocus) }
-        )
     }
 }
 
@@ -204,23 +201,30 @@ private fun ColumnScope.RailSides(catalog: Catalog, launcher: Launcher) {
     }
 }
 
+/** @param onAdjust Gets whether the user is at one of the numbers right now. */
 @Composable
 private fun RailPlaceSettings(
     catalog: Catalog,
     isSideways: Boolean,
     launcher: Launcher,
-    interactions: MutableInteractionSource,
     onPreview: (Preferences) -> Unit,
-    modifier: Modifier = Modifier
+    onAdjust: (Boolean) -> Unit
 ) {
+    val interactions = remember { MutableInteractionSource() }
+    val isSliding by interactions.collectIsDraggedAsState()
+    var isTyping by remember { mutableStateOf(false) }
+    val adjust by rememberUpdatedState(onAdjust)
+    LaunchedEffect(isSliding || isTyping) { adjust(isSliding || isTyping) }
     val preferences = catalog.preferences
     val fit = preferences.fitOn(isSideways)
     val place = railPlace(preferences, isSideways)
     val suited = railPlace(preferences.withFit(isSideways, Fit()), isSideways)
     val heights = railHeights(preferences, isSideways)
     val height = rememberSliderState(place.height, heights)
-    val recommended = stringResource(R.string.recommended)
-    Column(modifier.padding(top = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+    Column(
+        Modifier.padding(top = 16.dp).onFocusChanged { isTyping = it.hasFocus },
+        Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+    ) {
         NumberSlider(
             title = stringResource(R.string.height),
             state = height,
@@ -232,7 +236,7 @@ private fun RailPlaceSettings(
                 }
             },
             summary = stringResource(R.string.rail_height_summary),
-            marks = listOf(Mark(suited.height, recommended)),
+            marks = listOf(Mark(suited.height)),
             shape = ListItemDefaults.segmentedShapes(0, 2).shape,
             interactions = interactions,
             onSlide = { onPreview(preferences.withFit(isSideways, fit.copy(railHeight = it))) },
@@ -257,7 +261,7 @@ private fun RailPlaceSettings(
                         R.string.rail_position_none
                     }
                 ),
-            marks = listOf(Mark(suited.position, recommended)),
+            marks = listOf(Mark(suited.position)),
             shape = ListItemDefaults.segmentedShapes(1, 2).shape,
             interactions = interactions,
             enabled = canMove,

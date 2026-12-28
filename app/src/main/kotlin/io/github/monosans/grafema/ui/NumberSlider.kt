@@ -1,20 +1,21 @@
 package io.github.monosans.grafema.ui
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -23,26 +24,30 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.github.monosans.grafema.R
 import kotlin.math.roundToInt
 
 /**
  * A value worth pointing out on a slider.
  *
- * @property origin Where people know it from.
+ * @property origin Where people know it from, or null for the recommended value.
  */
-class Mark(val value: Int, val origin: String)
+class Mark(val value: Int, val origin: String? = null)
 
 /** Follows the finger, and glides to a [value] chosen in another way. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,7 +79,7 @@ fun rememberSliderState(value: Int, range: IntRange): SliderState {
 val SliderState.number: Int get() = value.roundToInt()
 
 /**
- * A slider with its number to type and buttons for the [marks] on it.
+ * A slider with its number to type and the [marks] on it.
  *
  * @param state From [rememberSliderState], for a preview of what is under the finger.
  * @param onSlide Gets every value under the finger on the way to the chosen one.
@@ -173,13 +178,7 @@ fun NumberSlider(
                 }
             )
             if (enabled && marks.isNotEmpty()) {
-                Marks(
-                    marks,
-                    state.number,
-                    unit,
-                    onChoose,
-                    Modifier.padding(top = 8.dp, bottom = 4.dp)
-                )
+                Marks(marks, state.number, onChoose)
             }
             // Below everything a finger might be on.
             Column(Modifier.fillMaxWidth().animateContentSize(), content = notes)
@@ -197,37 +196,39 @@ fun SliderNote(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** The [marks] as buttons, since a finger rarely stops a slider at an exact number. */
+/** The [marks] to tap, since a finger rarely stops a slider at an exact number. */
 @Composable
-fun Marks(
-    marks: List<Mark>,
-    value: Int,
-    unit: String,
-    onChoose: (Int) -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun Marks(marks: List<Mark>, value: Int, onChoose: (Int) -> Unit, modifier: Modifier = Modifier) {
     val focus = LocalFocusManager.current
-    val isShared = marks.size > 1
-    // Side by side however long the names are, and all as high as the one with the most lines.
-    Row(modifier.height(IntrinsicSize.Min).selectableGroup(), Arrangement.spacedBy(8.dp)) {
+    // The names start level with the text above, their ripple a bit earlier.
+    Row(modifier.offset(x = -MARK_PADDING).selectableGroup()) {
         for (mark in marks) {
-            FilterChip(
-                selected = mark.value == value,
-                onClick = {
-                    focus.clearFocus()
-                    onChoose(mark.value)
-                },
-                label = {
-                    Text(
-                        "${mark.value}$unit\n${mark.origin}",
-                        Modifier.weight(1f, fill = isShared).padding(vertical = 8.dp),
-                        textAlign = TextAlign.Center
-                    )
-                },
-                modifier = Modifier.weight(1f, fill = isShared).fillMaxHeight()
+            val isChosen = mark.value == value
+            val name =
+                mark.origin?.let { "$it ${mark.value}" }
+                    ?: stringResource(R.string.recommended_number, mark.value)
+            val color by animateColorAsState(
+                if (isChosen) {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                } else {
+                    MaterialTheme.colorScheme.primary
+                }
             )
+            Box(
+                Modifier
+                    // Side by side however long the names are.
+                    .weight(name.length.toFloat(), fill = false)
+                    .clip(MaterialTheme.shapes.small)
+                    .selectable(isChosen, role = Role.RadioButton) {
+                        focus.clearFocus()
+                        onChoose(mark.value)
+                    }.heightIn(min = 48.dp)
+                    .padding(horizontal = MARK_PADDING),
+                Alignment.CenterStart
+            ) { Text(name, color = color, style = MaterialTheme.typography.bodyMedium) }
         }
     }
 }
 
+private val MARK_PADDING = 8.dp
 private val MARK_RADIUS = 2.dp
