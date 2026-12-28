@@ -25,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
@@ -32,6 +33,7 @@ import io.github.monosans.grafema.data.Catalog
 import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Widget
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
@@ -136,32 +138,62 @@ enum class WidgetMove { UP, DOWN, BACK, FORTH, PREVIOUS_PAGE, NEXT_PAGE }
 /**
  * Where the widget at [index] can go, and which one it changes places with there.
  *
- * @param hasPages Whether the [places] are pages, of which only one is in sight, or columns.
+ * @param spans How much of the width each widget takes.
+ * @param pagesFor What another order would lead to if the [places] are pages, of which only one is
+ * in sight, or null if they are columns.
  */
-fun movesOf(index: Int, places: WidgetPlaces, hasPages: Boolean): Map<WidgetMove, Int> {
-    val part = places.indexOfFirst { index in it.flatten() }
-    if (part < 0) return emptyMap()
+fun movesOf(
+    index: Int,
+    places: WidgetPlaces,
+    spans: List<ClosedRange<Dp>>,
+    pagesFor: ((List<Int>) -> WidgetPlaces)?
+): Map<WidgetMove, Int> {
+    val part = places.partOf(index)
+    if (part < 0 || spans.size != places.flatten().flatten().size) return emptyMap()
     val rows = places[part]
     val row = rows.indexOfFirst { index in it }
     val spot = rows[row].indexOf(index)
     val before = places.getOrNull(part - 1)
     val after = places.getOrNull(part + 1)
+    val middle = spans[index].run { (start + endInclusive) / 2 }
 
-    fun <T> List<T>.nearest(position: Int) = get(position.coerceAtMost(lastIndex))
+    fun nearest(row: List<Int>): Int =
+        row.minBy { other -> spans[other].let { abs((middle - middle.coerceIn(it)).value) } }
+
+    // In a new order there may be room for it on the same page again.
+    fun pageAfter(other: Int, pagesFor: (List<Int>) -> WidgetPlaces): Int = pagesFor(
+        spans.indices.map {
+            when (it) {
+                index -> other
+                other -> index
+                else -> it
+            }
+        }
+    ).partOf(other)
+
     return buildMap {
-        rows.getOrNull(row - 1)?.let { put(WidgetMove.UP, it.nearest(spot)) }
-        rows.getOrNull(row + 1)?.let { put(WidgetMove.DOWN, it.nearest(spot)) }
-        if (hasPages) {
-            before?.let { put(WidgetMove.PREVIOUS_PAGE, it.last().last()) }
-            after?.let { put(WidgetMove.NEXT_PAGE, it.first().first()) }
+        rows.getOrNull(row - 1)?.let { put(WidgetMove.UP, nearest(it)) }
+        rows.getOrNull(row + 1)?.let { put(WidgetMove.DOWN, nearest(it)) }
+        if (pagesFor != null) {
+            before
+                ?.flatten()
+                ?.findLast { pageAfter(it, pagesFor) < part }
+                ?.let { put(WidgetMove.PREVIOUS_PAGE, it) }
+            after
+                ?.flatten()
+                ?.find { pageAfter(it, pagesFor) > part }
+                ?.let { put(WidgetMove.NEXT_PAGE, it) }
         } else {
-            before?.let { put(WidgetMove.BACK, it.nearest(row).last()) }
-            after?.let { put(WidgetMove.FORTH, it.nearest(row).first()) }
+            before?.let { put(WidgetMove.BACK, it[row.coerceAtMost(it.lastIndex)].last()) }
+            after?.let { put(WidgetMove.FORTH, it[row.coerceAtMost(it.lastIndex)].first()) }
         }
         rows[row].getOrNull(spot - 1)?.let { put(WidgetMove.BACK, it) }
         rows[row].getOrNull(spot + 1)?.let { put(WidgetMove.FORTH, it) }
     }
 }
+
+/** On which page or in which column the widget at [index] is, or -1. */
+private fun WidgetPlaces.partOf(index: Int): Int = indexOfFirst { index in it.flatten() }
 
 private fun movesOf(
     widget: Widget,
@@ -170,7 +202,7 @@ private fun movesOf(
 ): List<Pair<WidgetMove, Widget?>> {
     val (neighbors, places) = placesOf(widget, catalog, state)
     val area = if (widget.isAside) state.asideWidgets else state.homeWidgets
-    val moves = movesOf(neighbors.indexOf(widget), places, area.hasPages)
+    val moves = movesOf(neighbors.indexOf(widget), places, area.spans, area.pagesFor)
     // From the clock to the apps and back they all go together.
     val forAll = if (catalog.preferences.widgetsLow) WidgetMove.UP else WidgetMove.DOWN
     val canAllGo = !widget.isAside && state.hasSpareHeight

@@ -4,7 +4,7 @@
 
 - Widgets glide to their new place the same way whichever direction you move them. Going down and going up used to look different.
 - "Move left" and "Move right" are only for widgets side by side. If the widgets take several pages, "Move to the next page" and "Move to the previous page" lead there.
-- "Move up" and "Move down" swap a widget with the one right above or below it, also when several stand side by side.
+- "Move up" and "Move down" swap a widget with the one right above or below it, if there is one, also when several stand side by side.
 - The dots of the pages no longer flash at the top when a widget moves or you press the home button.
 
 ## [0.3.0] - 2026-12-28

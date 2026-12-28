@@ -64,7 +64,8 @@ fun WidgetBoard(
         val columns = columnsOf(rowHeights, isWide)
         val places = columns.map { it.map(rows::get) }
         val boxes = boxesOf(shown, sizes, heights, width)
-        val spots = rememberGlidingSpots(shown, boxes, places, width, rowPlace)
+        val spots = spotsOf(places, boxes, width) { placeOf(it, shown) ?: rowPlace }
+        val currentSpots = rememberGlidingSpots(shown, boxes, spots, width)
         val density = LocalDensity.current
         val taken =
             with(density) { headerHeight.toDp() } + PADDING_ABOVE + PADDING_BELOW +
@@ -72,7 +73,8 @@ fun WidgetBoard(
         SideEffect {
             area.room = room - WIDGET_GAP
             area.places = places
-            area.hasPages = false
+            area.spans = spansOf(spots, boxes)
+            area.pagesFor = null
             if (area === state.homeWidgets) state.hasSpareHeight = room - taken > WIDGET_GAP
         }
         val scroll = area.scroll
@@ -119,7 +121,7 @@ fun WidgetBoard(
                     shown = shown,
                     sizes = sizes,
                     boxes = boxes,
-                    spots = spots,
+                    spots = currentSpots,
                     columns = places,
                     width = width,
                     catalog = catalog,

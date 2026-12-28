@@ -81,21 +81,24 @@ fun WidgetPages(
         if (maxHeight < LEAST_ROOM) return@BoxWithConstraints
         val width = maxWidth
         val heights = heightsOf(shown, sizes)
-        val rows = rowsOf(shown, sizes)
-        val dots = if (rows.size > 1) DOTS_HEIGHT else 0.dp
+        val dots = if (rowsOf(shown, sizes).size > 1) DOTS_HEIGHT else 0.dp
+        val room = maxHeight - lack
         val most = (maxHeight - dots).coerceAtLeast(WIDGET_GAP)
-        val stack =
-            stackOf(rows.map { it.maxOf(heights::get) }, room = maxHeight - lack, most = most)
-        val places = stack.pages.map { it.map(rows::get) }
-        val spare = maxHeight - lack - stack.height - dots
+        val stack = pagesOf(shown, sizes, room, most)
+        val places = stack.pages
+        val spare = room - stack.height - dots
+        val boxes = boxesOf(shown, sizes, heights.map { minOf(it, stack.height) }, width)
+        val spots = spotsOf(places, boxes, width) { placeOf(it, shown) ?: place }
+        val currentSpots = rememberGlidingSpots(shown, boxes, spots, width)
         SideEffect {
             state.homeWidgets.room = most - WIDGET_GAP
             state.homeWidgets.places = places
-            state.homeWidgets.hasPages = true
+            state.homeWidgets.spans = spansOf(spots, boxes)
+            state.homeWidgets.pagesFor = { order ->
+                pagesOf(order.map(shown::get), order.map(sizes::get), room, most).pages
+            }
             state.hasSpareHeight = spare > WIDGET_GAP
         }
-        val boxes = boxesOf(shown, sizes, heights.map { minOf(it, stack.height) }, width)
-        val spots = rememberGlidingSpots(shown, boxes, places, width, place)
         val pager = rememberPagerState(state.widgetPage) { stack.pages.size }
         LaunchedEffect(pager) {
             snapshotFlow { pager.settledPage }.collect { state.widgetPage = it }
@@ -129,7 +132,7 @@ fun WidgetPages(
                     shown = shown,
                     sizes = sizes,
                     boxes = boxes,
-                    spots = spots,
+                    spots = currentSpots,
                     columns = listOf(places[page]),
                     width = width,
                     catalog = catalog,
@@ -229,18 +232,16 @@ fun boxesOf(
  * Where each of the widgets [shown] is right now. They glide to their new places when the order
  * changes, but keep up with a finger that changes a size.
  *
- * @param places The pages or columns, side by side, each of this [width].
- * @param place Where in its row a narrow one stands unless the user has chosen that.
+ * @param spots Where they belong.
+ * @param width That of a page or column.
  */
 @Composable
 fun rememberGlidingSpots(
     shown: List<Widget>,
     boxes: List<DpSize>,
-    places: WidgetPlaces,
-    width: Dp,
-    place: HomePlace
+    spots: Map<Int, DpOffset>,
+    width: Dp
 ): List<State<DpOffset>> {
-    val spots = spotsOf(places, boxes, width) { placeOf(it, shown) ?: place }
     val measures = shown.map(Widget::id).zip(boxes).toMap()
     return shown.mapIndexed { index, widget ->
         key(widget.id, width, measures) {
@@ -403,6 +404,13 @@ fun spotsOf(
     }
 }
 
+/** From where to where each widget reaches sideways that is at one of the [spots]. */
+fun spansOf(spots: Map<Int, DpOffset>, boxes: List<DpSize>): List<ClosedRange<Dp>> =
+    boxes.mapIndexed { index, box ->
+        val start = spots.getValue(index).x
+        start..start + box.width - WIDGET_GAP
+    }
+
 private fun heightOf(row: List<Int>, boxes: List<DpSize>): Dp = row.maxOf { boxes[it].height }
 
 /** Where a [row] that isn't full stands, or null if the user hasn't chosen that. */
@@ -410,16 +418,29 @@ fun placeOf(row: List<Int>, widgets: List<Widget>): HomePlace? =
     row.firstNotNullOfOrNull { widgets[it].place }
 
 /**
- * @property pages The indexes of the rows on each page.
+ * @property pages What is on each page.
  * @property height That of every page.
  */
-data class WidgetStack(val pages: List<List<Int>>, val height: Dp)
+data class WidgetStack<T>(val pages: List<T>, val height: Dp)
+
+/** Puts the widgets [shown] on as many pages as it takes. */
+fun pagesOf(
+    shown: List<Widget>,
+    sizes: List<WidgetSizes>,
+    room: Dp,
+    most: Dp
+): WidgetStack<List<List<Int>>> {
+    val rows = rowsOf(shown, sizes)
+    val heights = heightsOf(shown, sizes)
+    val stack = stackOf(rows.map { it.maxOf(heights::get) }, room, most)
+    return WidgetStack(stack.pages.map { it.map(rows::get) }, stack.height)
+}
 
 /**
  * Puts rows of these [heights] on one page if they fit into the [room], and otherwise on as many
  * as it takes. The highest one then sets the height, but none gets more than [most].
  */
-fun stackOf(heights: List<Dp>, room: Dp, most: Dp): WidgetStack {
+fun stackOf(heights: List<Dp>, room: Dp, most: Dp): WidgetStack<List<Int>> {
     val total = heights.fold(0.dp, Dp::plus)
     if (total <= room) return WidgetStack(listOf(heights.indices.toList()), total)
     val height = heights.max().coerceAtMost(most)
