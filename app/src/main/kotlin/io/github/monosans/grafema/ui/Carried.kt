@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -52,6 +53,7 @@ import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.WidgetSizes
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.dropWhile
@@ -87,6 +89,12 @@ class Carried(
     /** Whether the finger has let go. */
     var isDropped by mutableStateOf(false)
 
+    /** Whether a page turns for it. */
+    var isTurning by mutableStateOf(false)
+
+    /** Whether it is on its way to its [slot] and nothing makes way for it any more. */
+    var isLanding by mutableStateOf(false)
+
     suspend fun goTo(share: Float) = animate(this.share, share) { value, _ -> this.share = value }
 }
 
@@ -104,16 +112,17 @@ fun Modifier.carries(state: HomeState): Modifier = pointerInput(state) {
         carried.at = start.position
         try {
             while (true) {
-                val change = nextOf(down) ?: break
+                val change = changeOf(down) ?: break
+                if (!change.pressed) {
+                    // The system has taken the finger away if something else has used up its end.
+                    carried.isDropped = !change.isConsumed
+                    break
+                }
                 change.consume()
                 carried.at = change.position
             }
-        } catch (
-            e: Throwable
-        ) {
-            throw e
         } finally {
-            carried.isDropped = true
+            if (!carried.isDropped) state.letGo()
         }
     }
 }
@@ -129,9 +138,10 @@ suspend fun AwaitPointerEventScope.leaves(down: PointerInputChange): PointerInpu
 
 /** What the finger does next, ahead of everything below it, or null when it lets go. */
 suspend fun AwaitPointerEventScope.nextOf(down: PointerInputChange): PointerInputChange? =
-    awaitPointerEvent(PointerEventPass.Initial).changes.find { it.id == down.id }?.takeIf {
-        it.pressed
-    }
+    changeOf(down)?.takeIf { it.pressed }
+
+private suspend fun AwaitPointerEventScope.changeOf(down: PointerInputChange) =
+    awaitPointerEvent(PointerEventPass.Initial).changes.find { it.id == down.id }
 
 /** Draws what the finger takes along, above everything else. */
 @Composable
@@ -198,7 +208,8 @@ fun WidgetsMakeWay(preferences: Preferences, state: HomeState) {
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     LaunchedEffect(carried, density, isLtr) {
         snapshotFlow {
-            if (carried.isDropped) return@snapshotFlow null
+            // The rest would go on for a moment after the end.
+            if (carried.isLanding || state.carried != carried) return@snapshotFlow null
             val order = state.widgetOrder ?: currentPreferences.widgetOrder
             val isAside = order.widgets.find { it.id == id }?.isAside ?: return@snapshotFlow null
             val area = if (isAside) state.asideWidgets else state.homeWidgets
@@ -247,6 +258,8 @@ fun WidgetsMakeWay(preferences: Preferences, state: HomeState) {
  */
 @Composable
 fun PagesTurnFor(preferences: Preferences, state: HomeState, modifier: Modifier = Modifier) {
+    // A turn that has begun goes on after the finger has let go.
+    val scope = rememberCoroutineScope()
     val carried = state.carried ?: return
     val id = carried.widget ?: return
     val currentPreferences by rememberUpdatedState(preferences)
@@ -268,28 +281,41 @@ fun PagesTurnFor(preferences: Preferences, state: HomeState, modifier: Modifier 
             .dropWhile { it != 0 }
             .collectLatest { side ->
                 if (side == 0) return@collectLatest
-                while (true) {
+                do {
                     delay(TURN_DELAY)
-                    val order = state.widgetOrder ?: currentPreferences.widgetOrder
-                    val isAside =
-                        order.widgets.find { it.id == id }?.isAside ?: return@collectLatest
-                    val area = if (isAside) state.asideWidgets else state.homeWidgets
-                    if (area.turn((side > 0) == isLtr)) continue
-                    state.widgetOrder =
-                        order.copy(
-                            widgets =
-                                order.widgets.map {
-                                    if (it.id == id) it.copy(isAside = !isAside) else it
-                                }
-                        )
-                    // The other page may only be on its way.
-                    withFrameNanos {}
-                    state.pages.turnTo(if (isAside) 0 else 1, toRight = side > 0)
-                    // The next turn would lead back.
-                    break
-                }
+                    carried.isTurning = true
+                    val hasMore =
+                        scope.async {
+                            try {
+                                val order = state.widgetOrder ?: currentPreferences.widgetOrder
+                                state.turnFor(id, order, toRight = side > 0, isLtr)
+                            } finally {
+                                carried.isTurning = false
+                            }
+                        }
+                } while (hasMore.await())
             }
     }
+}
+
+/** Gives whether the next turn the same way leads on rather than back. */
+private suspend fun HomeState.turnFor(
+    id: Int,
+    order: WidgetOrder,
+    toRight: Boolean,
+    isLtr: Boolean
+): Boolean {
+    val isAside = order.widgets.find { it.id == id }?.isAside ?: return false
+    val area = if (isAside) asideWidgets else homeWidgets
+    if (area.turn(toRight == isLtr)) return true
+    widgetOrder =
+        order.copy(
+            widgets = order.widgets.map { if (it.id == id) it.copy(isAside = !isAside) else it }
+        )
+    // The other page may only be on its way.
+    withFrameNanos {}
+    pages.turnTo(if (isAside) 0 else 1, toRight)
+    return false
 }
 
 private val Preferences.widgetOrder get() = WidgetOrder(widgets, widgetsLow)

@@ -183,19 +183,29 @@ data class Preferences(
         )
     }
 
-    /** Puts the apps with these [keys] in this order. Others, like those of a locked profile, stay. */
-    fun withArrangedFavorites(keys: List<String>): Preferences {
-        val arranged = favorites.intersect(keys.toSet())
+    /**
+     * Puts the apps with these [keys] in this order. Others, like those of a locked profile, stay.
+     *
+     * @param added The key of the one that is new to the home screen, if any.
+     */
+    fun withArrangedFavorites(keys: List<String>, added: String? = null): Preferences {
+        val all = if (added == null || added in favorites) favorites else favorites + added
+        val arranged = all.intersect(keys.toSet())
         val next = keys.filter(arranged::contains).iterator()
-        return copy(favorites = favorites.map { key -> if (key in arranged) next.next() else key })
+        val preferences = added?.let { withFavorite(it, true) } ?: this
+        return preferences.copy(
+            favorites = all.map { key -> if (key in arranged) next.next() else key }
+        )
     }
 
     /** Has the widgets stand like the [arranged] ones. Some may have come or gone meanwhile. */
     fun withArrangedWidgets(arranged: List<Widget>, isLow: Boolean): Preferences {
-        val current = widgets.map(Widget::id).toSet()
+        val current = widgets.associateBy(Widget::id)
         val known = arranged.map(Widget::id).toSet()
+        val placed =
+            arranged.mapNotNull { current[it.id]?.copy(place = it.place, isAside = it.isAside) }
         return copy(
-            widgets = arranged.filter { it.id in current } + widgets.filterNot { it.id in known },
+            widgets = placed + widgets.filterNot { it.id in known },
             widgetsLow = isLow
         )
     }

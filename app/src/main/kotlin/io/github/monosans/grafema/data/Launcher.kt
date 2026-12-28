@@ -235,7 +235,7 @@ class Launcher(private val context: Context) {
      * @param added The key of the one that is new to the home screen, if any.
      */
     fun arrangeFavorites(keys: List<String>, added: String? = null) = edit {
-        (added?.let { key -> it.withFavorite(key, true) } ?: it).withArrangedFavorites(keys)
+        it.withArrangedFavorites(keys, added)
     }
 
     fun removeShortcut(app: App, shortcut: PinnedShortcut) {

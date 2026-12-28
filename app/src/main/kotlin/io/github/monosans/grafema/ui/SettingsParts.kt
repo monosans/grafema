@@ -338,10 +338,15 @@ fun Page(
                 if (preview != null) {
                     val usual = minOf(window.height * PREVIEW_SHARE, MAX_PREVIEW)
                     val point = usual / (PREVIEW_SHARE * 100)
+                    val bars = padding.run { calculateTopPadding() + calculateBottomPadding() }
+                    val room = window.height - bars - LINE_MARGIN - HANDLE - LEAST_CHOICES
+                    // In a low window the choices need the space more.
+                    val largest =
+                        ((room - usual) / point).coerceIn(LEAST_SIZE, LARGEST_SIZE)
                     Box(
                         Modifier
                             .fillMaxWidth()
-                            .heightIn(max = usual + point * size)
+                            .heightIn(max = usual + point * size.coerceAtMost(largest))
                             .padding(horizontal = 16.dp)
                             .testTag(PREVIEW)
                     ) { preview() }
@@ -353,7 +358,8 @@ fun Page(
                             isBeside = false,
                             point = point,
                             onResize = onResize,
-                            modifier = Modifier.fillMaxWidth().height(HANDLE)
+                            modifier = Modifier.fillMaxWidth().height(HANDLE),
+                            largest = largest
                         )
                     }
                 }
@@ -480,6 +486,9 @@ private val MAX_PREVIEW = 420.dp
 
 /** How much of the width of a page one of the [PREVIEW_SIZES] adds to it. */
 private const val WIDTH_POINT = 0.0075f
+
+/** How much of the choices always stays in sight below a preview. */
+private val LEAST_CHOICES = 120.dp
 
 /** The space of a [PreviewHandle]. */
 private val HANDLE = 24.dp

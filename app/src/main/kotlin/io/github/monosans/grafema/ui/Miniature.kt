@@ -178,6 +178,7 @@ private fun Modifier.clearOfButton(button: Dp, isAtStart: Boolean, onRoom: (Bool
  *
  * @param isBeside Whether the preview is next to the choices rather than above them.
  * @param point How far a finger goes for one of the [PREVIEW_SIZES].
+ * @param largest The last of them that there is space for.
  */
 @Composable
 fun PreviewHandle(
@@ -185,24 +186,29 @@ fun PreviewHandle(
     isBeside: Boolean,
     point: Dp,
     onResize: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    largest: Float = LARGEST_SIZE
 ) {
     val scope = rememberCoroutineScope()
+    val size = state.size.coerceAtMost(largest)
+    val currentLargest by rememberUpdatedState(largest)
     val pixels = with(LocalDensity.current) { point.toPx() }
     val currentPixels by rememberUpdatedState(pixels)
     val drag =
         rememberDraggableState {
             // Without the check only the space around the preview would grow.
             if (it < 0f || state.canGrow) {
-                state.size = (state.size + it / currentPixels).coerceIn(LEAST_SIZE, LARGEST_SIZE)
+                val before = state.size.coerceAtMost(currentLargest)
+                state.size = (before + it / currentPixels).coerceIn(LEAST_SIZE, currentLargest)
             }
         }
     val save = { onResize(state.size.roundToInt()) }
 
-    fun goTo(size: Float) {
+    fun goTo(end: Float) {
         scope.launch {
             drag.drag {
-                animate(state.size, size) { now, _ -> dragBy((now - state.size) * pixels) }
+                state.size = size
+                animate(size, end) { now, _ -> dragBy((now - state.size) * pixels) }
             }
             save()
         }
@@ -216,9 +222,9 @@ fun PreviewHandle(
             .semantics {
                 contentDescription = description
                 progressBarRangeInfo =
-                    ProgressBarRangeInfo(state.size, LEAST_SIZE..LARGEST_SIZE)
+                    ProgressBarRangeInfo(size, LEAST_SIZE..largest)
                 setProgress {
-                    goTo(it.coerceIn(LEAST_SIZE, LARGEST_SIZE))
+                    goTo(it.coerceIn(LEAST_SIZE, largest))
                     true
                 }
             }.draggable(
@@ -231,8 +237,8 @@ fun PreviewHandle(
             ).clickable(null, indication = null) {
                 goTo(
                     when {
-                        state.size < LARGEST_SIZE && state.canGrow -> LARGEST_SIZE
-                        state.size > 0f -> 0f
+                        size < largest && state.canGrow -> largest
+                        size > 0f -> 0f
                         else -> LEAST_SIZE
                     }
                 )
@@ -244,8 +250,8 @@ fun PreviewHandle(
     }
 }
 
-private val LEAST_SIZE = PREVIEW_SIZES.first.toFloat()
-private val LARGEST_SIZE = PREVIEW_SIZES.last.toFloat()
+val LEAST_SIZE = PREVIEW_SIZES.first.toFloat()
+val LARGEST_SIZE = PREVIEW_SIZES.last.toFloat()
 private val BUTTON = 48.dp
 
 /** The home screen the way it is with the preferences of the [catalog]. */
@@ -278,12 +284,14 @@ fun HomeMiniature(
 /** Turns to the widget page when something changes there, and back when it does elsewhere. */
 @Composable
 private fun ShowChangedPage(preferences: Preferences, pages: HomePages) {
-    var known by remember { mutableStateOf(preferences) }
-    LaunchedEffect(preferences) {
-        val hasChangedAside = preferences.asideWidgets != known.asideWidgets
-        val hasChanged = preferences != known.copy(previewSize = preferences.previewSize)
+    // Its own size changes nothing on the pages.
+    val shown = preferences.copy(previewSize = 0)
+    var known by remember { mutableStateOf(shown) }
+    LaunchedEffect(shown) {
+        val hasChangedAside = shown.asideWidgets != known.asideWidgets
+        val hasChanged = shown != known
         // The next change may come before the page has turned.
-        known = preferences
+        known = shown
         if (hasChanged) pages.turnTo(if (hasChangedAside) 1 else 0)
     }
 }

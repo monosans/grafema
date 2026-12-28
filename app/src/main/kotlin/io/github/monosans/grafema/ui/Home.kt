@@ -26,9 +26,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
@@ -95,9 +98,12 @@ fun Home(
     LaunchedEffect(state.movedWidget, movedAside) {
         if (movedAside != null) pages.turnTo(if (movedAside) 1 else 0)
     }
-    val firstPresses = remember { state.homePresses }
+    var knownPresses by remember { mutableIntStateOf(state.homePresses) }
     LaunchedEffect(state.homePresses, hasAside) {
-        if (state.homePresses != firstPresses || !hasAside) pages.turnTo(0)
+        // A page of widgets that has just come is no reason to leave it.
+        val isPressed = state.homePresses != knownPresses
+        knownPresses = state.homePresses
+        if (isPressed || !hasAside) pages.turnTo(0)
     }
     Box(
         modifier
@@ -403,6 +409,12 @@ private fun CarriedLands(catalog: Catalog, launcher: Launcher, state: HomeState,
     val currentCatalog by rememberUpdatedState(catalog)
     val currentMover by rememberUpdatedState(mover)
     LaunchedEffect(carried) {
+        if (carried.isTurning) {
+            snapshotFlow { carried.isTurning }.first { !it }
+            // The widgets on the new page still make way.
+            repeat(2) { withFrameNanos {} }
+        }
+        carried.isLanding = true
         val apps = currentMover?.apps?.map(App::key).takeIf { carried.app != null }
         val order = state.widgetOrder
         if (apps != null) currentMover?.onSave()

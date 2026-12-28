@@ -20,6 +20,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
@@ -36,6 +37,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -393,9 +395,13 @@ private fun WidgetItem(
             )
     val carried = state.carried?.takeIf { it.widget == widget.id }
     if (carried != null) {
+        DisposableEffect(carried) { onDispose { carried.slot = null } }
         Spacer(
             sized
-                .onGloballyPositioned { carried.slot = it.boundsWithoutClip() }
+                .onGloballyPositioned {
+                    val isInSight = !it.boundsInRoot().isEmpty
+                    carried.slot = if (isInSight) it.boundsWithoutClip() else null
+                }
                 .graphicsLayer { alpha = carried.share }
                 .background(
                     MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),

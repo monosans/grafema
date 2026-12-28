@@ -1293,22 +1293,37 @@ class HomeActivityTest {
             fun order() = launcher.catalog.value?.preferences?.widgets?.map(Widget::id)
             compose.waitUntil(TIMEOUT) { order() == listOf(1, 2) }
             compose.waitForIdle()
-            val places = mutableMapOf<Int, Offset>()
-            it.onActivity { home ->
-                val views = (home.window.decorView as ViewGroup).descendants
-                for (view in views.filterIsInstance<WidgetView>()) {
-                    val (x, y) = IntArray(2).also(view::getLocationInWindow)
-                    places[view.appWidgetId] =
-                        Offset(x + view.width / 2f, y + view.height / 2f)
+            val views = mutableMapOf<Int, WidgetView>()
+
+            fun carryTo(target: Int, from: Int) {
+                it.onActivity { home ->
+                    (home.window.decorView as ViewGroup)
+                        .descendants
+                        .filterIsInstance<WidgetView>()
+                        .associateByTo(views, WidgetView::getAppWidgetId)
                 }
+
+                fun placeOf(id: Int): Offset {
+                    val view = views.getValue(id)
+                    val (x, y) = IntArray(2).also(view::getLocationInWindow)
+                    return Offset(x + view.width / 2f, y + view.height / 2f)
+                }
+                val end = placeOf(target)
+                screen().performTouchInput { down(placeOf(from)) }
+                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+                compose.waitUntilAtLeastOneExists(hasText("Remove from home screen"), TIMEOUT)
+                screen().performTouchInput { moveTo(end) }
+                compose.waitUntilDoesNotExist(hasText("Remove from home screen"), TIMEOUT)
+                compose.waitForIdle()
+                assertEquals(listOf(1, 2), order())
             }
-            screen().performTouchInput { down(places.getValue(1)) }
-            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
-            compose.waitUntilAtLeastOneExists(hasText("Remove from home screen"), TIMEOUT)
-            screen().performTouchInput { moveTo(places.getValue(2)) }
-            compose.waitUntilDoesNotExist(hasText("Remove from home screen"), TIMEOUT)
+            carryTo(2, from = 1)
+            // As when the system takes over the finger.
+            screen().performTouchInput { cancel() }
             compose.waitForIdle()
             assertEquals(listOf(1, 2), order())
+
+            carryTo(2, from = 1)
             screen().performTouchInput { up() }
             // Only then does the main thread get to save it.
             compose.waitForIdle()
