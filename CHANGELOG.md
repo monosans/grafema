@@ -1,12 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0] - 2026-12-28
 
 - The home screen can hold only widgets, as many as you like. They stand side by side or one below the other and scroll.
 - A swipe either way leads from the home screen to the widget page and back.
 - A new home screen starts with the English alphabet, or with the one of your phone if it has Latin letters too. "Automatic" is gone from the choices. If you already use Grafema, your letters stay as they are.
 - The number of apps in a row and the alphabet of the second side show what they are instead of "Auto" and "The same". The "Auto" layout of the app list is now called "Mixed".
-- The recommended number of apps in a row is written below the choice. On a wide tablet there can be up to 12.
+- What is recommended stands in a line below the choice, for the number of apps in a row too. Below a slider you can tap it. On a wide tablet up to 12 apps fit in a row.
 - Icons have one size everywhere: on the home screen, in the app list and in folders. If you had set two, the one for lists stays.
 - The settings offer only what fits your screen. When one of them limits another, they say so: how large icons can be with six apps in a row, or at what height all the letters fit.
 - A home screen that turns has its own number of apps in a row for upright and sideways, and on a tablet its own height and position of the letters. You choose for both without turning the device.
