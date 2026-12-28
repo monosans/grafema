@@ -8,6 +8,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
 import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.DeadObjectException
@@ -44,6 +45,25 @@ class Widgets(private val context: Context) {
 
     /** Null if the app of the widget is gone or the widget comes from another device. */
     fun infoOf(id: Int): AppWidgetProviderInfo? = manager.getAppWidgetInfo(id)
+
+    /** What the app of the widget is called. */
+    fun appOf(info: AppWidgetProviderInfo): String {
+        val packageName = info.provider.packageName
+        return try {
+            context
+                .getSystemService(LauncherApps::class.java)
+                .getApplicationInfo(packageName, 0, info.profile)
+                .loadLabel(context.packageManager)
+                .toString()
+        } catch (_: PackageManager.NameNotFoundException) {
+            packageName
+        }
+    }
+
+    /** Null if the widget is called the same or its app is gone. */
+    fun appBesidesNameOf(id: Int): String? = infoOf(id)?.let { info ->
+        appOf(info).takeUnless { it.equals(info.loadLabel(context.packageManager), true) }
+    }
 
     /** Null if there is nothing to show. */
     fun createView(context: Context, id: Int): WidgetView? = infoOf(id)?.let { info ->

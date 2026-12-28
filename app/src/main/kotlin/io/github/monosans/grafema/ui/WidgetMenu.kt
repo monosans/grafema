@@ -27,6 +27,7 @@ fun WidgetMenu(catalog: Catalog, launcher: Launcher, state: HomeState, finger: F
                 ?.loadLabel(context.packageManager)
                 .orEmpty()
         },
+        subtitleOf = { launcher.widgets.appBesidesNameOf(it.id) },
         finger = finger,
         onDismiss = state::closeWidgetMenu
     ) { widget ->

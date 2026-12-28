@@ -207,7 +207,7 @@ private class AtFinger(
 /**
  * The menu of what the finger holds, right next to it.
  *
- * @param nameOf What the menu is headed with, or null for nothing.
+ * @param subtitleOf What stands below the title, if anything.
  * @param footer Stays in sight below what scrolls.
  */
 @Composable
@@ -218,6 +218,7 @@ fun <T : Any> FingerMenu(
     finger: Finger,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    subtitleOf: (T) -> String? = { null },
     hasHeading: Boolean = true,
     footer: @Composable ColumnScope.(T) -> Unit = {},
     content: @Composable ColumnScope.(T) -> Unit
@@ -249,12 +250,16 @@ fun <T : Any> FingerMenu(
                     .padding(vertical = 8.dp)
             ) {
                 if (hasHeading) {
-                    Text(
-                        titleOf(shown),
-                        Modifier.padding(12.dp, 8.dp).semantics { heading() },
-                        MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.titleSmall
-                    )
+                    Column(
+                        Modifier
+                            .padding(12.dp, 8.dp)
+                            .semantics(mergeDescendants = true) { heading() }
+                    ) {
+                        val color = MaterialTheme.colorScheme.onSurfaceVariant
+                        val fonts = MaterialTheme.typography
+                        Text(titleOf(shown), color = color, style = fonts.titleSmall)
+                        subtitleOf(shown)?.let { Text(it, color = color, style = fonts.bodySmall) }
+                    }
                 }
                 content(shown)
             }
