@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Aggiungi app</string>
+    <string name="home_apps">App nella schermata Home</string>
     <string name="add_widget">Aggiungi un widget</string>
     <string name="apps">App</string>
     <string name="clock">Orologio</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manuale</string>
     <string name="done">Fatto</string>
     <string name="app_list">Elenco delle app</string>
-    <string name="app_list_summary">Alfabeto, lettere, app modificate e nascoste.</string>
+    <string name="app_list_summary">Righe, allineamento, app modificate e nascoste.</string>
+    <string name="letters_summary">L’alfabeto e il lato, l’altezza e la posizione delle lettere.</string>
     <string name="alphabet">Alfabeto</string>
     <string name="alphabet_summary">I nomi scritti in altri alfabeti vanno sotto la lettera che senti. L\'elenco comprende le lingue dei nomi delle tue app.</string>
     <string name="every_word">Lettere di ogni parola</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">Ad altezza piena le lettere non hanno dove spostarsi. Prima riduci l\'altezza.</string>
     <string name="rail_dots">Alcune lettere ora sono solo punti. Dal %d%% in su le vedi tutte.</string>
     <string name="rail_full">Oltre il %d%% le lettere non crescono più.</string>
-    <string name="recommended_number">Consigliato: %d</string>
+    <string name="recommended_value">Consigliato: %s</string>
+    <string name="recommended">Consigliato per questo schermo</string>
+    <string name="turn_preview">Ruota l’anteprima</string>
     <string name="icons">Icone</string>
     <string name="icons_page_summary">Forma, dimensioni, pacchetti di icone e indicatori di notifica.</string>
     <string name="icons_own">Icone originali delle app</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">Con il tema scuro. Risparmia batteria sugli schermi OLED.</string>
     <string name="rotate">Ruota la schermata Home</string>
     <string name="rotate_summary">Quando la rotazione automatica è attiva nel sistema</string>
+    <string name="rotate_needed">La schermata Home non ruota ancora.</string>
+    <string name="rotate_on">Attiva</string>
     <string name="app_language">Lingua dell\'app</string>
     <string name="about">Informazioni</string>
     <string name="introduction">Come si usa</string>
@@ -259,6 +265,9 @@
     <string name="close">Chiudi</string>
     <string name="all_changes">Tutte le modifiche su GitHub</string>
     <string name="news_whats_new">Dopo un aggiornamento, le impostazioni ora mostrano che cosa è cambiato.</string>
+    <string name="news_previews">Le impostazioni mostrano una piccola immagine dal vivo di ciò che modifichi.</string>
+    <string name="news_sideways">Vedi le impostazioni per lo schermo orizzontale prima di attivare la rotazione. Una stella indica i valori consigliati.</string>
+    <string name="news_mixed">Nell’elenco misto, le icone di elenchi e griglie ora sono allineate e della stessa dimensione.</string>
     <string name="news_list_side">Se il tuo elenco delle app sta a destra, ora le icone sono in linea.</string>
     <string name="news_list_rows">Scegli quante app ci sono per riga nell\'elenco e da che lato stanno.</string>
     <string name="news_widget_moves">I widget scivolano al loro nuovo posto in qualunque direzione li sposti.</string>

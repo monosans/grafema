@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Dodaj aplikacje</string>
+    <string name="home_apps">Aplikacje na ekranie głównym</string>
     <string name="add_widget">Dodaj widżet</string>
     <string name="apps">Aplikacje</string>
     <string name="clock">Zegar</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Instrukcja</string>
     <string name="done">Gotowe</string>
     <string name="app_list">Lista aplikacji</string>
-    <string name="app_list_summary">Alfabet, litery, zmienione i ukryte aplikacje.</string>
+    <string name="app_list_summary">Rzędy, wyrównanie, zmienione i ukryte aplikacje.</string>
+    <string name="letters_summary">Alfabet oraz strona, wysokość i położenie liter.</string>
     <string name="alphabet">Alfabet</string>
     <string name="alphabet_summary">Nazwy zapisane innym pismem są pod literą, od której zaczynają się w wymowie. Na liście są języki, w których nazwano Twoje aplikacje.</string>
     <string name="every_word">Litery wszystkich słów</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">Przy pełnej wysokości litery nie mają gdzie się przesunąć. Najpierw zmniejsz wysokość.</string>
     <string name="rail_dots">Niektóre litery są teraz tylko kropkami. Od %d%% widać wszystkie.</string>
     <string name="rail_full">Powyżej %d%% litery już nie rosną.</string>
-    <string name="recommended_number">Zalecane: %d</string>
+    <string name="recommended_value">Zalecane: %s</string>
+    <string name="recommended">Zalecane dla tego ekranu</string>
+    <string name="turn_preview">Obróć podgląd</string>
     <string name="icons">Ikony</string>
     <string name="icons_page_summary">Kształt, rozmiar, pakiety ikon i kropki powiadomień.</string>
     <string name="icons_own">Ikony samych aplikacji</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">W ciemnym motywie. Oszczędza baterię na ekranach OLED.</string>
     <string name="rotate">Obracaj ekran główny</string>
     <string name="rotate_summary">Gdy w systemie jest włączone autoobracanie</string>
+    <string name="rotate_needed">Ekran główny jeszcze się nie obraca.</string>
+    <string name="rotate_on">Włącz</string>
     <string name="app_language">Język aplikacji</string>
     <string name="about">O aplikacji</string>
     <string name="introduction">Jak to działa</string>
@@ -259,6 +265,9 @@
     <string name="close">Zamknij</string>
     <string name="all_changes">Wszystkie zmiany na GitHubie</string>
     <string name="news_whats_new">Po aktualizacji ustawienia pokazują teraz, co się zmieniło.</string>
+    <string name="news_previews">Ustawienia pokazują na żywo mały obraz tego, co zmieniasz.</string>
+    <string name="news_sideways">Ustawienia dla ekranu poziomego widać jeszcze przed włączeniem obracania. Gwiazdka oznacza zalecane wartości.</string>
+    <string name="news_mixed">Na mieszanej liście aplikacji ikony list i siatek są teraz w jednej linii i tej samej wielkości.</string>
     <string name="news_list_side">Jeśli lista aplikacji stoi po prawej, jej ikony są teraz w równej linii.</string>
     <string name="news_list_rows">Wybierz, ile aplikacji jest w rzędzie na liście i po której stronie stoją.</string>
     <string name="news_widget_moves">Widżety płynnie przesuwają się na nowe miejsce, w którąkolwiek stronę je przenosisz.</string>

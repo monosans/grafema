@@ -24,8 +24,10 @@ enum class SettingsPage {
     SHIZUKU,
     HOME,
     CLOCK,
+    HOME_APPS,
     FAVORITES,
     LIST,
+    LETTERS,
     CHANGED_APPS,
     HIDDEN_APPS,
     LOOK,
@@ -108,6 +110,14 @@ class SettingsActivity : ComponentActivity() {
                                 catalog = catalog,
                                 launcher = launcher,
                                 onOpenClock = { open(SettingsPage.CLOCK) },
+                                onOpenApps = { open(SettingsPage.HOME_APPS) },
+                                onBack = back
+                            )
+
+                        SettingsPage.HOME_APPS ->
+                            HomeAppsSettings(
+                                catalog = catalog,
+                                launcher = launcher,
                                 onAddApps = { open(SettingsPage.FAVORITES) },
                                 onBack = back
                             )
@@ -119,13 +129,15 @@ class SettingsActivity : ComponentActivity() {
 
                         SettingsPage.LIST -> ListSettings(catalog, launcher, open, back)
 
+                        SettingsPage.LETTERS -> LettersSettings(catalog, launcher, back)
+
                         SettingsPage.CHANGED_APPS ->
                             ChangedAppsScreen(catalog, launcher, back)
 
                         SettingsPage.HIDDEN_APPS -> HiddenAppsScreen(catalog, launcher, back)
 
                         SettingsPage.LOOK ->
-                            LookSettings(catalog.preferences, launcher, back)
+                            LookSettings(catalog, launcher, back)
 
                         SettingsPage.ICONS -> IconSettings(catalog, launcher, back)
 

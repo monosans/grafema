@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Қолданбалар қосу</string>
+    <string name="home_apps">Негізгі экрандағы қолданбалар</string>
     <string name="add_widget">Виджет қосу</string>
     <string name="apps">Қолданбалар</string>
     <string name="clock">Сағат</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manual</string>
     <string name="done">Дайын</string>
     <string name="app_list">Қолданбалар тізімі</string>
-    <string name="app_list_summary">Әліпби, әріптер, өзгертілген және жасырылған қолданбалар.</string>
+    <string name="app_list_summary">Қатарлар, туралау, өзгертілген және жасырылған қолданбалар.</string>
+    <string name="letters_summary">Әліпби, сондай-ақ әріптердің жағы, биіктігі және орны.</string>
     <string name="alphabet">Әліпби</string>
     <string name="alphabet_summary">Басқа жазудағы атаулар дыбысталуына сай әріптің астына түседі. Тізімде қолданбаларыңыздың атауларында кездесетін тілдер бар.</string>
     <string name="every_word">Әр сөздің әрпі</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">Әріптер бүкіл биіктікті алып тұр, жылжитын жер жоқ. Алдымен биіктігін азайтыңыз.</string>
     <string name="rail_dots">Кейбір әріптер қазір тек нүктелер. %d%% мәнінен бастап бәрі көрінеді.</string>
     <string name="rail_full">%d%% мәнінен кейін әріптер үлкеймейді.</string>
-    <string name="recommended_number">Ұсынылады: %d</string>
+    <string name="recommended_value">Ұсынылады: %s</string>
+    <string name="recommended">Осы экранға ұсынылады</string>
+    <string name="turn_preview">Алдын ала көріністі бұру</string>
     <string name="icons">Белгішелер</string>
     <string name="icons_page_summary">Пішіні, өлшемі, белгішелер жинақтары және хабарландыру белгілері.</string>
     <string name="icons_own">Қолданбалардың өз белгішелері</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">Қараңғы тақырыпта. OLED экрандарда заряд үнемдейді.</string>
     <string name="rotate">Негізгі экранды бұру</string>
     <string name="rotate_summary">Жүйеде экранды автоматты бұру қосулы болса</string>
+    <string name="rotate_needed">Негізгі экран әзірге бұрылмайды.</string>
+    <string name="rotate_on">Қосу</string>
     <string name="app_language">Қолданба тілі</string>
     <string name="about">Қолданба туралы</string>
     <string name="introduction">Қалай қолдану керек</string>
@@ -259,6 +265,9 @@
     <string name="close">Жабу</string>
     <string name="all_changes">GitHub сайтындағы барлық өзгерістер</string>
     <string name="news_whats_new">Жаңартудан кейін параметрлер енді не өзгергенін көрсетеді.</string>
+    <string name="news_previews">Параметрлер сіз өзгертіп жатқан экранның шағын көшірмесін бірден көрсетеді.</string>
+    <string name="news_sideways">Көлденең экран параметрлері бұруды қоспай тұрып-ақ көрінеді. Ұсынылған мәндер жұлдызшамен белгіленген.</string>
+    <string name="news_mixed">Аралас қолданбалар тізімінде жолдар мен тордың белгішелері енді бір сызықта және бірдей өлшемде.</string>
     <string name="news_list_side">Қолданбалар тізімі оң жақта тұрса, оның белгішелері енді бір сызықта тұрады.</string>
     <string name="news_list_rows">Қолданбалар тізімінде бір қатарда неше қолданба болатынын және олардың қай жақта тұратынын таңдаңыз.</string>
     <string name="news_widget_moves">Виджеттерді қай жаққа жылжытсаңыз да, олар жаңа орнына бірқалыпты сырғиды.</string>

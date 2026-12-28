@@ -52,10 +52,15 @@ fun SettingsScreen(
                 stringResource(R.string.tip_empty_text)
             ) { onOpen(SettingsPage.HOME) },
             Section(
-                R.drawable.ic_letters,
+                R.drawable.ic_list,
                 stringResource(R.string.app_list),
                 stringResource(R.string.app_list_summary)
             ) { onOpen(SettingsPage.LIST) },
+            Section(
+                R.drawable.ic_letters,
+                stringResource(R.string.letters),
+                stringResource(R.string.letters_summary)
+            ) { onOpen(SettingsPage.LETTERS) },
             Section(
                 R.drawable.ic_look,
                 stringResource(R.string.look),

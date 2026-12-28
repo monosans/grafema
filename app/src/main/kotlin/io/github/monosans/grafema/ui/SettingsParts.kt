@@ -1,18 +1,24 @@
 package io.github.monosans.grafema.ui
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -25,6 +31,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -36,12 +43,23 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -49,6 +67,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -78,15 +97,24 @@ fun <T> Choices(
     }
 }
 
-/** The same in one row, for a few short names. */
+/**
+ * The same in one row, for a few short names.
+ *
+ * @param recommended Gets a star.
+ */
 @Composable
 fun <T> Segments(
     choices: List<Pair<T, String>>,
     chosen: T,
     onChoose: (T) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    recommended: T? = null,
+    enabled: Boolean = true
 ) {
-    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth().padding(top = 8.dp)) {
+    val alpha by animateFloatAsState(if (enabled) 1f else DISABLED)
+    SingleChoiceSegmentedButtonRow(
+        modifier.fillMaxWidth().padding(top = 8.dp).graphicsLayer { this.alpha = alpha }
+    ) {
         val colors = SegmentedButtonDefaults.colors()
         choices.forEachIndexed { index, (value, name) ->
             // The button itself would change its colors at once.
@@ -97,12 +125,17 @@ fun <T> Segments(
                 selected = value == chosen,
                 onClick = { onChoose(value) },
                 shape = SegmentedButtonDefaults.itemShape(index, choices.size),
+                enabled = enabled,
                 colors =
                     SegmentedButtonDefaults.colors(
                         activeContainerColor = container,
                         activeContentColor = content,
                         inactiveContainerColor = container,
-                        inactiveContentColor = content
+                        inactiveContentColor = content,
+                        disabledActiveContainerColor = container,
+                        disabledActiveContentColor = content,
+                        disabledInactiveContainerColor = container,
+                        disabledInactiveContentColor = content
                     ),
                 // The mark would take the space of the longer names.
                 icon = {}
@@ -110,11 +143,44 @@ fun <T> Segments(
                 val size = LocalTextStyle.current.fontSize
                 Text(
                     name,
+                    if (value == recommended) Modifier.starred(name) else Modifier,
                     autoSize = TextAutoSize.StepBased(SMALLEST_LABEL, size),
                     maxLines = 1
                 )
             }
         }
+    }
+}
+
+/** Puts the star over a short text. A button has that space to spare. */
+@Composable
+private fun Modifier.starred(name: String): Modifier {
+    val star = painterResource(R.drawable.ic_star)
+    val color = LocalContentColor.current
+    val description = stringResource(R.string.recommended_value, name)
+    return semantics { contentDescription = description }.drawBehind {
+        val side = STAR.toPx()
+        translate((size.width - side) / 2, -side) {
+            with(star) { draw(Size(side, side), colorFilter = ColorFilter.tint(color)) }
+        }
+    }
+}
+
+/** What the star stands for. Once on a page is enough. */
+@Composable
+fun StarNote(modifier: Modifier = Modifier) {
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        modifier.padding(16.dp, 8.dp),
+        Arrangement.spacedBy(8.dp),
+        Alignment.CenterVertically
+    ) {
+        Icon(painterResource(R.drawable.ic_star), null, Modifier.size(14.dp), color)
+        Text(
+            stringResource(R.string.recommended),
+            color = color,
+            style = MaterialTheme.typography.bodyMedium
+        )
     }
 }
 
@@ -130,24 +196,43 @@ fun ColumnScope.RowChoices(
     chosen: Int,
     suited: Int,
     notes: List<String>,
-    onChoose: (Int?) -> Unit
+    onChoose: (Int?) -> Unit,
+    enabled: Boolean = true
 ) {
     Segments(
         numbers.map { it to "$it" },
         chosen,
-        { number -> onChoose(number.takeIf { it != suited }) }
+        { number -> onChoose(number.takeIf { it != suited }) },
+        recommended = suited,
+        enabled = enabled
     )
-    val lines = listOf(stringResource(R.string.recommended_number, suited)) + notes
-    Note(lines.joinToString("\n"), Modifier.animateContentSize())
+    AnimatedVisibility(enabled && notes.isNotEmpty()) {
+        // On their way out they still say what they did.
+        var shown by remember { mutableStateOf(notes) }
+        if (notes.isNotEmpty()) shown = notes
+        Note(shown.joinToString("\n"), Modifier.animateContentSize())
+    }
 }
 
 /** For which way of holding the device the choices below are. */
 @Composable
-fun WayName(isSideways: Boolean, modifier: Modifier = Modifier) {
-    Caption(
-        stringResource(if (isSideways) R.string.held_sideways else R.string.held_upright),
-        modifier
-    )
+fun wayName(isSideways: Boolean): String =
+    stringResource(if (isSideways) R.string.held_sideways else R.string.held_upright)
+
+/** Says why the choices above for a device held sideways have to wait, and what to do about it. */
+@Composable
+fun ColumnScope.TurnOffer(isNeeded: Boolean, onTurn: () -> Unit, modifier: Modifier = Modifier) {
+    AnimatedVisibility(isNeeded, modifier) {
+        Row(Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.rotate_needed),
+                Modifier.weight(1f).padding(vertical = 8.dp),
+                MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium
+            )
+            TextButton(onTurn) { Text(stringResource(R.string.rotate_on)) }
+        }
+    }
 }
 
 /** What the choices below are for, where a [Header] has several. */
@@ -185,46 +270,77 @@ fun Toggle(
     ) { Text(title) }
 }
 
-/** @param preview What the choices on the page come to. It stays in sight while they scroll. */
+/**
+ * @param preview What the choices on the page come to. It stays in sight while they scroll: above
+ * them, or next to them on a screen that is wider than high.
+ */
 @Composable
 fun Page(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    preview: @Composable (ColumnScope.() -> Unit)? = null,
+    preview: @Composable (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val scroll = rememberScrollState()
-    // A phone on its side has no height to spare.
-    val isLow = LocalWindowInfo.current.containerDpSize.height < LOW_WINDOW
-    PageFrame(title, onBack, modifier) { padding ->
-        Column(
+    val window = LocalWindowInfo.current.containerDpSize
+    val isBeside = preview != null && window.width > window.height
+    val margin = marginFor(if (isBeside) MAX_PAGE * 2 else MAX_PAGE)
+    // Neither a preview nor a phone on its side leaves height for a large title.
+    val isCompact = preview != null || window.height < LOW_WINDOW
+    PageFrame(title, onBack, margin, isCompact, modifier) { padding ->
+        val choices =
+            @Composable { modifier: Modifier ->
+                Column(
+                    modifier
+                        // The preview has to know of the bars.
+                        .consumeWindowInsets(padding)
+                        .showsMore(scroll, MaterialTheme.colorScheme.onSurfaceVariant)
+                        .verticalScroll(scroll)
+                        .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                    Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+                    content = content
+                )
+            }
+        val area =
             Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .consumeWindowInsets(padding)
-                .padding(bottom = LINE_MARGIN)
-        ) {
-            if (preview != null && !isLow) Preview(Modifier.padding(sidePadding()), preview)
-            Column(
-                Modifier
-                    .weight(1f)
-                    .showsMore(scroll, MaterialTheme.colorScheme.onSurfaceVariant)
-                    .verticalScroll(scroll)
-                    .padding(pagePadding()),
-                Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
-            ) {
-                if (preview != null && isLow) Preview(content = preview)
-                content()
+                .padding(start = margin, end = margin, bottom = LINE_MARGIN)
+        if (isBeside) {
+            Row(area) {
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .padding(start = 16.dp, bottom = 16.dp)
+                        .testTag(PREVIEW),
+                    Alignment.Center
+                ) { preview() }
+                choices(Modifier.weight(1f).fillMaxHeight())
+            }
+        } else {
+            Column(area) {
+                if (preview != null) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = minOf(window.height * PREVIEW_SHARE, MAX_PREVIEW))
+                            .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
+                            .testTag(PREVIEW)
+                    ) { preview() }
+                }
+                choices(Modifier.weight(1f))
             }
         }
     }
 }
 
+/** For a preview that isn't a whole screen. */
 @Composable
-private fun Preview(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun PreviewCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Surface(
-        modifier.fillMaxWidth().padding(bottom = 8.dp).testTag(PREVIEW),
+        modifier.fillMaxWidth(),
         MaterialTheme.shapes.large,
         MaterialTheme.colorScheme.surfaceBright
     ) { Column(Modifier.padding(16.dp), content = content) }
@@ -239,7 +355,9 @@ fun LazyPage(
     content: LazyListScope.() -> Unit
 ) {
     val list = rememberLazyListState()
-    PageFrame(title, onBack, modifier) { padding ->
+    val margin = marginFor(MAX_PAGE)
+    val isCompact = LocalWindowInfo.current.containerDpSize.height < LOW_WINDOW
+    PageFrame(title, onBack, margin, isCompact, modifier) { padding ->
         LazyColumn(
             Modifier
                 .fillMaxSize()
@@ -248,63 +366,85 @@ fun LazyPage(
                 .padding(bottom = LINE_MARGIN)
                 .showsMore(list, MaterialTheme.colorScheme.onSurfaceVariant),
             list,
-            contentPadding = pagePadding(),
+            contentPadding = PaddingValues(margin + 16.dp, 0.dp, margin + 16.dp, 24.dp),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
             content = content
         )
     }
 }
 
+/** @param margin What it leaves empty on each side. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PageFrame(
     title: String,
     onBack: () -> Unit,
+    margin: Dp,
+    isCompact: Boolean,
     modifier: Modifier = Modifier,
     content: @Composable (PaddingValues) -> Unit
 ) {
-    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scroll =
+        if (isCompact) {
+            TopAppBarDefaults.pinnedScrollBehavior()
+        } else {
+            TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+        }
     val background = MaterialTheme.colorScheme.surfaceContainer
+    val name = @Composable { Text(title) }
+    val backButton =
+        @Composable {
+            IconButton(onBack) {
+                Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
+            }
+        }
+    val colors =
+        TopAppBarDefaults.topAppBarColors(
+            containerColor = background,
+            scrolledContainerColor = background
+        )
+    val insets = TopAppBarDefaults.windowInsets.add(WindowInsets(left = margin, right = margin))
     SystemBarsFor(MaterialTheme.colorScheme.onSurface)
     Scaffold(
         modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
-                title = { Text(title) },
-                navigationIcon = {
-                    IconButton(onBack) {
-                        Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
-                    }
-                },
-                colors =
-                    TopAppBarDefaults.topAppBarColors(
-                        containerColor = background,
-                        scrolledContainerColor = background
-                    ),
-                windowInsets =
-                    TopAppBarDefaults.windowInsets.add(WindowInsets(left = margin, right = margin)),
-                scrollBehavior = scroll
-            )
+            if (isCompact) {
+                TopAppBar(
+                    title = name,
+                    navigationIcon = backButton,
+                    colors = colors,
+                    windowInsets = insets,
+                    scrollBehavior = scroll
+                )
+            } else {
+                LargeTopAppBar(
+                    title = name,
+                    navigationIcon = backButton,
+                    colors = colors,
+                    windowInsets = insets,
+                    scrollBehavior = scroll
+                )
+            }
         },
         containerColor = background,
         content = content
     )
 }
 
-/** What a page leaves empty on each side of a wide screen, where long rows are hard to follow. */
-private val margin: Dp
-    @Composable @ReadOnlyComposable
-    get() = ((LocalWindowInfo.current.containerDpSize.width - MAX_PAGE) / 2).coerceAtLeast(0.dp)
-
+/**
+ * What a page as wide as [most] leaves empty on each side of a wide screen, where long rows are hard
+ * to follow.
+ */
 @Composable
 @ReadOnlyComposable
-private fun sidePadding() = PaddingValues(horizontal = margin + 16.dp)
-
-@Composable
-@ReadOnlyComposable
-private fun pagePadding() = sidePadding() + PaddingValues(bottom = 24.dp)
+private fun marginFor(most: Dp): Dp =
+    ((LocalWindowInfo.current.containerDpSize.width - most) / 2).coerceAtLeast(0.dp)
 
 private val MAX_PAGE = 640.dp
+
+/** How much of a screen that is higher than wide the preview takes. */
+private const val PREVIEW_SHARE = 0.38f
+private val MAX_PREVIEW = 420.dp
 
 /** Keeps the arrow that points at more clear of a line for gestures over the page. */
 private val LINE_MARGIN = 8.dp
@@ -360,3 +500,7 @@ fun Note(
 /** What tests find the preview of a page by. */
 const val PREVIEW = "preview"
 private val SMALLEST_LABEL = 8.sp
+private val STAR = 8.dp
+
+/** The opacity that Material gives to what can't be chosen. */
+private const val DISABLED = 0.38f

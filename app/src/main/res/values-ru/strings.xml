@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Добавить приложения</string>
+    <string name="home_apps">Приложения на главном экране</string>
     <string name="add_widget">Добавить виджет</string>
     <string name="apps">Приложения</string>
     <string name="clock">Часы</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Вручную</string>
     <string name="done">Готово</string>
     <string name="app_list">Список приложений</string>
-    <string name="app_list_summary">Алфавит, буквы, изменённые и скрытые приложения.</string>
+    <string name="app_list_summary">Ряды, выравнивание, изменённые и скрытые приложения.</string>
+    <string name="letters_summary">Алфавит, а также сторона, высота и положение букв.</string>
     <string name="alphabet">Алфавит</string>
     <string name="alphabet_summary">Названия на других языках попадают под букву, с которой они звучат. В списке языки, на которых названы ваши приложения.</string>
     <string name="every_word">Буквы всех слов</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">Буквы занимают всю высоту, двигать их некуда. Сначала уменьшите высоту.</string>
     <string name="rail_dots">Часть букв сейчас показана точками. Все они видны от %d%%.</string>
     <string name="rail_full">После %d%% буквы уже не растут.</string>
-    <string name="recommended_number">Советуем: %d</string>
+    <string name="recommended_value">Рекомендуем: %s</string>
+    <string name="recommended">Рекомендуем для этого экрана</string>
+    <string name="turn_preview">Повернуть превью</string>
     <string name="icons">Иконки</string>
     <string name="icons_page_summary">Форма, размер, наборы иконок и значки уведомлений.</string>
     <string name="icons_own">Иконки самих приложений</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">В тёмной теме. Экономит заряд на OLED-экранах.</string>
     <string name="rotate">Поворачивать главный экран</string>
     <string name="rotate_summary">Если в системе включён автоповорот</string>
+    <string name="rotate_needed">Главный экран пока не поворачивается.</string>
+    <string name="rotate_on">Включить</string>
     <string name="app_language">Язык приложения</string>
     <string name="about">О приложении</string>
     <string name="introduction">Как пользоваться</string>
@@ -259,6 +265,9 @@
     <string name="close">Закрыть</string>
     <string name="all_changes">Все изменения на GitHub</string>
     <string name="news_whats_new">После обновления настройки теперь показывают, что изменилось.</string>
+    <string name="news_previews">Настройки сразу показывают маленькую копию экрана, который вы меняете.</string>
+    <string name="news_sideways">Настройки для горизонтального экрана видны ещё до включения поворота. Рекомендуемые значения отмечены звёздочкой.</string>
+    <string name="news_mixed">В смешанном списке приложений иконки строк и сетки теперь стоят на одной линии и одного размера.</string>
     <string name="news_list_side">Если список приложений стоит справа, иконки в нём теперь идут ровной колонкой.</string>
     <string name="news_list_rows">В списке приложений можно выбрать, сколько их в ряду и к какому краю они прижаты.</string>
     <string name="news_widget_moves">Виджеты плавно переезжают на новое место, куда бы вы их ни двигали.</string>

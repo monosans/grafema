@@ -66,6 +66,7 @@
 
     <!-- Contents of the home screen -->
     <string name="add_apps">Ajouter des applis</string>
+    <string name="home_apps">Applis sur l’écran d’accueil</string>
     <string name="add_widget">Ajouter un widget</string>
     <string name="apps">Applis</string>
     <string name="clock">Horloge</string>
@@ -195,7 +196,8 @@
     <string name="shizuku_name_manual">Manuel</string>
     <string name="done">Terminé</string>
     <string name="app_list">Liste des applis</string>
-    <string name="app_list_summary">Alphabet, lettres, applis modifiées et masquées.</string>
+    <string name="app_list_summary">Rangées, alignement, applis modifiées et masquées.</string>
+    <string name="letters_summary">L’alphabet, ainsi que le côté, la hauteur et la position des lettres.</string>
     <string name="alphabet">Alphabet</string>
     <string name="alphabet_summary">Les noms écrits dans un autre alphabet sont classés sous la lettre que l\'on entend. La liste propose les langues des noms de vos applis.</string>
     <string name="every_word">Lettres de chaque mot</string>
@@ -216,7 +218,9 @@
     <string name="rail_position_none">À pleine hauteur, les lettres ne peuvent pas bouger. Réduisez d\'abord la hauteur.</string>
     <string name="rail_dots">Certaines lettres ne sont que des points. À partir de %d%%, vous les voyez toutes.</string>
     <string name="rail_full">Au-delà de %d%%, les lettres ne grandissent plus.</string>
-    <string name="recommended_number">Recommandé\u00A0: %d</string>
+    <string name="recommended_value">Recommandé\u00A0: %s</string>
+    <string name="recommended">Recommandé pour cet écran</string>
+    <string name="turn_preview">Faire pivoter l’aperçu</string>
     <string name="icons">Icônes</string>
     <string name="icons_page_summary">Forme, taille, packs d\'icônes et pastilles de notification.</string>
     <string name="icons_own">Icônes d\'origine des applis</string>
@@ -248,6 +252,8 @@
     <string name="black_summary">Avec le thème sombre. Économise la batterie sur les écrans OLED.</string>
     <string name="rotate">Faire pivoter l\'écran d\'accueil</string>
     <string name="rotate_summary">Quand la rotation automatique est activée dans le système</string>
+    <string name="rotate_needed">L’écran d’accueil ne pivote pas encore.</string>
+    <string name="rotate_on">Activer</string>
     <string name="app_language">Langue de l\'appli</string>
     <string name="about">À propos</string>
     <string name="introduction">Mode d\'emploi</string>
@@ -259,6 +265,9 @@
     <string name="close">Fermer</string>
     <string name="all_changes">Toutes les modifications sur GitHub</string>
     <string name="news_whats_new">Après une mise à jour, les paramètres montrent désormais ce qui a changé.</string>
+    <string name="news_previews">Les paramètres montrent une petite image en direct de ce que vous modifiez.</string>
+    <string name="news_sideways">Les réglages du mode paysage sont visibles avant d’activer la rotation. Une étoile signale les valeurs recommandées.</string>
+    <string name="news_mixed">Dans la liste mixte, les icônes des listes et des grilles sont désormais alignées et de même taille.</string>
     <string name="news_list_side">Si votre liste d\'applications est à droite, ses icônes sont maintenant alignées.</string>
     <string name="news_list_rows">Choisissez le nombre d\'applications par ligne dans la liste et le côté où elles se placent.</string>
     <string name="news_widget_moves">Les widgets glissent vers leur nouvelle place, quel que soit le sens du déplacement.</string>

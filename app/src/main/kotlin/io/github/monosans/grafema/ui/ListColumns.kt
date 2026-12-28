@@ -91,6 +91,20 @@ fun listIconSize(catalog: Catalog): Dp = catalog.preferences.let {
 private fun listIconSize(preferences: Preferences, columns: Int, isSideways: Boolean): Dp =
     minOf(iconSize(preferences), listIconRoom(preferences, columns, isSideways))
 
+/**
+ * How far from the edge of its row an icon in the list stands: in line with the grids where there
+ * are both.
+ */
+@Composable
+fun listIconMargin(catalog: Catalog): Dp {
+    val preferences = catalog.preferences
+    if (preferences.listLayout != ListLayoutChoice.AUTO) return ROW_PADDING
+    val icon = listIconSize(catalog)
+    val way = isSideways(preferences)
+    val cell = widthBesideLetter(preferences, way) / listGridColumns(catalog, way)
+    return (minOf(cell, maxCellWidth(isGrid = true, icon)) - icon) / 2
+}
+
 /** The largest icon with space in such a grid. */
 @Composable
 fun listIconRoom(preferences: Preferences, columns: Int, isSideways: Boolean): Dp =

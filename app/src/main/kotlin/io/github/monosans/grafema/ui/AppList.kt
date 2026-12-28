@@ -10,17 +10,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -129,11 +126,12 @@ private fun Letters(
         }
     val rowHeight = rowHeight(catalog.icons)
     val iconSize = listIconSize(catalog)
+    val iconMargin = listIconMargin(catalog)
     val tileHeight = tileHeight(iconSize)
     val picking by animateFloatAsState(if (state.picking) 1f else 0f)
     LaunchedEffect(state, layout, state.target) { state.glide(layout) }
     // Only the sides are kept clear: rows scroll under the status and navigation bars.
-    val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+    val sides = screenInsets.only(WindowInsetsSides.Horizontal)
     val side = catalog.preferences.listSide
     val isNarrow = LocalWindowInfo.current.containerDpSize.width < TABLET_WIDTH_DP.dp
     // The letter that comes out from under the finger would cover a part of a grid. So the one in the
@@ -210,7 +208,19 @@ private fun Letters(
                             cell
                         )
                     } else {
-                        AppRow(app, catalog.icons, color, open, hold, cell, side)
+                        // Icons of two sizes in one list would look like a mistake.
+                        val isMixed = catalog.preferences.listLayout == ListLayoutChoice.AUTO
+                        AppRow(
+                            app = app,
+                            icons = catalog.icons,
+                            color = color,
+                            onClick = open,
+                            onLongClick = hold,
+                            modifier = cell,
+                            side = side,
+                            iconSize = if (isMixed) iconSize else catalog.icons.size.dp,
+                            iconMargin = iconMargin
+                        )
                     }
                 }
                 if (side == RailSide.START) Empty(free, cellWidth)
@@ -248,7 +258,7 @@ fun rowHeight(icons: Icons): Dp {
 @Composable
 private fun Modifier.fadeUnderStatusBar(): Modifier {
     val background = MaterialTheme.colorScheme.surface
-    val statusBar = WindowInsets.statusBars
+    val statusBar = screenInsets
     return drawWithCache {
         val height = statusBar.getTop(this) * 1.5f
         val fade =
@@ -389,7 +399,10 @@ private fun SearchField(
     )
 }
 
-/** @param side Where the icon is, so that those of several rows are in line. */
+/**
+ * @param side Where the icon is, so that those of several rows are in line.
+ * @param iconMargin How far it is from there.
+ */
 @Composable
 fun AppRow(
     app: App,
@@ -398,17 +411,25 @@ fun AppRow(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
-    side: RailSide = RailSide.START
+    side: RailSide = RailSide.START,
+    iconSize: Dp = icons.size.dp,
+    iconMargin: Dp = ROW_PADDING
 ) {
+    val isFirst = side == RailSide.START
     Row(
         modifier
             .fillMaxWidth()
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(ROW_PADDING, ROW_GAP / 2),
+            .padding(
+                start = if (isFirst) iconMargin else ROW_PADDING,
+                top = ROW_GAP / 2,
+                end = if (isFirst) ROW_PADDING else iconMargin,
+                bottom = ROW_GAP / 2
+            ),
         horizontalArrangement = Arrangement.spacedBy(ICON_GAP, side.alignment),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (side == RailSide.START) AppIcon(app, icons)
+        if (isFirst) AppIcon(app, icons, size = iconSize)
         Text(
             app.name,
             Modifier.weight(1f, fill = false),
@@ -417,7 +438,7 @@ fun AppRow(
             maxLines = 1,
             style = MaterialTheme.typography.titleMedium.copy(shadow = shadowFor(color))
         )
-        if (side == RailSide.END) AppIcon(app, icons)
+        if (!isFirst) AppIcon(app, icons, size = iconSize)
     }
 }
 
@@ -472,7 +493,7 @@ private val App.owners: List<AppOwner>
         is AppFolder -> installed.content.flatMap { it.owners }
     }
 
-private val ROW_PADDING = 24.dp
+val ROW_PADDING = 24.dp
 private val ICON_GAP = 16.dp
 private val MAX_FIELD = 640.dp
 

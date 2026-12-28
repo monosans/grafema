@@ -77,25 +77,28 @@ fun homeWindow(preferences: Preferences, isSideways: Boolean = isSideways(prefer
     }
 }
 
+/** How much of its width and height the system covers. */
+@Composable
+fun homeBars(isSideways: Boolean): DpSize = homeInsets(isSideways).total()
+
 /**
- * How much of its width and height the system covers. A cutout turns with the device, and so do the
- * buttons of a phone, while everything else keeps to the top and the bottom.
+ * What the home screen stays clear of when held that way. A cutout turns with the device, and so do
+ * the buttons of a phone, while everything else keeps to the top and the bottom.
  */
 @Composable
-fun homeBars(isSideways: Boolean): DpSize {
-    val bars = screenInsets.total()
-    if (isSideways == isHeldSideways()) return bars
+fun homeInsets(isSideways: Boolean): WindowInsets {
+    if (isSideways == isHeldSideways()) return screenInsets
     val cutout = WindowInsets.displayCutout.total()
     val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val below = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     return if (isSideways) {
         val buttons = WindowInsets.tappableElement.asPaddingValues().calculateBottomPadding()
         val aside = if (LocalConfiguration.current.isTablet) 0.dp else buttons
-        DpSize(cutout.height + aside, status + below - aside)
+        WindowInsets(cutout.height, status, aside, below - aside)
     } else {
         val aside = WindowInsets.navigationBars.total().width
         // The status bar is around the cutout.
-        DpSize(cutout.height, maxOf(status, cutout.width) + below + aside)
+        WindowInsets(cutout.height, maxOf(status, cutout.width), 0.dp, below + aside)
     }
 }
 
@@ -134,7 +137,9 @@ fun homeLayout(preferences: Preferences, window: DpSize, isTablet: Boolean): Hom
  * and everything would move along with it on the way back.
  */
 val screenInsets: WindowInsets
-    @Composable get() = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    @Composable get() =
+        (LocalWindowInfo.current as? MiniatureWindow)?.insets
+            ?: WindowInsets.systemBars.union(WindowInsets.displayCutout)
 
 fun Place.toAlignment(): Alignment.Horizontal = when (this) {
     Place.START -> Alignment.Start

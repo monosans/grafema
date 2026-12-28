@@ -5,7 +5,6 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -13,9 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -31,8 +32,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -45,7 +50,7 @@ import kotlin.math.roundToInt
 /**
  * A value worth pointing out on a slider.
  *
- * @property origin Where people know it from, or null for the recommended value.
+ * @property origin Where people know it from, or null for the recommended value, which gets a star.
  */
 class Mark(val value: Int, val origin: String? = null)
 
@@ -131,6 +136,7 @@ fun NumberSlider(
                 )
             }
             val colors = SliderDefaults.colors()
+            val star = painterResource(R.drawable.ic_star)
             Slider(
                 state = state,
                 onValueChange = {
@@ -158,16 +164,25 @@ fun NumberSlider(
                                 } else {
                                     size.width * (1 - share)
                                 }
-                                val isPassed = mark.value <= state.value
-                                drawCircle(
-                                    if (isPassed) {
+                                val color =
+                                    if (mark.value <= state.value) {
                                         colors.activeTickColor
                                     } else {
                                         colors.inactiveTickColor
-                                    },
-                                    MARK_RADIUS.toPx(),
-                                    Offset(x, size.height / 2)
-                                )
+                                    }
+                                if (mark.origin == null) {
+                                    val side = STAR_ON_TRACK.toPx()
+                                    translate(x - side / 2, (size.height - side) / 2) {
+                                        val tint = ColorFilter.tint(color)
+                                        with(star) { draw(Size(side, side), colorFilter = tint) }
+                                    }
+                                } else {
+                                    drawCircle(
+                                        color,
+                                        MARK_RADIUS.toPx(),
+                                        Offset(x, size.height / 2)
+                                    )
+                                }
                             }
                         },
                         enabled,
@@ -204,9 +219,13 @@ fun Marks(marks: List<Mark>, value: Int, onChoose: (Int) -> Unit, modifier: Modi
     Row(modifier.offset(x = -MARK_PADDING).selectableGroup()) {
         for (mark in marks) {
             val isChosen = mark.value == value
-            val name =
-                mark.origin?.let { "$it ${mark.value}" }
-                    ?: stringResource(R.string.recommended_number, mark.value)
+            val name = listOfNotNull(mark.origin, mark.value).joinToString(" ")
+            val description =
+                if (mark.origin == null) {
+                    stringResource(R.string.recommended_value, name)
+                } else {
+                    name
+                }
             val color by animateColorAsState(
                 if (isChosen) {
                     MaterialTheme.colorScheme.onSurfaceVariant
@@ -214,21 +233,29 @@ fun Marks(marks: List<Mark>, value: Int, onChoose: (Int) -> Unit, modifier: Modi
                     MaterialTheme.colorScheme.primary
                 }
             )
-            Box(
+            Row(
                 Modifier
-                    // Side by side however long the names are.
-                    .weight(name.length.toFloat(), fill = false)
+                    // Side by side however long the names are, one with a star included.
+                    .weight(maxOf(name.length, 5).toFloat(), fill = false)
                     .clip(MaterialTheme.shapes.small)
                     .selectable(isChosen, role = Role.RadioButton) {
                         focus.clearFocus()
                         onChoose(mark.value)
-                    }.heightIn(min = 48.dp)
+                    }.semantics { contentDescription = description }
+                    .heightIn(min = 48.dp)
                     .padding(horizontal = MARK_PADDING),
-                Alignment.CenterStart
-            ) { Text(name, color = color, style = MaterialTheme.typography.bodyMedium) }
+                Arrangement.spacedBy(4.dp),
+                Alignment.CenterVertically
+            ) {
+                if (mark.origin == null) {
+                    Icon(painterResource(R.drawable.ic_star), null, Modifier.size(14.dp), color)
+                }
+                Text(name, color = color, style = MaterialTheme.typography.bodyMedium)
+            }
         }
     }
 }
 
 private val MARK_PADDING = 8.dp
 private val MARK_RADIUS = 2.dp
+private val STAR_ON_TRACK = 12.dp
