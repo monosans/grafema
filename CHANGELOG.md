@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.5.0] - 2026-12-28
 
 - The settings show a small live copy of the screen they change: the home screen, or the list of apps with its letters. It stays in sight while you scroll, above the choices or, on a screen on its side, next to them. If your home screen rotates, a button turns the copy.
 - The choices for a phone held sideways are there before the home screen rotates. They wait until you turn on rotation, and a button next to them does it.
