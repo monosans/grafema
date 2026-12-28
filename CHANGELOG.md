@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.4.1] - 2026-12-28
 
 - When the apps in the list stand on the right, their icons are in line and next to the letters, also with several apps in a row.
 - The app list no longer stands in the middle. There the icons weren't in line, and neither hand reached them better. If you chose it, the apps are on the left again.
