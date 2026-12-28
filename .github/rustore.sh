@@ -6,14 +6,16 @@ set -euo pipefail
 
 apk=$1
 : "${RUSTORE_PRIVATE_KEY:?is not set in the release environment}"
-site=${RUSTORE_API:-https://public-api.rustore.ru}/public
+site=${RUSTORE_API:-https://public-api-m.rustore.ru}/public
 app=$site/v1/application/io.github.monosans.grafema/version
 code=$(grep -oP 'versionCode = \K\d+' app/build.gradle.kts)
 
 # Prints the body of the answer. An error can come with the status 200 too.
+# The certificate of the API leads to a Russian root that is trusted for these requests only.
 call() {
   local answer
-  if ! answer=$(curl --silent --show-error --fail-with-body --max-time 300 "$@") ||
+  if ! answer=$(curl --silent --show-error --fail-with-body --max-time 300 \
+    --cacert .github/rustore-ca.pem "$@") ||
     ! jq --exit-status '.code == "OK"' <<< "$answer" > /dev/null; then
     echo "$answer" >&2
     return 1
@@ -47,14 +49,22 @@ token=$(jq --null-input --arg id "$RUSTORE_KEY_ID" --arg now "$now" --arg signat
   call --json @- "$site/auth/" | jq --raw-output .jwe)
 
 # A rerun finds the version already sent.
-status=$(send "$app?size=100" | jq --raw-output --argjson code "$code" '
+versions=$(send "$app?size=100")
+status=$(jq --raw-output --argjson code "$code" '
   [.content[] | select(.versionCode == $code) | .versionStatus
     | select(IN("DRAFT", "DELETED_DRAFT", "ARCHIVED", "AUTO_CHECK_FAILED",
-      "REJECTED_BY_MODERATOR", "REJECTED_BY_SECURITY") | not)][0] // empty')
+      "REJECTED_BY_MODERATOR", "REJECTED_BY_SECURITY") | not)][0] // empty' <<< "$versions")
 if [[ -n $status ]]; then
   echo "Version $code is already there: $status"
   exit
 fi
+
+# An app can have one draft, and a run that failed halfway leaves its own behind.
+jq '.content[] | select(.versionStatus == "DRAFT") | .versionId' <<< "$versions" |
+  while read -r id; do
+    send --request DELETE "$app/$id" > /dev/null
+    echo "Deleted the draft $id"
+  done
 
 changes=$(news || true)
 draft=$(jq --null-input --arg changes "${changes:-Исправления и мелкие улучшения.}" \
