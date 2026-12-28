@@ -10,10 +10,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.monosans.grafema.BuildConfig
 import io.github.monosans.grafema.GrafemaApplication
 
 enum class SettingsPage {
@@ -30,6 +32,7 @@ enum class SettingsPage {
     ICONS,
     BACKUP,
     ABOUT,
+    NEWS,
     LICENSES
 }
 
@@ -68,11 +71,22 @@ class SettingsActivity : ComponentActivity() {
                 }
                 return@setContent
             }
+            // The news stay until the user closes them or leaves the settings.
+            var seen by rememberSaveable { mutableStateOf(catalog.preferences.seenVersion) }
+            val news = remember(seen) { newsSince(seen) }
             GrafemaTheme(catalog.preferences) {
                 BackHandler(pages.size > 1, back)
                 states.SaveableStateProvider(pages.last()) {
                     when (pages.last()) {
-                        SettingsPage.MAIN -> SettingsScreen(open, back)
+                        SettingsPage.MAIN -> {
+                            LaunchedEffect(Unit) { launcher.setNewsSeen() }
+                            SettingsScreen(
+                                news = news,
+                                onNewsClose = { seen = BuildConfig.VERSION_CODE },
+                                onOpen = open,
+                                onBack = back
+                            )
+                        }
 
                         SettingsPage.GESTURES ->
                             GesturesScreen(
@@ -119,10 +133,13 @@ class SettingsActivity : ComponentActivity() {
 
                         SettingsPage.ABOUT ->
                             AboutScreen(
+                                onNews = { open(SettingsPage.NEWS) },
                                 onIntroduction = { launcher.setIntroduced(false) },
                                 onLicenses = { open(SettingsPage.LICENSES) },
                                 onBack = back
                             )
+
+                        SettingsPage.NEWS -> NewsScreen(back)
 
                         SettingsPage.LICENSES -> LicensesScreen(back)
                     }

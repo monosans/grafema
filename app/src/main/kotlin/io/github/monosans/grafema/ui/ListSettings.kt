@@ -113,6 +113,9 @@ private fun Contents(
             )
         Segments(layouts, catalog.preferences.listLayout, launcher::setListLayout)
         Note(stringResource(R.string.list_layout_summary))
+        AnimatedVisibility(catalog.preferences.listLayout != ListLayoutChoice.LIST) {
+            Note(stringResource(R.string.list_columns_summary))
+        }
         Header(stringResource(R.string.rail))
         RailSides(catalog, launcher)
         val window = LocalWindowInfo.current.containerDpSize

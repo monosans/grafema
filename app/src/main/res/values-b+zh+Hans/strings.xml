@@ -200,6 +200,7 @@
     <string name="every_word_summary">应用会列在名称中每个词的首字母下，例如“PDF 阅读器”同时列在 P 和 Y 下</string>
     <string name="list_layout">字母下的应用</string>
     <string name="list_layout_summary">也用于文件夹。“混合”为列表，应用多时变为网格。</string>
+    <string name="list_columns_summary">在网格中，每行的应用数量会自动调整，让拇指够得到尽可能多的应用。</string>
     <string name="rail">屏幕边缘的字母</string>
     <string name="rail_left">左侧</string>
     <string name="rail_right">右侧</string>
@@ -251,6 +252,15 @@
     <string name="version_old">版本 %s 已超过三个月，可能有新版本。</string>
     <string name="check_updates">检查更新</string>
     <string name="installed">安装日期：%s</string>
+    <string name="whats_new">新功能</string>
+    <string name="close">关闭</string>
+    <string name="all_changes">GitHub 上的全部更改</string>
+    <string name="news_whats_new">更新后，设置里会显示有哪些变化。</string>
+    <string name="news_widget_moves">无论往哪个方向移动，微件都会平滑地滑到新位置。</string>
+    <string name="news_widget_pages">微件占了好几页？长按其中一个即可移到下一页或上一页。</string>
+    <string name="news_only_widgets">主屏幕可以只放微件，不放应用。</string>
+    <string name="news_icons">图标在各处大小一致，并在设置中有单独的页面。</string>
+    <string name="news_limits">设置只提供适合您屏幕的选项，并说明其余选项受什么限制。</string>
     <string name="source_code">GitHub 上的源代码</string>
     <string name="privacy_policy">隐私权政策</string>
     <string name="licenses">开源许可</string>

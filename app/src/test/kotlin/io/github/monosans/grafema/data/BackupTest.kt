@@ -28,7 +28,8 @@ class BackupTest {
                 widgets = listOf(Widget(7, 120)),
                 buttonsHidden = true,
                 hidesButtons = true,
-                gesturesPaused = true
+                gesturesPaused = true,
+                seenVersion = 3
             )
         assertEquals(Preferences(), preferencesFrom(backupOf(state)))
         assertEquals(state.copy(language = "ru"), Preferences(language = "ru").withStateOf(state))

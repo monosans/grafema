@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -23,9 +24,15 @@ import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.BuildConfig
 import io.github.monosans.grafema.R
 
-/** The sections of the settings, few enough to see all at once. */
+/**
+ * The sections of the settings, few enough to see all at once.
+ *
+ * @param news What has come with an update, if this is the first time here since.
+ */
 @Composable
 fun SettingsScreen(
+    news: List<Release>,
+    onNewsClose: () -> Unit,
     onOpen: (SettingsPage) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -74,6 +81,11 @@ fun SettingsScreen(
             ) { onOpen(SettingsPage.ABOUT) }
         )
     Page(stringResource(R.string.settings), onBack, modifier) {
+        AnimatedVisibility(news.isNotEmpty()) {
+            // On its way out it still shows what was in it.
+            val shown = remember { news }
+            NewsCard(shown, onNewsClose, Modifier.padding(bottom = 16.dp))
+        }
         Offers(home, hasGestures) { onOpen(SettingsPage.GESTURES) }
         sections.forEachIndexed { index, section ->
             LinkRow(

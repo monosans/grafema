@@ -200,6 +200,7 @@
     <string name="every_word_summary">Une appli figure sous chaque majuscule qui commence un mot de son nom\u00A0: Météo Plage sous M et sous P</string>
     <string name="list_layout">Applis sous une lettre</string>
     <string name="list_layout_summary">Vaut aussi pour les dossiers. «\u00A0Mixte\u00A0» affiche une liste, ou une grille quand il y a beaucoup d\'applis.</string>
+    <string name="list_columns_summary">Dans la grille, le nombre d\'applications par ligne s\'ajuste tout seul pour que le pouce en atteigne le plus possible.</string>
     <string name="rail">Lettres au bord de l\'écran</string>
     <string name="rail_left">À gauche</string>
     <string name="rail_right">À droite</string>
@@ -251,6 +252,15 @@
     <string name="version_old">La version %s a plus de trois mois. Il en existe peut-être une plus récente.</string>
     <string name="check_updates">Rechercher des mises à jour</string>
     <string name="installed">Installée\u00A0: %s</string>
+    <string name="whats_new">Nouveautés</string>
+    <string name="close">Fermer</string>
+    <string name="all_changes">Toutes les modifications sur GitHub</string>
+    <string name="news_whats_new">Après une mise à jour, les paramètres montrent désormais ce qui a changé.</string>
+    <string name="news_widget_moves">Les widgets glissent vers leur nouvelle place, quel que soit le sens du déplacement.</string>
+    <string name="news_widget_pages">Vos widgets occupent plusieurs pages ? Appuyez longuement sur l\'un d\'eux pour le déplacer vers la page suivante ou précédente.</string>
+    <string name="news_only_widgets">L\'écran d\'accueil peut ne contenir que des widgets, sans applications.</string>
+    <string name="news_icons">Les icônes ont la même taille partout et leur propre page dans les paramètres.</string>
+    <string name="news_limits">Les paramètres ne proposent que ce qui tient sur votre écran et indiquent ce qui limite le reste.</string>
     <string name="source_code">Code source sur GitHub</string>
     <string name="privacy_policy">Règles de confidentialité</string>
     <string name="licenses">Licences open source</string>

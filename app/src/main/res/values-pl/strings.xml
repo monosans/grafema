@@ -200,6 +200,7 @@
     <string name="every_word_summary">Aplikacja jest pod każdą wielką literą, od której zaczynają się słowa jej nazwy: Dobra Pogoda i pod D, i pod P</string>
     <string name="list_layout">Aplikacje pod literą</string>
     <string name="list_layout_summary">Działa też w folderach. „Mieszany” to lista, a gdy aplikacji jest dużo, siatka.</string>
+    <string name="list_columns_summary">W siatce liczba aplikacji w rzędzie dobiera się sama, aby kciuk sięgał do jak największej ich liczby.</string>
     <string name="rail">Litery przy krawędzi</string>
     <string name="rail_left">Po lewej</string>
     <string name="rail_right">Po prawej</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Wersja %s ma ponad trzy miesiące. Może być już nowsza.</string>
     <string name="check_updates">Sprawdź aktualizacje</string>
     <string name="installed">Zainstalowano: %s</string>
+    <string name="whats_new">Co nowego</string>
+    <string name="close">Zamknij</string>
+    <string name="all_changes">Wszystkie zmiany na GitHubie</string>
+    <string name="news_whats_new">Po aktualizacji ustawienia pokazują teraz, co się zmieniło.</string>
+    <string name="news_widget_moves">Widżety płynnie przesuwają się na nowe miejsce, w którąkolwiek stronę je przenosisz.</string>
+    <string name="news_widget_pages">Widżety zajmują kilka stron? Przytrzymaj jeden, aby przenieść go na następną lub poprzednią.</string>
+    <string name="news_only_widgets">Na ekranie głównym mogą być same widżety, bez aplikacji.</string>
+    <string name="news_icons">Ikony mają wszędzie ten sam rozmiar i własną stronę w ustawieniach.</string>
+    <string name="news_limits">Ustawienia proponują tylko to, co mieści się na Twoim ekranie, i mówią, co ogranicza resztę.</string>
     <string name="source_code">Kod źródłowy na GitHubie</string>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="licenses">Licencje open source</string>

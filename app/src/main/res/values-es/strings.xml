@@ -200,6 +200,7 @@
     <string name="every_word_summary">Una aplicación aparece en cada mayúscula con la que empiezan sus palabras: Recetas Fáciles, en la R y en la F</string>
     <string name="list_layout">Aplicaciones bajo una letra</string>
     <string name="list_layout_summary">También en las carpetas. «Mixto» es una lista, y una cuadrícula cuando hay muchas aplicaciones.</string>
+    <string name="list_columns_summary">En la cuadrícula, el número de aplicaciones por fila se ajusta solo para que el pulgar llegue a tantas como sea posible.</string>
     <string name="rail">Letras en el borde</string>
     <string name="rail_left">Izquierda</string>
     <string name="rail_right">Derecha</string>
@@ -251,6 +252,15 @@
     <string name="version_old">La versión %s tiene más de tres meses. Puede que haya una más reciente.</string>
     <string name="check_updates">Buscar actualizaciones</string>
     <string name="installed">Instalada: %s</string>
+    <string name="whats_new">Novedades</string>
+    <string name="close">Cerrar</string>
+    <string name="all_changes">Todos los cambios en GitHub</string>
+    <string name="news_whats_new">Tras una actualización, los ajustes muestran ahora qué ha cambiado.</string>
+    <string name="news_widget_moves">Los widgets se deslizan a su nuevo lugar en cualquier dirección que los muevas.</string>
+    <string name="news_widget_pages">¿Tus widgets ocupan varias páginas? Mantén uno pulsado para moverlo a la página siguiente o anterior.</string>
+    <string name="news_only_widgets">La pantalla de inicio puede tener solo widgets, sin aplicaciones.</string>
+    <string name="news_icons">Los iconos tienen el mismo tamaño en todas partes y su propia página en los ajustes.</string>
+    <string name="news_limits">Los ajustes solo ofrecen lo que cabe en tu pantalla y explican qué limita el resto.</string>
     <string name="source_code">Código fuente en GitHub</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="licenses">Licencias de código abierto</string>

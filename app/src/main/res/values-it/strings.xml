@@ -200,6 +200,7 @@
     <string name="every_word_summary">Un\'app compare sotto ogni maiuscola con cui iniziano le sue parole: Ricette Facili sia sotto la R sia sotto la F</string>
     <string name="list_layout">App sotto una lettera</string>
     <string name="list_layout_summary">Vale anche nelle cartelle. \"Misto\" è un elenco, e una griglia quando le app sono tante.</string>
+    <string name="list_columns_summary">Nella griglia il numero di app per riga si regola da solo, così il pollice ne raggiunge il più possibile.</string>
     <string name="rail">Lettere sul bordo</string>
     <string name="rail_left">A sinistra</string>
     <string name="rail_right">A destra</string>
@@ -251,6 +252,15 @@
     <string name="version_old">La versione %s ha più di tre mesi. Potrebbe essercene una più recente.</string>
     <string name="check_updates">Verifica aggiornamenti</string>
     <string name="installed">Installata: %s</string>
+    <string name="whats_new">Novità</string>
+    <string name="close">Chiudi</string>
+    <string name="all_changes">Tutte le modifiche su GitHub</string>
+    <string name="news_whats_new">Dopo un aggiornamento, le impostazioni ora mostrano che cosa è cambiato.</string>
+    <string name="news_widget_moves">I widget scivolano al loro nuovo posto in qualunque direzione li sposti.</string>
+    <string name="news_widget_pages">I widget occupano più pagine? Tienine premuto uno per spostarlo nella pagina successiva o precedente.</string>
+    <string name="news_only_widgets">La schermata Home può contenere solo widget, senza app.</string>
+    <string name="news_icons">Le icone hanno ovunque la stessa dimensione e una pagina tutta loro nelle impostazioni.</string>
+    <string name="news_limits">Le impostazioni offrono solo ciò che entra nel tuo schermo e dicono che cosa limita il resto.</string>
     <string name="source_code">Codice sorgente su GitHub</string>
     <string name="privacy_policy">Norme sulla privacy</string>
     <string name="licenses">Licenze open source</string>

@@ -200,6 +200,7 @@
     <string name="every_word_summary">ऐप उन सभी अक्षरों में दिखता है जिनसे उसके नाम के शब्द शुरू होते हैं: सिटी मैप, स और म दोनों में</string>
     <string name="list_layout">अक्षर के नीचे के ऐप</string>
     <string name="list_layout_summary">फ़ोल्डर में भी लागू. \"मिला-जुला\" में सूची रहती है और ज़्यादा ऐप होने पर ग्रिड.</string>
+    <string name="list_columns_summary">ग्रिड में एक पंक्ति के ऐप्लिकेशन की संख्या अपने आप तय होती है, ताकि अंगूठा ज़्यादा से ज़्यादा तक पहुंच सके।</string>
     <string name="rail">किनारे के अक्षर</string>
     <string name="rail_left">बाईं ओर</string>
     <string name="rail_right">दाईं ओर</string>
@@ -251,6 +252,15 @@
     <string name="version_old">वर्शन %s तीन महीने से ज़्यादा पुराना है. शायद नया वर्शन आ चुका है.</string>
     <string name="check_updates">अपडेट देखें</string>
     <string name="installed">इंस्टॉल किया गया: %s</string>
+    <string name="whats_new">नया क्या है</string>
+    <string name="close">बंद करें</string>
+    <string name="all_changes">GitHub पर सभी बदलाव</string>
+    <string name="news_whats_new">अपडेट के बाद अब सेटिंग में दिखता है कि क्या बदला है।</string>
+    <string name="news_widget_moves">विजेट को किसी भी दिशा में ले जाएं, वह सरककर अपनी नई जगह पहुंचता है।</string>
+    <string name="news_widget_pages">विजेट कई पेजों पर हैं? किसी एक को दबाकर रखें और उसे अगले या पिछले पेज पर ले जाएं।</string>
+    <string name="news_only_widgets">होम स्क्रीन पर सिर्फ़ विजेट रखे जा सकते हैं, बिना ऐप्लिकेशन के।</string>
+    <string name="news_icons">आइकॉन हर जगह एक ही साइज़ के हैं और सेटिंग में उनका अपना पेज है।</string>
+    <string name="news_limits">सेटिंग में सिर्फ़ वही विकल्प दिखते हैं जो आपकी स्क्रीन पर फ़िट हों, और यह भी कि बाकी किस वजह से सीमित हैं।</string>
     <string name="source_code">GitHub पर सोर्स कोड</string>
     <string name="privacy_policy">निजता नीति</string>
     <string name="licenses">ओपन सोर्स लाइसेंस</string>

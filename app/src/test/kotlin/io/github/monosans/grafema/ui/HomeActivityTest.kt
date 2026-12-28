@@ -57,6 +57,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.monosans.grafema.BuildConfig
 import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Customization
@@ -311,6 +312,37 @@ class HomeActivityTest {
                 Settings.ACTION_HOME_SETTINGS,
                 shadowOf(context).nextStartedActivity.action
             )
+        }
+    }
+
+    @Test
+    fun `the settings tell once what is new after an update`() {
+        install("Atlas")
+        runBlocking {
+            RuntimeEnvironment.getApplication().preferences.updateData {
+                it.copy(introduced = true, seenVersion = 3)
+            }
+        }
+        val old = hasText("Version 0.3.0")
+        val news = hasText("Version 0.3.1")
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
+            compose.waitUntilAtLeastOneExists(news, TIMEOUT)
+            compose.onNode(old).assertDoesNotExist()
+            // It is written down, but the news stay in sight.
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.seenVersion == BuildConfig.VERSION_CODE
+            }
+            compose.onNode(news).assertExists()
+            compose.onNodeWithContentDescription("Close").performClick()
+            compose.waitUntilDoesNotExist(news, TIMEOUT)
+        }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
+            compose.waitUntilAtLeastOneExists(hasText("App list"), TIMEOUT)
+            compose.onNode(news).assertDoesNotExist()
+        }
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.NEWS)).use {
+            compose.waitUntilAtLeastOneExists(news, TIMEOUT)
+            compose.onNode(old).assertExists()
         }
     }
 

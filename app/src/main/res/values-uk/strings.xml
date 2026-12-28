@@ -200,6 +200,7 @@
     <string name="every_word_summary">Додаток є під кожною великою літерою, з якої починаються слова його назви: Розклад Поїздів і під Р, і під П</string>
     <string name="list_layout">Додатки під літерою</string>
     <string name="list_layout_summary">Працює і в папках. \"Змішано\" – це список, а коли додатків багато, то сітка.</string>
+    <string name="list_columns_summary">У сітці кількість застосунків у ряду добирається сама, щоб великий палець діставав до якомога більшої їх кількості.</string>
     <string name="rail">Літери біля краю екрана</string>
     <string name="rail_left">Ліворуч</string>
     <string name="rail_right">Праворуч</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Версії %s понад три місяці. Можливо, є новіша.</string>
     <string name="check_updates">Перевірити оновлення</string>
     <string name="installed">Встановлено: %s</string>
+    <string name="whats_new">Що нового</string>
+    <string name="close">Закрити</string>
+    <string name="all_changes">Усі зміни на GitHub</string>
+    <string name="news_whats_new">Після оновлення налаштування тепер показують, що змінилося.</string>
+    <string name="news_widget_moves">Віджети плавно переїжджають на нове місце, куди б ви їх не пересували.</string>
+    <string name="news_widget_pages">Віджети зайняли кілька сторінок? Утримуйте віджет, щоб перенести його на наступну або попередню.</string>
+    <string name="news_only_widgets">На головному екрані можуть бути лише віджети, без застосунків.</string>
+    <string name="news_icons">Значки всюди одного розміру, і в налаштуваннях для них є окрема сторінка.</string>
+    <string name="news_limits">Налаштування пропонують лише те, що вміщується на ваш екран, і підказують, що обмежує решту.</string>
     <string name="source_code">Вихідний код на GitHub</string>
     <string name="privacy_policy">Політика конфіденційності</string>
     <string name="licenses">Ліцензії відкритого коду</string>

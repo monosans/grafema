@@ -200,6 +200,7 @@
     <string name="every_word_summary">Апликација је под сваким великим словом којим почињу речи у њеном називу: Градски Превоз је и под Г и под П</string>
     <string name="list_layout">Апликације под словом</string>
     <string name="list_layout_summary">Важи и у фасциклама. „Мешовито“ је листа, а кад је апликација много, мрежа.</string>
+    <string name="list_columns_summary">У мрежи се број апликација у реду подешава сам, да би палац дохватио што више њих.</string>
     <string name="rail">Слова уз ивицу екрана</string>
     <string name="rail_left">Лево</string>
     <string name="rail_right">Десно</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Верзија %s је старија од три месеца. Можда постоји новија.</string>
     <string name="check_updates">Провери ажурирања</string>
     <string name="installed">Инсталирано: %s</string>
+    <string name="whats_new">Шта је ново</string>
+    <string name="close">Затвори</string>
+    <string name="all_changes">Све измене на GitHub-у</string>
+    <string name="news_whats_new">После ажурирања подешавања сада показују шта се променило.</string>
+    <string name="news_widget_moves">Виџети глатко клизе на ново место, куда год да их померите.</string>
+    <string name="news_widget_pages">Виџети заузимају више страница? Задржите један да бисте га преместили на следећу или претходну.</string>
+    <string name="news_only_widgets">На почетном екрану могу да буду само виџети, без апликација.</string>
+    <string name="news_icons">Иконе су свуда исте величине и имају своју страницу у подешавањима.</string>
+    <string name="news_limits">Подешавања нуде само оно што стаје на ваш екран и кажу шта ограничава остало.</string>
     <string name="source_code">Изворни кôд на GitHub-у</string>
     <string name="privacy_policy">Политика приватности</string>
     <string name="licenses">Лиценце отвореног кода</string>

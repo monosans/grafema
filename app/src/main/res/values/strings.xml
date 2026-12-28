@@ -201,6 +201,7 @@
     <string name="every_word_summary">An app is listed under each capital letter its words start with: City Maps under both C and M</string>
     <string name="list_layout">Apps under a letter</string>
     <string name="list_layout_summary">Works in folders too. Mixed is a list, and a grid where there are many apps.</string>
+    <string name="list_columns_summary">In a grid, the number of apps in a row adjusts itself so that a thumb reaches as many as possible.</string>
     <string name="rail">Letters at the edge</string>
     <string name="rail_left">Left</string>
     <string name="rail_right">Right</string>
@@ -252,6 +253,15 @@
     <string name="version_old">Version %s is over three months old. There may be a newer one.</string>
     <string name="check_updates">Check for updates</string>
     <string name="installed">Installed: %s</string>
+    <string name="whats_new">What\'s new</string>
+    <string name="close">Close</string>
+    <string name="all_changes">All changes on GitHub</string>
+    <string name="news_whats_new">After an update, the settings now show what has changed.</string>
+    <string name="news_widget_moves">Widgets glide to their new place whichever way you move them.</string>
+    <string name="news_widget_pages">Do your widgets take several pages? Hold one to move it to the next or previous page.</string>
+    <string name="news_only_widgets">The home screen can hold only widgets, without apps.</string>
+    <string name="news_icons">Icons have one size everywhere and a page of their own in the settings.</string>
+    <string name="news_limits">The settings offer only what fits your screen and say what limits the rest.</string>
     <string name="source_code">Source code on GitHub</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="licenses">Open source licenses</string>

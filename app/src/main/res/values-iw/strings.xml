@@ -200,6 +200,7 @@
     <string name="every_word_summary">האפליקציה מופיעה תחת כל אות שהמילים שלה מתחילות בה: \"מזג אוויר\" גם תחת מ\' וגם תחת א\'</string>
     <string name="list_layout">אפליקציות מתחת לאות</string>
     <string name="list_layout_summary">תקף גם בתיקיות. \"משולב\" הוא רשימה, ורשת כשיש הרבה אפליקציות.</string>
+    <string name="list_columns_summary">ברשת, מספר האפליקציות בשורה מותאם מעצמו כדי שהאגודל יגיע לכמה שיותר מהן.</string>
     <string name="rail">האותיות בקצה המסך</string>
     <string name="rail_left">שמאל</string>
     <string name="rail_right">ימין</string>
@@ -251,6 +252,15 @@
     <string name="version_old">גרסה %s בת יותר משלושה חודשים. אולי יש חדשה יותר.</string>
     <string name="check_updates">בדיקת עדכונים</string>
     <string name="installed">תאריך ההתקנה: %s</string>
+    <string name="whats_new">מה חדש</string>
+    <string name="close">סגירה</string>
+    <string name="all_changes">כל השינויים ב-GitHub</string>
+    <string name="news_whats_new">אחרי עדכון, ההגדרות מציגות עכשיו מה השתנה.</string>
+    <string name="news_widget_moves">ווידג\'טים מחליקים למקומם החדש לכל כיוון שמזיזים אותם.</string>
+    <string name="news_widget_pages">הווידג\'טים תופסים כמה דפים? אפשר ללחוץ לחיצה ארוכה על אחד מהם ולהעביר אותו לדף הבא או הקודם.</string>
+    <string name="news_only_widgets">במסך הבית יכולים להיות רק ווידג\'טים, בלי אפליקציות.</string>
+    <string name="news_icons">לסמלים יש גודל אחד בכל מקום ודף משלהם בהגדרות.</string>
+    <string name="news_limits">ההגדרות מציעות רק מה שמתאים למסך שלך ומסבירות מה מגביל את השאר.</string>
     <string name="source_code">קוד המקור ב-GitHub</string>
     <string name="privacy_policy">מדיניות הפרטיות</string>
     <string name="licenses">רישיונות קוד פתוח</string>

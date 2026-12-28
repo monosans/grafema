@@ -200,6 +200,7 @@
     <string name="every_word_summary">แอปจะอยู่ใต้ตัวอักษรแรกของแต่ละคำในชื่อ เช่น \"ข่าว วันนี้\" อยู่ทั้งใต้ ข และ ว</string>
     <string name="list_layout">แอปใต้ตัวอักษร</string>
     <string name="list_layout_summary">ใช้กับโฟลเดอร์ด้วย \"ผสม\" คือรายการ และเป็นตารางเมื่อมีแอปมาก</string>
+    <string name="list_columns_summary">ในแบบตาราง จำนวนแอปต่อแถวจะปรับเองเพื่อให้นิ้วโป้งเอื้อมถึงแอปได้มากที่สุด</string>
     <string name="rail">ตัวอักษรที่ขอบจอ</string>
     <string name="rail_left">ซ้าย</string>
     <string name="rail_right">ขวา</string>
@@ -251,6 +252,15 @@
     <string name="version_old">เวอร์ชัน %s เก่ากว่าสามเดือนแล้ว อาจมีเวอร์ชันใหม่กว่า</string>
     <string name="check_updates">ตรวจหาการอัปเดต</string>
     <string name="installed">ติดตั้งเมื่อ: %s</string>
+    <string name="whats_new">มีอะไรใหม่</string>
+    <string name="close">ปิด</string>
+    <string name="all_changes">การเปลี่ยนแปลงทั้งหมดบน GitHub</string>
+    <string name="news_whats_new">หลังอัปเดต การตั้งค่าจะแสดงว่ามีอะไรเปลี่ยนไป</string>
+    <string name="news_widget_moves">วิดเจ็ตเลื่อนไปยังตำแหน่งใหม่อย่างนุ่มนวล ไม่ว่าจะย้ายไปทางไหน</string>
+    <string name="news_widget_pages">วิดเจ็ตมีหลายหน้าใช่ไหม แตะวิดเจ็ตค้างไว้เพื่อย้ายไปหน้าถัดไปหรือหน้าก่อนหน้า</string>
+    <string name="news_only_widgets">หน้าจอหลักมีแต่วิดเจ็ตโดยไม่มีแอปก็ได้</string>
+    <string name="news_icons">ไอคอนมีขนาดเดียวกันทุกที่ และมีหน้าของตัวเองในการตั้งค่า</string>
+    <string name="news_limits">การตั้งค่าแสดงเฉพาะสิ่งที่พอดีกับหน้าจอของคุณ และบอกว่าอะไรจำกัดส่วนที่เหลือ</string>
     <string name="source_code">ซอร์สโค้ดบน GitHub</string>
     <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
     <string name="licenses">ใบอนุญาตโอเพนซอร์ส</string>

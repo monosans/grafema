@@ -200,6 +200,7 @@
     <string name="every_word_summary">Aplikasi muncul di setiap huruf kapital yang mengawali kata dalam namanya: Peta Kota ada di P dan K</string>
     <string name="list_layout">Aplikasi di bawah huruf</string>
     <string name="list_layout_summary">Berlaku juga di folder. \"Campuran\" berupa daftar, dan kisi saat aplikasi banyak.</string>
+    <string name="list_columns_summary">Dalam kisi, jumlah aplikasi per baris menyesuaikan sendiri agar ibu jari menjangkau sebanyak mungkin.</string>
     <string name="rail">Huruf di tepi layar</string>
     <string name="rail_left">Kiri</string>
     <string name="rail_right">Kanan</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Versi %s sudah lebih dari tiga bulan. Mungkin ada yang lebih baru.</string>
     <string name="check_updates">Periksa pembaruan</string>
     <string name="installed">Dipasang: %s</string>
+    <string name="whats_new">Yang baru</string>
+    <string name="close">Tutup</string>
+    <string name="all_changes">Semua perubahan di GitHub</string>
+    <string name="news_whats_new">Setelah pembaruan, setelan kini menampilkan apa yang berubah.</string>
+    <string name="news_widget_moves">Widget meluncur ke tempat barunya ke arah mana pun Anda memindahkannya.</string>
+    <string name="news_widget_pages">Widget Anda memakan beberapa halaman? Tahan salah satunya untuk memindahkannya ke halaman berikutnya atau sebelumnya.</string>
+    <string name="news_only_widgets">Layar utama bisa berisi widget saja, tanpa aplikasi.</string>
+    <string name="news_icons">Ukuran ikon sama di mana-mana dan ikon punya halaman sendiri di setelan.</string>
+    <string name="news_limits">Setelan hanya menawarkan yang muat di layar Anda dan menjelaskan apa yang membatasi sisanya.</string>
     <string name="source_code">Kode sumber di GitHub</string>
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="licenses">Lisensi open source</string>

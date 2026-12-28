@@ -200,6 +200,7 @@
     <string name="every_word_summary">앱을 각 단어의 첫 글자마다 표시합니다. 예를 들어 \'지하철 노선도\'는 ㅈ과 ㄴ에 모두 표시됩니다</string>
     <string name="list_layout">글자 아래의 앱</string>
     <string name="list_layout_summary">폴더 안에도 적용됩니다. \'혼합\'은 목록이며, 앱이 많으면 그리드로 바뀝니다.</string>
+    <string name="list_columns_summary">그리드에서는 엄지가 최대한 많은 앱에 닿도록 한 줄의 앱 수가 자동으로 조정됩니다.</string>
     <string name="rail">화면 가장자리의 글자</string>
     <string name="rail_left">왼쪽</string>
     <string name="rail_right">오른쪽</string>
@@ -251,6 +252,15 @@
     <string name="version_old">버전 %s은(는) 3개월이 넘었습니다. 새 버전이 있을 수 있습니다.</string>
     <string name="check_updates">업데이트 확인</string>
     <string name="installed">설치한 날짜: %s</string>
+    <string name="whats_new">새로운 기능</string>
+    <string name="close">닫기</string>
+    <string name="all_changes">GitHub에서 모든 변경사항 보기</string>
+    <string name="news_whats_new">이제 업데이트 후 설정에서 무엇이 바뀌었는지 보여 줍니다.</string>
+    <string name="news_widget_moves">위젯을 어느 방향으로 옮겨도 새 위치로 부드럽게 미끄러집니다.</string>
+    <string name="news_widget_pages">위젯이 여러 페이지에 있나요? 위젯을 길게 눌러 다음 또는 이전 페이지로 옮기세요.</string>
+    <string name="news_only_widgets">홈 화면에 앱 없이 위젯만 둘 수 있습니다.</string>
+    <string name="news_icons">아이콘 크기가 어디서나 같고 설정에 아이콘 페이지가 따로 있습니다.</string>
+    <string name="news_limits">설정은 화면에 맞는 것만 제공하고 나머지를 무엇이 제한하는지 알려 줍니다.</string>
     <string name="source_code">GitHub의 소스 코드</string>
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="licenses">오픈소스 라이선스</string>

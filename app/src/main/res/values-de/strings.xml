@@ -200,6 +200,7 @@
     <string name="every_word_summary">Eine App steht unter jedem Großbuchstaben, mit dem ihre Wörter beginnen: Fahrplan Berlin unter F und unter B</string>
     <string name="list_layout">Apps unter einem Buchstaben</string>
     <string name="list_layout_summary">Gilt auch in Ordnern. „Gemischt“ ist eine Liste und bei vielen Apps ein Raster.</string>
+    <string name="list_columns_summary">Im Raster passt sich die Zahl der Apps pro Reihe selbst an, damit der Daumen möglichst viele erreicht.</string>
     <string name="rail">Buchstaben am Rand</string>
     <string name="rail_left">Links</string>
     <string name="rail_right">Rechts</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Version %s ist über drei Monate alt. Vielleicht gibt es eine neuere.</string>
     <string name="check_updates">Nach Updates suchen</string>
     <string name="installed">Installiert: %s</string>
+    <string name="whats_new">Neuerungen</string>
+    <string name="close">Schließen</string>
+    <string name="all_changes">Alle Änderungen auf GitHub</string>
+    <string name="news_whats_new">Nach einem Update zeigen die Einstellungen jetzt, was sich geändert hat.</string>
+    <string name="news_widget_moves">Widgets gleiten an ihren neuen Platz, egal in welche Richtung Sie sie verschieben.</string>
+    <string name="news_widget_pages">Ihre Widgets brauchen mehrere Seiten? Halten Sie eines gedrückt, um es auf die nächste oder vorherige Seite zu verschieben.</string>
+    <string name="news_only_widgets">Auf dem Startbildschirm können auch nur Widgets stehen, ganz ohne Apps.</string>
+    <string name="news_icons">Symbole sind überall gleich groß und haben eine eigene Seite in den Einstellungen.</string>
+    <string name="news_limits">Die Einstellungen bieten nur an, was auf Ihren Bildschirm passt, und nennen den Grund für die Grenzen.</string>
     <string name="source_code">Quellcode auf GitHub</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="licenses">Open-Source-Lizenzen</string>

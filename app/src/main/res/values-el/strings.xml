@@ -200,6 +200,7 @@
     <string name="every_word_summary">Η εφαρμογή εμφανίζεται σε κάθε κεφαλαίο γράμμα με το οποίο αρχίζουν οι λέξεις της: Χάρτες Πόλης και στο Χ και στο Π</string>
     <string name="list_layout">Εφαρμογές κάτω από ένα γράμμα</string>
     <string name="list_layout_summary">Ισχύει και στους φακέλους. Το «Μικτή» είναι λίστα και, όταν οι εφαρμογές είναι πολλές, πλέγμα.</string>
+    <string name="list_columns_summary">Στο πλέγμα, ο αριθμός των εφαρμογών ανά σειρά προσαρμόζεται μόνος του, ώστε ο αντίχειρας να φτάνει όσο το δυνατόν περισσότερες.</string>
     <string name="rail">Γράμματα στην άκρη της οθόνης</string>
     <string name="rail_left">Αριστερά</string>
     <string name="rail_right">Δεξιά</string>
@@ -251,6 +252,15 @@
     <string name="version_old">Η έκδοση %s είναι πάνω από τριών μηνών. Ίσως υπάρχει νεότερη.</string>
     <string name="check_updates">Έλεγχος για ενημερώσεις</string>
     <string name="installed">Εγκαταστάθηκε: %s</string>
+    <string name="whats_new">Τι νέο υπάρχει</string>
+    <string name="close">Κλείσιμο</string>
+    <string name="all_changes">Όλες οι αλλαγές στο GitHub</string>
+    <string name="news_whats_new">Μετά από μια ενημέρωση, οι ρυθμίσεις δείχνουν πλέον τι άλλαξε.</string>
+    <string name="news_widget_moves">Τα γραφικά στοιχεία γλιστρούν στη νέα τους θέση προς όποια κατεύθυνση κι αν τα μετακινήσετε.</string>
+    <string name="news_widget_pages">Τα γραφικά στοιχεία πιάνουν πολλές σελίδες; Κρατήστε ένα πατημένο για να το μετακινήσετε στην επόμενη ή την προηγούμενη.</string>
+    <string name="news_only_widgets">Η αρχική οθόνη μπορεί να έχει μόνο γραφικά στοιχεία, χωρίς εφαρμογές.</string>
+    <string name="news_icons">Τα εικονίδια έχουν παντού το ίδιο μέγεθος και δική τους σελίδα στις ρυθμίσεις.</string>
+    <string name="news_limits">Οι ρυθμίσεις προσφέρουν μόνο ό,τι χωράει στην οθόνη σας και εξηγούν τι περιορίζει τα υπόλοιπα.</string>
     <string name="source_code">Πηγαίος κώδικας στο GitHub</string>
     <string name="privacy_policy">Πολιτική απορρήτου</string>
     <string name="licenses">Άδειες λογισμικού ανοικτού κώδικα</string>

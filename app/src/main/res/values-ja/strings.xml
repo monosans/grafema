@@ -200,6 +200,7 @@
     <string name="every_word_summary">アプリを各単語の最初の文字の見出しに表示します。たとえば「レシピ ノート」は「ら」と「な」の両方に入ります</string>
     <string name="list_layout">見出しごとのアプリ</string>
     <string name="list_layout_summary">フォルダの中でも有効です。「混合」はリストで、アプリが多いときはグリッドになります。</string>
+    <string name="list_columns_summary">グリッドでは、親指でできるだけ多くのアプリに届くように 1 行の数が自動で調整されます。</string>
     <string name="rail">画面端の見出し</string>
     <string name="rail_left">左</string>
     <string name="rail_right">右</string>
@@ -251,6 +252,15 @@
     <string name="version_old">バージョン %s は 3 か月以上前のものです。新しいバージョンがあるかもしれません。</string>
     <string name="check_updates">アップデートを確認</string>
     <string name="installed">インストール日: %s</string>
+    <string name="whats_new">新着情報</string>
+    <string name="close">閉じる</string>
+    <string name="all_changes">GitHub ですべての変更を見る</string>
+    <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
+    <string name="news_widget_moves">ウィジェットはどの方向に移動しても、新しい場所へなめらかに動きます。</string>
+    <string name="news_widget_pages">ウィジェットが複数ページにわたる場合は、長押しすると次や前のページへ移動できます。</string>
+    <string name="news_only_widgets">ホーム画面をアプリなしでウィジェットだけにできます。</string>
+    <string name="news_icons">アイコンのサイズがどこでも同じになり、設定に専用ページができました。</string>
+    <string name="news_limits">設定には画面に収まる選択肢だけが表示され、何が制限しているかもわかります。</string>
     <string name="source_code">GitHub のソースコード</string>
     <string name="privacy_policy">プライバシー ポリシー</string>
     <string name="licenses">オープンソース ライセンス</string>
