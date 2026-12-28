@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.7.0] - 2026-12-28
 
 - Any app, shortcut or folder can have an icon of its own: hold it, tap "Icon, name and letters" and choose one from any installed icon pack or a picture of yours. "Apps you changed" in the settings takes it back, for one app or for all.
 - "Icon, name and letters" is in the menu on the home screen too, not only in the list.
