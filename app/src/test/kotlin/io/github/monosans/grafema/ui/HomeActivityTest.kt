@@ -29,6 +29,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnySibling
@@ -602,6 +603,9 @@ class HomeActivityTest {
         launcher.setListLayout(ListLayoutChoice.LIST)
         launcher.setListSide(RailSide.END)
         launcher.setFit(isSideways = true) { copy(listColumns = 2) }
+        compose.waitUntil(TIMEOUT) {
+            launcher.catalog.value?.preferences?.sideways?.listColumns == 2
+        }
         ActivityScenario.launch(HomeActivity::class.java).use {
             compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
             compose.onNodeWithContentDescription("All apps").performClick()
@@ -897,7 +901,14 @@ class HomeActivityTest {
                 minHeight = 200
                 resizeMode = AppWidgetProviderInfo.RESIZE_BOTH
             }
-        val receiver = ActivityInfo().apply { nonLocalizedLabel = "Widget $id" }
+        val app = ApplicationInfo(application.applicationInfo).apply { nonLocalizedLabel = "Clock" }
+        val receiver =
+            ActivityInfo().apply {
+                nonLocalizedLabel = "Widget $id"
+                applicationInfo = app
+            }
+        shadowOf(application.getSystemService(LauncherApps::class.java))
+            .addApplicationInfo(Process.myUserHandle(), app.packageName, app)
         ReflectionHelpers.setField(info, "providerInfo", receiver)
         shadowOf(AppWidgetManager.getInstance(application)).addBoundWidget(id, info)
         launcher.addWidget(id)
@@ -1357,6 +1368,7 @@ class HomeActivityTest {
                     .onHold()
             }
             compose.waitUntilAtLeastOneExists(hasText("Move"), TIMEOUT)
+            compose.onNodeWithText("Widget 1").assertTextEquals("Widget 1", "Clock")
             compose.onNodeWithText("Move").performClick()
             compose.waitUntilAtLeastOneExists(hasContentDescription("Move right"), TIMEOUT)
             compose.onNodeWithContentDescription("Search").assertDoesNotExist()

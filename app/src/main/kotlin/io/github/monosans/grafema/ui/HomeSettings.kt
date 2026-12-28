@@ -281,9 +281,11 @@ private fun WidgetRows(widgets: List<Widget>, launcher: Launcher, isAside: Boole
                 remember {
                     launcher.widgets.infoOf(widget.id)?.loadLabel(context.packageManager)
                 }
+            val app = remember { launcher.widgets.appBesidesNameOf(widget.id) }
             val current by animateFloatAsState(index.toFloat())
             EditRow(
                 name = name ?: stringResource(R.string.widget_gone),
+                summary = app,
                 position = index,
                 count = widgets.size + 1,
                 onMove = {

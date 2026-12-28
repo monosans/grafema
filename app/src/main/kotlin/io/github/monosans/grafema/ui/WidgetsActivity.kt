@@ -5,10 +5,8 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.os.UserHandle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -73,8 +71,8 @@ class WidgetsActivity : ComponentActivity() {
                         launcher.widgets
                             .available()
                             .groupBy { it.provider.packageName to it.profile }
-                            .map { (app, widgets) ->
-                                WidgetGroup(nameOf(app.first, app.second), widgets)
+                            .map { (_, widgets) ->
+                                WidgetGroup(launcher.widgets.appOf(widgets.first()), widgets)
                             }
                             .let { catalog.index.sort(it, WidgetGroup::name) }
                     }
@@ -113,15 +111,6 @@ class WidgetsActivity : ComponentActivity() {
     private fun finishAdding() {
         launcher.addWidget(permission.release(), intent.getBooleanExtra(IS_ASIDE, false))
         finish()
-    }
-
-    private fun nameOf(packageName: String, profile: UserHandle): String = try {
-        launcherApps
-            .getApplicationInfo(packageName, 0, profile)
-            .loadLabel(packageManager)
-            .toString()
-    } catch (_: PackageManager.NameNotFoundException) {
-        packageName
     }
 
     companion object {

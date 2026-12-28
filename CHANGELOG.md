@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The menu of a widget and the list of widgets in the settings also say which app the widget is from.
+
 ## [0.8.0] - 2026-12-28
 
 - An app can be uninstalled from its menu: hold it and tap "Uninstall". The system asks once more. Apps that came with the phone don't have it.
