@@ -4,7 +4,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.CellRange
-import io.github.monosans.grafema.data.HomePlace
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.WidgetSizes
 import org.junit.Assert.assertEquals
@@ -124,21 +124,21 @@ class WidgetPagesTest {
     fun `widgets stand where their row does`() {
         val boxes = listOf(DpSize(100.dp, 50.dp), DpSize(100.dp, 70.dp), DpSize(200.dp, 60.dp))
         val columns = listOf(listOf(listOf(0, 1), listOf(2)))
-        fun spots(place: HomePlace) = spotsOf(columns, boxes, width = 424.dp) { place }
+        fun spots(place: Place) = spotsOf(columns, boxes, width = 424.dp) { place }
         assertEquals(
             mapOf(
                 0 to DpOffset(16.dp, 0.dp),
                 1 to DpOffset(116.dp, 0.dp),
                 2 to DpOffset(16.dp, 70.dp)
             ),
-            spots(HomePlace.START)
+            spots(Place.START)
         )
-        assertEquals(DpOffset(116.dp, 70.dp), spots(HomePlace.CENTER)[2])
-        assertEquals(DpOffset(216.dp, 70.dp), spots(HomePlace.END)[2])
+        assertEquals(DpOffset(116.dp, 70.dp), spots(Place.CENTER)[2])
+        assertEquals(DpOffset(216.dp, 70.dp), spots(Place.END)[2])
         assertEquals(
             DpOffset(440.dp, 0.dp),
             spotsOf(listOf(listOf(listOf(0)), listOf(listOf(1))), boxes, 424.dp) {
-                HomePlace.START
+                Place.START
             }[1]
         )
     }

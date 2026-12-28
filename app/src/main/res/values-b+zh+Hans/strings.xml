@@ -77,7 +77,9 @@
     <string name="layout_mixed">混合</string>
     <string name="columns">每行应用数</string>
     <string name="row_icons">为了放得下，图标从 %1$d 缩小到 %2$d dp。</string>
-    <string name="row_names">名称会更早被截断。可在下方关闭名称。</string>
+    <string name="row_names">名称会更早被截断。</string>
+    <string name="row_names_off">可在下方关闭名称。</string>
+    <string name="row_scrolls">应用最多的字母在屏幕上放不下。</string>
     <string name="held_upright">竖屏</string>
     <string name="held_sideways">横屏</string>
     <string name="grid_names">图标下显示名称</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">应用会列在名称中每个词的首字母下，例如“PDF 阅读器”同时列在 P 和 Y 下</string>
     <string name="list_layout">字母下的应用</string>
     <string name="list_layout_summary">也用于文件夹。“混合”为列表，应用多时变为网格。</string>
-    <string name="list_columns_summary">在网格中，每行的应用数量会自动调整，让拇指够得到尽可能多的应用。</string>
+    <string name="list_place">对齐</string>
+    <string name="list_place_summary">未排满的行所在的位置。靠拇指一侧更容易够到。</string>
     <string name="rail">屏幕边缘的字母</string>
     <string name="rail_left">左侧</string>
     <string name="rail_right">右侧</string>
@@ -256,6 +259,7 @@
     <string name="close">关闭</string>
     <string name="all_changes">GitHub 上的全部更改</string>
     <string name="news_whats_new">更新后，设置里会显示有哪些变化。</string>
+    <string name="news_list_rows">可以选择应用列表中每行的应用数量以及靠哪一侧。</string>
     <string name="news_widget_moves">无论往哪个方向移动，微件都会平滑地滑到新位置。</string>
     <string name="news_widget_pages">微件占了好几页？长按其中一个即可移到下一页或上一页。</string>
     <string name="news_only_widgets">主屏幕可以只放微件，不放应用。</string>

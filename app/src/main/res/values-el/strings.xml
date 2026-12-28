@@ -77,7 +77,9 @@
     <string name="layout_mixed">Μικτή</string>
     <string name="columns">Εφαρμογές ανά σειρά</string>
     <string name="row_icons">Για να χωρέσουν, τα εικονίδια μικραίνουν από %1$d σε %2$d dp.</string>
-    <string name="row_names">Τα ονόματα κόβονται νωρίτερα. Μπορείτε να τα απενεργοποιήσετε παρακάτω.</string>
+    <string name="row_names">Τα ονόματα κόβονται νωρίτερα.</string>
+    <string name="row_names_off">Μπορείτε να τα απενεργοποιήσετε παρακάτω.</string>
+    <string name="row_scrolls">Το γράμμα με τις περισσότερες εφαρμογές δεν θα χωρέσει στην οθόνη.</string>
     <string name="held_upright">Κατακόρυφα</string>
     <string name="held_sideways">Οριζόντια</string>
     <string name="grid_names">Ονόματα κάτω από τα εικονίδια</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Η εφαρμογή εμφανίζεται σε κάθε κεφαλαίο γράμμα με το οποίο αρχίζουν οι λέξεις της: Χάρτες Πόλης και στο Χ και στο Π</string>
     <string name="list_layout">Εφαρμογές κάτω από ένα γράμμα</string>
     <string name="list_layout_summary">Ισχύει και στους φακέλους. Το «Μικτή» είναι λίστα και, όταν οι εφαρμογές είναι πολλές, πλέγμα.</string>
-    <string name="list_columns_summary">Στο πλέγμα, ο αριθμός των εφαρμογών ανά σειρά προσαρμόζεται μόνος του, ώστε ο αντίχειρας να φτάνει όσο το δυνατόν περισσότερες.</string>
+    <string name="list_place">Στοίχιση</string>
+    <string name="list_place_summary">Πού στέκονται οι σειρές που δεν γεμίζουν. Στην πλευρά του αντίχειρα τις φτάνετε πιο εύκολα.</string>
     <string name="rail">Γράμματα στην άκρη της οθόνης</string>
     <string name="rail_left">Αριστερά</string>
     <string name="rail_right">Δεξιά</string>
@@ -256,6 +259,7 @@
     <string name="close">Κλείσιμο</string>
     <string name="all_changes">Όλες οι αλλαγές στο GitHub</string>
     <string name="news_whats_new">Μετά από μια ενημέρωση, οι ρυθμίσεις δείχνουν πλέον τι άλλαξε.</string>
+    <string name="news_list_rows">Επιλέξτε πόσες εφαρμογές έχει κάθε σειρά στη λίστα και σε ποια πλευρά στέκονται.</string>
     <string name="news_widget_moves">Τα γραφικά στοιχεία γλιστρούν στη νέα τους θέση προς όποια κατεύθυνση κι αν τα μετακινήσετε.</string>
     <string name="news_widget_pages">Τα γραφικά στοιχεία πιάνουν πολλές σελίδες; Κρατήστε ένα πατημένο για να το μετακινήσετε στην επόμενη ή την προηγούμενη.</string>
     <string name="news_only_widgets">Η αρχική οθόνη μπορεί να έχει μόνο γραφικά στοιχεία, χωρίς εφαρμογές.</string>

@@ -218,7 +218,7 @@ fun minTileWidth(iconSize: Dp): Dp = maxOf(minNameWidth(), iconSize + TILE_GAP)
 /** Large text takes more. */
 @Composable
 @ReadOnlyComposable
-private fun minNameWidth(): Dp {
+fun minNameWidth(): Dp {
     val name = if (LocalConfiguration.current.isTablet) MIN_TABLET_NAME else MIN_NAME
     // Android enlarges small text more than large, so the size of the names themselves counts.
     val font = nameStyle().fontSize
@@ -274,29 +274,6 @@ fun hasNameRoom(columns: Int, width: Dp): Boolean = cellWidth(columns, width) >=
 @ReadOnlyComposable
 private fun cellWidth(columns: Int, width: Dp): Dp =
     (minOf(width, gridWidth(columns)) - GRID_PADDING * 2) / columns
-
-/** See [ListRoom.gridColumns]. */
-@Composable
-fun letterColumns(preferences: Preferences): IntRange =
-    letterColumns(lettersWidth(preferences) / minNameWidth())
-
-/**
- * An icon in a grid under a letter. The grid is there to keep the apps within reach, so a large icon
- * gets smaller rather than takes the place of a column.
- */
-@Composable
-fun letterIconSize(catalog: Catalog): Dp =
-    minOf(catalog.icons.size.dp, letterIconRoom(catalog.preferences))
-
-/** The largest icon with space in such a grid. */
-@Composable
-fun letterIconRoom(preferences: Preferences): Dp =
-    lettersWidth(preferences) / letterColumns(preferences).last - TILE_PADDING * 2
-
-/** What a letter leaves of the width for its apps. */
-@Composable
-private fun lettersWidth(preferences: Preferences): Dp =
-    widthBesideLetters(preferences) - LETTER_MARGIN
 
 @Composable
 @ReadOnlyComposable
@@ -366,7 +343,7 @@ fun AppTile(
     }
 }
 
-private val MAX_LIST = 420.dp
+val MAX_LIST = 420.dp
 private val MAX_GRID = 640.dp
 private val MAX_TABLET_GRID = 840.dp
 
@@ -378,7 +355,7 @@ val TILE_GAP = 16.dp
 /** What Android recommends for everything a finger has to hit. */
 private val MIN_TOUCH = 48.dp
 private const val MOST_COLUMNS = 12
-private val TILE_PADDING = 4.dp
+val TILE_PADDING = 4.dp
 private val NAME_GAP = 8.dp
 
 /** Lines the icons up with the clock, more or less. */

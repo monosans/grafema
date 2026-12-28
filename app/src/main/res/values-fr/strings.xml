@@ -77,7 +77,9 @@
     <string name="layout_mixed">Mixte</string>
     <string name="columns">Applis par ligne</string>
     <string name="row_icons">Pour tenir, les icônes passent de %1$d à %2$d dp.</string>
-    <string name="row_names">Les noms sont coupés plus tôt. Vous pouvez les désactiver ci-dessous.</string>
+    <string name="row_names">Les noms sont coupés plus tôt.</string>
+    <string name="row_names_off">Vous pouvez les désactiver ci-dessous.</string>
+    <string name="row_scrolls">La lettre qui a le plus d\'applications ne tiendra pas à l\'écran.</string>
     <string name="held_upright">Portrait</string>
     <string name="held_sideways">Paysage</string>
     <string name="grid_names">Noms sous les icônes</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Une appli figure sous chaque majuscule qui commence un mot de son nom\u00A0: Météo Plage sous M et sous P</string>
     <string name="list_layout">Applis sous une lettre</string>
     <string name="list_layout_summary">Vaut aussi pour les dossiers. «\u00A0Mixte\u00A0» affiche une liste, ou une grille quand il y a beaucoup d\'applis.</string>
-    <string name="list_columns_summary">Dans la grille, le nombre d\'applications par ligne s\'ajuste tout seul pour que le pouce en atteigne le plus possible.</string>
+    <string name="list_place">Alignement</string>
+    <string name="list_place_summary">Où se placent les lignes incomplètes. Du côté du pouce, elles sont plus faciles à atteindre.</string>
     <string name="rail">Lettres au bord de l\'écran</string>
     <string name="rail_left">À gauche</string>
     <string name="rail_right">À droite</string>
@@ -256,6 +259,7 @@
     <string name="close">Fermer</string>
     <string name="all_changes">Toutes les modifications sur GitHub</string>
     <string name="news_whats_new">Après une mise à jour, les paramètres montrent désormais ce qui a changé.</string>
+    <string name="news_list_rows">Choisissez le nombre d\'applications par ligne dans la liste et le côté où elles se placent.</string>
     <string name="news_widget_moves">Les widgets glissent vers leur nouvelle place, quel que soit le sens du déplacement.</string>
     <string name="news_widget_pages">Vos widgets occupent plusieurs pages ? Appuyez longuement sur l\'un d\'eux pour le déplacer vers la page suivante ou précédente.</string>
     <string name="news_only_widgets">L\'écran d\'accueil peut ne contenir que des widgets, sans applications.</string>

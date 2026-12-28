@@ -60,7 +60,7 @@ fun HomeScreen(
     // Both sides are equally high. One that is gone has left its last place behind.
     val reach = sides.firstNotNullOfOrNull(rails::get)?.top ?: 0f
     val finger = remember(state, reach) { Finger({ state.touch }, reach) { state.touch = it } }
-    val room = listRoom(catalog, reach)
+    val room = listRoom(catalog)
     val main = remember(catalog, room) { ListItems(catalog.sections, room) }
     val second = remember(catalog, room) { catalog.secondSections?.let { ListItems(it, room) } }
     val items =
@@ -285,24 +285,6 @@ private fun rememberIsHome(): Boolean {
     return remember(activity) { activity?.intent?.hasCategory(Intent.CATEGORY_HOME) == true }
 }
 
-/** @param top Where the letters on the edge begin, in pixels. */
-@Composable
-private fun listRoom(catalog: Catalog, top: Float): ListRoom {
-    val density = LocalDensity.current
-    val window = LocalWindowInfo.current
-    val bottom = window.containerSize.height - WindowInsets.navigationBars.getBottom(density)
-    val height = bottom - top
-    return with(density) {
-        ListRoom(
-            columns = (window.containerDpSize.width / MIN_COLUMN).toInt().coerceAtLeast(1),
-            rows = (height / rowHeight(catalog.icons).roundToPx()).toInt(),
-            gridColumns = letterColumns(catalog.preferences),
-            gridRows = (height / tileHeight(letterIconSize(catalog)).roundToPx()).toInt(),
-            layout = catalog.preferences.listLayout
-        )
-    }
-}
-
 /** Null when there is nothing to lay out. */
 @Composable
 private fun rememberListLayout(items: ListItems, rail: Rect, catalog: Catalog): ListLayout? {
@@ -310,7 +292,7 @@ private fun rememberListLayout(items: ListItems, rail: Rect, catalog: Catalog): 
     val height = LocalWindowInfo.current.containerSize.height
     val bottom = height - WindowInsets.navigationBars.getBottom(density)
     val rowHeight = rowHeight(catalog.icons)
-    val tileHeight = tileHeight(letterIconSize(catalog))
+    val tileHeight = tileHeight(listIconSize(catalog))
     return remember(items, rail, density, height, bottom, rowHeight, tileHeight) {
         if (items.letters.isEmpty()) return@remember null
         val cells = RailCells(items.letters.size, rail.height, density)
@@ -353,6 +335,3 @@ private fun shareOf(value: Float, start: Float, end: Float): Float =
 
 /** Where a pulled list has taken over from the home screen, so that the two are hardly mixed. */
 private const val HANDOVER = 0.4f
-
-/** The narrowest a column of apps gets. */
-private val MIN_COLUMN = 360.dp

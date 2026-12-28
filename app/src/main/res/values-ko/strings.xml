@@ -77,7 +77,9 @@
     <string name="layout_mixed">혼합</string>
     <string name="columns">한 줄의 앱 수</string>
     <string name="row_icons">공간에 맞게 아이콘이 %1$d dp에서 %2$d dp로 작아집니다.</string>
-    <string name="row_names">이름이 더 일찍 잘립니다. 아래에서 끌 수 있습니다.</string>
+    <string name="row_names">이름이 더 일찍 잘립니다.</string>
+    <string name="row_names_off">아래에서 끌 수 있습니다.</string>
+    <string name="row_scrolls">앱이 가장 많은 글자는 화면에 다 들어가지 않습니다.</string>
     <string name="held_upright">세로</string>
     <string name="held_sideways">가로</string>
     <string name="grid_names">아이콘 아래 이름</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">앱을 각 단어의 첫 글자마다 표시합니다. 예를 들어 \'지하철 노선도\'는 ㅈ과 ㄴ에 모두 표시됩니다</string>
     <string name="list_layout">글자 아래의 앱</string>
     <string name="list_layout_summary">폴더 안에도 적용됩니다. \'혼합\'은 목록이며, 앱이 많으면 그리드로 바뀝니다.</string>
-    <string name="list_columns_summary">그리드에서는 엄지가 최대한 많은 앱에 닿도록 한 줄의 앱 수가 자동으로 조정됩니다.</string>
+    <string name="list_place">정렬</string>
+    <string name="list_place_summary">다 차지 않은 줄의 위치입니다. 엄지 쪽에 있으면 더 쉽게 닿습니다.</string>
     <string name="rail">화면 가장자리의 글자</string>
     <string name="rail_left">왼쪽</string>
     <string name="rail_right">오른쪽</string>
@@ -256,6 +259,7 @@
     <string name="close">닫기</string>
     <string name="all_changes">GitHub에서 모든 변경사항 보기</string>
     <string name="news_whats_new">이제 업데이트 후 설정에서 무엇이 바뀌었는지 보여 줍니다.</string>
+    <string name="news_list_rows">앱 목록에서 한 줄의 앱 수와 앱이 붙는 쪽을 고를 수 있습니다.</string>
     <string name="news_widget_moves">위젯을 어느 방향으로 옮겨도 새 위치로 부드럽게 미끄러집니다.</string>
     <string name="news_widget_pages">위젯이 여러 페이지에 있나요? 위젯을 길게 눌러 다음 또는 이전 페이지로 옮기세요.</string>
     <string name="news_only_widgets">홈 화면에 앱 없이 위젯만 둘 수 있습니다.</string>

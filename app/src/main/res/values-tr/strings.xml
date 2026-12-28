@@ -77,7 +77,9 @@
     <string name="layout_mixed">Karma</string>
     <string name="columns">Satırdaki uygulamalar</string>
     <string name="row_icons">Sığmak için simgeler %1$d dp\'den %2$d dp\'ye küçülür.</string>
-    <string name="row_names">Adlar daha erken kesilir. Aşağıdan kapatabilirsiniz.</string>
+    <string name="row_names">Adlar daha erken kesilir.</string>
+    <string name="row_names_off">Aşağıdan kapatabilirsiniz.</string>
+    <string name="row_scrolls">En çok uygulaması olan harf ekrana sığmaz.</string>
     <string name="held_upright">Dikey</string>
     <string name="held_sideways">Yatay</string>
     <string name="grid_names">Simgelerin altında adlar</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Uygulama, adındaki kelimelerin başladığı her büyük harfin altında yer alır: Hava Durumu hem H hem de D altında</string>
     <string name="list_layout">Harfin altındaki uygulamalar</string>
     <string name="list_layout_summary">Klasörlerde de geçerli. \"Karma\" bir listedir, uygulama çoksa ızgara olur.</string>
-    <string name="list_columns_summary">Izgarada bir sıradaki uygulama sayısı, başparmağın olabildiğince çoğuna ulaşması için kendiliğinden ayarlanır.</string>
+    <string name="list_place">Hizalama</string>
+    <string name="list_place_summary">Dolmayan sıraların durduğu yer. Başparmağınızın tarafındayken onlara ulaşmak daha kolaydır.</string>
     <string name="rail">Kenardaki harfler</string>
     <string name="rail_left">Solda</string>
     <string name="rail_right">Sağda</string>
@@ -256,6 +259,7 @@
     <string name="close">Kapat</string>
     <string name="all_changes">GitHub\'daki tüm değişiklikler</string>
     <string name="news_whats_new">Ayarlar artık her güncellemeden sonra nelerin değiştiğini gösteriyor.</string>
+    <string name="news_list_rows">Uygulama listesinde bir sırada kaç uygulama olacağını ve hangi tarafta duracaklarını seçin.</string>
     <string name="news_widget_moves">Widget\'lar, hangi yöne taşırsanız taşıyın yeni yerlerine kayarak gidiyor.</string>
     <string name="news_widget_pages">Widget\'larınız birkaç sayfa mı kaplıyor? Birini basılı tutup sonraki veya önceki sayfaya taşıyın.</string>
     <string name="news_only_widgets">Ana ekranda uygulama olmadan yalnızca widget bulunabilir.</string>

@@ -101,22 +101,20 @@ class ListLayoutTest {
     }
 
     @Test
-    fun `only a letter that doesn't fit becomes a grid, as wide as reach asks for`() {
-        val phone = ListRoom(columns = 1, rows = 9, gridColumns = 3..4, gridRows = 7)
-        val expected = mapOf(1 to null, 9 to null, 10 to 3, 21 to 3, 22 to 4, 28 to 4, 60 to 4)
+    fun `only a letter that doesn't fit becomes a grid`() {
+        val phone = ListRoom(columns = 1, rows = 9, gridColumns = 4)
+        val expected = mapOf(1 to null, 9 to null, 10 to 4, 60 to 4)
         assertEquals(expected, expected.mapValues { phone.gridColumnsFor(it.key) })
-        // With very large text two names side by side are still easier than a long way to scroll.
-        assertEquals(2, phone.copy(gridColumns = 2..2).gridColumnsFor(20))
-        assertEquals(null, phone.copy(gridColumns = 1..1).gridColumnsFor(20))
+        assertEquals(null, phone.copy(gridColumns = 1).gridColumnsFor(20))
         // A phone on its side has two columns of apps anyway.
-        val onSide = ListRoom(columns = 2, rows = 5, gridColumns = 5..8, gridRows = 3)
+        val onSide = ListRoom(columns = 2, rows = 5, gridColumns = 5)
         assertEquals(null, onSide.gridColumnsFor(10))
-        assertEquals(5, onSide.gridColumnsFor(13))
+        assertEquals(5, onSide.gridColumnsFor(11))
     }
 
     @Test
     fun `three apps stand side by side even on a narrow phone with letters on both sides`() {
-        fun columnsOn(width: Int, sides: Int) = letterColumns((width - 48 * sides - 60) / 72f)
+        fun columnsOn(width: Int, sides: Int) = suitedOn((width - 48 * sides - 60) / 72f)
 
         assertEquals(3..3, columnsOn(width = 360, sides = 1))
         assertEquals(3..3, columnsOn(width = 360, sides = 2))
@@ -124,16 +122,15 @@ class ListLayoutTest {
         assertEquals(3..4, columnsOn(width = 412, sides = 1))
         assertEquals(6..8, columnsOn(width = 800, sides = 2))
         // Large text leaves less.
-        assertEquals(2..2, letterColumns(2.4f))
-        assertEquals(1..1, letterColumns(0.7f))
+        assertEquals(2..2, suitedOn(2.4f))
+        assertEquals(1..1, suitedOn(0.7f))
     }
 
     @Test
     fun `the user can have a grid or a list under every letter`() {
-        val grid = ListRoom(1, rows = 9, 3..4, gridRows = 7, ListLayoutChoice.GRID)
-        assertEquals(listOf(3, 3), listOf(1, 10).map { grid.gridColumnsFor(it, most = 21) })
-        assertEquals(listOf(4, 4), listOf(1, 22).map { grid.gridColumnsFor(it, most = 22) })
-        assertEquals(null, grid.copy(gridColumns = 1..1).gridColumnsFor(20))
+        val grid = ListRoom(1, rows = 9, gridColumns = 3, ListLayoutChoice.GRID)
+        assertEquals(listOf(3, 3), listOf(1, 60).map(grid::gridColumnsFor))
+        assertEquals(null, grid.copy(gridColumns = 1).gridColumnsFor(20))
         assertEquals(null, grid.copy(layout = ListLayoutChoice.LIST).gridColumnsFor(60))
     }
 }

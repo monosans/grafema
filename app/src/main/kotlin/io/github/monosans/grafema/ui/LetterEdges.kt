@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
-import io.github.monosans.grafema.data.HomePlace
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.RailSide
 
 /**
@@ -69,13 +69,13 @@ fun Modifier.slidesOver(side: RailSide, edges: LetterEdges): Modifier {
 
 /** The alignment to [place]. What it aligns glides to a new one. */
 @Composable
-fun rememberGlidingAlignment(place: HomePlace): Alignment.Horizontal {
+fun rememberGlidingAlignment(place: Place): Alignment.Horizontal {
     val bias =
         animateFloatAsState(
             when (place) {
-                HomePlace.START -> -1f
-                HomePlace.CENTER -> 0f
-                HomePlace.END -> 1f
+                Place.START -> -1f
+                Place.CENTER -> 0f
+                Place.END -> 1f
             },
             GLIDE
         )

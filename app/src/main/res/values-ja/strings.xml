@@ -77,7 +77,9 @@
     <string name="layout_mixed">混合</string>
     <string name="columns">1 行のアプリ数</string>
     <string name="row_icons">収まるように、アイコンは %1$d dp から %2$d dp に縮小されます。</string>
-    <string name="row_names">名前が途中で切れやすくなります。下でオフにできます。</string>
+    <string name="row_names">名前が途中で切れやすくなります。</string>
+    <string name="row_names_off">下でオフにできます。</string>
+    <string name="row_scrolls">アプリが最も多い文字は画面に収まりません。</string>
     <string name="held_upright">縦向き</string>
     <string name="held_sideways">横向き</string>
     <string name="grid_names">アイコンの下に名前</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">アプリを各単語の最初の文字の見出しに表示します。たとえば「レシピ ノート」は「ら」と「な」の両方に入ります</string>
     <string name="list_layout">見出しごとのアプリ</string>
     <string name="list_layout_summary">フォルダの中でも有効です。「混合」はリストで、アプリが多いときはグリッドになります。</string>
-    <string name="list_columns_summary">グリッドでは、親指でできるだけ多くのアプリに届くように 1 行の数が自動で調整されます。</string>
+    <string name="list_place">配置</string>
+    <string name="list_place_summary">空きのある行の位置です。親指の側にあると届きやすくなります。</string>
     <string name="rail">画面端の見出し</string>
     <string name="rail_left">左</string>
     <string name="rail_right">右</string>
@@ -256,6 +259,7 @@
     <string name="close">閉じる</string>
     <string name="all_changes">GitHub ですべての変更を見る</string>
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
+    <string name="news_list_rows">アプリ一覧の 1 行のアプリ数と、寄せる側を選べます。</string>
     <string name="news_widget_moves">ウィジェットはどの方向に移動しても、新しい場所へなめらかに動きます。</string>
     <string name="news_widget_pages">ウィジェットが複数ページにわたる場合は、長押しすると次や前のページへ移動できます。</string>
     <string name="news_only_widgets">ホーム画面をアプリなしでウィジェットだけにできます。</string>

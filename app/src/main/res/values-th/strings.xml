@@ -77,7 +77,9 @@
     <string name="layout_mixed">ผสม</string>
     <string name="columns">จำนวนแอปต่อแถว</string>
     <string name="row_icons">ไอคอนจะย่อจาก %1$d เป็น %2$d dp เพื่อให้พอดี</string>
-    <string name="row_names">ชื่อจะถูกตัดสั้นลง ปิดชื่อได้ที่ด้านล่าง</string>
+    <string name="row_names">ชื่อจะถูกตัดสั้นลง</string>
+    <string name="row_names_off">ปิดชื่อได้ที่ด้านล่าง</string>
+    <string name="row_scrolls">ตัวอักษรที่มีแอปมากที่สุดจะแสดงบนหน้าจอไม่พอ</string>
     <string name="held_upright">แนวตั้ง</string>
     <string name="held_sideways">แนวนอน</string>
     <string name="grid_names">ชื่อใต้ไอคอน</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">แอปจะอยู่ใต้ตัวอักษรแรกของแต่ละคำในชื่อ เช่น \"ข่าว วันนี้\" อยู่ทั้งใต้ ข และ ว</string>
     <string name="list_layout">แอปใต้ตัวอักษร</string>
     <string name="list_layout_summary">ใช้กับโฟลเดอร์ด้วย \"ผสม\" คือรายการ และเป็นตารางเมื่อมีแอปมาก</string>
-    <string name="list_columns_summary">ในแบบตาราง จำนวนแอปต่อแถวจะปรับเองเพื่อให้นิ้วโป้งเอื้อมถึงแอปได้มากที่สุด</string>
+    <string name="list_place">การจัดแนว</string>
+    <string name="list_place_summary">ตำแหน่งของแถวที่ไม่เต็ม ถ้าอยู่ด้านนิ้วโป้งจะเอื้อมถึงง่ายกว่า</string>
     <string name="rail">ตัวอักษรที่ขอบจอ</string>
     <string name="rail_left">ซ้าย</string>
     <string name="rail_right">ขวา</string>
@@ -256,6 +259,7 @@
     <string name="close">ปิด</string>
     <string name="all_changes">การเปลี่ยนแปลงทั้งหมดบน GitHub</string>
     <string name="news_whats_new">หลังอัปเดต การตั้งค่าจะแสดงว่ามีอะไรเปลี่ยนไป</string>
+    <string name="news_list_rows">เลือกได้ว่าในรายการแอปแต่ละแถวมีกี่แอปและอยู่ด้านใด</string>
     <string name="news_widget_moves">วิดเจ็ตเลื่อนไปยังตำแหน่งใหม่อย่างนุ่มนวล ไม่ว่าจะย้ายไปทางไหน</string>
     <string name="news_widget_pages">วิดเจ็ตมีหลายหน้าใช่ไหม แตะวิดเจ็ตค้างไว้เพื่อย้ายไปหน้าถัดไปหรือหน้าก่อนหน้า</string>
     <string name="news_only_widgets">หน้าจอหลักมีแต่วิดเจ็ตโดยไม่มีแอปก็ได้</string>

@@ -41,6 +41,9 @@ import kotlinx.serialization.json.JsonNames
  * @property sideways What is chosen for a device held sideways.
  * @property gridNames Whether the names stand below the icons there.
  * @property listLayout How the apps stand under one letter and in a folder.
+ * @property listColumns See [Fit.listColumns], for a device held upright as well.
+ * @property listGridColumns See [Fit.listGridColumns], likewise.
+ * @property listPlace The side of the app list where a row that isn't full stands.
  * @property place Where the apps on the home screen of a tablet stand, or null for what suits it.
  * @property topPlace The same for the clock and the widgets, on a phone as well.
  * @property folders The folders for apps, on the home screen or not.
@@ -89,8 +92,11 @@ data class Preferences(
     val sideways: Fit = Fit(),
     val gridNames: Boolean = true,
     val listLayout: ListLayoutChoice = ListLayoutChoice.AUTO,
-    val place: HomePlace? = null,
-    val topPlace: HomePlace? = null,
+    val listColumns: Int? = null,
+    val listGridColumns: Int? = null,
+    val listPlace: Place = Place.START,
+    val place: Place? = null,
+    val topPlace: Place? = null,
     val onlyOnHome: Set<String> = emptySet(),
     val folders: List<Folder> = emptyList(),
     val widgets: List<Widget> = emptyList(),
@@ -118,8 +124,11 @@ data class Preferences(
 
     fun iconOn(isTablet: Boolean): Int = icon?.coerceIn(ICON_SIZES) ?: suitedIcon(isTablet, grid)
 
-    fun fitOn(isSideways: Boolean): Fit =
-        if (isSideways) sideways else Fit(columns, railHeight, railPosition)
+    fun fitOn(isSideways: Boolean): Fit = if (isSideways) {
+        sideways
+    } else {
+        Fit(columns, railHeight, railPosition, listColumns, listGridColumns)
+    }
 
     fun withFit(isSideways: Boolean, fit: Fit): Preferences = if (isSideways) {
         copy(sideways = fit)
@@ -127,7 +136,9 @@ data class Preferences(
         copy(
             columns = fit.columns,
             railHeight = fit.railHeight,
-            railPosition = fit.railPosition
+            railPosition = fit.railPosition,
+            listColumns = fit.listColumns,
+            listGridColumns = fit.listGridColumns
         )
     }
 
@@ -177,8 +188,8 @@ const val LAST_WITHOUT_NEWS = 4
 /** Where something shows. */
 enum class Placement { HOME, LIST, BOTH }
 
-/** Where something on the home screen stands that is narrower than the screen. */
-enum class HomePlace { START, CENTER, END }
+/** Where something stands that is narrower than the screen. */
+enum class Place { START, CENTER, END }
 
 /** Where lines of text begin, or where they end. */
 enum class RailSide { START, END }

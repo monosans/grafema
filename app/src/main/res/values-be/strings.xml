@@ -77,7 +77,9 @@
     <string name="layout_mixed">Змешана</string>
     <string name="columns">Праграм у радзе</string>
     <string name="row_icons">Каб змясціцца, значкі памяншаюцца з %1$d да %2$d dp.</string>
-    <string name="row_names">Назвы абразаюцца раней. Ніжэй іх можна выключыць.</string>
+    <string name="row_names">Назвы абразаюцца раней.</string>
+    <string name="row_names_off">Ніжэй іх можна выключыць.</string>
+    <string name="row_scrolls">Літара, пад якой найбольш праграм, не змесціцца на экране.</string>
     <string name="held_upright">Вертыкальна</string>
     <string name="held_sideways">Гарызантальна</string>
     <string name="grid_names">Назвы пад значкамі</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Праграма ёсць пад кожнай вялікай літарай, з якой пачынаюцца словы яе назвы: Расклад Цягнікоў і пад Р, і пад Ц</string>
     <string name="list_layout">Праграмы пад літарай</string>
     <string name="list_layout_summary">Працуе і ў папках. \"Змешана\" – гэта спіс, а калі праграм шмат, то сетка.</string>
-    <string name="list_columns_summary">У сетцы колькасць праграм у радзе падбіраецца сама, каб вялікі палец даставаў да як мага большай іх колькасці.</string>
+    <string name="list_place">Выраўноўванне</string>
+    <string name="list_place_summary">Дзе стаяць няпоўныя рады. З боку вялікага пальца да іх лягчэй дацягнуцца.</string>
     <string name="rail">Літары каля краю экрана</string>
     <string name="rail_left">Злева</string>
     <string name="rail_right">Справа</string>
@@ -256,6 +259,7 @@
     <string name="close">Закрыць</string>
     <string name="all_changes">Усе змены на GitHub</string>
     <string name="news_whats_new">Пасля абнаўлення налады цяпер паказваюць, што змянілася.</string>
+    <string name="news_list_rows">У спісе праграм можна выбраць, колькі іх у радзе і да якога краю яны прыціснуты.</string>
     <string name="news_widget_moves">Віджэты плаўна пераязджаюць на новае месца, куды б вы іх ні перасоўвалі.</string>
     <string name="news_widget_pages">Віджэты занялі некалькі старонак? Утрымлівайце віджэт, каб перанесці яго на наступную або папярэднюю.</string>
     <string name="news_only_widgets">На галоўным экране могуць быць толькі віджэты, без праграм.</string>

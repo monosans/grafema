@@ -45,8 +45,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.WidgetSizes
 import kotlin.math.roundToInt
 
@@ -81,7 +81,7 @@ fun WidgetResizer(
         }
         val place =
             placeOf(row, neighbors)
-                ?: if (widget.isAside) HomePlace.START else homeLayout(catalog.preferences).top
+                ?: if (widget.isAside) Place.START else homeLayout(catalog.preferences).top
         val isRowFull =
             row.sumOf { neighborSizes[it].columnsOf(neighbors[it]) } == WidgetSizes.COLUMNS
         val onColumns = { chosen: Int -> launcher.changeWidget(widget) { copy(columns = chosen) } }
@@ -102,9 +102,9 @@ fun WidgetResizer(
                 Frame(bounds, color) { frame ->
                     if (sizes.columns.hasChoice) {
                         val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-                        val isRight = (place != HomePlace.END || row.size > 1) == isLtr
+                        val isRight = (place != Place.END || row.size > 1) == isLtr
                         // In the middle it grows to both sides.
-                        val growth = if (place == HomePlace.CENTER && row.size == 1) 2 else 1
+                        val growth = if (place == Place.CENTER && row.size == 1) 2 else 1
                         Handle(
                             at = if (isRight) frame.centerRight else frame.centerLeft,
                             color = color,

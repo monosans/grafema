@@ -73,12 +73,11 @@ class PreferencesTest {
 
     @Test
     fun `each way of holding the device has settings of its own`() {
-        val upright = Preferences(columns = 5, railHeight = 60)
-        val sideways = Fit(columns = 9, railPosition = 20)
-        val both = upright.withFit(isSideways = true, sideways)
-        assertEquals(Fit(columns = 5, railHeight = 60), both.fitOn(isSideways = false))
+        val upright = Fit(5, railHeight = 60, listColumns = 1, listGridColumns = 4)
+        val sideways = Fit(columns = 9, railPosition = 20, listColumns = 3)
+        val both = Preferences().withFit(false, upright).withFit(true, sideways)
+        assertEquals(upright, both.fitOn(isSideways = false))
         assertEquals(sideways, both.fitOn(isSideways = true))
-        assertEquals(both, Preferences(sideways = sideways).withFit(false, Fit(5, 60)))
     }
 
     @Test

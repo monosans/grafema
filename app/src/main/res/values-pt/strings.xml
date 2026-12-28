@@ -77,7 +77,9 @@
     <string name="layout_mixed">Misto</string>
     <string name="columns">Apps por linha</string>
     <string name="row_icons">Para caber, os ícones diminuem de %1$d para %2$d dp.</string>
-    <string name="row_names">Os nomes são cortados antes. Você pode desativá-los abaixo.</string>
+    <string name="row_names">Os nomes são cortados antes.</string>
+    <string name="row_names_off">Você pode desativá-los abaixo.</string>
+    <string name="row_scrolls">A letra com mais apps não vai caber na tela.</string>
     <string name="held_upright">Vertical</string>
     <string name="held_sideways">Horizontal</string>
     <string name="grid_names">Nomes abaixo dos ícones</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">O app aparece em cada letra maiúscula que inicia uma palavra do nome: Receitas Fáceis no R e no F</string>
     <string name="list_layout">Apps sob uma letra</string>
     <string name="list_layout_summary">Vale também nas pastas. \"Misto\" é uma lista, e uma grade quando há muitos apps.</string>
-    <string name="list_columns_summary">Na grade, o número de apps por linha se ajusta sozinho para que o polegar alcance o máximo possível.</string>
+    <string name="list_place">Alinhamento</string>
+    <string name="list_place_summary">Onde ficam as linhas incompletas. Do lado do polegar é mais fácil alcançá-las.</string>
     <string name="rail">Letras na borda</string>
     <string name="rail_left">Esquerda</string>
     <string name="rail_right">Direita</string>
@@ -256,6 +259,7 @@
     <string name="close">Fechar</string>
     <string name="all_changes">Todas as mudanças no GitHub</string>
     <string name="news_whats_new">Depois de uma atualização, as configurações agora mostram o que mudou.</string>
+    <string name="news_list_rows">Escolha quantos apps ficam por linha na lista e de que lado eles ficam.</string>
     <string name="news_widget_moves">Os widgets deslizam para o novo lugar em qualquer direção que você os mova.</string>
     <string name="news_widget_pages">Seus widgets ocupam várias páginas? Mantenha um pressionado para movê-lo para a próxima página ou a anterior.</string>
     <string name="news_only_widgets">A tela inicial pode ter só widgets, sem apps.</string>

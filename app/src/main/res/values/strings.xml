@@ -77,7 +77,9 @@
     <string name="layout_mixed">Mixed</string>
     <string name="columns">Apps in a row</string>
     <string name="row_icons">Icons shrink from %1$d to %2$d dp to fit.</string>
-    <string name="row_names">Names get cut off sooner. You can turn them off below.</string>
+    <string name="row_names">Names get cut off sooner.</string>
+    <string name="row_names_off">You can turn them off below.</string>
+    <string name="row_scrolls">The letter with the most apps won\'t fit on the screen.</string>
     <string name="held_upright">Upright</string>
     <string name="held_sideways">Sideways</string>
     <string name="grid_names">Names under the icons</string>
@@ -201,7 +203,8 @@
     <string name="every_word_summary">An app is listed under each capital letter its words start with: City Maps under both C and M</string>
     <string name="list_layout">Apps under a letter</string>
     <string name="list_layout_summary">Works in folders too. Mixed is a list, and a grid where there are many apps.</string>
-    <string name="list_columns_summary">In a grid, the number of apps in a row adjusts itself so that a thumb reaches as many as possible.</string>
+    <string name="list_place">Alignment</string>
+    <string name="list_place_summary">Where rows that aren\'t full stand. They are easier to reach on the side of your thumb.</string>
     <string name="rail">Letters at the edge</string>
     <string name="rail_left">Left</string>
     <string name="rail_right">Right</string>
@@ -257,6 +260,7 @@
     <string name="close">Close</string>
     <string name="all_changes">All changes on GitHub</string>
     <string name="news_whats_new">After an update, the settings now show what has changed.</string>
+    <string name="news_list_rows">Choose how many apps are in a row in the app list, and which side they stand on.</string>
     <string name="news_widget_moves">Widgets glide to their new place whichever way you move them.</string>
     <string name="news_widget_pages">Do your widgets take several pages? Hold one to move it to the next or previous page.</string>
     <string name="news_only_widgets">The home screen can hold only widgets, without apps.</string>

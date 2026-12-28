@@ -4,9 +4,11 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -55,6 +57,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -78,7 +81,9 @@ import io.github.monosans.grafema.data.InstalledApp
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.PinnedShortcut
+import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.RailSide
+import io.github.monosans.grafema.data.TABLET_WIDTH_DP
 import kotlin.math.roundToInt
 
 @Composable
@@ -124,17 +129,24 @@ private fun Letters(
             )
         }
     val rowHeight = rowHeight(catalog.icons)
-    val iconSize = letterIconSize(catalog)
+    val iconSize = listIconSize(catalog)
     val tileHeight = tileHeight(iconSize)
     val picking by animateFloatAsState(if (state.picking) 1f else 0f)
     LaunchedEffect(state, layout, state.target) { state.glide(layout) }
     // Only the sides are kept clear: rows scroll under the status and navigation bars.
     val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+    val place = catalog.preferences.listPlace
+    val isNarrow = LocalWindowInfo.current.containerDpSize.width < TABLET_WIDTH_DP.dp
     // The letter that comes out from under the finger would cover a part of a grid. So the one in the
-    // list stands on that side, and the other takes its place.
-    val isGrid = catalog.preferences.listLayout == ListLayoutChoice.GRID
-    val isLetterLast = isGrid && state.side == RailSide.END
-    val isCovered = isGrid || state.side == RailSide.START
+    // list stands on that side, and the other takes its place. On a wide screen it would be too far
+    // from its apps.
+    val isLetterLast =
+        if (catalog.preferences.listLayout == ListLayoutChoice.GRID && isNarrow) {
+            state.side == RailSide.END
+        } else {
+            place == Place.END
+        }
+    val isCovered = isLetterLast == (state.side == RailSide.END)
     LazyColumn(
         Modifier
             .fillMaxSize()
@@ -147,6 +159,7 @@ private fun Letters(
         items(items.items, ListItem::key, { it.isFirst to it.isGrid }) { item ->
             Row(
                 Modifier
+                    .fillMaxWidth()
                     .padding(top = if (item.isFirst) SECTION_GAP else 0.dp)
                     .height(if (item.isGrid) tileHeight else rowHeight)
                     .graphicsLayer {
@@ -158,15 +171,16 @@ private fun Letters(
                         }
                         compositingStrategy = CompositingStrategy.ModulateAlpha
                     },
+                horizontalArrangement = Arrangement.aligned(place.toAlignment()),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // The letter is level with the icons, which in a grid aren't in the middle.
-                val place = if (item.isGrid) Modifier.align(Alignment.Top) else Modifier
+                val level = if (item.isGrid) Modifier.align(Alignment.Top) else Modifier
                 val height = if (item.isGrid) iconSize + TILE_GAP else rowHeight
                 val letter =
                     @Composable {
                         Box(
-                            place.size(LETTER_MARGIN, height).padding(start = LETTER_PADDING),
+                            level.size(LETTER_MARGIN, height).padding(start = LETTER_PADDING),
                             Alignment.Center
                         ) {
                             // Large text may be higher than the icon.
@@ -177,12 +191,21 @@ private fun Letters(
                             if (item.isFirst) Initial(item.letter, looks)
                         }
                     }
+                val cellWidth = maxCellWidth(item.isGrid, iconSize)
+                val free = item.columns - item.apps.size
+                val before =
+                    when (place) {
+                        Place.START -> 0f
+                        Place.CENTER -> free / 2f
+                        Place.END -> free.toFloat()
+                    }
                 if (!isLetterLast) letter()
+                Empty(before, cellWidth)
                 for (app in item.apps) {
                     val color = MaterialTheme.colorScheme.onSurface
                     val open = { onOpen(app) }
                     val hold = { state.menuApp = app }
-                    val cell = Modifier.weight(1f)
+                    val cell = Modifier.share(1f, cellWidth)
                     if (item.isGrid) {
                         AppTile(
                             app,
@@ -194,15 +217,29 @@ private fun Letters(
                             cell
                         )
                     } else {
-                        AppRow(app, catalog.icons, color, open, hold, cell)
+                        // Side by side the icons are in line only if all begin with them.
+                        val side = if (item.columns > 1) Place.START else place
+                        AppRow(app, catalog.icons, color, open, hold, cell, side)
                     }
                 }
-                repeat(item.columns - item.apps.size) { Spacer(Modifier.weight(1f)) }
+                Empty(free - before, cellWidth)
                 if (isLetterLast) letter()
             }
         }
     }
 }
+
+/** The space of that many [cells], one by one for the others to be in line to the pixel. */
+@Composable
+private fun RowScope.Empty(cells: Float, cellWidth: Dp) {
+    repeat(cells.toInt()) { Spacer(Modifier.share(1f, cellWidth)) }
+    val rest = cells % 1
+    if (rest > 0f) Spacer(Modifier.share(rest, cellWidth))
+}
+
+context(row: RowScope)
+private fun Modifier.share(cells: Float, cellWidth: Dp): Modifier =
+    with(row) { weight(cells, fill = false) }.width(cellWidth * cells)
 
 /** Enough for the icon, the name and the initial at the font size of the system. */
 @Composable
@@ -286,7 +323,8 @@ private fun Search(
                     icons = catalog.icons,
                     color = MaterialTheme.colorScheme.onSurface,
                     onClick = { onOpen(app) },
-                    onLongClick = { state.menuApp = app }
+                    onLongClick = { state.menuApp = app },
+                    place = catalog.preferences.listPlace
                 )
             }
             if (found.isEmpty() && !asksForPrivateSpace && index != null && query.isNotBlank()) {
@@ -359,6 +397,7 @@ private fun SearchField(
     )
 }
 
+/** @param place Where the app stands in the row. At the end its icon is the last. */
 @Composable
 fun AppRow(
     app: App,
@@ -366,26 +405,32 @@ fun AppRow(
     color: Color,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    place: Place = Place.START
 ) {
     Row(
         modifier
             .fillMaxWidth()
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(ROW_PADDING, ROW_GAP / 2),
+        horizontalArrangement = Arrangement.spacedBy(ICON_GAP, place.toAlignment()),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AppIcon(app, icons)
-        Spacer(Modifier.width(16.dp))
+        if (place != Place.END) AppIcon(app, icons)
         Text(
             app.name,
-            color = color,
+            Modifier.weight(1f, fill = false),
+            color,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
             style = MaterialTheme.typography.titleMedium.copy(shadow = shadowFor(color))
         )
+        if (place == Place.END) AppIcon(app, icons)
     }
 }
+
+/** How wide a row with such an icon and a name is. */
+fun rowWidth(iconSize: Dp, name: Dp): Dp = ROW_PADDING * 2 + iconSize + ICON_GAP + name
 
 @Composable
 fun AppIcon(app: App, icons: Icons, modifier: Modifier = Modifier, size: Dp = icons.size.dp) {
@@ -436,6 +481,7 @@ private val App.owners: List<AppOwner>
     }
 
 private val ROW_PADDING = 24.dp
+private val ICON_GAP = 16.dp
 private val MAX_FIELD = 640.dp
 
 /** Radius of the mark on an app that has notifications, as a share of the icon. Android's own. */

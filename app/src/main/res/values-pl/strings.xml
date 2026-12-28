@@ -77,7 +77,9 @@
     <string name="layout_mixed">Mieszany</string>
     <string name="columns">Aplikacje w rzędzie</string>
     <string name="row_icons">Aby się zmieścić, ikony zmniejszają się z %1$d do %2$d dp.</string>
-    <string name="row_names">Nazwy są wcześniej ucinane. Możesz je wyłączyć poniżej.</string>
+    <string name="row_names">Nazwy są wcześniej ucinane.</string>
+    <string name="row_names_off">Możesz je wyłączyć poniżej.</string>
+    <string name="row_scrolls">Litera z największą liczbą aplikacji nie zmieści się na ekranie.</string>
     <string name="held_upright">Pionowo</string>
     <string name="held_sideways">Poziomo</string>
     <string name="grid_names">Nazwy pod ikonami</string>
@@ -200,7 +202,8 @@
     <string name="every_word_summary">Aplikacja jest pod każdą wielką literą, od której zaczynają się słowa jej nazwy: Dobra Pogoda i pod D, i pod P</string>
     <string name="list_layout">Aplikacje pod literą</string>
     <string name="list_layout_summary">Działa też w folderach. „Mieszany” to lista, a gdy aplikacji jest dużo, siatka.</string>
-    <string name="list_columns_summary">W siatce liczba aplikacji w rzędzie dobiera się sama, aby kciuk sięgał do jak największej ich liczby.</string>
+    <string name="list_place">Wyrównanie</string>
+    <string name="list_place_summary">Gdzie stoją niepełne rzędy. Po stronie kciuka łatwiej do nich sięgnąć.</string>
     <string name="rail">Litery przy krawędzi</string>
     <string name="rail_left">Po lewej</string>
     <string name="rail_right">Po prawej</string>
@@ -256,6 +259,7 @@
     <string name="close">Zamknij</string>
     <string name="all_changes">Wszystkie zmiany na GitHubie</string>
     <string name="news_whats_new">Po aktualizacji ustawienia pokazują teraz, co się zmieniło.</string>
+    <string name="news_list_rows">Wybierz, ile aplikacji jest w rzędzie na liście i po której stronie stoją.</string>
     <string name="news_widget_moves">Widżety płynnie przesuwają się na nowe miejsce, w którąkolwiek stronę je przenosisz.</string>
     <string name="news_widget_pages">Widżety zajmują kilka stron? Przytrzymaj jeden, aby przenieść go na następną lub poprzednią.</string>
     <string name="news_only_widgets">Na ekranie głównym mogą być same widżety, bez aplikacji.</string>

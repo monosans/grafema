@@ -113,9 +113,13 @@ private fun Contents(
             )
         Segments(layouts, catalog.preferences.listLayout, launcher::setListLayout)
         Note(stringResource(R.string.list_layout_summary))
-        AnimatedVisibility(catalog.preferences.listLayout != ListLayoutChoice.LIST) {
-            Note(stringResource(R.string.list_columns_summary))
-        }
+        ListRows(catalog, launcher)
+        PlaceChoices(
+            stringResource(R.string.list_place),
+            catalog.preferences.listPlace,
+            launcher::setListPlace
+        )
+        Note(stringResource(R.string.list_place_summary))
         Header(stringResource(R.string.rail))
         RailSides(catalog, launcher)
         val window = LocalWindowInfo.current.containerDpSize
@@ -133,6 +137,78 @@ private fun Contents(
             )
         }
     }
+}
+
+/** How many apps are in a row of a list and of a grid, whichever of them there are. */
+@Composable
+private fun ColumnScope.ListRows(catalog: Catalog, launcher: Launcher) {
+    val preferences = catalog.preferences
+    val layout = preferences.listLayout
+    val ways = waysToHold(preferences)
+    // An upright phone has space for one app with its name beside it, so there is nothing to choose.
+    val lists =
+        ways.filter { layout != ListLayoutChoice.GRID && listColumnsOn(preferences, it).last > 1 }
+    val grids = if (layout == ListLayoutChoice.LIST) emptyList() else ways
+    if (lists.isEmpty() && grids.isEmpty()) return
+    Header(stringResource(R.string.columns))
+    for (isSideways in ways) {
+        val way =
+            stringResource(if (isSideways) R.string.held_sideways else R.string.held_upright)
+                .takeIf { ways.size > 1 }
+        if (isSideways in lists) {
+            val kind =
+                stringResource(R.string.layout_list).takeIf { layout == ListLayoutChoice.AUTO }
+            RowsOf(way, kind)
+            RowChoices(
+                numbers = listColumnsOn(preferences, isSideways),
+                chosen = listColumns(preferences, isSideways),
+                suited = suitedListColumns(preferences, isSideways),
+                notes = emptyList(),
+                onChoose = { launcher.setFit(isSideways) { copy(listColumns = it) } }
+            )
+        }
+        if (isSideways in grids) {
+            val kind =
+                stringResource(R.string.layout_grid).takeIf { layout == ListLayoutChoice.AUTO }
+            RowsOf(way, kind)
+            GridRows(catalog, isSideways) {
+                launcher.setFit(isSideways) { copy(listGridColumns = it) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowsOf(way: String?, kind: String?) {
+    val names = listOfNotNull(way, kind)
+    if (names.isNotEmpty()) Caption(names.joinToString(" · "))
+}
+
+@Composable
+private fun ColumnScope.GridRows(catalog: Catalog, isSideways: Boolean, onChoose: (Int?) -> Unit) {
+    val preferences = catalog.preferences
+    val columns = listGridColumns(catalog, isSideways)
+    val suited = suitedListGridColumns(catalog, isSideways)
+    val icon = iconSize(preferences)
+    val room = listIconRoom(preferences, columns, isSideways)
+    val notes =
+        listOfNotNull(
+            stringResource(R.string.row_scrolls).takeIf {
+                columns < suited && !isInReach(catalog, columns, isSideways)
+            },
+            stringResource(R.string.row_icons, icon.value.toInt(), room.value.toInt())
+                .takeIf { room < icon },
+            stringResource(R.string.row_names).takeIf {
+                columns > suited && !hasListNameRoom(preferences, columns, isSideways)
+            }
+        )
+    RowChoices(
+        numbers = listGridColumnsOn(preferences, isSideways),
+        chosen = columns,
+        suited = suited,
+        notes = notes,
+        onChoose = onChoose
+    )
 }
 
 @Composable

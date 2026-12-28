@@ -323,6 +323,16 @@ fun railHeights(preferences: Preferences, isSideways: Boolean): IntRange {
     return (ceil(least / 5) * 5).toInt().coerceAtMost(95)..100
 }
 
+/** How far it is from the first letter to the bottom of the screen, where a thumb rests. */
+@Composable
+fun railReach(preferences: Preferences, isSideways: Boolean = isSideways(preferences)): Dp {
+    val place = railPlace(preferences, isSideways)
+    val taken = homeBars(isSideways).height + SEARCH_HEIGHT
+    val below = (100 - place.height) * place.position / 100f
+    val room = homeWindow(preferences, isSideways).height - taken
+    return room * ((place.height + below) / 100f) + SEARCH_HEIGHT
+}
+
 /**
  * The heights between which [count] letters grow, in percent. Below them dots stand in for some of
  * the letters, and above them there is only more space around.

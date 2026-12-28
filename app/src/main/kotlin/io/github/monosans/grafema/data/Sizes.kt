@@ -31,9 +31,18 @@ const val ANDROID_ICON = 56
  * @property columns How many apps are in a row of the grid on the home screen.
  * @property railHeight How much of the screen's height the letters take, in percent.
  * @property railPosition Where they are in what is left of the height, in percent from the bottom.
+ * @property listColumns How many apps are in a row of the app list where the names stand beside the
+ * icons.
+ * @property listGridColumns The same where they stand below.
  */
 @Serializable
-data class Fit(val columns: Int? = null, val railHeight: Int? = null, val railPosition: Int? = null)
+data class Fit(
+    val columns: Int? = null,
+    val railHeight: Int? = null,
+    val railPosition: Int? = null,
+    val listColumns: Int? = null,
+    val listGridColumns: Int? = null
+)
 
 /** What the digits of the clock can be, in sp. */
 fun clockSizesOn(isTablet: Boolean): IntRange = 40..if (isTablet) 140 else 112
