@@ -39,6 +39,8 @@
     <string name="move_right">往右移</string>
     <string name="move_up">上移</string>
     <string name="move_down">下移</string>
+    <string name="to_previous_page">移到上一頁</string>
+    <string name="to_next_page">移到下一頁</string>
     <string name="add_to_folder">新增至資料夾</string>
     <string name="folder_new">新資料夾</string>
     <string name="folder_create">建立</string>

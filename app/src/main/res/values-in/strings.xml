@@ -39,6 +39,8 @@
     <string name="move_right">Pindahkan ke kanan</string>
     <string name="move_up">Pindahkan ke atas</string>
     <string name="move_down">Pindahkan ke bawah</string>
+    <string name="to_previous_page">Pindahkan ke halaman sebelumnya</string>
+    <string name="to_next_page">Pindahkan ke halaman berikutnya</string>
     <string name="add_to_folder">Tambahkan ke folder</string>
     <string name="folder_new">Folder baru</string>
     <string name="folder_create">Buat</string>

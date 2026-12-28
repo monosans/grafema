@@ -39,6 +39,8 @@
     <string name="move_right">Przesuń w prawo</string>
     <string name="move_up">Przenieś w górę</string>
     <string name="move_down">Przenieś w dół</string>
+    <string name="to_previous_page">Przenieś na poprzednią stronę</string>
+    <string name="to_next_page">Przenieś na następną stronę</string>
     <string name="add_to_folder">Dodaj do folderu</string>
     <string name="folder_new">Nowy folder</string>
     <string name="folder_create">Utwórz</string>

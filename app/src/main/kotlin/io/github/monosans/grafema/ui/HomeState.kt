@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.RailSide
@@ -35,6 +36,12 @@ class WidgetArea {
     var room by mutableStateOf(0.dp)
 
     var places by mutableStateOf<WidgetPlaces>(emptyList())
+
+    /** How much of the width each widget takes there. */
+    var spans by mutableStateOf<List<ClosedRange<Dp>>>(emptyList())
+
+    /** The [places] that some other order would lead to if they are pages, or null for columns. */
+    var pagesFor by mutableStateOf<((List<Int>) -> WidgetPlaces)?>(null)
 
     val scroll = ScrollState(0)
 }

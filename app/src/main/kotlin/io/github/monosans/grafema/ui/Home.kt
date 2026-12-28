@@ -8,12 +8,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides.Companion.Horizontal
 import androidx.compose.foundation.layout.WindowInsetsSides.Companion.Vertical
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -29,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
@@ -38,8 +34,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
@@ -239,12 +233,19 @@ private fun HomePage(
             }
         }
     // How far the widgets are on the way from the clock to the apps.
-    val lowness by animateFloatAsState(if (catalog.preferences.widgetsLow) 1f else 0f)
+    val lowness =
+        animateFloatAsState(
+            if (catalog.preferences.widgetsLow) 1f else 0f,
+            // The default would end with a hop of a few pixels.
+            visibilityThreshold = 0.001f
+        )
+    val arrangement = remember { Lowered(lowness::value) }
+    val isLowered by remember { derivedStateOf { lowness.value > 0f } }
     val top =
         @Composable { modifier: Modifier, lack: Dp ->
             Column(
                 modifier.then(if (isTopCentered && isTablet) centering else Modifier),
-                Arrangement.SpaceBetween,
+                arrangement,
                 topAlignment
             ) {
                 header()
@@ -276,7 +277,7 @@ private fun HomePage(
                     .then(if (isTopCentered && isTablet) centering else Modifier),
             columnPlace = layout.top,
             rowPlace = layout.top,
-            lowness = lowness,
+            arrangement = arrangement,
             header = header
         )
         return
@@ -288,7 +289,7 @@ private fun HomePage(
                 if (layout.appsComeFirst) favorites(Modifier.weight(1f).fillMaxHeight())
                 // Next to a clock alone the apps can come closer.
                 val fill = widgets.isNotEmpty() || layout.top != HomePlace.START
-                top(Modifier.weight(1f, fill).heightIn(min = height * lowness), 0.dp)
+                top(Modifier.weight(1f, fill).heightIn(min = if (isLowered) height else 0.dp), 0.dp)
                 if (!layout.appsComeFirst) favorites(Modifier.weight(1f).fillMaxHeight())
             }
         } else {
@@ -298,9 +299,11 @@ private fun HomePage(
             val least = minOf(rows, height * 0.3f)
             Column {
                 val most = height - least
-                val free = (height - rows).coerceIn(0.dp, most)
+                // The arrows take the space of the widgets.
+                val free =
+                    if (isLowered && mover == null) (height - rows).coerceIn(0.dp, most) else 0.dp
                 top(
-                    Modifier.fillMaxWidth().heightIn(min = free * lowness, max = most),
+                    Modifier.fillMaxWidth().heightIn(min = free, max = most),
                     rows - least
                 )
                 favorites(Modifier.weight(1f))

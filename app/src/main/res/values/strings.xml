@@ -39,6 +39,8 @@
     <string name="move_right">Move right</string>
     <string name="move_up">Move up</string>
     <string name="move_down">Move down</string>
+    <string name="to_previous_page">Move to the previous page</string>
+    <string name="to_next_page">Move to the next page</string>
     <string name="add_to_folder">Add to a folder</string>
     <string name="folder_new">New folder</string>
     <string name="folder_create">Create</string>

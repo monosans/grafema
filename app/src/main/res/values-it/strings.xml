@@ -39,6 +39,8 @@
     <string name="move_right">Sposta a destra</string>
     <string name="move_up">Sposta su</string>
     <string name="move_down">Sposta giù</string>
+    <string name="to_previous_page">Sposta nella pagina precedente</string>
+    <string name="to_next_page">Sposta nella pagina successiva</string>
     <string name="add_to_folder">Aggiungi a una cartella</string>
     <string name="folder_new">Nuova cartella</string>
     <string name="folder_create">Crea</string>

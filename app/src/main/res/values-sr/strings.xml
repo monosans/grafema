@@ -39,6 +39,8 @@
     <string name="move_right">Помери десно</string>
     <string name="move_up">Помери нагоре</string>
     <string name="move_down">Помери надоле</string>
+    <string name="to_previous_page">На претходну страницу</string>
+    <string name="to_next_page">На следећу страницу</string>
     <string name="add_to_folder">Додај у фасциклу</string>
     <string name="folder_new">Нова фасцикла</string>
     <string name="folder_create">Направи</string>

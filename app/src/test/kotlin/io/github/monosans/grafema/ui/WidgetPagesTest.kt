@@ -1,7 +1,10 @@
 package io.github.monosans.grafema.ui
 
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.CellRange
+import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Widget
 import io.github.monosans.grafema.data.WidgetSizes
 import org.junit.Assert.assertEquals
@@ -63,5 +66,80 @@ class WidgetPagesTest {
         assertEquals(listOf(listOf(0, 1, 2, 3)), columnsOf(heights, isWide = false))
         assertEquals(listOf(listOf(0, 1), listOf(2, 3)), columnsOf(heights, isWide = true))
         assertEquals(listOf(listOf(0)), columnsOf(heights.take(1), isWide = true))
+    }
+
+    private fun spans(vararg spans: Pair<Int, Int>) = spans.map { (start, end) -> start.dp..end.dp }
+
+    @Test
+    fun `up and down lead to the widget right above or below`() {
+        val places = listOf(listOf(listOf(0, 1), listOf(2), listOf(3, 4)))
+        val spans = spans(0 to 2, 2 to 4, 0 to 4, 0 to 2, 2 to 4)
+        val moves = { index: Int -> movesOf(index, places, spans, pagesFor = null) }
+        assertEquals(mapOf(WidgetMove.DOWN to 2, WidgetMove.BACK to 0), moves(1))
+        assertEquals(mapOf(WidgetMove.UP to 0, WidgetMove.DOWN to 3), moves(2))
+        assertEquals(mapOf(WidgetMove.UP to 2, WidgetMove.FORTH to 4), moves(3))
+
+        val uneven = listOf(listOf(listOf(0, 1, 2), listOf(3, 4)))
+        val widths = spans(0 to 1, 1 to 2, 2 to 4, 0 to 2, 2 to 4)
+        assertEquals(3, movesOf(1, uneven, widths, pagesFor = null)[WidgetMove.DOWN])
+        assertEquals(4, movesOf(2, uneven, widths, pagesFor = null)[WidgetMove.DOWN])
+        assertEquals(2, movesOf(4, uneven, widths, pagesFor = null)[WidgetMove.UP])
+    }
+
+    @Test
+    fun `only widgets in sight are to the side, others are on another page`() {
+        val places = listOf(listOf(listOf(0), listOf(1)), listOf(listOf(2)), listOf(listOf(3)))
+        val spans = List(4) { 0.dp..4.dp }
+        val moves = { index: Int -> movesOf(index, places, spans) { places } }
+        assertEquals(mapOf(WidgetMove.DOWN to 1, WidgetMove.NEXT_PAGE to 2), moves(0))
+        assertEquals(mapOf(WidgetMove.PREVIOUS_PAGE to 1, WidgetMove.NEXT_PAGE to 3), moves(2))
+        assertEquals(emptyMap<WidgetMove, Int>(), moves(4))
+        assertEquals(
+            mapOf(WidgetMove.DOWN to 1, WidgetMove.FORTH to 2),
+            movesOf(0, places, spans, pagesFor = null)
+        )
+    }
+
+    @Test
+    fun `a widget really gets to the other page`() {
+        val sizes = WidgetSizes(CellRange(1, 1..4), CellRange(1, 1..4))
+        val shown = listOf(Widget(1, 102, 4), Widget(2, 102, 1), Widget(3, 220, 1))
+        val pagesFor = { order: List<Int> ->
+            pagesOf(order.map(shown::get), order.map { sizes }, room = 300.dp, most = 276.dp).pages
+        }
+        val places = pagesFor(listOf(0, 1, 2))
+        assertEquals(listOf(listOf(listOf(0)), listOf(listOf(1, 2))), places)
+        // With the next one it would stay on the same page, where both fit.
+        assertEquals(
+            listOf(listOf(listOf(0), listOf(1)), listOf(listOf(2))),
+            pagesFor(listOf(1, 0, 2))
+        )
+        assertEquals(
+            mapOf(WidgetMove.NEXT_PAGE to 2),
+            movesOf(0, places, spans(0 to 4, 0 to 1, 1 to 2), pagesFor)
+        )
+    }
+
+    @Test
+    fun `widgets stand where their row does`() {
+        val boxes = listOf(DpSize(100.dp, 50.dp), DpSize(100.dp, 70.dp), DpSize(200.dp, 60.dp))
+        val columns = listOf(listOf(listOf(0, 1), listOf(2)))
+        fun spots(place: HomePlace) = spotsOf(columns, boxes, width = 424.dp) { place }
+        assertEquals(
+            mapOf(
+                0 to DpOffset(16.dp, 0.dp),
+                1 to DpOffset(116.dp, 0.dp),
+                2 to DpOffset(16.dp, 70.dp)
+            ),
+            spots(HomePlace.START)
+        )
+        assertEquals(DpOffset(116.dp, 70.dp), spots(HomePlace.CENTER)[2])
+        assertEquals(DpOffset(216.dp, 70.dp), spots(HomePlace.END)[2])
+        assertEquals(
+            DpOffset(440.dp, 0.dp),
+            spotsOf(listOf(listOf(listOf(0)), listOf(listOf(1))), boxes, 424.dp) {
+                HomePlace.START
+            }[1]
+        )
     }
 }

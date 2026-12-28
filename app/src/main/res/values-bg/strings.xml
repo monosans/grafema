@@ -39,6 +39,8 @@
     <string name="move_right">Преместване надясно</string>
     <string name="move_up">Преместване нагоре</string>
     <string name="move_down">Преместване надолу</string>
+    <string name="to_previous_page">Към предишната страница</string>
+    <string name="to_next_page">Към следващата страница</string>
     <string name="add_to_folder">Добавяне в папка</string>
     <string name="folder_new">Нова папка</string>
     <string name="folder_create">Създаване</string>
