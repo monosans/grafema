@@ -259,6 +259,7 @@
     <string name="close">Закрити</string>
     <string name="all_changes">Усі зміни на GitHub</string>
     <string name="news_whats_new">Після оновлення налаштування тепер показують, що змінилося.</string>
+    <string name="news_list_side">Якщо список застосунків стоїть праворуч, іконки в ньому тепер ідуть рівною колонкою.</string>
     <string name="news_list_rows">У списку застосунків можна вибрати, скільки їх у ряду та до якого краю вони притиснуті.</string>
     <string name="news_widget_moves">Віджети плавно переїжджають на нове місце, куди б ви їх не пересували.</string>
     <string name="news_widget_pages">Віджети зайняли кілька сторінок? Утримуйте віджет, щоб перенести його на наступну або попередню.</string>

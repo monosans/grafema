@@ -259,6 +259,7 @@
     <string name="close">閉じる</string>
     <string name="all_changes">GitHub ですべての変更を見る</string>
     <string name="news_whats_new">アップデート後、変更点が設定に表示されるようになりました。</string>
+    <string name="news_list_side">アプリ一覧が右側にある場合、アイコンが一列にそろうようになりました。</string>
     <string name="news_list_rows">アプリ一覧の 1 行のアプリ数と、寄せる側を選べます。</string>
     <string name="news_widget_moves">ウィジェットはどの方向に移動しても、新しい場所へなめらかに動きます。</string>
     <string name="news_widget_pages">ウィジェットが複数ページにわたる場合は、長押しすると次や前のページへ移動できます。</string>

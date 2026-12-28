@@ -259,6 +259,7 @@
     <string name="close">Đóng</string>
     <string name="all_changes">Mọi thay đổi trên GitHub</string>
     <string name="news_whats_new">Sau khi cập nhật, phần cài đặt nay cho biết có gì thay đổi.</string>
+    <string name="news_list_side">Nếu danh sách ứng dụng nằm bên phải, các biểu tượng nay đã thẳng hàng.</string>
     <string name="news_list_rows">Chọn số ứng dụng mỗi hàng trong danh sách và phía mà chúng nằm.</string>
     <string name="news_widget_moves">Tiện ích trượt đến chỗ mới dù bạn chuyển theo hướng nào.</string>
     <string name="news_widget_pages">Tiện ích chiếm nhiều trang? Nhấn giữ một tiện ích để chuyển sang trang sau hoặc trang trước.</string>

@@ -259,6 +259,7 @@
     <string name="close">Затвори</string>
     <string name="all_changes">Све измене на GitHub-у</string>
     <string name="news_whats_new">После ажурирања подешавања сада показују шта се променило.</string>
+    <string name="news_list_side">Ако листа апликација стоји десно, иконе у њој су сада поравнате.</string>
     <string name="news_list_rows">Изаберите колико је апликација у реду на листи и на којој страни стоје.</string>
     <string name="news_widget_moves">Виџети глатко клизе на ново место, куда год да их померите.</string>
     <string name="news_widget_pages">Виџети заузимају више страница? Задржите један да бисте га преместили на следећу или претходну.</string>

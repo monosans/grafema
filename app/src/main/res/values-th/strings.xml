@@ -259,6 +259,7 @@
     <string name="close">ปิด</string>
     <string name="all_changes">การเปลี่ยนแปลงทั้งหมดบน GitHub</string>
     <string name="news_whats_new">หลังอัปเดต การตั้งค่าจะแสดงว่ามีอะไรเปลี่ยนไป</string>
+    <string name="news_list_side">หากรายการแอปอยู่ด้านขวา ไอคอนจะเรียงเป็นแนวเดียวกันแล้ว</string>
     <string name="news_list_rows">เลือกได้ว่าในรายการแอปแต่ละแถวมีกี่แอปและอยู่ด้านใด</string>
     <string name="news_widget_moves">วิดเจ็ตเลื่อนไปยังตำแหน่งใหม่อย่างนุ่มนวล ไม่ว่าจะย้ายไปทางไหน</string>
     <string name="news_widget_pages">วิดเจ็ตมีหลายหน้าใช่ไหม แตะวิดเจ็ตค้างไว้เพื่อย้ายไปหน้าถัดไปหรือหน้าก่อนหน้า</string>

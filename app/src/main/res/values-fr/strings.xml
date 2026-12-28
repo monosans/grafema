@@ -259,6 +259,7 @@
     <string name="close">Fermer</string>
     <string name="all_changes">Toutes les modifications sur GitHub</string>
     <string name="news_whats_new">Après une mise à jour, les paramètres montrent désormais ce qui a changé.</string>
+    <string name="news_list_side">Si votre liste d\'applications est à droite, ses icônes sont maintenant alignées.</string>
     <string name="news_list_rows">Choisissez le nombre d\'applications par ligne dans la liste et le côté où elles se placent.</string>
     <string name="news_widget_moves">Les widgets glissent vers leur nouvelle place, quel que soit le sens du déplacement.</string>
     <string name="news_widget_pages">Vos widgets occupent plusieurs pages ? Appuyez longuement sur l\'un d\'eux pour le déplacer vers la page suivante ou précédente.</string>

@@ -43,7 +43,7 @@ import kotlinx.serialization.json.JsonNames
  * @property listLayout How the apps stand under one letter and in a folder.
  * @property listColumns See [Fit.listColumns], for a device held upright as well.
  * @property listGridColumns See [Fit.listGridColumns], likewise.
- * @property listPlace The side of the app list where a row that isn't full stands.
+ * @property listSide The side the apps in the list stand on.
  * @property place Where the apps on the home screen of a tablet stand, or null for what suits it.
  * @property topPlace The same for the clock and the widgets, on a phone as well.
  * @property folders The folders for apps, on the home screen or not.
@@ -94,7 +94,8 @@ data class Preferences(
     val listLayout: ListLayoutChoice = ListLayoutChoice.AUTO,
     val listColumns: Int? = null,
     val listGridColumns: Int? = null,
-    val listPlace: Place = Place.START,
+    @JsonNames("listPlace")
+    val listSide: RailSide = RailSide.START,
     val place: Place? = null,
     val topPlace: Place? = null,
     val onlyOnHome: Set<String> = emptySet(),

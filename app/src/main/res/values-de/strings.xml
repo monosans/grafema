@@ -259,6 +259,7 @@
     <string name="close">Schließen</string>
     <string name="all_changes">Alle Änderungen auf GitHub</string>
     <string name="news_whats_new">Nach einem Update zeigen die Einstellungen jetzt, was sich geändert hat.</string>
+    <string name="news_list_side">Wenn deine App-Liste rechts steht, sind ihre Symbole jetzt in einer Linie.</string>
     <string name="news_list_rows">Wähle, wie viele Apps in der App-Liste in einer Reihe sind und auf welcher Seite sie stehen.</string>
     <string name="news_widget_moves">Widgets gleiten an ihren neuen Platz, egal in welche Richtung du sie verschiebst.</string>
     <string name="news_widget_pages">Deine Widgets brauchen mehrere Seiten? Halte eines gedrückt, um es auf die nächste oder vorherige Seite zu verschieben.</string>

@@ -81,7 +81,6 @@ import io.github.monosans.grafema.data.InstalledApp
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.ListLayoutChoice
 import io.github.monosans.grafema.data.PinnedShortcut
-import io.github.monosans.grafema.data.Place
 import io.github.monosans.grafema.data.RailSide
 import io.github.monosans.grafema.data.TABLET_WIDTH_DP
 import kotlin.math.roundToInt
@@ -135,7 +134,7 @@ private fun Letters(
     LaunchedEffect(state, layout, state.target) { state.glide(layout) }
     // Only the sides are kept clear: rows scroll under the status and navigation bars.
     val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
-    val place = catalog.preferences.listPlace
+    val side = catalog.preferences.listSide
     val isNarrow = LocalWindowInfo.current.containerDpSize.width < TABLET_WIDTH_DP.dp
     // The letter that comes out from under the finger would cover a part of a grid. So the one in the
     // list stands on that side, and the other takes its place. On a wide screen it would be too far
@@ -144,7 +143,7 @@ private fun Letters(
         if (catalog.preferences.listLayout == ListLayoutChoice.GRID && isNarrow) {
             state.side == RailSide.END
         } else {
-            place == Place.END
+            side == RailSide.END
         }
     val isCovered = isLetterLast == (state.side == RailSide.END)
     LazyColumn(
@@ -171,7 +170,7 @@ private fun Letters(
                         }
                         compositingStrategy = CompositingStrategy.ModulateAlpha
                     },
-                horizontalArrangement = Arrangement.aligned(place.toAlignment()),
+                horizontalArrangement = Arrangement.aligned(side.alignment),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // The letter is level with the icons, which in a grid aren't in the middle.
@@ -193,19 +192,13 @@ private fun Letters(
                     }
                 val cellWidth = maxCellWidth(item.isGrid, iconSize)
                 val free = item.columns - item.apps.size
-                val before =
-                    when (place) {
-                        Place.START -> 0f
-                        Place.CENTER -> free / 2f
-                        Place.END -> free.toFloat()
-                    }
                 if (!isLetterLast) letter()
-                Empty(before, cellWidth)
+                if (side == RailSide.END) Empty(free, cellWidth)
                 for (app in item.apps) {
                     val color = MaterialTheme.colorScheme.onSurface
                     val open = { onOpen(app) }
                     val hold = { state.menuApp = app }
-                    val cell = Modifier.share(1f, cellWidth)
+                    val cell = Modifier.share(cellWidth)
                     if (item.isGrid) {
                         AppTile(
                             app,
@@ -217,12 +210,10 @@ private fun Letters(
                             cell
                         )
                     } else {
-                        // Side by side the icons are in line only if all begin with them.
-                        val side = if (item.columns > 1) Place.START else place
                         AppRow(app, catalog.icons, color, open, hold, cell, side)
                     }
                 }
-                Empty(free - before, cellWidth)
+                if (side == RailSide.START) Empty(free, cellWidth)
                 if (isLetterLast) letter()
             }
         }
@@ -231,15 +222,16 @@ private fun Letters(
 
 /** The space of that many [cells], one by one for the others to be in line to the pixel. */
 @Composable
-private fun RowScope.Empty(cells: Float, cellWidth: Dp) {
-    repeat(cells.toInt()) { Spacer(Modifier.share(1f, cellWidth)) }
-    val rest = cells % 1
-    if (rest > 0f) Spacer(Modifier.share(rest, cellWidth))
+private fun RowScope.Empty(cells: Int, cellWidth: Dp) {
+    repeat(cells) { Spacer(Modifier.share(cellWidth)) }
 }
 
 context(row: RowScope)
-private fun Modifier.share(cells: Float, cellWidth: Dp): Modifier =
-    with(row) { weight(cells, fill = false) }.width(cellWidth * cells)
+private fun Modifier.share(cellWidth: Dp): Modifier =
+    with(row) { weight(1f, fill = false) }.width(cellWidth)
+
+private val RailSide.alignment: Alignment.Horizontal
+    get() = if (this == RailSide.START) Alignment.Start else Alignment.End
 
 /** Enough for the icon, the name and the initial at the font size of the system. */
 @Composable
@@ -324,7 +316,7 @@ private fun Search(
                     color = MaterialTheme.colorScheme.onSurface,
                     onClick = { onOpen(app) },
                     onLongClick = { state.menuApp = app },
-                    place = catalog.preferences.listPlace
+                    side = catalog.preferences.listSide
                 )
             }
             if (found.isEmpty() && !asksForPrivateSpace && index != null && query.isNotBlank()) {
@@ -397,7 +389,7 @@ private fun SearchField(
     )
 }
 
-/** @param place Where the app stands in the row. At the end its icon is the last. */
+/** @param side Where the icon is, so that those of several rows are in line. */
 @Composable
 fun AppRow(
     app: App,
@@ -406,17 +398,17 @@ fun AppRow(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
-    place: Place = Place.START
+    side: RailSide = RailSide.START
 ) {
     Row(
         modifier
             .fillMaxWidth()
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(ROW_PADDING, ROW_GAP / 2),
-        horizontalArrangement = Arrangement.spacedBy(ICON_GAP, place.toAlignment()),
+        horizontalArrangement = Arrangement.spacedBy(ICON_GAP, side.alignment),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (place != Place.END) AppIcon(app, icons)
+        if (side == RailSide.START) AppIcon(app, icons)
         Text(
             app.name,
             Modifier.weight(1f, fill = false),
@@ -425,7 +417,7 @@ fun AppRow(
             maxLines = 1,
             style = MaterialTheme.typography.titleMedium.copy(shadow = shadowFor(color))
         )
-        if (place == Place.END) AppIcon(app, icons)
+        if (side == RailSide.END) AppIcon(app, icons)
     }
 }
 

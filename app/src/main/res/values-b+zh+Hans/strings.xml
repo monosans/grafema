@@ -259,6 +259,7 @@
     <string name="close">关闭</string>
     <string name="all_changes">GitHub 上的全部更改</string>
     <string name="news_whats_new">更新后，设置里会显示有哪些变化。</string>
+    <string name="news_list_side">如果应用列表靠右，图标现在会对齐成一列。</string>
     <string name="news_list_rows">可以选择应用列表中每行的应用数量以及靠哪一侧。</string>
     <string name="news_widget_moves">无论往哪个方向移动，微件都会平滑地滑到新位置。</string>
     <string name="news_widget_pages">微件占了好几页？长按其中一个即可移到下一页或上一页。</string>

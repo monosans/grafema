@@ -62,6 +62,14 @@ class PreferencesTest {
     }
 
     @Test
+    fun `the list that once stood in the middle goes back to the start`() = runBlocking {
+        val sides = listOf("START", "CENTER", "END").map {
+            read("""{"listPlace":"$it"}""").listSide
+        }
+        assertEquals(listOf(RailSide.START, RailSide.START, RailSide.END), sides)
+    }
+
+    @Test
     fun `the two sizes icons once had become one`() = runBlocking {
         fun sizes(list: Int?, grid: Int?) = """{"iconSizes":{"list":$list,"grid":$grid}}"""
         assertEquals(40, read(sizes(40, 64)).icon)

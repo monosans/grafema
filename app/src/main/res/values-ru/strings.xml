@@ -259,6 +259,7 @@
     <string name="close">Закрыть</string>
     <string name="all_changes">Все изменения на GitHub</string>
     <string name="news_whats_new">После обновления настройки теперь показывают, что изменилось.</string>
+    <string name="news_list_side">Если список приложений стоит справа, иконки в нём теперь идут ровной колонкой.</string>
     <string name="news_list_rows">В списке приложений можно выбрать, сколько их в ряду и к какому краю они прижаты.</string>
     <string name="news_widget_moves">Виджеты плавно переезжают на новое место, куда бы вы их ни двигали.</string>
     <string name="news_widget_pages">Виджеты заняли несколько страниц? Удерживайте виджет, чтобы перенести его на следующую или предыдущую.</string>

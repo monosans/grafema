@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- When the apps in the list stand on the right, their icons are in line and next to the letters, also with several apps in a row.
+- The app list no longer stands in the middle. There the icons weren't in line, and neither hand reached them better. If you chose it, the apps are on the left again.
+
 ## [0.4.0] - 2026-12-28
 
 - You choose how many apps are in a row in the app list, for upright and sideways, for a list and a grid. Until you do, Grafema picks what keeps the apps within reach, and the number is now the same under every letter.

@@ -114,11 +114,8 @@ private fun Contents(
         Segments(layouts, catalog.preferences.listLayout, launcher::setListLayout)
         Note(stringResource(R.string.list_layout_summary))
         ListRows(catalog, launcher)
-        PlaceChoices(
-            stringResource(R.string.list_place),
-            catalog.preferences.listPlace,
-            launcher::setListPlace
-        )
+        Header(stringResource(R.string.list_place))
+        Segments(sideNames(), catalog.preferences.listSide, launcher::setListSide)
         Note(stringResource(R.string.list_place_summary))
         Header(stringResource(R.string.rail))
         RailSides(catalog, launcher)
@@ -252,19 +249,20 @@ fun RailSideChoices(
     onChoose: (Set<RailSide>) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val both = RailSide.entries.toSet() to stringResource(R.string.rail_both)
+    val sides = sideNames().map { (side, name) -> setOf(side) to name } + both
+    Segments(sides, chosen.toSet(), onChoose, modifier)
+}
+
+/** In the order they are on the screen. */
+@Composable
+private fun sideNames(): List<Pair<RailSide, String>> {
     val left = stringResource(R.string.rail_left)
     val right = stringResource(R.string.rail_right)
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-    Segments(
-        // In the order they are on the screen.
-        listOf(
-            setOf(RailSide.START) to if (isLtr) left else right,
-            setOf(RailSide.END) to if (isLtr) right else left,
-            RailSide.entries.toSet() to stringResource(R.string.rail_both)
-        ),
-        chosen.toSet(),
-        onChoose,
-        modifier
+    return listOf(
+        RailSide.START to if (isLtr) left else right,
+        RailSide.END to if (isLtr) right else left
     )
 }
 
