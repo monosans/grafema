@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Qual é o seu alfabeto?</string>
+    <string name="intro_alphabet">Escolha um alfabeto</string>
     <string name="intro_alphabet_text">Cada app encontra seu lugar nele. Teste alguns e veja as letras mudarem.</string>
     <string name="intro_settings">Cores, ícones, grade e mais. Elas ficam na lista de apps como \"%1$s\".</string>
     <string name="intro_tips">É só isso que você precisa saber</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Adicionar um widget</string>
     <string name="apps">Apps</string>
     <string name="clock">Relógio</string>
+    <string name="clock_summary">Hora, data, tamanho e posição.</string>
     <string name="edit_home">Editar esta tela</string>
     <string name="home_screen">Tela inicial</string>
     <string name="layout_list">Lista</string>
     <string name="layout_grid">Grade</string>
+    <string name="layout_mixed">Misto</string>
     <string name="columns">Apps por linha</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Nomes abaixo dos ícones</string>
     <string name="place_center">Centro</string>
     <string name="place_top">Posição do relógio e dos widgets</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Normal</string>
     <string name="widget_gone">Widget indisponível</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Mantenha um widget pressionado na tela inicial para mudar o tamanho ou as configurações dele.</string>
+    <string name="widgets_summary">Mantenha um widget pressionado na tela inicial para redimensionar ou mover.</string>
     <string name="size_and_position">Tamanho e posição</string>
     <string name="width">Largura</string>
-    <string name="under_clock">Abaixo do relógio</string>
-    <string name="above_apps">Acima dos apps</string>
     <string name="widget_page">Página de widgets</string>
     <string name="to_widget_page">Mover para a página de widgets</string>
     <string name="to_home">Mover para a tela inicial</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Alfabeto, letras, apps modificados e ocultos.</string>
     <string name="alphabet">Alfabeto</string>
     <string name="alphabet_summary">Nomes escritos em outros alfabetos ficam na letra que você ouve. A lista tem os idiomas dos nomes dos seus apps.</string>
-    <string name="alphabet_automatic">Automático (%s)</string>
     <string name="every_word">Letras de cada palavra</string>
     <string name="every_word_summary">O app aparece em cada letra maiúscula que inicia uma palavra do nome: Receitas Fáceis no R e no F</string>
     <string name="list_layout">Apps sob uma letra</string>
-    <string name="list_layout_summary">Vale também nas pastas. \"Auto\" é uma lista, e uma grade quando há muitos apps.</string>
+    <string name="list_layout_summary">Vale também nas pastas. \"Misto\" é uma lista, e uma grade quando há muitos apps.</string>
     <string name="rail">Letras na borda</string>
     <string name="rail_left">Esquerda</string>
     <string name="rail_right">Direita</string>
     <string name="rail_both">Ambos</string>
     <string name="alphabet_left">Alfabeto à esquerda</string>
     <string name="alphabet_right">Alfabeto à direita</string>
-    <string name="alphabet_same">O mesmo</string>
     <string name="rail_height_summary">Quanto mais curta a faixa, mais fácil o polegar alcança cada letra.</string>
     <string name="rail_position">Posição</string>
     <string name="rail_position_summary">Da parte de baixo da tela até o topo.</string>
     <string name="recommended">Recomendado</string>
     <string name="icons">Ícones</string>
+    <string name="icons_page_summary">Formato, tamanho, pacotes de ícones e pontos de notificação.</string>
     <string name="icons_own">Ícones originais dos apps</string>
     <string name="icons_themed">Nas cores do tema</string>
     <string name="icons_summary">Os pacotes de ícones que você instalar de qualquer loja aparecem aqui.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Sua própria cor</string>
     <string name="no_colors">Preto, branco e cinza</string>
     <string name="look">Aparência</string>
-    <string name="look_summary">Cores, ícones e pontos de notificação.</string>
+    <string name="look_summary">Tema e cores.</string>
     <string name="black">Fundo totalmente preto</string>
     <string name="black_summary">No tema escuro. Economiza bateria em telas OLED.</string>
     <string name="rotate">Girar a tela inicial</string>

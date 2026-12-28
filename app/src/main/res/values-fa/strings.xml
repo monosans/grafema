@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">الفبای شما کدام است؟</string>
+    <string name="intro_alphabet">یک الفبا انتخاب کنید</string>
     <string name="intro_alphabet_text">هر برنامه جای خودش را در آن پیدا می‌کند. چند الفبا را امتحان کنید و ببینید حرف‌ها چطور تغییر می‌کنند.</string>
     <string name="intro_settings">رنگ‌ها، نمادها، شبکه و موارد دیگر. در فهرست برنامه‌ها با نام «%1$s» پیدایشان می‌کنید.</string>
     <string name="intro_tips">همین‌ها را بدانید کافی است</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">افزودن ابزاره</string>
     <string name="apps">برنامه‌ها</string>
     <string name="clock">ساعت</string>
+    <string name="clock_summary">زمان، تاریخ، اندازه و موقعیت.</string>
     <string name="edit_home">ویرایش این صفحه</string>
     <string name="home_screen">صفحه اصلی</string>
     <string name="layout_list">فهرست</string>
     <string name="layout_grid">شبکه</string>
+    <string name="layout_mixed">ترکیبی</string>
     <string name="columns">برنامه‌ها در هر ردیف</string>
-    <string name="columns_auto">خودکار</string>
     <string name="grid_names">نام زیر نمادها</string>
     <string name="place_center">وسط</string>
     <string name="place_top">جای ساعت و ابزاره‌ها</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">متوسط</string>
     <string name="widget_gone">ابزاره دردسترس نیست</string>
     <string name="widgets">ابزاره‌ها</string>
-    <string name="widgets_summary">برای تغییر اندازه یا تنظیمات ابزاره، آن را در صفحه اصلی لمس کنید و نگه دارید.</string>
+    <string name="widgets_summary">برای تغییر اندازه یا جابه‌جایی ابزاره، آن را در صفحه اصلی لمس کنید و نگه دارید.</string>
     <string name="size_and_position">اندازه و موقعیت</string>
     <string name="width">عرض</string>
-    <string name="under_clock">زیر ساعت</string>
-    <string name="above_apps">بالای برنامه‌ها</string>
     <string name="widget_page">صفحه ابزاره‌ها</string>
     <string name="to_widget_page">انتقال به صفحه ابزاره‌ها</string>
     <string name="to_home">انتقال به صفحه اصلی</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">الفبا، حرف‌ها، برنامه‌های تغییریافته و پنهان.</string>
     <string name="alphabet">الفبا</string>
     <string name="alphabet_summary">نام‌هایی که به خط دیگری نوشته شده‌اند، زیر حرف هم‌صدایشان می‌آیند. زبان‌های نام برنامه‌های شما در این فهرست آمده‌اند.</string>
-    <string name="alphabet_automatic">خودکار (%s)</string>
     <string name="every_word">حرف اول همه کلمه‌ها</string>
     <string name="every_word_summary">برنامه زیر هر حرفی می‌آید که کلمه‌هایش با آن شروع می‌شوند: «نقشه شهر» هم زیر ن و هم زیر ش</string>
     <string name="list_layout">برنامه‌های زیر حرف</string>
-    <string name="list_layout_summary">در پوشه‌ها هم کار می‌کند. «خودکار» یعنی فهرست، و وقتی برنامه‌ها زیاد باشند شبکه.</string>
+    <string name="list_layout_summary">در پوشه‌ها هم کار می‌کند. «ترکیبی» یعنی فهرست، و وقتی برنامه‌ها زیاد باشند شبکه.</string>
     <string name="rail">حرف‌های کنار صفحه</string>
     <string name="rail_left">چپ</string>
     <string name="rail_right">راست</string>
     <string name="rail_both">هر دو</string>
     <string name="alphabet_left">الفبای سمت چپ</string>
     <string name="alphabet_right">الفبای سمت راست</string>
-    <string name="alphabet_same">همان</string>
     <string name="rail_height_summary">هرچه نوار کوتاه‌تر باشد، شست راحت‌تر به همهٔ حرف‌ها می‌رسد.</string>
     <string name="rail_position">موقعیت</string>
     <string name="rail_position_summary">از پایین صفحه تا بالای آن.</string>
     <string name="recommended">پیشنهادی</string>
     <string name="icons">نمادها</string>
+    <string name="icons_page_summary">شکل، اندازه، بسته‌های نماد و نقطه‌های اعلان.</string>
     <string name="icons_own">نماد خود برنامه‌ها</string>
     <string name="icons_themed">به رنگ‌های زمینه</string>
     <string name="icons_summary">بسته‌های نمادی که از هر فروشگاهی نصب کنید، اینجا نشان داده می‌شوند.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">رنگ دلخواه</string>
     <string name="no_colors">سیاه، سفید، و خاکستری</string>
     <string name="look">ظاهر</string>
-    <string name="look_summary">رنگ‌ها، نمادها و نقطه‌های اعلان.</string>
+    <string name="look_summary">زمینه و رنگ‌ها.</string>
     <string name="black">پس‌زمینه کاملاً سیاه</string>
     <string name="black_summary">در زمینه تاریک. در صفحه‌نمایش‌های OLED باتری کمتری مصرف می‌کند.</string>
     <string name="rotate">چرخش صفحه اصلی</string>

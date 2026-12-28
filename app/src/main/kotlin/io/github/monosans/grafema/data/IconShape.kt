@@ -17,7 +17,7 @@ import androidx.graphics.shapes.toPath
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 enum class IconShape(private val outline: () -> Path) {
-    SYSTEM({ AdaptiveIconDrawable(null, null).iconMask }),
+    SYSTEM({ AdaptiveIconDrawable(null, null).iconMask.filled() }),
     CIRCLE({ MaterialShapes.Circle.outline() }),
     SQUARE({ MaterialShapes.Square.outline() }),
     SQUIRCLE({
@@ -57,8 +57,13 @@ enum class IconShape(private val outline: () -> Path) {
     }
 }
 
-/** On a Pixel they reach the edges of the icon, while Material leaves some space around a few. */
-private fun RoundedPolygon.outline() = toPath().apply {
+private fun RoundedPolygon.outline() = toPath().filled()
+
+/**
+ * As on a Pixel, where every shape reaches the edges of the icon. Material leaves some space around
+ * a few, and so may the maker of the phone, whose icons would come out smaller than the others.
+ */
+fun Path.filled(): Path = apply {
     val bounds = RectF()
     computeBounds(bounds, true)
     val icon = RectF(0f, 0f, IconShape.SIZE, IconShape.SIZE)

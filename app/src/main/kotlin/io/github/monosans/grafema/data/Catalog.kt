@@ -3,6 +3,7 @@ package io.github.monosans.grafema.data
 import io.github.monosans.grafema.letters.LetterIndex
 import io.github.monosans.grafema.letters.defaultLanguage
 import io.github.monosans.grafema.letters.languagesOf
+import io.github.monosans.grafema.letters.phoneLanguage
 import io.github.monosans.grafema.letters.wordsOf
 import java.util.Locale
 
@@ -17,7 +18,7 @@ class Section(val letter: String, val apps: List<App>)
  * Everything the screens show, worked out from the installed apps and the preferences.
  *
  * @property languages Languages of the app names, which the alphabet can be chosen from.
- * @property automaticLanguage The one used until the user chooses.
+ * @property alphabet The one the letters come from.
  * @property apps All apps but the hidden ones, and the folders, by name.
  * @property hidden The hidden ones, by name.
  * @property privateSpace That of the phone, whether or not the user wants it here.
@@ -29,7 +30,7 @@ class Section(val letter: String, val apps: List<App>)
 class Catalog(
     val preferences: Preferences,
     val languages: List<Locale>,
-    val automaticLanguage: Locale,
+    val alphabet: Locale,
     val indexes: List<LetterIndex>,
     val apps: List<App>,
     val hidden: List<App>,
@@ -59,8 +60,14 @@ fun buildCatalog(
     indexOf: (Locale) -> LetterIndex
 ): Catalog {
     val languages = languagesOf(installed.map { it.label }, systemLocales)
-    val automatic = defaultLanguage(languages, systemLocales)
-    val index = indexOf(preferences.language?.let(::localeOf) ?: automatic)
+    val alphabet =
+        preferences.language?.let(::localeOf)
+            ?: if (preferences.introduced) {
+                phoneLanguage(languages, systemLocales)
+            } else {
+                defaultLanguage(languages)
+            }
+    val index = indexOf(alphabet)
     val second =
         preferences.secondLanguage
             ?.takeIf { preferences.sides.size > 1 }
@@ -96,7 +103,7 @@ fun buildCatalog(
     return Catalog(
         preferences = preferences,
         languages = languages,
-        automaticLanguage = automatic,
+        alphabet = alphabet,
         indexes = listOfNotNull(index, second),
         apps = apps,
         hidden = hidden,

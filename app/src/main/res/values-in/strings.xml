@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Alfabet mana yang Anda pakai?</string>
+    <string name="intro_alphabet">Pilih alfabet</string>
     <string name="intro_alphabet_text">Setiap aplikasi punya tempat di dalamnya. Coba satu per satu dan lihat hurufnya berubah.</string>
     <string name="intro_settings">Warna, ikon, kisi, dan lainnya. Temukan di daftar aplikasi dengan nama \"%1$s\".</string>
     <string name="intro_tips">Itu saja yang perlu diketahui</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Tambahkan widget</string>
     <string name="apps">Aplikasi</string>
     <string name="clock">Jam</string>
+    <string name="clock_summary">Waktu, tanggal, ukuran, dan posisi.</string>
     <string name="edit_home">Edit layar ini</string>
     <string name="home_screen">Layar utama</string>
     <string name="layout_list">Daftar</string>
     <string name="layout_grid">Kisi</string>
+    <string name="layout_mixed">Campuran</string>
     <string name="columns">Aplikasi per baris</string>
-    <string name="columns_auto">Otomatis</string>
     <string name="grid_names">Nama di bawah ikon</string>
     <string name="place_center">Tengah</string>
     <string name="place_top">Posisi jam dan widget</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Sedang</string>
     <string name="widget_gone">Widget tidak tersedia</string>
     <string name="widgets">Widget</string>
-    <string name="widgets_summary">Sentuh lama widget di layar utama untuk mengubah ukuran atau setelannya.</string>
+    <string name="widgets_summary">Sentuh lama widget di layar utama untuk mengubah ukuran atau memindahkannya.</string>
     <string name="size_and_position">Ukuran dan posisi</string>
     <string name="width">Lebar</string>
-    <string name="under_clock">Di bawah jam</string>
-    <string name="above_apps">Di atas aplikasi</string>
     <string name="widget_page">Halaman widget</string>
     <string name="to_widget_page">Pindahkan ke halaman widget</string>
     <string name="to_home">Pindahkan ke layar utama</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Alfabet, huruf, serta aplikasi yang diubah dan tersembunyi.</string>
     <string name="alphabet">Alfabet</string>
     <string name="alphabet_summary">Nama dalam aksara lain masuk ke huruf yang bunyinya sama. Daftar ini berisi bahasa yang dipakai pada nama aplikasi Anda.</string>
-    <string name="alphabet_automatic">Otomatis (%s)</string>
     <string name="every_word">Huruf dari setiap kata</string>
     <string name="every_word_summary">Aplikasi muncul di setiap huruf kapital yang mengawali kata dalam namanya: Peta Kota ada di P dan K</string>
     <string name="list_layout">Aplikasi di bawah huruf</string>
-    <string name="list_layout_summary">Berlaku juga di folder. \"Otomatis\" berupa daftar, dan kisi saat aplikasi banyak.</string>
+    <string name="list_layout_summary">Berlaku juga di folder. \"Campuran\" berupa daftar, dan kisi saat aplikasi banyak.</string>
     <string name="rail">Huruf di tepi layar</string>
     <string name="rail_left">Kiri</string>
     <string name="rail_right">Kanan</string>
     <string name="rail_both">Keduanya</string>
     <string name="alphabet_left">Alfabet di kiri</string>
     <string name="alphabet_right">Alfabet di kanan</string>
-    <string name="alphabet_same">Sama</string>
     <string name="rail_height_summary">Makin pendek deretannya, makin mudah ibu jari menjangkau setiap huruf.</string>
     <string name="rail_position">Posisi</string>
     <string name="rail_position_summary">Dari bagian bawah layar hingga ke atas.</string>
     <string name="recommended">Disarankan</string>
     <string name="icons">Ikon</string>
+    <string name="icons_page_summary">Bentuk, ukuran, paket ikon, dan titik notifikasi.</string>
     <string name="icons_own">Ikon asli aplikasi</string>
     <string name="icons_themed">Dengan warna tema</string>
     <string name="icons_summary">Paket ikon yang Anda instal dari toko mana pun muncul di sini.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Warna sendiri</string>
     <string name="no_colors">Hitam, putih, dan abu-abu</string>
     <string name="look">Tampilan</string>
-    <string name="look_summary">Warna, ikon, dan titik notifikasi.</string>
+    <string name="look_summary">Tema dan warna.</string>
     <string name="black">Latar belakang hitam pekat</string>
     <string name="black_summary">Dalam tema gelap. Menghemat daya di layar OLED.</string>
     <string name="rotate">Putar layar utama</string>

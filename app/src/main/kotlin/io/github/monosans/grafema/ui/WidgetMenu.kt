@@ -57,8 +57,7 @@ fun WidgetMenu(catalog: Catalog, launcher: Launcher, state: HomeState, finger: F
         }
         if (remember(widget.id) { launcher.widgets.sizesOf(widget.id) }?.isFixed == false) {
             FingerMenuItem(R.string.size_and_position, R.drawable.ic_resize) {
-                state.isResizing =
-                    true
+                state.isResizing = true
             }
         }
         val (neighbors, places) = placesOf(widget, catalog, state)
@@ -68,7 +67,7 @@ fun WidgetMenu(catalog: Catalog, launcher: Launcher, state: HomeState, finger: F
             val other = neighbors.getOrNull(position + step)
             if (other == null) {
                 // From the clock to the apps and back they all go together.
-                if (!isAside && isLow == step < 0) {
+                if (!isAside && isLow == step < 0 && state.hasSpareHeight) {
                     MoveItem(if (isLow) R.string.move_up else R.string.move_down) {
                         launcher.setWidgetsLow(!isLow)
                         state.closeWidgetMenu()
@@ -118,9 +117,9 @@ private fun MoveItem(@StringRes direction: Int, onClick: () -> Unit) {
 /** The widgets around [widget], itself included, and how they stand. */
 fun placesOf(widget: Widget, catalog: Catalog, state: HomeState): Pair<List<Widget>, WidgetPlaces> =
     if (widget.isAside) {
-        catalog.preferences.asideWidgets to state.asideColumns
+        catalog.preferences.asideWidgets to state.asideWidgets.places
     } else {
-        catalog.preferences.homeWidgets to state.widgetPages
+        catalog.preferences.homeWidgets to state.homeWidgets.places
     }
 
 /** Where the widget at [position] goes a [step] on: the next one may stand to the side. */

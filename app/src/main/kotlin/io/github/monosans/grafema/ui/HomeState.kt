@@ -4,7 +4,6 @@ import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -28,6 +27,17 @@ class OpenFolder(val key: String, val isEditing: Boolean = false)
 
 /** @property end The openness of the list to go to, at first at the [speed] the finger had. */
 class Settling(val end: Float, val speed: Float)
+
+/** One of the two places for widgets. */
+@Stable
+class WidgetArea {
+    /** How high one can be there. */
+    var room by mutableStateOf(0.dp)
+
+    var places by mutableStateOf<WidgetPlaces>(emptyList())
+
+    val scroll = ScrollState(0)
+}
 
 /** What is open on top of the home screen. */
 @Stable
@@ -87,18 +97,7 @@ class HomeState {
     var homePresses by mutableIntStateOf(0)
         private set
 
-    /** Whether there are widgets on the page beside the home screen. */
-    var hasAside by mutableStateOf(false)
-
-    /** The home screen and the page beside it. That one is there until it is out of sight. */
-    val pager: PagerState = PagerState { if (hasAside || isLeavingAside) 2 else 1 }
-
-    private val isLeavingAside get() = isAside || pager.isScrollInProgress
-
-    /** Whether the user has turned to the page beside the home screen. */
-    val isAside get() = pager.currentPage > 0
-
-    val asideScroll = ScrollState(0)
+    val pages = HomePages()
 
     /** The key of the app on the home screen that is being moved. */
     var moving by mutableStateOf<String?>(null)
@@ -122,17 +121,14 @@ class HomeState {
     /** Where the widget is whose menu is open. */
     var widgetBounds by mutableStateOf<Rect?>(null)
 
-    /** How high a widget can be before the apps have too little space left. */
-    var widgetRoom by mutableStateOf(0.dp)
+    /** The widgets on the home screen. */
+    val homeWidgets = WidgetArea()
 
-    /** How the widgets on the home screen stand. */
-    var widgetPages by mutableStateOf<WidgetPlaces>(emptyList())
+    /** The widgets on the page beside it. */
+    val asideWidgets = WidgetArea()
 
-    /** As much as fits on the screen beside the home screen. */
-    var asideRoom by mutableStateOf(0.dp)
-
-    /** How the widgets there stand, in columns instead of pages. */
-    var asideColumns by mutableStateOf<WidgetPlaces>(emptyList())
+    /** Whether the widgets on the home screen have space to go down to the apps. */
+    var hasSpareHeight by mutableStateOf(false)
 
     /** Whether the private space is open. */
     var privateSpaceOpen by mutableStateOf(false)
@@ -293,7 +289,7 @@ class HomeState {
     /** What the home button does. */
     fun startOver(animated: Boolean) {
         // Nobody sees the page turn behind the list or another app.
-        if (!animated || openness > 0f) pager.requestScrollToPage(0)
+        if (!animated || openness > 0f) pages.jumpTo(0)
         goHome(animated)
         if (animated) homePresses++
     }
@@ -301,7 +297,7 @@ class HomeState {
     fun goBack() {
         when {
             query != null && isSearchOverList -> query = null
-            isAside && !listOpen -> homePresses++
+            pages.isAside && !listOpen -> homePresses++
             else -> goHome()
         }
     }

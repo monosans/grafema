@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Sizin alfabeniz hangisi?</string>
+    <string name="intro_alphabet">Bir alfabe seçin</string>
     <string name="intro_alphabet_text">Her uygulama bu alfabede yerini bulur. Birkaçını deneyin, harflerin nasıl değiştiğini görün.</string>
     <string name="intro_settings">Renkler, simgeler, ızgara ve daha fazlası. Uygulama listesinde \"%1$s\" adıyla bulabilirsiniz.</string>
     <string name="intro_tips">Bilmeniz gereken her şey bu</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Widget ekle</string>
     <string name="apps">Uygulamalar</string>
     <string name="clock">Saat</string>
+    <string name="clock_summary">Saat, tarih, boyut ve konum.</string>
     <string name="edit_home">Bu ekranı düzenle</string>
     <string name="home_screen">Ana ekran</string>
     <string name="layout_list">Liste</string>
     <string name="layout_grid">Izgara</string>
+    <string name="layout_mixed">Karma</string>
     <string name="columns">Satırdaki uygulamalar</string>
-    <string name="columns_auto">Oto</string>
     <string name="grid_names">Simgelerin altında adlar</string>
     <string name="place_center">Ortada</string>
     <string name="place_top">Saat ve widget konumu</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Orta</string>
     <string name="widget_gone">Kullanılamayan widget</string>
     <string name="widgets">Widget\'lar</string>
-    <string name="widgets_summary">Boyutunu veya ayarlarını değiştirmek için ana ekrandaki widget\'a dokunup basılı tutun.</string>
+    <string name="widgets_summary">Yeniden boyutlandırmak veya taşımak için ana ekrandaki widget\'a dokunup basılı tutun.</string>
     <string name="size_and_position">Boyut ve konum</string>
     <string name="width">Genişlik</string>
-    <string name="under_clock">Saatin altında</string>
-    <string name="above_apps">Uygulamaların üstünde</string>
     <string name="widget_page">Widget sayfası</string>
     <string name="to_widget_page">Widget sayfasına taşı</string>
     <string name="to_home">Ana ekrana taşı</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Alfabe, harfler, değiştirilen ve gizli uygulamalar.</string>
     <string name="alphabet">Alfabe</string>
     <string name="alphabet_summary">Başka yazı sistemlerindeki adlar, okunuşlarına uyan harfin altında yer alır. Listede, uygulamalarınızın adlarında kullanılan diller bulunur.</string>
-    <string name="alphabet_automatic">Otomatik (%s)</string>
     <string name="every_word">Tüm kelimelerin baş harfleri</string>
     <string name="every_word_summary">Uygulama, adındaki kelimelerin başladığı her büyük harfin altında yer alır: Hava Durumu hem H hem de D altında</string>
     <string name="list_layout">Harfin altındaki uygulamalar</string>
-    <string name="list_layout_summary">Klasörlerde de geçerli. \"Oto\" bir listedir, uygulama çoksa ızgara olur.</string>
+    <string name="list_layout_summary">Klasörlerde de geçerli. \"Karma\" bir listedir, uygulama çoksa ızgara olur.</string>
     <string name="rail">Kenardaki harfler</string>
     <string name="rail_left">Solda</string>
     <string name="rail_right">Sağda</string>
     <string name="rail_both">İki yanda</string>
     <string name="alphabet_left">Soldaki alfabe</string>
     <string name="alphabet_right">Sağdaki alfabe</string>
-    <string name="alphabet_same">Aynısı</string>
     <string name="rail_height_summary">Şerit ne kadar kısa olursa başparmak her harfe o kadar kolay ulaşır.</string>
     <string name="rail_position">Konum</string>
     <string name="rail_position_summary">Ekranın altından üstüne kadar.</string>
     <string name="recommended">Önerilen</string>
     <string name="icons">Simgeler</string>
+    <string name="icons_page_summary">Şekil, boyut, simge paketleri ve bildirim noktaları.</string>
     <string name="icons_own">Uygulamaların kendi simgeleri</string>
     <string name="icons_themed">Tema renklerinde</string>
     <string name="icons_summary">Herhangi bir mağazadan yüklediğiniz simge paketleri burada görünür.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Kendi renginiz</string>
     <string name="no_colors">Siyah, beyaz ve gri</string>
     <string name="look">Görünüm</string>
-    <string name="look_summary">Renkler, simgeler ve bildirim noktaları.</string>
+    <string name="look_summary">Tema ve renkler.</string>
     <string name="black">Tam siyah arka plan</string>
     <string name="black_summary">Koyu temada. OLED ekranlarda pil tasarrufu sağlar.</string>
     <string name="rotate">Ana ekranı döndür</string>

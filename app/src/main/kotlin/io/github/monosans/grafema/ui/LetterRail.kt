@@ -334,7 +334,9 @@ class RailCells(private val count: Int, total: Float, density: Density) {
 }
 
 val RAIL_WIDTH = 48.dp
-private val LOW_WINDOW = 480.dp
+
+/** A phone on its side is lower. */
+val LOW_WINDOW = 480.dp
 
 /** About 10 cm, the search and the navigation bar below the letters included. */
 private val THUMB_REACH = 640.dp

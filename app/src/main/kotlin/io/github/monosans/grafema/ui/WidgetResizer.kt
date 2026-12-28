@@ -79,7 +79,7 @@ fun WidgetResizer(
         val columns = sizes.columnsOf(widget)
         val rows = sizes.rowsOf(widget)
         // More than fits would change nothing, but one that is too high already can get lower.
-        val room = if (widget.isAside) state.asideRoom else state.widgetRoom
+        val room = (if (widget.isAside) state.asideWidgets else state.homeWidgets).room
         val rowChoices = sizes.rows.choices.run {
             first..maxOf(WidgetSizes.rowsIn(room.value), rows).coerceIn(this)
         }
@@ -98,7 +98,11 @@ fun WidgetResizer(
             }
         ) {
             state.widgetBounds?.let { bounds ->
-                val isLow = !widget.isAside && catalog.preferences.widgetsLow
+                // They grow away from the edge they stand at, the same way for the whole drag.
+                val isLow =
+                    remember(widget.id) {
+                        !widget.isAside && catalog.preferences.widgetsLow && state.hasSpareHeight
+                    }
                 Frame(bounds, color) { frame ->
                     if (sizes.columns.hasChoice) {
                         val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr

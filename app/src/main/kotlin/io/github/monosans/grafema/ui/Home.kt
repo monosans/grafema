@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -53,7 +52,6 @@ import io.github.monosans.grafema.data.HomePlace
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.isTablet
-import kotlin.math.abs
 
 /** The home screen and, if the user has put widgets there, the page beside it. */
 @Composable
@@ -72,15 +70,15 @@ fun Home(
     LaunchedEffect(mover == null) { if (mover == null) state.moving = null }
     val preferences = catalog.preferences
     val hasAside = preferences.asideWidgets.isNotEmpty()
-    SideEffect { state.hasAside = hasAside }
-    val pager = state.pager
+    val pages = state.pages
+    SideEffect { pages.hasAside = hasAside }
     val movedAside = preferences.widgets.find { it.id == state.movedWidget }?.isAside
     LaunchedEffect(state.movedWidget, movedAside) {
-        if (movedAside != null) pager.animateScrollToPage(if (movedAside) 1 else 0)
+        if (movedAside != null) pages.turnTo(if (movedAside) 1 else 0)
     }
     val firstPresses = remember { state.homePresses }
     LaunchedEffect(state.homePresses, hasAside) {
-        if (state.homePresses != firstPresses || !hasAside) pager.animateScrollToPage(0)
+        if (state.homePresses != firstPresses || !hasAside) pages.turnTo(0)
     }
     Box(
         modifier
@@ -95,29 +93,26 @@ fun Home(
             }.pullsList(pull)
     ) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(screenInsets.only(Vertical))) {
-            val hasPages = pager.pageCount > 1
+            val hasPages = pages.areTwo
             if (hasPages) {
-                PageDots(pager, color, Modifier.align(CenterHorizontally), isReversed = true)
+                PageDots(
+                    count = 2,
+                    color = color,
+                    distanceOf = pages::distanceOf,
+                    onTurn = { pages.turnTo(if (pages.isAside) 0 else 1) },
+                    modifier = Modifier.align(CenterHorizontally)
+                )
             }
-            HorizontalPager(
-                state = pager,
-                modifier = Modifier.weight(1f),
-                // Its widgets take too long to make while a finger turns the page.
-                beyondViewportPageCount = 1,
+            val area =
+                Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(screenInsets.only(Horizontal))
+                    .padding(edges.padding)
+            HomePager(
+                pages = pages,
                 // One page would still take a finger that goes up a little aslant.
-                userScrollEnabled = hasPages && mover == null,
-                // Where phones have what is there to look at, away from everything to open.
-                reverseLayout = true
-            ) { page ->
-                val area =
-                    Modifier
-                        .fillMaxSize()
-                        .graphicsLayer {
-                            // On its way it goes under the letters.
-                            alpha = 1f - abs(pager.getOffsetDistanceInPages(page)).coerceAtMost(1f)
-                        }.windowInsetsPadding(screenInsets.only(Horizontal))
-                        .padding(edges.padding)
-                if (page == 0) {
+                enabled = hasPages && mover == null,
+                home = {
                     HomePage(
                         catalog = catalog,
                         launcher = launcher,
@@ -129,10 +124,20 @@ fun Home(
                         clockSpace = if (hasPages) CLOCK_SPACE - DOTS_HEIGHT else CLOCK_SPACE,
                         modifier = area
                     )
-                } else {
-                    AsidePage(catalog, launcher.widgets, state, color, area.goesUp(state))
-                }
-            }
+                },
+                aside = {
+                    WidgetBoard(
+                        catalog = catalog,
+                        widgets = launcher.widgets,
+                        shown = preferences.asideWidgets,
+                        area = state.asideWidgets,
+                        state = state,
+                        color = color,
+                        modifier = area.goesUp(state)
+                    )
+                },
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
@@ -204,6 +209,32 @@ private fun HomePage(
                 }
             }
         }
+    val header =
+        @Composable {
+            Column(horizontalAlignment = topAlignment) {
+                CrashNotice(
+                    launcher.crashes,
+                    Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
+                )
+                GesturesNotice(
+                    preferences = catalog.preferences,
+                    state = state,
+                    onButtonsHidden = launcher::setButtonsHidden,
+                    modifier = Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
+                )
+                HomeClock(
+                    clock = catalog.preferences.clock,
+                    color = color,
+                    // The widgets of a phone need all of the width.
+                    modifier =
+                        (if (isTopCentered && !isTablet) centering else Modifier)
+                            .padding(SIDE_PADDING, clockSpace, SIDE_PADDING, 24.dp),
+                    alignment = topAlignment,
+                    // A full screen may have no other spot to hold.
+                    onHold = { state.menuOpen = true }.takeIf { mover == null }
+                )
+            }
+        }
     // How far the widgets are on the way from the clock to the apps.
     val lowness by animateFloatAsState(if (catalog.preferences.widgetsLow) 1f else 0f)
     val top =
@@ -213,29 +244,7 @@ private fun HomePage(
                 Arrangement.SpaceBetween,
                 topAlignment
             ) {
-                Column(horizontalAlignment = topAlignment) {
-                    CrashNotice(
-                        launcher.crashes,
-                        Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
-                    )
-                    GesturesNotice(
-                        preferences = catalog.preferences,
-                        state = state,
-                        onButtonsHidden = launcher::setButtonsHidden,
-                        modifier = Modifier.widthIn(max = MAX_ROW).padding(12.dp, 8.dp)
-                    )
-                    HomeClock(
-                        clock = catalog.preferences.clock,
-                        color = color,
-                        // The widgets of a phone need all of the width.
-                        modifier =
-                            (if (isTopCentered && !isTablet) centering else Modifier)
-                                .padding(SIDE_PADDING, clockSpace, SIDE_PADDING, 24.dp),
-                        alignment = topAlignment,
-                        // A full screen may have no other spot to hold.
-                        onHold = { state.menuOpen = true }.takeIf { mover == null }
-                    )
-                }
+                header()
                 // The arrows need their space.
                 if (mover == null) {
                     WidgetPages(
@@ -250,6 +259,25 @@ private fun HomePage(
                 }
             }
         }
+    if (widgets.isNotEmpty() && catalog.favorites.isEmpty()) {
+        WidgetBoard(
+            catalog = catalog,
+            widgets = launcher.widgets,
+            shown = widgets,
+            area = state.homeWidgets,
+            state = state,
+            color = color,
+            modifier =
+                modifier
+                    .goesUp(state)
+                    .then(if (isTopCentered && isTablet) centering else Modifier),
+            columnPlace = layout.top,
+            rowPlace = layout.top,
+            lowness = lowness,
+            header = header
+        )
+        return
+    }
     BoxWithConstraints(modifier) {
         val height = maxHeight
         if (layout.isSideBySide) {

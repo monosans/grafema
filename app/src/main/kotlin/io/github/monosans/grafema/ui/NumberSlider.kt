@@ -76,7 +76,6 @@ val SliderState.number: Int get() = value.roundToInt()
  *
  * @param state From [rememberSliderState], for a preview of what is under the finger.
  * @param onSlide Gets every value under the finger on the way to the chosen one.
- * @param preview What the number comes to.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -92,13 +91,11 @@ fun NumberSlider(
     shape: Shape = MaterialTheme.shapes.large,
     interactions: MutableInteractionSource = remember { MutableInteractionSource() },
     enabled: Boolean = true,
-    onSlide: (Int) -> Unit = {},
-    preview: @Composable () -> Unit = {}
+    onSlide: (Int) -> Unit = {}
 ) {
     val focus = LocalFocusManager.current
     Surface(modifier, shape, MaterialTheme.colorScheme.surfaceBright) {
         Column(Modifier.fillMaxWidth().padding(16.dp, 12.dp)) {
-            preview()
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically

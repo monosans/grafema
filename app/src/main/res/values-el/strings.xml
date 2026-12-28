@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Ποιο είναι το αλφάβητό σας;</string>
+    <string name="intro_alphabet">Επιλέξτε αλφάβητο</string>
     <string name="intro_alphabet_text">Κάθε εφαρμογή βρίσκει τη θέση της σε αυτό. Δοκιμάστε μερικά και δείτε πώς αλλάζουν τα γράμματα.</string>
     <string name="intro_settings">Χρώματα, εικονίδια, πλέγμα και άλλα. Θα τις βρείτε στη λίστα εφαρμογών ως «%1$s».</string>
     <string name="intro_tips">Δεν χρειάζεται να ξέρετε τίποτε άλλο</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Προσθήκη γραφικού στοιχείου</string>
     <string name="apps">Εφαρμογές</string>
     <string name="clock">Ρολόι</string>
+    <string name="clock_summary">Ώρα, ημερομηνία, μέγεθος και θέση.</string>
     <string name="edit_home">Επεξεργασία αυτής της οθόνης</string>
     <string name="home_screen">Αρχική οθόνη</string>
     <string name="layout_list">Λίστα</string>
     <string name="layout_grid">Πλέγμα</string>
+    <string name="layout_mixed">Μικτή</string>
     <string name="columns">Εφαρμογές ανά σειρά</string>
-    <string name="columns_auto">Αυτόματα</string>
     <string name="grid_names">Ονόματα κάτω από τα εικονίδια</string>
     <string name="place_center">Κέντρο</string>
     <string name="place_top">Θέση ρολογιού και γραφικών στοιχείων</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Μεσαίο</string>
     <string name="widget_gone">Μη διαθέσιμο γραφικό στοιχείο</string>
     <string name="widgets">Γραφικά στοιχεία</string>
-    <string name="widgets_summary">Πατήστε παρατεταμένα ένα γραφικό στοιχείο στην αρχική οθόνη για να αλλάξετε το μέγεθος ή τις ρυθμίσεις του.</string>
+    <string name="widgets_summary">Πατήστε παρατεταμένα ένα γραφικό στοιχείο στην αρχική οθόνη για να αλλάξετε το μέγεθός του ή να το μετακινήσετε.</string>
     <string name="size_and_position">Μέγεθος και θέση</string>
     <string name="width">Πλάτος</string>
-    <string name="under_clock">Κάτω από το ρολόι</string>
-    <string name="above_apps">Πάνω από τις εφαρμογές</string>
     <string name="widget_page">Σελίδα γραφικών στοιχείων</string>
     <string name="to_widget_page">Μετακίνηση στη σελίδα γραφικών στοιχείων</string>
     <string name="to_home">Μετακίνηση στην αρχική οθόνη</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Αλφάβητο, γράμματα, αλλαγμένες και κρυφές εφαρμογές.</string>
     <string name="alphabet">Αλφάβητο</string>
     <string name="alphabet_summary">Τα ονόματα σε άλλες γραφές μπαίνουν στο γράμμα που ταιριάζει στον ήχο τους. Η λίστα έχει τις γλώσσες στις οποίες είναι τα ονόματα των εφαρμογών σας.</string>
-    <string name="alphabet_automatic">Αυτόματα (%s)</string>
     <string name="every_word">Αρχικά όλων των λέξεων</string>
     <string name="every_word_summary">Η εφαρμογή εμφανίζεται σε κάθε κεφαλαίο γράμμα με το οποίο αρχίζουν οι λέξεις της: Χάρτες Πόλης και στο Χ και στο Π</string>
     <string name="list_layout">Εφαρμογές κάτω από ένα γράμμα</string>
-    <string name="list_layout_summary">Ισχύει και στους φακέλους. Το «Αυτόματα» είναι λίστα και, όταν οι εφαρμογές είναι πολλές, πλέγμα.</string>
+    <string name="list_layout_summary">Ισχύει και στους φακέλους. Το «Μικτή» είναι λίστα και, όταν οι εφαρμογές είναι πολλές, πλέγμα.</string>
     <string name="rail">Γράμματα στην άκρη της οθόνης</string>
     <string name="rail_left">Αριστερά</string>
     <string name="rail_right">Δεξιά</string>
     <string name="rail_both">Και τα δύο</string>
     <string name="alphabet_left">Αλφάβητο αριστερά</string>
     <string name="alphabet_right">Αλφάβητο δεξιά</string>
-    <string name="alphabet_same">Το ίδιο</string>
     <string name="rail_height_summary">Όσο πιο κοντή είναι η στήλη, τόσο πιο εύκολα φτάνει ο αντίχειρας κάθε γράμμα.</string>
     <string name="rail_position">Θέση</string>
     <string name="rail_position_summary">Από το κάτω μέρος της οθόνης έως το πάνω.</string>
     <string name="recommended">Προτείνεται</string>
     <string name="icons">Εικονίδια</string>
+    <string name="icons_page_summary">Σχήμα, μέγεθος, πακέτα εικονιδίων και κουκκίδες ειδοποίησης.</string>
     <string name="icons_own">Τα εικονίδια των εφαρμογών</string>
     <string name="icons_themed">Στα χρώματα του θέματος</string>
     <string name="icons_summary">Εδώ εμφανίζονται τα πακέτα εικονιδίων που εγκαθιστάτε από οποιοδήποτε κατάστημα.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Δικό σας χρώμα</string>
     <string name="no_colors">Μαύρο, λευκό και γκρι</string>
     <string name="look">Εμφάνιση</string>
-    <string name="look_summary">Χρώματα, εικονίδια και κουκκίδες ειδοποίησης.</string>
+    <string name="look_summary">Θέμα και χρώματα.</string>
     <string name="black">Εντελώς μαύρο φόντο</string>
     <string name="black_summary">Στο σκούρο θέμα. Εξοικονομεί μπαταρία σε οθόνες OLED.</string>
     <string name="rotate">Περιστροφή αρχικής οθόνης</string>

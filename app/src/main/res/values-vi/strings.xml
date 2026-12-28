@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Bạn dùng bảng chữ cái nào?</string>
+    <string name="intro_alphabet">Chọn bảng chữ cái</string>
     <string name="intro_alphabet_text">Ứng dụng nào cũng có chỗ trong đó. Hãy thử từng bảng và xem các chữ cái thay đổi.</string>
     <string name="intro_settings">Màu sắc, biểu tượng, lưới và nhiều mục khác. Tìm trong danh sách ứng dụng với tên \"%1$s\".</string>
     <string name="intro_tips">Bạn chỉ cần biết vậy thôi</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Thêm tiện ích</string>
     <string name="apps">Ứng dụng</string>
     <string name="clock">Đồng hồ</string>
+    <string name="clock_summary">Giờ, ngày, kích thước và vị trí.</string>
     <string name="edit_home">Chỉnh sửa màn hình này</string>
     <string name="home_screen">Màn hình chính</string>
     <string name="layout_list">Danh sách</string>
     <string name="layout_grid">Lưới</string>
+    <string name="layout_mixed">Kết hợp</string>
     <string name="columns">Số ứng dụng mỗi hàng</string>
-    <string name="columns_auto">Tự động</string>
     <string name="grid_names">Tên dưới biểu tượng</string>
     <string name="place_center">Giữa</string>
     <string name="place_top">Vị trí đồng hồ và tiện ích</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Vừa</string>
     <string name="widget_gone">Tiện ích không dùng được</string>
     <string name="widgets">Tiện ích</string>
-    <string name="widgets_summary">Chạm và giữ một tiện ích trên màn hình chính để thay đổi kích thước hoặc chế độ cài đặt.</string>
+    <string name="widgets_summary">Chạm và giữ một tiện ích trên màn hình chính để đổi kích thước hoặc di chuyển.</string>
     <string name="size_and_position">Kích thước và vị trí</string>
     <string name="width">Chiều rộng</string>
-    <string name="under_clock">Dưới đồng hồ</string>
-    <string name="above_apps">Trên các ứng dụng</string>
     <string name="widget_page">Trang tiện ích</string>
     <string name="to_widget_page">Chuyển sang trang tiện ích</string>
     <string name="to_home">Chuyển ra màn hình chính</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Bảng chữ cái, chữ cái, ứng dụng đã thay đổi và đã ẩn.</string>
     <string name="alphabet">Bảng chữ cái</string>
     <string name="alphabet_summary">Tên viết bằng hệ chữ khác sẽ nằm ở chữ cái có âm tương ứng. Danh sách gồm các ngôn ngữ có trong tên ứng dụng của bạn.</string>
-    <string name="alphabet_automatic">Tự động (%s)</string>
     <string name="every_word">Chữ cái của mọi từ</string>
     <string name="every_word_summary">Ứng dụng nằm ở mỗi chữ cái viết hoa đứng đầu các từ trong tên: Bản Đồ có ở cả B và Đ</string>
     <string name="list_layout">Ứng dụng dưới một chữ cái</string>
-    <string name="list_layout_summary">Áp dụng cả trong thư mục. \"Tự động\" là danh sách, và là lưới khi có nhiều ứng dụng.</string>
+    <string name="list_layout_summary">Áp dụng cả trong thư mục. \"Kết hợp\" là danh sách, và là lưới khi có nhiều ứng dụng.</string>
     <string name="rail">Chữ cái ở cạnh màn hình</string>
     <string name="rail_left">Bên trái</string>
     <string name="rail_right">Bên phải</string>
     <string name="rail_both">Cả hai bên</string>
     <string name="alphabet_left">Bảng chữ cái bên trái</string>
     <string name="alphabet_right">Bảng chữ cái bên phải</string>
-    <string name="alphabet_same">Giống nhau</string>
     <string name="rail_height_summary">Dải chữ càng ngắn, ngón cái càng dễ chạm tới mọi chữ cái.</string>
     <string name="rail_position">Vị trí</string>
     <string name="rail_position_summary">Từ cạnh dưới màn hình lên cạnh trên.</string>
     <string name="recommended">Khuyên dùng</string>
     <string name="icons">Biểu tượng</string>
+    <string name="icons_page_summary">Hình dạng, kích thước, gói biểu tượng và dấu chấm thông báo.</string>
     <string name="icons_own">Biểu tượng gốc của ứng dụng</string>
     <string name="icons_themed">Theo màu của giao diện</string>
     <string name="icons_summary">Các gói biểu tượng bạn cài đặt từ bất kỳ cửa hàng nào sẽ xuất hiện ở đây.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Màu của riêng bạn</string>
     <string name="no_colors">Đen, trắng và xám</string>
     <string name="look">Diện mạo</string>
-    <string name="look_summary">Màu sắc, biểu tượng và dấu chấm thông báo.</string>
+    <string name="look_summary">Giao diện và màu sắc.</string>
     <string name="black">Nền đen tuyền</string>
     <string name="black_summary">Khi dùng giao diện tối. Giúp tiết kiệm pin trên màn hình OLED.</string>
     <string name="rotate">Xoay màn hình chính</string>

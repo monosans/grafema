@@ -2,6 +2,9 @@ package io.github.monosans.grafema.ui
 
 import android.app.Activity
 import android.app.role.RoleManager
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
+import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.LauncherApps
@@ -12,10 +15,13 @@ import android.os.Process
 import android.provider.Settings
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
@@ -26,12 +32,14 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -107,7 +115,7 @@ class HomeActivityTest {
         ActivityScenario.launch(HomeActivity::class.java).use {
             compose.waitUntilAtLeastOneExists(hasText("Slide along the letters"), TIMEOUT)
             compose.onNodeWithContentDescription("All apps").performClick()
-            compose.waitUntilAtLeastOneExists(hasText("Which alphabet is yours?"), TIMEOUT)
+            compose.waitUntilAtLeastOneExists(hasText("Choose an alphabet"), TIMEOUT)
             compose.onNodeWithText("Atlas").assertIsDisplayed()
             compose.onNodeWithText("Next").performClick()
 
@@ -122,6 +130,8 @@ class HomeActivityTest {
             compose.waitUntilAtLeastOneExists(hasText("Later"), TIMEOUT)
             compose.onNodeWithText("Later").performClick()
             compose.waitUntilDoesNotExist(hasText("Later"), TIMEOUT)
+            // Another language of the phone changes no letters from now on.
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.preferences?.language == "en" }
         }
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
             compose.waitUntilAtLeastOneExists(hasText("App list"), TIMEOUT)
@@ -449,6 +459,86 @@ class HomeActivityTest {
     }
 
     @Test
+    @Config(qualifiers = "w360dp-h640dp")
+    fun `the icons stay in sight while the last choices are made`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.ICONS)).use {
+            compose.waitUntilAtLeastOneExists(hasText("60 dp\niPhone"), TIMEOUT)
+            compose.onNodeWithText("Icons of the apps").assertIsDisplayed()
+            compose.onNodeWithText("60 dp\niPhone").performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.icons?.gridSize == 60 }
+            compose.onNodeWithText("Icons of the apps").assertIsNotDisplayed()
+            compose.onNodeWithTag(PREVIEW).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `widgets without apps scroll one below the other before the list opens`() {
+        install("Atlas")
+        skipIntroduction()
+        val application = RuntimeEnvironment.getApplication()
+        val manager = shadowOf(AppWidgetManager.getInstance(application))
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 1 }
+            fun add(id: Int) {
+                val info =
+                    AppWidgetProviderInfo().apply {
+                        provider = ComponentName(application, "Widget$id")
+                        initialLayout = android.R.layout.simple_list_item_1
+                        minWidth = 300
+                        minHeight = 200
+                    }
+                manager.addBoundWidget(id, info)
+                launcher.addWidget(id)
+            }
+            val board =
+                SemanticsMatcher("scrolls down") {
+                    it.config
+                        .getOrNull(SemanticsProperties.VerticalScrollAxisRange)
+                        ?.let { range -> range.maxValue() > 0 } == true
+                }
+            for (id in 1..3) add(id)
+            compose.waitUntilAtLeastOneExists(board, TIMEOUT)
+            fun range() = compose
+                .onNode(board)
+                .fetchSemanticsNode()
+                .config[SemanticsProperties.VerticalScrollAxisRange]
+            fun left() = range().run { maxValue() - value() }
+            // All three are there and need more than the screen.
+            compose.waitUntil(TIMEOUT) { range().maxValue() > 220 }
+            // A new one comes into sight by itself.
+            add(4)
+            compose.waitUntil(TIMEOUT) { range().maxValue() > 220 * 2 && left() == 0f }
+            val inList = hasText("A") and isHeading()
+
+            compose.onRoot().performTouchInput { swipeDown(centerY, bottom * 0.8f) }
+            compose.waitForIdle()
+            val left = left()
+            assertTrue(left > 0)
+
+            // The way back from the list leads to the same place.
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(inList, TIMEOUT)
+            compose.waitForIdle()
+            compose.onNode(board).assertDoesNotExist()
+            it.onActivity { home -> home.onBackPressedDispatcher.onBackPressed() }
+            compose.waitUntilDoesNotExist(inList, TIMEOUT)
+            compose.waitForIdle()
+            assertEquals(left, left())
+
+            // Only as far as there is something to scroll.
+            compose.onRoot().performTouchInput { swipeUp(bottom * 0.8f, top) }
+            compose.waitForIdle()
+            assertEquals(0f, left())
+            compose.onNode(inList).assertDoesNotExist()
+
+            compose.onRoot().performTouchInput { swipeUp(bottom * 0.8f, centerY) }
+            compose.waitUntilAtLeastOneExists(inList, TIMEOUT)
+        }
+    }
+
+    @Test
     fun `a swipe opens the list from a full home screen and closes it again`() {
         val names = (1..30).map { "Zoom $it" }
         install("Atlas", *names.toTypedArray())
@@ -545,6 +635,43 @@ class HomeActivityTest {
             rails[1].performClick()
             compose.waitUntilAtLeastOneExists(hasText("П") and isHeading(), TIMEOUT)
             compose.onNode(hasText("P") and isHeading()).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun `both sides can share an alphabet no app is named in any more`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setLanguage("ru")
+        launcher.setSecondLanguage("en")
+        launcher.setRails(RailSide.entries.toSet())
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            val russian = compose.onAllNodesWithText("Russian")
+            compose.waitUntil(TIMEOUT) { russian.fetchSemanticsNodes().size == 2 }
+            russian[1].performScrollTo().performClick()
+            compose.waitUntil(TIMEOUT) {
+                launcher.catalog.value?.preferences?.run {
+                    language == "ru" && secondLanguage == null
+                } ?: false
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h834dp")
+    fun `the grid shows how many apps are in a row before one chooses`() {
+        install("Atlas")
+        skipIntroduction()
+        launcher.setGrid(true)
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.HOME)).use {
+            fun columns() = launcher.catalog.value?.preferences?.columns
+            compose.waitUntilAtLeastOneExists(hasText("4") and isSelected(), TIMEOUT)
+            compose.onNodeWithText("5").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("5") and isSelected(), TIMEOUT)
+            assertEquals(5, columns())
+            compose.onNodeWithText("4").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("4") and isSelected(), TIMEOUT)
+            assertNull(columns())
         }
     }
 

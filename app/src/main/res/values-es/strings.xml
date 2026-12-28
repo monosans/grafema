@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">¿Cuál es tu alfabeto?</string>
+    <string name="intro_alphabet">Elige un alfabeto</string>
     <string name="intro_alphabet_text">Cada aplicación encuentra su sitio en él. Prueba varios y mira cómo cambian las letras.</string>
     <string name="intro_settings">Colores, iconos, cuadrícula y más. Están en la lista de aplicaciones como «%1$s».</string>
     <string name="intro_tips">No hace falta saber más</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Añadir un widget</string>
     <string name="apps">Aplicaciones</string>
     <string name="clock">Reloj</string>
+    <string name="clock_summary">Hora, fecha, tamaño y posición.</string>
     <string name="edit_home">Editar esta pantalla</string>
     <string name="home_screen">Pantalla de inicio</string>
     <string name="layout_list">Lista</string>
     <string name="layout_grid">Cuadrícula</string>
+    <string name="layout_mixed">Mixto</string>
     <string name="columns">Aplicaciones por fila</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Nombres bajo los iconos</string>
     <string name="place_center">Centro</string>
     <string name="place_top">Posición del reloj y los widgets</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Normal</string>
     <string name="widget_gone">Widget no disponible</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Mantén pulsado un widget en la pantalla de inicio para cambiar su tamaño o sus ajustes.</string>
+    <string name="widgets_summary">Mantén pulsado un widget en la pantalla de inicio para cambiar su tamaño o moverlo.</string>
     <string name="size_and_position">Tamaño y posición</string>
     <string name="width">Ancho</string>
-    <string name="under_clock">Bajo el reloj</string>
-    <string name="above_apps">Sobre las aplicaciones</string>
     <string name="widget_page">Página de widgets</string>
     <string name="to_widget_page">Mover a la página de widgets</string>
     <string name="to_home">Mover a la pantalla de inicio</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Alfabeto, letras y aplicaciones modificadas y ocultas.</string>
     <string name="alphabet">Alfabeto</string>
     <string name="alphabet_summary">Los nombres escritos en otros alfabetos van en la letra que oyes. La lista incluye los idiomas de los nombres de tus aplicaciones.</string>
-    <string name="alphabet_automatic">Automático (%s)</string>
     <string name="every_word">Letras de cada palabra</string>
     <string name="every_word_summary">Una aplicación aparece en cada mayúscula con la que empiezan sus palabras: Recetas Fáciles, en la R y en la F</string>
     <string name="list_layout">Aplicaciones bajo una letra</string>
-    <string name="list_layout_summary">También en las carpetas. «Auto» es una lista, y una cuadrícula cuando hay muchas aplicaciones.</string>
+    <string name="list_layout_summary">También en las carpetas. «Mixto» es una lista, y una cuadrícula cuando hay muchas aplicaciones.</string>
     <string name="rail">Letras en el borde</string>
     <string name="rail_left">Izquierda</string>
     <string name="rail_right">Derecha</string>
     <string name="rail_both">Ambos lados</string>
     <string name="alphabet_left">Alfabeto de la izquierda</string>
     <string name="alphabet_right">Alfabeto de la derecha</string>
-    <string name="alphabet_same">El mismo</string>
     <string name="rail_height_summary">Cuanto más corta sea la franja, más fácil le resulta al pulgar llegar a cada letra.</string>
     <string name="rail_position">Posición</string>
     <string name="rail_position_summary">Desde la parte inferior de la pantalla hasta la superior.</string>
     <string name="recommended">Recomendado</string>
     <string name="icons">Iconos</string>
+    <string name="icons_page_summary">Forma, tamaño, paquetes de iconos y puntos de notificación.</string>
     <string name="icons_own">Iconos originales de las aplicaciones</string>
     <string name="icons_themed">Con los colores del tema</string>
     <string name="icons_summary">Aquí aparecen los paquetes de iconos que instales desde cualquier tienda.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Tu propio color</string>
     <string name="no_colors">Negro, blanco y gris</string>
     <string name="look">Apariencia</string>
-    <string name="look_summary">Colores, iconos y puntos de notificación.</string>
+    <string name="look_summary">Tema y colores.</string>
     <string name="black">Fondo negro puro</string>
     <string name="black_summary">Con el tema oscuro. Ahorra batería en pantallas OLED.</string>
     <string name="rotate">Girar la pantalla de inicio</string>

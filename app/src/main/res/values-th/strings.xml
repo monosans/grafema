@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">คุณใช้ตัวอักษรภาษาไหน</string>
+    <string name="intro_alphabet">เลือกตัวอักษร</string>
     <string name="intro_alphabet_text">ทุกแอปมีที่ของตัวเองในชุดตัวอักษรนั้น ลองเลือกดู แล้วตัวอักษรจะเปลี่ยนไปตามที่เลือก</string>
     <string name="intro_settings">สี ไอคอน ตาราง และอื่นๆ หาได้ในรายชื่อแอปในชื่อ \"%1$s\"</string>
     <string name="intro_tips">รู้แค่นี้ก็พอแล้ว</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">เพิ่มวิดเจ็ต</string>
     <string name="apps">แอป</string>
     <string name="clock">นาฬิกา</string>
+    <string name="clock_summary">เวลา วันที่ ขนาด และตำแหน่ง</string>
     <string name="edit_home">แก้ไขหน้าจอนี้</string>
     <string name="home_screen">หน้าจอหลัก</string>
     <string name="layout_list">รายการ</string>
     <string name="layout_grid">ตาราง</string>
+    <string name="layout_mixed">ผสม</string>
     <string name="columns">จำนวนแอปต่อแถว</string>
-    <string name="columns_auto">อัตโนมัติ</string>
     <string name="grid_names">ชื่อใต้ไอคอน</string>
     <string name="place_center">ตรงกลาง</string>
     <string name="place_top">ตำแหน่งนาฬิกาและวิดเจ็ต</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">ปานกลาง</string>
     <string name="widget_gone">วิดเจ็ตไม่พร้อมใช้งาน</string>
     <string name="widgets">วิดเจ็ต</string>
-    <string name="widgets_summary">แตะวิดเจ็ตบนหน้าจอหลักค้างไว้เพื่อเปลี่ยนขนาดหรือการตั้งค่า</string>
+    <string name="widgets_summary">แตะวิดเจ็ตบนหน้าจอหลักค้างไว้เพื่อปรับขนาดหรือย้าย</string>
     <string name="size_and_position">ขนาดและตำแหน่ง</string>
     <string name="width">ความกว้าง</string>
-    <string name="under_clock">ใต้นาฬิกา</string>
-    <string name="above_apps">เหนือแอป</string>
     <string name="widget_page">หน้าวิดเจ็ต</string>
     <string name="to_widget_page">ย้ายไปที่หน้าวิดเจ็ต</string>
     <string name="to_home">ย้ายไปที่หน้าจอหลัก</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">ชุดตัวอักษร ตัวอักษร แอปที่เปลี่ยนและแอปที่ซ่อนไว้</string>
     <string name="alphabet">ชุดตัวอักษร</string>
     <string name="alphabet_summary">ชื่อที่เขียนด้วยอักษรภาษาอื่นจะอยู่ใต้ตัวอักษรที่ออกเสียงเหมือนกัน รายการนี้มีเฉพาะภาษาที่ใช้ตั้งชื่อแอปของคุณ</string>
-    <string name="alphabet_automatic">อัตโนมัติ (%s)</string>
     <string name="every_word">ตัวอักษรของทุกคำ</string>
     <string name="every_word_summary">แอปจะอยู่ใต้ตัวอักษรแรกของแต่ละคำในชื่อ เช่น \"ข่าว วันนี้\" อยู่ทั้งใต้ ข และ ว</string>
     <string name="list_layout">แอปใต้ตัวอักษร</string>
-    <string name="list_layout_summary">ใช้กับโฟลเดอร์ด้วย \"อัตโนมัติ\" คือรายการ และเป็นตารางเมื่อมีแอปมาก</string>
+    <string name="list_layout_summary">ใช้กับโฟลเดอร์ด้วย \"ผสม\" คือรายการ และเป็นตารางเมื่อมีแอปมาก</string>
     <string name="rail">ตัวอักษรที่ขอบจอ</string>
     <string name="rail_left">ซ้าย</string>
     <string name="rail_right">ขวา</string>
     <string name="rail_both">ทั้งสองด้าน</string>
     <string name="alphabet_left">ตัวอักษรด้านซ้าย</string>
     <string name="alphabet_right">ตัวอักษรด้านขวา</string>
-    <string name="alphabet_same">เหมือนกัน</string>
     <string name="rail_height_summary">ยิ่งแถบสั้น นิ้วโป้งก็ยิ่งเอื้อมถึงทุกตัวอักษรได้ง่าย</string>
     <string name="rail_position">ตำแหน่ง</string>
     <string name="rail_position_summary">จากด้านล่างของหน้าจอไปจนถึงด้านบน</string>
     <string name="recommended">แนะนำ</string>
     <string name="icons">ไอคอน</string>
+    <string name="icons_page_summary">รูปทรง ขนาด ชุดไอคอน และเครื่องหมายจุดแสดงการแจ้งเตือน</string>
     <string name="icons_own">ไอคอนของแอปเอง</string>
     <string name="icons_themed">ตามสีของธีม</string>
     <string name="icons_summary">ชุดไอคอนที่คุณติดตั้งจากสโตร์ใดก็ตามจะแสดงที่นี่</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">สีที่เลือกเอง</string>
     <string name="no_colors">ดำ ขาว และเทา</string>
     <string name="look">รูปลักษณ์</string>
-    <string name="look_summary">สี ไอคอน และเครื่องหมายจุดแสดงการแจ้งเตือน</string>
+    <string name="look_summary">ธีมและสี</string>
     <string name="black">พื้นหลังดำสนิท</string>
     <string name="black_summary">ในธีมมืด ช่วยประหยัดแบตเตอรี่บนหน้าจอ OLED</string>
     <string name="rotate">หมุนหน้าจอหลัก</string>

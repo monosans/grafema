@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Quel est votre alphabet\u00A0?</string>
+    <string name="intro_alphabet">Choisissez un alphabet</string>
     <string name="intro_alphabet_text">Chaque appli y trouve sa place. Essayez-en plusieurs et regardez les lettres changer.</string>
     <string name="intro_settings">Couleurs, icônes, grille et plus encore. Ils sont dans la liste des applis sous «\u00A0%1$s\u00A0».</string>
     <string name="intro_tips">C\'est tout ce qu\'il faut savoir</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Ajouter un widget</string>
     <string name="apps">Applis</string>
     <string name="clock">Horloge</string>
+    <string name="clock_summary">Heure, date, taille et position.</string>
     <string name="edit_home">Modifier cet écran</string>
     <string name="home_screen">Écran d\'accueil</string>
     <string name="layout_list">Liste</string>
     <string name="layout_grid">Grille</string>
+    <string name="layout_mixed">Mixte</string>
     <string name="columns">Applis par ligne</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Noms sous les icônes</string>
     <string name="place_center">Au centre</string>
     <string name="place_top">Position de l\'horloge et des widgets</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Normale</string>
     <string name="widget_gone">Widget indisponible</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Maintenez le doigt sur un widget de l\'écran d\'accueil pour modifier sa taille ou ses paramètres.</string>
+    <string name="widgets_summary">Maintenez le doigt sur un widget de l\'écran d\'accueil pour le redimensionner ou le déplacer.</string>
     <string name="size_and_position">Taille et position</string>
     <string name="width">Largeur</string>
-    <string name="under_clock">Sous l\'horloge</string>
-    <string name="above_apps">Au-dessus des applis</string>
     <string name="widget_page">Page de widgets</string>
     <string name="to_widget_page">Déplacer vers la page de widgets</string>
     <string name="to_home">Déplacer vers l\'écran d\'accueil</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Alphabet, lettres, applis modifiées et masquées.</string>
     <string name="alphabet">Alphabet</string>
     <string name="alphabet_summary">Les noms écrits dans un autre alphabet sont classés sous la lettre que l\'on entend. La liste propose les langues des noms de vos applis.</string>
-    <string name="alphabet_automatic">Automatique (%s)</string>
     <string name="every_word">Lettres de chaque mot</string>
     <string name="every_word_summary">Une appli figure sous chaque majuscule qui commence un mot de son nom\u00A0: Météo Plage sous M et sous P</string>
     <string name="list_layout">Applis sous une lettre</string>
-    <string name="list_layout_summary">Vaut aussi pour les dossiers. «\u00A0Auto\u00A0» affiche une liste, ou une grille quand il y a beaucoup d\'applis.</string>
+    <string name="list_layout_summary">Vaut aussi pour les dossiers. «\u00A0Mixte\u00A0» affiche une liste, ou une grille quand il y a beaucoup d\'applis.</string>
     <string name="rail">Lettres au bord de l\'écran</string>
     <string name="rail_left">À gauche</string>
     <string name="rail_right">À droite</string>
     <string name="rail_both">Les deux</string>
     <string name="alphabet_left">Alphabet de gauche</string>
     <string name="alphabet_right">Alphabet de droite</string>
-    <string name="alphabet_same">Le même</string>
     <string name="rail_height_summary">Plus la bande est courte, plus le pouce atteint facilement chaque lettre.</string>
     <string name="rail_position">Position</string>
     <string name="rail_position_summary">Du bas de l\'écran jusqu\'en haut.</string>
     <string name="recommended">Recommandé</string>
     <string name="icons">Icônes</string>
+    <string name="icons_page_summary">Forme, taille, packs d\'icônes et pastilles de notification.</string>
     <string name="icons_own">Icônes d\'origine des applis</string>
     <string name="icons_themed">Aux couleurs du thème</string>
     <string name="icons_summary">Les packs d\'icônes que vous installez, quelle que soit la boutique, apparaissent ici.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Votre propre couleur</string>
     <string name="no_colors">Noir, blanc et gris</string>
     <string name="look">Apparence</string>
-    <string name="look_summary">Couleurs, icônes et pastilles de notification.</string>
+    <string name="look_summary">Thème et couleurs.</string>
     <string name="black">Fond noir pur</string>
     <string name="black_summary">Avec le thème sombre. Économise la batterie sur les écrans OLED.</string>
     <string name="rotate">Faire pivoter l\'écran d\'accueil</string>

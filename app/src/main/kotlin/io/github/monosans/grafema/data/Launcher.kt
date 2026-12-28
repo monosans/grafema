@@ -413,7 +413,11 @@ class Launcher(private val context: Context) {
         )
     }
 
-    fun setIntroduced(introduced: Boolean) = edit { it.copy(introduced = introduced) }
+    /** The letters stay those the user has seen, whether chosen or not. */
+    fun setIntroduced(introduced: Boolean) {
+        val alphabet = catalog.value?.alphabet?.toLanguageTag()
+        edit { it.copy(introduced = introduced, language = it.language ?: alphabet) }
+    }
 
     suspend fun export(uri: Uri): Boolean = withContext(Dispatchers.IO) {
         context.writeText(uri, backupOf(context.preferences.data.first()))

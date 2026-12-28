@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Који је ваш алфабет?</string>
+    <string name="intro_alphabet">Изаберите алфабет</string>
     <string name="intro_alphabet_text">Свака апликација у њему има своје место. Испробајте разне и погледајте како се слова мењају.</string>
     <string name="intro_settings">Боје, иконе, мрежа и друго. У листи апликација потражите „%1$s“.</string>
     <string name="intro_tips">То је све што треба да знате</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Додај виџет</string>
     <string name="apps">Апликације</string>
     <string name="clock">Сат</string>
+    <string name="clock_summary">Време, датум, величина и положај.</string>
     <string name="edit_home">Измени овај екран</string>
     <string name="home_screen">Почетни екран</string>
     <string name="layout_list">Листа</string>
     <string name="layout_grid">Мрежа</string>
+    <string name="layout_mixed">Мешовито</string>
     <string name="columns">Апликација у реду</string>
-    <string name="columns_auto">Ауто</string>
     <string name="grid_names">Називи испод икона</string>
     <string name="place_center">У средини</string>
     <string name="place_top">Положај сата и виџета</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Обичан</string>
     <string name="widget_gone">Недоступан виџет</string>
     <string name="widgets">Виџети</string>
-    <string name="widgets_summary">Задржите прст на виџету на почетном екрану да бисте му променили величину или подешавања.</string>
+    <string name="widgets_summary">Задржите прст на виџету на почетном екрану да бисте му променили величину или га померили.</string>
     <string name="size_and_position">Величина и положај</string>
     <string name="width">Ширина</string>
-    <string name="under_clock">Испод сата</string>
-    <string name="above_apps">Изнад апликација</string>
     <string name="widget_page">Страница са виџетима</string>
     <string name="to_widget_page">На страницу са виџетима</string>
     <string name="to_home">На почетни екран</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Алфабет, слова, измењене и сакривене апликације.</string>
     <string name="alphabet">Алфабет</string>
     <string name="alphabet_summary">Називи на другим писмима су под словом којим почињу кад се изговоре. На листи су језици на којима су називи ваших апликација.</string>
-    <string name="alphabet_automatic">Аутоматски (%s)</string>
     <string name="every_word">Слова свих речи</string>
     <string name="every_word_summary">Апликација је под сваким великим словом којим почињу речи у њеном називу: Градски Превоз је и под Г и под П</string>
     <string name="list_layout">Апликације под словом</string>
-    <string name="list_layout_summary">Важи и у фасциклама. „Ауто“ је листа, а кад је апликација много, мрежа.</string>
+    <string name="list_layout_summary">Важи и у фасциклама. „Мешовито“ је листа, а кад је апликација много, мрежа.</string>
     <string name="rail">Слова уз ивицу екрана</string>
     <string name="rail_left">Лево</string>
     <string name="rail_right">Десно</string>
     <string name="rail_both">Обе стране</string>
     <string name="alphabet_left">Алфабет лево</string>
     <string name="alphabet_right">Алфабет десно</string>
-    <string name="alphabet_same">Исти</string>
     <string name="rail_height_summary">Што је трака краћа, то палац лакше стиже до сваког слова.</string>
     <string name="rail_position">Положај</string>
     <string name="rail_position_summary">Од дна екрана до врха.</string>
     <string name="recommended">Препоручено</string>
     <string name="icons">Иконе</string>
+    <string name="icons_page_summary">Облик, величина, пакети икона и тачке за обавештења.</string>
     <string name="icons_own">Иконе самих апликација</string>
     <string name="icons_themed">У бојама теме</string>
     <string name="icons_summary">Овде ће се појавити пакети икона инсталирани из било које продавнице.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Ваша боја</string>
     <string name="no_colors">Црна, бела и сива</string>
     <string name="look">Изглед</string>
-    <string name="look_summary">Боје, иконе и тачке за обавештења.</string>
+    <string name="look_summary">Тема и боје.</string>
     <string name="black">Потпуно црна позадина</string>
     <string name="black_summary">У тамној теми. Штеди батерију на OLED екранима.</string>
     <string name="rotate">Ротирај почетни екран</string>

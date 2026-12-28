@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">어떤 글자 순서가 편하세요?</string>
+    <string name="intro_alphabet">글자를 고르세요</string>
     <string name="intro_alphabet_text">무엇을 골라도 모든 앱이 제자리를 찾습니다. 하나씩 눌러 글자가 어떻게 바뀌는지 확인해 보세요.</string>
     <string name="intro_settings">색상, 아이콘, 그리드 등. 앱 목록에서 \'%1$s\'을 찾으면 됩니다.</string>
     <string name="intro_tips">이것만 알면 됩니다</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">위젯 추가</string>
     <string name="apps">앱</string>
     <string name="clock">시계</string>
+    <string name="clock_summary">시간, 날짜, 크기, 위치.</string>
     <string name="edit_home">이 화면 편집</string>
     <string name="home_screen">홈 화면</string>
     <string name="layout_list">목록</string>
     <string name="layout_grid">그리드</string>
+    <string name="layout_mixed">혼합</string>
     <string name="columns">한 줄의 앱 수</string>
-    <string name="columns_auto">자동</string>
     <string name="grid_names">아이콘 아래 이름</string>
     <string name="place_center">가운데</string>
     <string name="place_top">시계와 위젯 위치</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">보통</string>
     <string name="widget_gone">사용할 수 없는 위젯</string>
     <string name="widgets">위젯</string>
-    <string name="widgets_summary">홈 화면에서 위젯을 길게 터치하면 크기나 설정을 변경할 수 있습니다.</string>
+    <string name="widgets_summary">홈 화면에서 위젯을 길게 터치하면 크기를 변경하거나 옮길 수 있습니다.</string>
     <string name="size_and_position">크기 및 위치</string>
     <string name="width">너비</string>
-    <string name="under_clock">시계 아래</string>
-    <string name="above_apps">앱 위</string>
     <string name="widget_page">위젯 페이지</string>
     <string name="to_widget_page">위젯 페이지로 이동</string>
     <string name="to_home">홈 화면으로 이동</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">글자 순서, 변경한 앱, 숨긴 앱.</string>
     <string name="alphabet">글자 순서</string>
     <string name="alphabet_summary">다른 문자로 된 이름은 소리가 비슷한 글자 아래에 표시됩니다. 이 목록에는 내 앱 이름에 쓰인 언어가 나옵니다.</string>
-    <string name="alphabet_automatic">자동(%s)</string>
     <string name="every_word">모든 단어의 글자에 표시</string>
     <string name="every_word_summary">앱을 각 단어의 첫 글자마다 표시합니다. 예를 들어 \'지하철 노선도\'는 ㅈ과 ㄴ에 모두 표시됩니다</string>
     <string name="list_layout">글자 아래의 앱</string>
-    <string name="list_layout_summary">폴더 안에도 적용됩니다. \'자동\'은 목록이며, 앱이 많으면 그리드로 바뀝니다.</string>
+    <string name="list_layout_summary">폴더 안에도 적용됩니다. \'혼합\'은 목록이며, 앱이 많으면 그리드로 바뀝니다.</string>
     <string name="rail">화면 가장자리의 글자</string>
     <string name="rail_left">왼쪽</string>
     <string name="rail_right">오른쪽</string>
     <string name="rail_both">양쪽</string>
     <string name="alphabet_left">왼쪽 글자 순서</string>
     <string name="alphabet_right">오른쪽 글자 순서</string>
-    <string name="alphabet_same">동일</string>
     <string name="rail_height_summary">띠가 짧을수록 엄지손가락이 모든 글자에 쉽게 닿습니다.</string>
     <string name="rail_position">위치</string>
     <string name="rail_position_summary">화면 아래쪽부터 위쪽까지.</string>
     <string name="recommended">추천</string>
     <string name="icons">아이콘</string>
+    <string name="icons_page_summary">모양, 크기, 아이콘 팩, 알림 표시 점.</string>
     <string name="icons_own">앱 기본 아이콘</string>
     <string name="icons_themed">테마 색상</string>
     <string name="icons_summary">어느 스토어에서든 아이콘 팩을 설치하면 여기에 표시됩니다.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">원하는 색상</string>
     <string name="no_colors">검은색, 흰색, 회색</string>
     <string name="look">디자인</string>
-    <string name="look_summary">색상, 아이콘, 알림 표시 점.</string>
+    <string name="look_summary">테마와 색상.</string>
     <string name="black">완전히 검은 배경</string>
     <string name="black_summary">어두운 테마에서 적용됩니다. OLED 화면에서는 배터리가 절약됩니다.</string>
     <string name="rotate">홈 화면 회전</string>

@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">ما هي أبجديتك؟</string>
+    <string name="intro_alphabet">اختر أبجدية</string>
     <string name="intro_alphabet_text">لكل تطبيق مكانه فيها. جرِّب أكثر من أبجدية وشاهِد كيف تتغيّر الحروف.</string>
     <string name="intro_settings">الألوان والرموز والشبكة وغيرها. تجدها في قائمة التطبيقات باسم \"%1$s\".</string>
     <string name="intro_tips">هذا كل ما تحتاج إلى معرفته</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">إضافة تطبيق مصغّر</string>
     <string name="apps">التطبيقات</string>
     <string name="clock">الساعة</string>
+    <string name="clock_summary">الوقت والتاريخ والحجم والموضع.</string>
     <string name="edit_home">تعديل هذه الشاشة</string>
     <string name="home_screen">الشاشة الرئيسية</string>
     <string name="layout_list">قائمة</string>
     <string name="layout_grid">شبكة</string>
+    <string name="layout_mixed">مختلط</string>
     <string name="columns">التطبيقات في الصف</string>
-    <string name="columns_auto">تلقائي</string>
     <string name="grid_names">الأسماء تحت الرموز</string>
     <string name="place_center">الوسط</string>
     <string name="place_top">موضع الساعة والتطبيقات المصغّرة</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">متوسط</string>
     <string name="widget_gone">تطبيق مصغّر غير متاح</string>
     <string name="widgets">التطبيقات المصغّرة</string>
-    <string name="widgets_summary">انقر مع الاستمرار على تطبيق مصغّر على الشاشة الرئيسية لتغيير حجمه أو إعداداته.</string>
+    <string name="widgets_summary">انقر مع الاستمرار على تطبيق مصغّر على الشاشة الرئيسية لتغيير حجمه أو نقله.</string>
     <string name="size_and_position">الحجم والموضع</string>
     <string name="width">العرض</string>
-    <string name="under_clock">تحت الساعة</string>
-    <string name="above_apps">فوق التطبيقات</string>
     <string name="widget_page">صفحة التطبيقات المصغّرة</string>
     <string name="to_widget_page">نقل إلى صفحة التطبيقات المصغّرة</string>
     <string name="to_home">نقل إلى الشاشة الرئيسية</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">الأبجدية والحروف والتطبيقات المعدّلة والمخفية.</string>
     <string name="alphabet">الأبجدية</string>
     <string name="alphabet_summary">تظهر الأسماء المكتوبة بأبجديات أخرى تحت الحرف الذي يطابق نطقها. تضم القائمة لغات أسماء تطبيقاتك.</string>
-    <string name="alphabet_automatic">تلقائي (%s)</string>
     <string name="every_word">الحرف الأول من كل كلمة</string>
     <string name="every_word_summary">يظهر التطبيق تحت كل حرف تبدأ به كلماته: \"مترجم فوري\" تحت م وتحت ف أيضًا</string>
     <string name="list_layout">التطبيقات تحت الحرف</string>
-    <string name="list_layout_summary">ينطبق على المجلدات أيضًا. \"تلقائي\" يعني قائمة، وشبكة عند كثرة التطبيقات.</string>
+    <string name="list_layout_summary">ينطبق على المجلدات أيضًا. \"مختلط\" يعني قائمة، وشبكة عند كثرة التطبيقات.</string>
     <string name="rail">الحروف عند حافة الشاشة</string>
     <string name="rail_left">اليسار</string>
     <string name="rail_right">اليمين</string>
     <string name="rail_both">كلاهما</string>
     <string name="alphabet_left">الأبجدية على اليسار</string>
     <string name="alphabet_right">الأبجدية على اليمين</string>
-    <string name="alphabet_same">نفسها</string>
     <string name="rail_height_summary">كلما قصر الشريط، سهل على الإبهام الوصول إلى كل حرف.</string>
     <string name="rail_position">الموضع</string>
     <string name="rail_position_summary">من أسفل الشاشة إلى أعلاها.</string>
     <string name="recommended">موصى به</string>
     <string name="icons">الرموز</string>
+    <string name="icons_page_summary">الشكل والحجم وحِزم الرموز ونقاط الإشعارات.</string>
     <string name="icons_own">رموز التطبيقات الأصلية</string>
     <string name="icons_themed">بألوان المظهر</string>
     <string name="icons_summary">تظهر هنا حِزم الرموز التي تثبّتها من أي متجر.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">لون من اختيارك</string>
     <string name="no_colors">أسود وأبيض ورمادي</string>
     <string name="look">الشكل</string>
-    <string name="look_summary">الألوان والرموز ونقاط الإشعارات.</string>
+    <string name="look_summary">المظهر والألوان.</string>
     <string name="black">خلفية سوداء تمامًا</string>
     <string name="black_summary">في المظهر الداكن. توفّر الطاقة على شاشات OLED.</string>
     <string name="rotate">تدوير الشاشة الرئيسية</string>

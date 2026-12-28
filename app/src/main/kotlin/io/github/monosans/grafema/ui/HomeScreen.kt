@@ -75,6 +75,8 @@ fun HomeScreen(
     val layout = layouts[shown]
     val onWallpaper = rememberWallpaperContentColor()
     LaunchedEffect(state, state.settling) { state.settle() }
+    // Not in the home screen, which is gone behind the list and comes back as it was.
+    LaunchedEffect(state, state.homePresses) { state.homeWidgets.scroll.animateScrollTo(0) }
     // On the way both are there, from before it begins until after it ends.
     val showsHome by
         remember(state) {
@@ -96,7 +98,7 @@ fun HomeScreen(
     LettersKeepTheirEdges(launcher.gestures, if (hasLetters) sides else emptyList())
 
     // Going back from the home screen would only close it and open it again.
-    BackHandler(state.listOpen || state.moving != null || state.isAside || rememberIsHome()) {
+    BackHandler(state.listOpen || state.moving != null || state.pages.isAside || rememberIsHome()) {
         state.goBack()
     }
 
@@ -205,7 +207,7 @@ fun HomeScreen(
     HomeMenu(
         isOpen = state.menuOpen,
         finger = finger,
-        isAside = state.isAside,
+        isAside = state.pages.isAside,
         // Someone who keeps the private space secret finds it through the search.
         onOpenPrivateSpace = { state.privateSpaceOpen = true }.takeIf {
             catalog.shownPrivateSpace?.isSecret == false

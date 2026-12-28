@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Коя е вашата азбука?</string>
+    <string name="intro_alphabet">Изберете азбука</string>
     <string name="intro_alphabet_text">Всяко приложение намира мястото си в нея. Изпробвайте различни и вижте как се променят буквите.</string>
     <string name="intro_settings">Цветове, икони, мрежа и още. Ще ги намерите в списъка с приложения като „%1$s“.</string>
     <string name="intro_tips">Това е всичко, което трябва да знаете</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Добавяне на приспособление</string>
     <string name="apps">Приложения</string>
     <string name="clock">Часовник</string>
+    <string name="clock_summary">Час, дата, размер и положение.</string>
     <string name="edit_home">Редактиране на този екран</string>
     <string name="home_screen">Начален екран</string>
     <string name="layout_list">Списък</string>
     <string name="layout_grid">Мрежа</string>
+    <string name="layout_mixed">Смесено</string>
     <string name="columns">Приложения на ред</string>
-    <string name="columns_auto">Авто</string>
     <string name="grid_names">Имена под иконите</string>
     <string name="place_center">В центъра</string>
     <string name="place_top">Положение на часовника и приспособленията</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Нормален</string>
     <string name="widget_gone">Недостъпно приспособление</string>
     <string name="widgets">Приспособления</string>
-    <string name="widgets_summary">Задръжте върху приспособление на началния екран, за да промените размера или настройките му.</string>
+    <string name="widgets_summary">Задръжте върху приспособление на началния екран, за да го преоразмерите или преместите.</string>
     <string name="size_and_position">Размер и положение</string>
     <string name="width">Ширина</string>
-    <string name="under_clock">Под часовника</string>
-    <string name="above_apps">Над приложенията</string>
     <string name="widget_page">Страница с приспособления</string>
     <string name="to_widget_page">Към страницата с приспособления</string>
     <string name="to_home">Към началния екран</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Азбука, букви, променени и скрити приложения.</string>
     <string name="alphabet">Азбука</string>
     <string name="alphabet_summary">Имената на друга писменост са под буквата, с която започват на слух. В списъка са езиците, на които са имената на приложенията ви.</string>
-    <string name="alphabet_automatic">Автоматично (%s)</string>
     <string name="every_word">Буквите на всички думи</string>
     <string name="every_word_summary">Приложението е под всяка главна буква, с която започват думите в името му: Градски Транспорт е и под Г, и под Т</string>
     <string name="list_layout">Приложения под буква</string>
-    <string name="list_layout_summary">Важи и за папките. „Авто“ е списък, а при много приложения – мрежа.</string>
+    <string name="list_layout_summary">Важи и за папките. „Смесено“ е списък, а при много приложения – мрежа.</string>
     <string name="rail">Букви в края на екрана</string>
     <string name="rail_left">Отляво</string>
     <string name="rail_right">Отдясно</string>
     <string name="rail_both">От двете страни</string>
     <string name="alphabet_left">Азбука отляво</string>
     <string name="alphabet_right">Азбука отдясно</string>
-    <string name="alphabet_same">Същата</string>
     <string name="rail_height_summary">Колкото по-къса е лентата, толкова по-лесно палецът стига до всяка буква.</string>
     <string name="rail_position">Положение</string>
     <string name="rail_position_summary">От долния край на екрана до горния.</string>
     <string name="recommended">Препоръчано</string>
     <string name="icons">Икони</string>
+    <string name="icons_page_summary">Форма, размер, пакети с икони и точки за известия.</string>
     <string name="icons_own">Иконите на самите приложения</string>
     <string name="icons_themed">В цветовете на темата</string>
     <string name="icons_summary">Тук ще се появят пакетите с икони, инсталирани от който и да е магазин.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Ваш собствен цвят</string>
     <string name="no_colors">Черно, бяло и сиво</string>
     <string name="look">Външен вид</string>
-    <string name="look_summary">Цветове, икони и точки за известия.</string>
+    <string name="look_summary">Тема и цветове.</string>
     <string name="black">Напълно черен фон</string>
     <string name="black_summary">В тъмната тема. Пести батерията при OLED екрани.</string>
     <string name="rotate">Завъртане на началния екран</string>

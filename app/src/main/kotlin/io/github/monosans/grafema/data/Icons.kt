@@ -237,7 +237,7 @@ class Icons(
     }
 
     private fun Drawable.cutOut(size: Int): Bitmap {
-        if (this !is AdaptiveIconDrawable || shape == IconShape.SYSTEM) return toBitmap(size, size)
+        if (this !is AdaptiveIconDrawable) return toBitmap(size, size)
         // The layers reach beyond the outline on every side, whatever its shape.
         val margin = (size * AdaptiveIconDrawable.getExtraInsetFraction()).roundToInt()
         val layers =

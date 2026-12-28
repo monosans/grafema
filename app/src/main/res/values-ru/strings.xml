@@ -3,7 +3,7 @@
     <string name="app_name">Графема</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Какой алфавит ваш?</string>
+    <string name="intro_alphabet">Выберите алфавит</string>
     <string name="intro_alphabet_text">Каждое приложение найдёт в нём своё место. Попробуйте разные и посмотрите, как меняются буквы.</string>
     <string name="intro_settings">Цвета, иконки, сетка и другое. В списке приложений они называются \"%1$s\".</string>
     <string name="intro_tips">Это всё, что нужно знать</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Добавить виджет</string>
     <string name="apps">Приложения</string>
     <string name="clock">Часы</string>
+    <string name="clock_summary">Время, дата, размер и положение.</string>
     <string name="edit_home">Изменить этот экран</string>
     <string name="home_screen">Главный экран</string>
     <string name="layout_list">Список</string>
     <string name="layout_grid">Сетка</string>
+    <string name="layout_mixed">Смешанно</string>
     <string name="columns">Приложений в ряду</string>
-    <string name="columns_auto">Авто</string>
     <string name="grid_names">Названия под иконками</string>
     <string name="place_center">По центру</string>
     <string name="place_top">Положение часов и виджетов</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Обычные</string>
     <string name="widget_gone">Недоступный виджет</string>
     <string name="widgets">Виджеты</string>
-    <string name="widgets_summary">Удерживайте виджет на главном экране, чтобы изменить его размер или настройки.</string>
+    <string name="widgets_summary">Удерживайте виджет на главном экране, чтобы изменить его размер или передвинуть.</string>
     <string name="size_and_position">Размер и положение</string>
     <string name="width">Ширина</string>
-    <string name="under_clock">Под часами</string>
-    <string name="above_apps">Над приложениями</string>
     <string name="widget_page">Страница виджетов</string>
     <string name="to_widget_page">На страницу виджетов</string>
     <string name="to_home">На главный экран</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Алфавит, буквы, изменённые и скрытые приложения.</string>
     <string name="alphabet">Алфавит</string>
     <string name="alphabet_summary">Названия на других языках попадают под букву, с которой они звучат. В списке языки, на которых названы ваши приложения.</string>
-    <string name="alphabet_automatic">Автоматически (%s)</string>
     <string name="every_word">Буквы всех слов</string>
     <string name="every_word_summary">Приложение есть под каждой заглавной буквой, с которой начинаются его слова: АЗС Рядом и под А, и под Р</string>
     <string name="list_layout">Приложения под буквой</string>
-    <string name="list_layout_summary">Работает и в папках. \"Авто\" показывает список, а когда приложений много, сетку.</string>
+    <string name="list_layout_summary">Работает и в папках. \"Смешанно\" показывает список, а когда приложений много, сетку.</string>
     <string name="rail">Буквы у края экрана</string>
     <string name="rail_left">Слева</string>
     <string name="rail_right">Справа</string>
     <string name="rail_both">Оба края</string>
     <string name="alphabet_left">Алфавит слева</string>
     <string name="alphabet_right">Алфавит справа</string>
-    <string name="alphabet_same">Тот же</string>
     <string name="rail_height_summary">Чем короче полоса, тем легче достать большим пальцем до любой буквы.</string>
     <string name="rail_position">Положение</string>
     <string name="rail_position_summary">От нижнего края экрана до верхнего.</string>
     <string name="recommended">Советуем</string>
     <string name="icons">Иконки</string>
+    <string name="icons_page_summary">Форма, размер, наборы иконок и значки уведомлений.</string>
     <string name="icons_own">Иконки самих приложений</string>
     <string name="icons_themed">В цветах темы</string>
     <string name="icons_summary">Здесь появятся наборы иконок, установленные из любого магазина.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Свой цвет</string>
     <string name="no_colors">Чёрный, белый и серый</string>
     <string name="look">Внешний вид</string>
-    <string name="look_summary">Цвета, иконки и значки уведомлений.</string>
+    <string name="look_summary">Тема и цвета.</string>
     <string name="black">Чёрный фон</string>
     <string name="black_summary">В тёмной теме. Экономит заряд на OLED-экранах.</string>
     <string name="rotate">Поворачивать главный экран</string>

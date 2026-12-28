@@ -3,7 +3,7 @@
     <string name="app_name">Grafema</string>
 
     <!-- Introduction -->
-    <string name="intro_alphabet">Welches Alphabet ist deins?</string>
+    <string name="intro_alphabet">Wähle ein Alphabet</string>
     <string name="intro_alphabet_text">Jede App findet darin ihren Platz. Probier verschiedene aus und sieh zu, wie sich die Buchstaben ändern.</string>
     <string name="intro_settings">Farben, Symbole, Raster und mehr. Du findest sie in der App-Liste unter „%1$s“.</string>
     <string name="intro_tips">Mehr musst du nicht wissen</string>
@@ -67,12 +67,13 @@
     <string name="add_widget">Widget hinzufügen</string>
     <string name="apps">Apps</string>
     <string name="clock">Uhr</string>
+    <string name="clock_summary">Uhrzeit, Datum, Größe und Position.</string>
     <string name="edit_home">Diesen Bildschirm bearbeiten</string>
     <string name="home_screen">Startbildschirm</string>
     <string name="layout_list">Liste</string>
     <string name="layout_grid">Raster</string>
+    <string name="layout_mixed">Gemischt</string>
     <string name="columns">Apps pro Reihe</string>
-    <string name="columns_auto">Auto</string>
     <string name="grid_names">Namen unter den Symbolen</string>
     <string name="place_center">Mitte</string>
     <string name="place_top">Position von Uhr und Widgets</string>
@@ -87,11 +88,9 @@
     <string name="weight_medium">Normal</string>
     <string name="widget_gone">Widget nicht verfügbar</string>
     <string name="widgets">Widgets</string>
-    <string name="widgets_summary">Halte ein Widget auf dem Startbildschirm gedrückt, um seine Größe oder Einstellungen zu ändern.</string>
+    <string name="widgets_summary">Halte ein Widget auf dem Startbildschirm gedrückt, um seine Größe zu ändern oder es zu verschieben.</string>
     <string name="size_and_position">Größe und Position</string>
     <string name="width">Breite</string>
-    <string name="under_clock">Unter der Uhr</string>
-    <string name="above_apps">Über den Apps</string>
     <string name="widget_page">Widget-Seite</string>
     <string name="to_widget_page">Auf die Widget-Seite</string>
     <string name="to_home">Auf den Startbildschirm</string>
@@ -187,23 +186,22 @@
     <string name="app_list_summary">Alphabet, Buchstaben, geänderte und ausgeblendete Apps.</string>
     <string name="alphabet">Alphabet</string>
     <string name="alphabet_summary">Namen in anderen Schriften stehen unter dem Buchstaben, nach dem sie klingen. Zur Auswahl stehen die Sprachen, aus denen die Namen deiner Apps kommen.</string>
-    <string name="alphabet_automatic">Automatisch (%s)</string>
     <string name="every_word">Buchstaben aller Wörter</string>
     <string name="every_word_summary">Eine App steht unter jedem Großbuchstaben, mit dem ihre Wörter beginnen: Fahrplan Berlin unter F und unter B</string>
     <string name="list_layout">Apps unter einem Buchstaben</string>
-    <string name="list_layout_summary">Gilt auch in Ordnern. „Auto“ ist eine Liste und bei vielen Apps ein Raster.</string>
+    <string name="list_layout_summary">Gilt auch in Ordnern. „Gemischt“ ist eine Liste und bei vielen Apps ein Raster.</string>
     <string name="rail">Buchstaben am Rand</string>
     <string name="rail_left">Links</string>
     <string name="rail_right">Rechts</string>
     <string name="rail_both">Beide</string>
     <string name="alphabet_left">Alphabet links</string>
     <string name="alphabet_right">Alphabet rechts</string>
-    <string name="alphabet_same">Dasselbe</string>
     <string name="rail_height_summary">Je kürzer die Leiste, desto leichter erreicht der Daumen jeden Buchstaben.</string>
     <string name="rail_position">Position</string>
     <string name="rail_position_summary">Vom unteren Bildschirmrand bis zum oberen.</string>
     <string name="recommended">Empfohlen</string>
     <string name="icons">Symbole</string>
+    <string name="icons_page_summary">Form, Größe, Symbolpakete und Benachrichtigungspunkte.</string>
     <string name="icons_own">Originalsymbole der Apps</string>
     <string name="icons_themed">In den Farben des Designs</string>
     <string name="icons_summary">Hier erscheinen Symbolpakete, die du aus einem beliebigen Store installierst.</string>
@@ -224,7 +222,7 @@
     <string name="own_colors">Eigene Farbe</string>
     <string name="no_colors">Schwarz, Weiß und Grau</string>
     <string name="look">Darstellung</string>
-    <string name="look_summary">Farben, Symbole und Benachrichtigungspunkte.</string>
+    <string name="look_summary">Design und Farben.</string>
     <string name="black">Tiefschwarzer Hintergrund</string>
     <string name="black_summary">Im dunklen Design. Spart Strom auf OLED-Displays.</string>
     <string name="rotate">Startbildschirm drehen</string>

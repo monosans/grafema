@@ -32,22 +32,18 @@ import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.Clock
-import io.github.monosans.grafema.data.ClockWeight
 import io.github.monosans.grafema.data.HomePlace
-import io.github.monosans.grafema.data.LOCK_SCREEN_CLOCK
 import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Widget
-import io.github.monosans.grafema.data.clockSizesOn
 import io.github.monosans.grafema.data.columnsOn
 import io.github.monosans.grafema.data.isTablet
-import io.github.monosans.grafema.data.suitedClockSize
 
 /** Everything on the home screen. */
 @Composable
 fun HomeSettings(
     catalog: Catalog,
     launcher: Launcher,
+    onOpenClock: () -> Unit,
     onAddApps: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -56,11 +52,17 @@ fun HomeSettings(
         val context = LocalContext.current
         // A tablet always rotates.
         val isPhone = !LocalConfiguration.current.isTablet
-        val count = if (isPhone) 2 else 1
+        val count = if (isPhone) 3 else 2
         LinkRow(
             title = stringResource(R.string.wallpaper),
             shapes = ListItemDefaults.segmentedShapes(0, count),
             onClick = { context.tryStart(context.wallpaperChooser()) }
+        )
+        LinkRow(
+            title = stringResource(R.string.clock),
+            summary = stringResource(R.string.clock_summary),
+            shapes = ListItemDefaults.segmentedShapes(1, count),
+            onClick = onOpenClock
         )
         if (isPhone) {
             Toggle(
@@ -68,12 +70,9 @@ fun HomeSettings(
                 summary = stringResource(R.string.rotate_summary),
                 checked = catalog.preferences.rotate,
                 onChange = launcher::setRotate,
-                shapes = ListItemDefaults.segmentedShapes(1, count)
+                shapes = ListItemDefaults.segmentedShapes(2, count)
             )
         }
-        val layout = homeLayout(catalog.preferences)
-        ClockSettings(catalog.preferences.clock, layout.top, launcher::setClock)
-        PlaceChoices(stringResource(R.string.place_top), layout.top, launcher::setTopPlace)
         Header(stringResource(R.string.apps))
         val layouts =
             listOf(
@@ -84,10 +83,13 @@ fun HomeSettings(
         if (catalog.preferences.grid) {
             Header(stringResource(R.string.columns))
             val range = columnsOn(isTablet = !isPhone)
+            val width = homeAppsWidth(catalog.preferences)
+            val suited = suitedColumns(catalog.preferences, width).coerceIn(range)
             Segments(
-                listOf(null to stringResource(R.string.columns_auto)) + range.map { it to "$it" },
-                catalog.preferences.columns?.coerceIn(range),
-                launcher::setColumns
+                range.map { it to "$it" },
+                catalog.preferences.columns?.coerceIn(range) ?: suited,
+                // What suits the screen goes on following it.
+                { columns -> launcher.setColumns(columns.takeIf { it != suited }) }
             )
             Toggle(
                 title = stringResource(R.string.grid_names),
@@ -97,7 +99,8 @@ fun HomeSettings(
             )
         }
         if (!isPhone) {
-            PlaceChoices(stringResource(R.string.rail_position), layout.apps, launcher::setPlace)
+            val place = homeLayout(catalog.preferences).apps
+            PlaceChoices(stringResource(R.string.rail_position), place, launcher::setPlace)
         }
         AppsOnHome(catalog, launcher)
         LinkRow(
@@ -110,11 +113,7 @@ fun HomeSettings(
 }
 
 @Composable
-private fun ColumnScope.PlaceChoices(
-    title: String,
-    place: HomePlace,
-    onChoose: (HomePlace) -> Unit
-) {
+fun PlaceChoices(title: String, place: HomePlace, onChoose: (HomePlace) -> Unit) {
     Header(title)
     Segments(placeNames(), place, onChoose)
 }
@@ -151,64 +150,6 @@ fun FavoritesSettings(
                 icon = { AppIcon(app, catalog.icons) }
             )
         }
-    }
-}
-
-@Composable
-private fun ColumnScope.ClockSettings(
-    clock: Clock,
-    place: HomePlace,
-    onChange: (Clock.() -> Clock) -> Unit
-) {
-    Header(stringResource(R.string.clock))
-    val isTablet = LocalConfiguration.current.isTablet
-    val sizes = clockSizesOn(isTablet)
-    val suited = suitedClockSize(isTablet)
-    val size = rememberSliderState(clock.digits?.coerceIn(sizes) ?: suited, sizes)
-    if (clock.time || clock.date) {
-        HomeClock(
-            clock.copy(digits = size.number),
-            MaterialTheme.colorScheme.onSurface,
-            Modifier.align(place.toAlignment()).padding(16.dp, 8.dp, 16.dp, 16.dp),
-            place.toAlignment()
-        )
-    }
-    Toggle(
-        title = stringResource(R.string.show_time),
-        checked = clock.time,
-        onChange = { onChange { copy(time = it) } },
-        shapes = ListItemDefaults.segmentedShapes(0, 2)
-    )
-    Toggle(
-        title = stringResource(R.string.show_date),
-        checked = clock.date,
-        onChange = { onChange { copy(date = it) } },
-        shapes = ListItemDefaults.segmentedShapes(1, 2)
-    )
-    if (clock.time) {
-        NumberSlider(
-            title = stringResource(R.string.digit_size),
-            state = size,
-            range = sizes,
-            onChoose = { chosen -> onChange { copy(digits = chosen.takeIf { it != suited }) } },
-            modifier = Modifier.padding(top = 8.dp),
-            unit = " sp",
-            marks =
-                listOfNotNull(
-                    Mark(64, stringResource(R.string.mark_clock_app)),
-                    Mark(LOCK_SCREEN_CLOCK, stringResource(R.string.mark_lock_screen)),
-                    Mark(suited, stringResource(R.string.recommended)).takeIf { isTablet }
-                )
-        )
-    }
-    if (clock.time || clock.date) {
-        val weights =
-            listOf(
-                ClockWeight.LIGHT to stringResource(R.string.weight_light),
-                ClockWeight.MEDIUM to stringResource(R.string.weight_medium),
-                ClockWeight.BOLD to stringResource(R.string.weight_bold)
-            )
-        Segments(weights, clock.weight, { onChange { copy(weight = it) } })
     }
 }
 
@@ -261,14 +202,6 @@ private fun ColumnScope.WidgetSettings(catalog: Catalog, launcher: Launcher) {
     val preferences = catalog.preferences
     Header(stringResource(R.string.widgets))
     WidgetRows(preferences.homeWidgets, launcher, isAside = false)
-    if (preferences.homeWidgets.isNotEmpty()) {
-        val heights =
-            listOf(
-                false to stringResource(R.string.under_clock),
-                true to stringResource(R.string.above_apps)
-            )
-        Segments(heights, preferences.widgetsLow, launcher::setWidgetsLow)
-    }
     if (preferences.widgets.isNotEmpty()) Note(stringResource(R.string.widgets_summary))
     Header(stringResource(R.string.widget_page))
     WidgetRows(preferences.asideWidgets, launcher, isAside = true)
@@ -320,7 +253,7 @@ private fun EditRow(
         ) {
             Text(
                 name,
-                Modifier.weight(1f).padding(horizontal = 12.dp),
+                Modifier.weight(1f).padding(end = 12.dp),
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1
             )
