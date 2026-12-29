@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.1] - 2026-12-29
 
 - The menu of a widget and the list of widgets in the settings also say which app the widget is from.
 
