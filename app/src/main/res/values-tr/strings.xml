@@ -126,6 +126,8 @@
     <string name="change_home_summary">Sistem ayarlarındaki seçimi açar. Grafema tüm ayarlarınızla telefonda kalır.</string>
     <string name="gestures_warning">Xiaomi, Redmi ve POCO, kendilerininki dışındaki ana ekranlarda hareketleri kapatır.</string>
     <string name="gestures_help">Hareketleri geri getirme</string>
+    <string name="late_home">Ana ekran geç mi açılıyor?</string>
+    <string name="late_home_text">OnePlus, OPPO ve realme telefonlarda onu telefonun kendi hareketleri geciktirir. Dokunun ve bunların yerine düğmeleri seçin.</string>
     <string name="gestures_text">Yandan: geri.\nAlttan: ana ekran.\nAlttan bekleyerek: son uygulamalar.</string>
     <string name="gestures_privacy">Grafema\'nın kendi hareketleri var. Yalnızca kenarlardaki dokunuşları algılayan bir erişilebilirlik hizmetidir. Ekranı da yazdıklarınızı da görmez, ancak sistem tam denetim konusunda uyarır.</string>
     <string name="gestures_service">Grafema hareketleri</string>

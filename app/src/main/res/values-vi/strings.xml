@@ -126,6 +126,8 @@
     <string name="change_home_summary">Mở phần lựa chọn trong cài đặt hệ thống. Grafema vẫn ở trên điện thoại cùng mọi thiết lập của bạn.</string>
     <string name="gestures_warning">Xiaomi, Redmi và POCO tắt cử chỉ khi dùng màn hình chính không phải của họ.</string>
     <string name="gestures_help">Cách lấy lại cử chỉ</string>
+    <string name="late_home">Màn hình chính hiện ra chậm?</string>
+    <string name="late_home_text">Trên OnePlus, OPPO và realme, chính cử chỉ của điện thoại làm chậm. Nhấn và chọn các nút thay thế.</string>
     <string name="gestures_text">Từ cạnh bên: quay lại.\nTừ dưới lên: màn hình chính.\nTừ dưới lên rồi giữ: ứng dụng gần đây.</string>
     <string name="gestures_privacy">Grafema có cử chỉ riêng. Đây là dịch vụ hỗ trợ tiếp cận chỉ cảm nhận các lần chạm ở cạnh màn hình. Dịch vụ không thấy màn hình hay nội dung bạn nhập, dù hệ thống sẽ cảnh báo về toàn quyền kiểm soát.</string>
     <string name="gestures_service">Cử chỉ của Grafema</string>

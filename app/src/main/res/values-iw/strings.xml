@@ -126,6 +126,8 @@
     <string name="change_home_summary">הבחירה נפתחת בהגדרות המערכת. Grafema נשארת בטלפון עם כל ההגדרות שלך.</string>
     <string name="gestures_warning">במכשירי Xiaomi, ‏Redmi ו-POCO התנועות כבויות עם כל מסך בית שאינו שלהם.</string>
     <string name="gestures_help">איך מחזירים את התנועות</string>
+    <string name="late_home">מסך הבית מופיע באיחור?</string>
+    <string name="late_home_text">במכשירי OnePlus, ‏OPPO ו-realme התנועות של הטלפון עצמו מעכבות אותו. יש ללחוץ ולבחור בלחצנים במקומן.</string>
     <string name="gestures_text">מהצד: חזרה.\nמלמטה: מסך הבית.\nמלמטה עם השהיה: אפליקציות אחרונות.</string>
     <string name="gestures_privacy">ל-Grafema יש תנועות משלה. זהו שירות נגישות שמרגיש רק נגיעות בקצוות. הוא לא רואה את המסך ולא את מה שמקלידים, אף שהמערכת תזהיר מפני שליטה מלאה.</string>
     <string name="gestures_service">התנועות של Grafema</string>

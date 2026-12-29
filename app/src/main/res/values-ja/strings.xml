@@ -126,6 +126,8 @@
     <string name="change_home_summary">システム設定の選択画面を開きます。Grafema は設定内容ごとスマートフォンに残ります。</string>
     <string name="gestures_warning">Xiaomi、Redmi、POCO では、標準以外のホームアプリにするとジェスチャーが使えなくなります。</string>
     <string name="gestures_help">ジェスチャーを使えるようにする方法</string>
+    <string name="late_home">ホーム画面の表示が遅いですか？</string>
+    <string name="late_home_text">OnePlus、OPPO、realme では、本体のジェスチャーが原因です。タップしてボタンに切り替えてください。</string>
     <string name="gestures_text">横の端から: 戻る\n下から: ホーム\n下からスワイプして止める: 最近使ったアプリ</string>
     <string name="gestures_privacy">Grafema には独自のジェスチャーがあります。画面の端のタッチだけを感知するユーザー補助サービスです。画面の内容や入力した文字は見えませんが、システムは完全な制御について警告します。</string>
     <string name="gestures_service">Grafema のジェスチャー</string>

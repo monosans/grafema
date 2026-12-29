@@ -126,6 +126,8 @@
     <string name="change_home_summary">Адкрыецца выбар у наладах сістэмы. Grafema застанецца на тэлефоне з усім, што вы наладзілі.</string>
     <string name="gestures_warning">Xiaomi, Redmi і POCO адключаюць жэсты з любым галоўным экранам, акрамя свайго.</string>
     <string name="gestures_help">Як вярнуць жэсты</string>
+    <string name="late_home">Галоўны экран з\'яўляецца са спазненнем?</string>
+    <string name="late_home_text">На OnePlus, OPPO і realme яго затрымліваюць жэсты самога тэлефона. Націсніце і выберыце замест іх кнопкі.</string>
     <string name="gestures_text">Збоку: назад.\nЗнізу: на галоўны экран.\nЗнізу з затрымкай: нядаўнія праграмы.</string>
     <string name="gestures_privacy">У Grafema ёсць свае жэсты. Гэта служба спецыяльных магчымасцей, якая адчувае толькі дакрананні ля краёў. Ні экрана, ні таго, што вы ўводзіце, яна не бачыць, хоць сістэма і папярэдзіць пра поўны кантроль.</string>
     <string name="gestures_service">Жэсты Grafema</string>

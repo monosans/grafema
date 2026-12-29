@@ -126,6 +126,8 @@
     <string name="change_home_summary">Otwiera wybór w ustawieniach systemu. Grafema zostaje na telefonie ze wszystkim, co masz ustawione.</string>
     <string name="gestures_warning">Xiaomi, Redmi i POCO wyłączają gesty przy każdym ekranie głównym poza własnym.</string>
     <string name="gestures_help">Jak przywrócić gesty</string>
+    <string name="late_home">Ekran główny pojawia się z opóźnieniem?</string>
+    <string name="late_home_text">W OnePlus, OPPO i realme opóźniają go gesty samego telefonu. Kliknij i wybierz zamiast nich przyciski.</string>
     <string name="gestures_text">Z boku: wstecz.\nZ dołu: ekran główny.\nZ dołu z przytrzymaniem: ostatnie aplikacje.</string>
     <string name="gestures_privacy">Grafema ma własne gesty. To usługa ułatwień dostępu, która czuje tylko dotknięcia przy krawędziach. Nie widzi ani ekranu, ani tego, co wpisujesz, choć system ostrzeże przed pełną kontrolą.</string>
     <string name="gestures_service">Gesty Grafemy</string>

@@ -8,6 +8,7 @@
 - With the gestures of Grafema, an app shrinks as soon as you swipe up from the bottom, not only once you let go. A quick swipe goes home at once. A slower one turns the app into its card among the recent apps: pause to stay there, let go to go home.
 - A swipe up from the bottom goes home while a keyboard is open too. Only the very edge of the screen worked then, so it seemed impossible to leave a chat.
 - A hand that rests on one edge of the screen no longer blocks the gestures on the others.
+- On OnePlus, OPPO and realme phones the settings tell what to do if the home screen appears late: choose buttons in the system, since its own gestures hold up other home screens there.
 
 ## [0.8.3] - 2026-12-29
 

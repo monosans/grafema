@@ -126,6 +126,8 @@
     <string name="change_home_summary">Ανοίγει την επιλογή στις ρυθμίσεις συστήματος. Το Grafema μένει στο τηλέφωνο με όλα όσα ρυθμίσατε.</string>
     <string name="gestures_warning">Τα Xiaomi, Redmi και POCO απενεργοποιούν τις κινήσεις με κάθε αρχική οθόνη εκτός από τη δική τους.</string>
     <string name="gestures_help">Πώς να επαναφέρετε τις κινήσεις</string>
+    <string name="late_home">Αργεί να εμφανιστεί η αρχική οθόνη;</string>
+    <string name="late_home_text">Στα OnePlus, OPPO και realme την καθυστερούν οι κινήσεις του ίδιου του τηλεφώνου. Πατήστε και επιλέξτε τα κουμπιά.</string>
     <string name="gestures_text">Από το πλάι: πίσω.\nΑπό κάτω: αρχική οθόνη.\nΑπό κάτω με παύση: πρόσφατες εφαρμογές.</string>
     <string name="gestures_privacy">Το Grafema έχει δικές του κινήσεις. Είναι υπηρεσία προσβασιμότητας που νιώθει μόνο τα αγγίγματα στις άκρες. Δεν βλέπει ούτε την οθόνη ούτε όσα πληκτρολογείτε, αν και το σύστημα θα προειδοποιήσει για πλήρη έλεγχο.</string>
     <string name="gestures_service">Κινήσεις Grafema</string>

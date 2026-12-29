@@ -126,6 +126,8 @@
     <string name="change_home_summary">Ouvre le choix dans les paramètres du système. Grafema reste sur le téléphone avec tous vos réglages.</string>
     <string name="gestures_warning">Xiaomi, Redmi et POCO désactivent les gestes avec tout autre écran d\'accueil que le leur.</string>
     <string name="gestures_help">Comment retrouver les gestes</string>
+    <string name="late_home">L\'écran d\'accueil s\'affiche en retard ?</string>
+    <string name="late_home_text">Sur OnePlus, OPPO et realme, ce sont les gestes du téléphone qui le ralentissent. Appuyez et choisissez plutôt les boutons.</string>
     <string name="gestures_text">Depuis un côté\u00A0: retour.\nDepuis le bas\u00A0: accueil.\nDepuis le bas avec une pause\u00A0: applis récentes.</string>
     <string name="gestures_privacy">Grafema a ses propres gestes. C\'est un service d\'accessibilité qui ne détecte que les appuis sur les bords. Il ne voit ni l\'écran ni ce que vous tapez, même si le système avertit d\'un contrôle total.</string>
     <string name="gestures_service">Gestes de Grafema</string>

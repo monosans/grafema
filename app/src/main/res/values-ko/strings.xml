@@ -126,6 +126,8 @@
     <string name="change_home_summary">시스템 설정의 선택 화면을 엽니다. Grafema는 설정한 내용과 함께 휴대전화에 남아 있습니다.</string>
     <string name="gestures_warning">Xiaomi, Redmi, POCO는 자체 홈 화면이 아니면 제스처를 끕니다.</string>
     <string name="gestures_help">제스처를 다시 사용하는 방법</string>
+    <string name="late_home">홈 화면이 늦게 나타나나요?</string>
+    <string name="late_home_text">OnePlus, OPPO, realme에서는 휴대전화 자체 제스처 때문에 늦어집니다. 탭하여 버튼으로 바꾸세요.</string>
     <string name="gestures_text">옆에서: 뒤로\n아래에서: 홈\n아래에서 잠시 멈춤: 최근 앱</string>
     <string name="gestures_privacy">Grafema에는 자체 제스처가 있습니다. 화면 가장자리의 터치만 감지하는 접근성 서비스입니다. 화면도 입력하는 내용도 보지 못하지만 시스템은 전체 제어에 대해 경고합니다.</string>
     <string name="gestures_service">Grafema 제스처</string>

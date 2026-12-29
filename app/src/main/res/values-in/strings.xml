@@ -126,6 +126,8 @@
     <string name="change_home_summary">Membuka pilihan di setelan sistem. Grafema tetap ada di ponsel dengan semua yang Anda atur.</string>
     <string name="gestures_warning">Xiaomi, Redmi, dan POCO mematikan gestur jika layar utamanya bukan milik mereka.</string>
     <string name="gestures_help">Cara mengembalikan gestur</string>
+    <string name="late_home">Layar utama muncul terlambat?</string>
+    <string name="late_home_text">Di OnePlus, OPPO, dan realme, gestur bawaan ponsel yang memperlambatnya. Ketuk dan pilih tombol sebagai gantinya.</string>
     <string name="gestures_text">Dari samping: kembali.\nDari bawah: layar utama.\nDari bawah dengan jeda: aplikasi terbaru.</string>
     <string name="gestures_privacy">Grafema punya gestur sendiri. Ini layanan aksesibilitas yang hanya merasakan sentuhan di tepi layar. Layanan ini tidak melihat layar maupun yang Anda ketik, meski sistem akan memperingatkan soal kontrol penuh.</string>
     <string name="gestures_service">Gestur Grafema</string>

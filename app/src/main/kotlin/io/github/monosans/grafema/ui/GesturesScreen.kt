@@ -460,7 +460,7 @@ private fun <T> onResume(look: () -> T): T {
 }
 
 /** The choice between gestures and buttons has no intent of its own that all phones know. */
-private fun Context.openNavigationSettings() {
+fun Context.openNavigationSettings() {
     try {
         startActivity(Intent("com.android.settings.NAVIGATION_MODE_SETTINGS"))
     } catch (_: ActivityNotFoundException) {

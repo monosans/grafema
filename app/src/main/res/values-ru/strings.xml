@@ -126,6 +126,8 @@
     <string name="change_home_summary">Откроется выбор в настройках системы. Графема останется на телефоне со всем, что вы настроили.</string>
     <string name="gestures_warning">Xiaomi, Redmi и POCO отключают жесты с любым главным экраном, кроме своего.</string>
     <string name="gestures_help">Как вернуть жесты</string>
+    <string name="late_home">Главный экран появляется с задержкой?</string>
+    <string name="late_home_text">На OnePlus, OPPO и realme его задерживают жесты самого телефона. Нажмите и выберите вместо них кнопки.</string>
     <string name="gestures_text">Сбоку: назад.\nСнизу: на главный экран.\nСнизу с задержкой: недавние приложения.</string>
     <string name="gestures_privacy">У Графемы есть свои жесты. Это служба специальных возможностей, которая чувствует только касания у краёв. Ни экрана, ни того, что вы вводите, она не видит, хотя система и предупредит о полном контроле.</string>
     <string name="gestures_service">Жесты Графемы</string>

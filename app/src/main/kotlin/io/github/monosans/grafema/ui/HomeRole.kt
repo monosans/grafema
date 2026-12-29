@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.compose.ManagedActivityResultLauncher
@@ -19,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.monosans.grafema.gestures.canHaveGestures
+import java.util.Locale
 
 /** Whether this is the default home screen, and the way to become one. */
 @Stable
@@ -95,3 +97,7 @@ fun Context.openHome() {
  * has gestures to offer instead.
  */
 val losesGestures get() = isXiaomi && canHaveGestures
+
+/** Whether the system's own gestures show another home screen only after a second or two. */
+val delaysHome get() = Build.MANUFACTURER.lowercase(Locale.ROOT) in
+    setOf("oneplus", "oppo", "realme")

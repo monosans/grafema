@@ -126,6 +126,8 @@
     <string name="change_home_summary">انتخاب در تنظیمات سیستم باز می‌شود. Grafema با همهٔ تنظیماتتان در تلفن می‌ماند.</string>
     <string name="gestures_warning">گوشی‌های Xiaomi، Redmi و POCO با هر صفحهٔ اصلی به‌جز مال خودشان، اشاره‌ها را خاموش می‌کنند.</string>
     <string name="gestures_help">چطور اشاره‌ها را برگردانیم</string>
+    <string name="late_home">صفحه اصلی دیر ظاهر می‌شود؟</string>
+    <string name="late_home_text">در OnePlus، OPPO و realme اشاره‌های خود گوشی آن را کند می‌کنند. تک‌ضرب بزنید و به‌جای آن‌ها دکمه‌ها را انتخاب کنید.</string>
     <string name="gestures_text">از کنار: برگشت.\nاز پایین: صفحهٔ اصلی.\nاز پایین با مکث: برنامه‌های اخیر.</string>
     <string name="gestures_privacy">Grafema اشاره‌های خودش را دارد. این یک سرویس دسترس‌پذیری است که فقط لمس لبه‌ها را حس می‌کند. نه صفحه را می‌بیند و نه آنچه می‌نویسید، هرچند سیستم دربارهٔ کنترل کامل هشدار می‌دهد.</string>
     <string name="gestures_service">اشاره‌های Grafema</string>

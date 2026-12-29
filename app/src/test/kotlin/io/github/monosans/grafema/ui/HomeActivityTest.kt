@@ -1625,6 +1625,26 @@ class HomeActivityTest {
     }
 
     @Test
+    fun `phones that hold up the home screen should have buttons`() {
+        ShadowBuild.setManufacturer("OnePlus")
+        ShadowRoleManager.addRoleHolder(
+            RoleManager.ROLE_HOME,
+            RuntimeEnvironment.getApplication().packageName,
+            Process.myUserHandle()
+        )
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
+            val hint = hasText("Does the home screen appear late?")
+            compose.waitUntilAtLeastOneExists(hint, TIMEOUT)
+            compose.onNode(hint).performScrollTo().performClick()
+            assertEquals(
+                "com.android.settings.NAVIGATION_MODE_SETTINGS",
+                shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity.action
+            )
+        }
+    }
+
+    @Test
     @Config(sdk = [Config.NEWEST_SDK])
     fun `on Xiaomi phones Grafema should start by itself`() {
         ShadowBuild.setManufacturer("Xiaomi")

@@ -127,6 +127,8 @@
     <string name="change_home_summary">Opens the choice in the system settings. Grafema stays on the phone with everything you set up.</string>
     <string name="gestures_warning">Xiaomi, Redmi and POCO turn gestures off with any home screen but their own.</string>
     <string name="gestures_help">How to get gestures back</string>
+    <string name="late_home">Does the home screen appear late?</string>
+    <string name="late_home_text">On OnePlus, OPPO and realme it is the phone\'s own gestures that hold it up. Tap and choose the buttons instead.</string>
     <string name="gestures_text">From a side: back.\nFrom the bottom: home.\nFrom the bottom with a pause: recent apps.</string>
     <string name="gestures_privacy">Grafema has gestures of its own. They work as an accessibility service that feels only touches at the edges. It sees neither the screen nor what you type, though the system will warn of full control.</string>
     <string name="gestures_service">Grafema gestures</string>

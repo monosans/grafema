@@ -126,6 +126,8 @@
     <string name="change_home_summary">将打开系统设置中的选项。Grafema 会连同您的所有设置保留在手机上。</string>
     <string name="gestures_warning">只要主屏幕不是自家的，小米、Redmi 和 POCO 就会关闭手势。</string>
     <string name="gestures_help">如何恢复手势</string>
+    <string name="late_home">主屏幕出现得慢？</string>
+    <string name="late_home_text">在一加、OPPO 和 realme 上，是手机自带的手势拖慢了它。点按并改用按键。</string>
     <string name="gestures_text">从侧边滑动：返回\n从底部滑动：主屏幕\n从底部滑动并停顿：最近使用的应用</string>
     <string name="gestures_privacy">Grafema 有自己的手势。它是一项无障碍服务，只感知屏幕边缘的触摸。它看不到屏幕内容，也看不到您的输入，不过系统仍会提示完全控制。</string>
     <string name="gestures_service">Grafema 手势</string>

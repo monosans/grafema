@@ -109,6 +109,14 @@ fun SettingsScreen(
                 onClick = { onOpen(SettingsPage.GESTURES) }
             )
         }
+        if (home.isHeld && delaysHome && !hasButtons()) {
+            LinkRow(
+                title = stringResource(R.string.late_home),
+                summary = stringResource(R.string.late_home_text),
+                modifier = Modifier.padding(top = 16.dp),
+                onClick = context::openNavigationSettings
+            )
+        }
         if (home.isHeld) {
             LinkRow(
                 title = stringResource(R.string.change_home),

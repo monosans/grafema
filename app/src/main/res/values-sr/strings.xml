@@ -126,6 +126,8 @@
     <string name="change_home_summary">Отвара избор у подешавањима система. Grafema остаје на телефону са свиме што сте подесили.</string>
     <string name="gestures_warning">Xiaomi, Redmi и POCO искључују покрете уз сваки почетни екран осим свог.</string>
     <string name="gestures_help">Како да вратите покрете</string>
+    <string name="late_home">Почетни екран се појављује са закашњењем?</string>
+    <string name="late_home_text">На OnePlus, OPPO и realme успоравају га покрети самог телефона. Додирните и изаберите дугмад уместо њих.</string>
     <string name="gestures_text">Са стране: назад.\nОдоздо: почетни екран.\nОдоздо уз задржавање: недавне апликације.</string>
     <string name="gestures_privacy">Grafema има сопствене покрете. То је услуга приступачности која осећа само додире уз ивице. Не види ни екран ни шта куцате, иако ће систем упозорити на потпуну контролу.</string>
     <string name="gestures_service">Покрети за Grafema</string>

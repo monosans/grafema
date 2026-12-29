@@ -126,6 +126,8 @@
     <string name="change_home_summary">เปิดตัวเลือกในการตั้งค่าระบบ Grafema จะยังอยู่ในโทรศัพท์พร้อมทุกอย่างที่คุณตั้งค่าไว้</string>
     <string name="gestures_warning">Xiaomi, Redmi และ POCO จะปิดท่าทางสัมผัสเมื่อใช้หน้าจอหลักที่ไม่ใช่ของตัวเอง</string>
     <string name="gestures_help">วิธีทำให้ท่าทางสัมผัสกลับมา</string>
+    <string name="late_home">หน้าจอหลักแสดงช้าใช่ไหม</string>
+    <string name="late_home_text">ใน OnePlus, OPPO และ realme ท่าทางสัมผัสของโทรศัพท์เองทำให้ช้า แตะแล้วเลือกใช้ปุ่มแทน</string>
     <string name="gestures_text">จากด้านข้าง: ย้อนกลับ\nจากด้านล่าง: หน้าจอหลัก\nจากด้านล่างแล้วค้างไว้: แอปล่าสุด</string>
     <string name="gestures_privacy">Grafema มีท่าทางสัมผัสของตัวเอง เป็นบริการการช่วยเหลือพิเศษที่รับรู้เฉพาะการแตะที่ขอบจอ ไม่เห็นหน้าจอหรือสิ่งที่คุณพิมพ์ แม้ระบบจะเตือนเรื่องการควบคุมเต็มรูปแบบ</string>
     <string name="gestures_service">ท่าทางสัมผัสของ Grafema</string>

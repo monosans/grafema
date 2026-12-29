@@ -126,6 +126,8 @@
     <string name="change_home_summary">Жүйе параметрлеріндегі таңдау ашылады. Grafema барлық баптауларыңызбен бірге телефонда қалады.</string>
     <string name="gestures_warning">Xiaomi, Redmi және POCO өздерінікінен басқа негізгі экранмен қимылдарды өшіреді.</string>
     <string name="gestures_help">Қимылдарды қалай қайтаруға болады</string>
+    <string name="late_home">Негізгі экран кешігіп шыға ма?</string>
+    <string name="late_home_text">OnePlus, OPPO және realme телефондарында оны телефонның өз қимылдары кешіктіреді. Түртіп, олардың орнына түймелерді таңдаңыз.</string>
     <string name="gestures_text">Бүйірден: артқа.\nТөменнен: негізгі экран.\nТөменнен кідіріспен: соңғы қолданбалар.</string>
     <string name="gestures_privacy">Grafema-ның өз қимылдары бар. Бұл тек шеттердегі түртуді сезетін арнайы мүмкіндіктер қызметі. Ол экранды да, не теретініңізді де көрмейді, бірақ жүйе толық бақылау туралы ескертеді.</string>
     <string name="gestures_service">Grafema қимылдары</string>
