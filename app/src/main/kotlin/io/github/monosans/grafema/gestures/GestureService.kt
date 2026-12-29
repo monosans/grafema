@@ -90,8 +90,11 @@ class GestureService : AccessibilityService() {
     /** Whether the swipe began over an app and not over the home screen. */
     private var isOverApp = false
 
-    /** Whether the swipe has gone home already, before the finger lets go. */
-    private var hasGoneHome = false
+    /** What the swipe has opened already, before the finger lets go. */
+    private var led: Int? = null
+
+    /** Since when, or zero if it hasn't. */
+    private var ledAt = 0L
 
     /** Whether another finger is on the screen too. */
     private var isShared = false
@@ -139,12 +142,12 @@ class GestureService : AccessibilityService() {
     }
     private val onHeld = Runnable {
         val held = touch ?: return@Runnable
-        val isConfirmed = hasGoneHome || isConfirmed(held)
+        val isConfirmed = led != null || isConfirmed(held)
         endTouch()
         fitStrips()
         if (!isConfirmed) return@Runnable
         strips[held.edge]?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-        performGlobalAction(GLOBAL_ACTION_RECENTS)
+        if (led != GLOBAL_ACTION_RECENTS) performGlobalAction(GLOBAL_ACTION_RECENTS)
     }
 
     private val screen =
@@ -387,7 +390,8 @@ class GestureService : AccessibilityService() {
         restingY = event.rawY
         movedAt = event.eventTime
         isOverApp = link.leaveHome == null
-        hasGoneHome = false
+        led = null
+        ledAt = 0
         // The first finger on the screen gets the number 0, wherever it is.
         isShared = event.getPointerId(0) != 0
         lastTrace = event.trace()
@@ -446,7 +450,7 @@ class GestureService : AccessibilityService() {
             movedAt = event.eventTime
         }
         if (edge != Edge.BOTTOM || touch.side != 0) return
-        if (pull == null && !leadHome(touch, hasTurned = wasFar && !touch.isFar)) return
+        if (pull == null && !lead(touch, hasTurned = wasFar && !touch.isFar)) return
         if (isMoving || touch.isFar != wasFar) {
             handler.removeCallbacks(onHeld)
             if (touch.isFar) handler.postDelayed(onHeld, HOLD)
@@ -454,27 +458,51 @@ class GestureService : AccessibilityService() {
     }
 
     /**
-     * Goes home while the finger still moves, so that the app shrinks right under it, and back to
-     * the app if the finger turns back. Returns whether the swipe goes on.
+     * Opens something while the finger still moves, so that the app shrinks right under it. A fast
+     * finger goes home, and the app comes back if it turns back. A slower one may be about to pause,
+     * so it gets the recent apps, which are the first step of the way home too. Returns whether the
+     * swipe goes on.
      */
-    private fun leadHome(touch: EdgeTouch, hasTurned: Boolean): Boolean {
-        if (hasGoneHome) {
-            if (hasTurned && isOverApp) {
-                hasGoneHome = false
+    private fun lead(touch: EdgeTouch, hasTurned: Boolean): Boolean {
+        if (led != null) {
+            if (hasTurned && led == GLOBAL_ACTION_HOME && isOverApp) {
+                led = null
                 link.leaveHome?.invoke()
             }
             return true
         }
         speed.computeCurrentVelocity(1000)
-        if (!touch.isFar && !isFlick) return true
+        val isFast = isFasterThan(FAST)
+        if (!touch.isFar && !isFast) return true
         if (!isConfirmed(touch)) return false
-        hasGoneHome = true
-        goHome()
+        if (isFast || !isOverApp || keyguard.isKeyguardLocked) {
+            goHome()
+        } else {
+            performGlobalAction(GLOBAL_ACTION_RECENTS)
+            led = GLOBAL_ACTION_RECENTS
+        }
+        ledAt = SystemClock.uptimeMillis()
         return true
     }
 
-    private val isFlick
-        get() = -speed.yVelocity > resources.displayMetrics.density * FLICK
+    /** The finger has let go of the bottom edge without a pause. */
+    private fun finish(touch: EdgeTouch) {
+        when (led) {
+            GLOBAL_ACTION_HOME -> Unit
+
+            GLOBAL_ACTION_RECENTS -> {
+                // The phone forgets about the way home if it is still opening the recent apps.
+                val rest = ledAt + OPENING - SystemClock.uptimeMillis()
+                if (touch.isFar) handler.postDelayed(::goHome, rest.coerceAtLeast(0))
+            }
+
+            else -> if ((touch.isFar || isFasterThan(FLICK)) && isConfirmed(touch)) goHome()
+        }
+    }
+
+    /** Whether the finger flies up. After turning back, the speed still tells of the way there. */
+    private fun isFasterThan(limit: Int) =
+        ledAt == 0L && -speed.yVelocity > resources.displayMetrics.density * limit
 
     /** Has the finger take along what there is over the home screen. */
     private fun follow(touch: EdgeTouch) {
@@ -501,16 +529,17 @@ class GestureService : AccessibilityService() {
         when {
             touch.isSwipe != true -> giveBack(touch, event)
             pull != null -> pull.release(speed.yVelocity)
-            edge == Edge.BOTTOM && touch.side == 0 -> leadHome(touch, hasTurned = false)
+            edge == Edge.BOTTOM && touch.side == 0 -> finish(touch)
             !touch.isFar || !isConfirmed(touch) -> Unit
             touch.side != 0 -> switchApp(back = touch.side < 0)
             else -> performGlobalAction(GLOBAL_ACTION_BACK)
         }
         // What has come to the front meanwhile may need other edges.
-        if (hasGoneHome) fitStrips()
+        if (led != null) fitStrips()
     }
 
     private fun goHome() {
+        led = GLOBAL_ACTION_HOME
         performGlobalAction(GLOBAL_ACTION_HOME)
         // The lock screen mustn't wait for the system to tell of it.
         if (keyguard.isKeyguardLocked) onFront(null)
@@ -741,8 +770,12 @@ class GestureService : AccessibilityService() {
         /** The speed in a second from which a swipe goes home however short it is, as in Android. */
         const val FLICK = 500
 
+        /** The speed in a second from which a pause is unlikely. The way home starts sooner. */
+        const val FAST = 1000
+
         /** In milliseconds, like the rest. */
         const val HOLD = 150L
+        const val OPENING = 100L
         const val CONFIRMATION = 2000L
         const val KEYBOARD = 600L
         const val START = 2000L

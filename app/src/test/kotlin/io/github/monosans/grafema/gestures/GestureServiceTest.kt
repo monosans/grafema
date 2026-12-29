@@ -39,6 +39,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowRoleManager
 import org.robolectric.shadows.ShadowWindowManagerImpl
@@ -94,37 +95,57 @@ class GestureServiceTest {
     }
 
     @Test
-    fun `a swipe from the bottom goes home before it ends, and with a pause to recent apps`() {
+    fun `a fast swipe from the bottom goes home before it ends`() {
         val start = SystemClock.uptimeMillis()
-        send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
-        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 800f)
+        lead(start, from = 1000, to = 800, time = 60)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
-        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 700f)
-        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 800f)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
-        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 700f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+    }
+
+    @Test
+    fun `a slower swipe opens the recent apps and goes home from there`() {
+        val start = SystemClock.uptimeMillis()
+        lead(start, from = 1000, to = 940, time = 60)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_RECENTS), actions)
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 940f)
+        assertEquals(
+            "They are still opening",
+            listOf(AccessibilityService.GLOBAL_ACTION_RECENTS),
+            actions
+        )
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         assertEquals(
             listOf(
-                AccessibilityService.GLOBAL_ACTION_HOME,
-                AccessibilityService.GLOBAL_ACTION_RECENTS
+                AccessibilityService.GLOBAL_ACTION_RECENTS,
+                AccessibilityService.GLOBAL_ACTION_HOME
             ),
             actions
         )
+    }
 
-        touch(Edge.BOTTOM, 200f to 1000f, 200f to 800f, 200f to 500f)
-        assertEquals(AccessibilityService.GLOBAL_ACTION_HOME, actions.last())
-        assertEquals(3, actions.size)
+    @Test
+    fun `with a pause it stays in the recent apps`() {
+        val start = SystemClock.uptimeMillis()
+        lead(start, from = 1000, to = 900, time = 100)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 900f)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_RECENTS), actions)
     }
 
     @Test
     fun `a finger that turns back brings the app back`() {
         var returns = 0
         val start = SystemClock.uptimeMillis()
-        send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
-        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 700f)
+        lead(start, from = 1000, to = 700, time = 60)
         link.leaveHome = { returns++ }
         send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 900f)
         assertEquals(1, returns)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 990f)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
         send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 1000f)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
 
@@ -152,7 +173,7 @@ class GestureServiceTest {
 
         // The list is open now, so the next one goes home.
         pull.isReady = false
-        swipeUp(distance = 100f, time = 100)
+        swipeUp(distance = 200f, time = 100)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
         assertEquals(0, pull.cancels)
     }
@@ -173,7 +194,7 @@ class GestureServiceTest {
     fun `without a list a swipe from the bottom goes home`() {
         val pull = Pull(follows = false)
         link.bottomPull = pull
-        swipeUp(distance = 100f, time = 100)
+        swipeUp(distance = 200f, time = 100)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
         assertNull(pull.velocity)
     }
@@ -215,7 +236,7 @@ class GestureServiceTest {
     fun `a finger resting on one edge leaves the others to work`() {
         val start = SystemClock.uptimeMillis()
         send(Edge.LEFT, MotionEvent.ACTION_DOWN, start, 5f to 1000f)
-        touch(Edge.BOTTOM, 200f to 1000f, 200f to 800f, 200f to 500f)
+        swipeUp(distance = 200f, time = 100)
         send(Edge.LEFT, MotionEvent.ACTION_UP, start, 5f to 1000f)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
         assertTrue(shadowOf(service).gesturesDispatched.isEmpty())
@@ -226,16 +247,17 @@ class GestureServiceTest {
         val start = SystemClock.uptimeMillis()
         send(Edge.LEFT, MotionEvent.ACTION_DOWN, start, 5f to 1000f)
         send(Edge.LEFT, MotionEvent.ACTION_MOVE, start, 60f to 1000f)
-        touch(Edge.BOTTOM, 200f to 1000f, 200f to 500f)
+        swipeUp(distance = 200f, time = 100)
         assertEquals("It may still be a swipe", emptyList<Int>(), actions)
         // It is never quite still.
         for (step in 1..STEPS) {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
             send(Edge.LEFT, MotionEvent.ACTION_MOVE, start, 60f + step % 2 to 1000f)
         }
-        touch(Edge.BOTTOM, 200f to 1000f, 200f to 500f)
+        swipeUp(distance = 200f, time = 100)
         send(Edge.LEFT, MotionEvent.ACTION_UP, start, 60f to 1000f)
-        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        assertEquals(AccessibilityService.GLOBAL_ACTION_HOME, actions.last())
     }
 
     @Test
@@ -363,6 +385,14 @@ class GestureServiceTest {
     }
 
     @Test
+    @Config(sdk = [Config.NEWEST_SDK])
+    fun `the strips are at their new places at once`() {
+        for (window in windows) {
+            assertFalse((window.layoutParams as WindowManager.LayoutParams).canPlayMoveAnimation())
+        }
+    }
+
+    @Test
     fun `gestures that the phone has stopped go off and on again`() {
         val application = service.application as GrafemaApplication
         shadowOf(application).grantPermissions(WRITE_SECURE_SETTINGS)
@@ -487,6 +517,16 @@ class GestureServiceTest {
     }
 
     private val actions get() = shadowOf(service).globalActionsPerformed
+
+    /** The first part of a swipe up, without letting go. */
+    private fun lead(start: Long, from: Int, to: Int, time: Long) {
+        send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to from.toFloat())
+        for (step in 1..STEPS) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(time / STEPS))
+            val y = from + (to - from).toFloat() * step / STEPS
+            send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to y)
+        }
+    }
 
     private fun touch(edge: Edge, vararg points: Pair<Float, Float>) {
         val start = SystemClock.uptimeMillis()

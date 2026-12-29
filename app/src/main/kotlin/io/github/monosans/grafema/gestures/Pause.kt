@@ -83,7 +83,7 @@ private const val SERVICES = Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
 
 /** In milliseconds. */
 private const val PATIENCE = 2000L
-private const val STARTING = 1500L
-private const val RESTARTING = 7000L
+private const val STARTING = 1000L
+private const val RESTARTING = 6000L
 private val GAPS = listOf(300L, 1000L)
 private const val LOOK_AGAIN = 50L

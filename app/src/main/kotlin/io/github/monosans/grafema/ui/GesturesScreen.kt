@@ -351,13 +351,17 @@ fun GesturesNotice(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
-        Row(Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        val hasButton = shown == R.string.gestures_buttons_back
+        Row(
+            Modifier.padding(start = 16.dp, end = if (hasButton) 0.dp else 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Text(
                 stringResource(shown),
                 Modifier.weight(1f).padding(vertical = 12.dp),
                 style = MaterialTheme.typography.bodyMedium
             )
-            if (shown == R.string.gestures_buttons_back) {
+            if (hasButton) {
                 TextButton({
                     onButtonsHidden(false)
                 }) { Text(stringResource(R.string.gestures_buttons_keep)) }

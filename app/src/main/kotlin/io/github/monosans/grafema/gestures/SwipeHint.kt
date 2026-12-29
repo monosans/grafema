@@ -9,6 +9,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PixelFormat
+import android.os.Build
 import android.util.FloatProperty
 import android.view.Gravity
 import android.view.View
@@ -180,4 +181,9 @@ internal fun overlayParams() = LayoutParams(
         LayoutParams.FLAG_LAYOUT_IN_SCREEN or
         LayoutParams.FLAG_LAYOUT_NO_LIMITS,
     PixelFormat.TRANSLUCENT
-)
+).apply {
+    // Otherwise the window glides to each new place, and touches there miss it meanwhile.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        setCanPlayMoveAnimation(false)
+    }
+}
