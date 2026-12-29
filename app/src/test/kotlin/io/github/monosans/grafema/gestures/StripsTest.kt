@@ -157,6 +157,22 @@ class StripsTest {
         assertEquals(0, left.side)
     }
 
+    @Test
+    fun `a finger is on its way back once the swipe no longer counts`() {
+        val far = EdgeTouch(Edge.BOTTOM, 500f, 990f, 0, 10f, 50f, 100f)
+        far.moveTo(500f, 930f, 0)
+        assertFalse(far.isReturning)
+        far.moveTo(500f, 941f, 0)
+        assertTrue(far.isReturning)
+
+        // Too short to count, it returns halfway.
+        val short = EdgeTouch(Edge.BOTTOM, 500f, 990f, 0, 10f, 50f, 100f)
+        short.moveTo(500f, 950f, 0)
+        assertFalse(short.isReturning)
+        short.moveTo(500f, 970f, 0)
+        assertTrue(short.isReturning)
+    }
+
     private fun touch(edge: Edge, x: Float, y: Float) =
         EdgeTouch(edge, x, y, startTime = 0, slop = 10f, reach = 50f, regret = 100f)
 }

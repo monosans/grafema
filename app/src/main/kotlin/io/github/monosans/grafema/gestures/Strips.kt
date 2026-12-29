@@ -88,8 +88,9 @@ class EdgeTouch(
         private set
 
     /** Whether the finger is on its way back to the edge. */
-    val isReturning get() = distance <= maxOf(farthest - regret, farthest / 2)
+    val isReturning get() = if (hasBeenFar) !isFar else distance <= farthest / 2
 
+    private var hasBeenFar = false
     private var farthest = 0f
 
     /** The point the finger last turned at. */
@@ -131,6 +132,7 @@ class EdgeTouch(
             if (!counts || inward < turn + regret) return
         }
         isFar = !isFar
+        hasBeenFar = true
         turn = inward
     }
 

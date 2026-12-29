@@ -176,6 +176,19 @@ class GestureServiceTest {
     }
 
     @Test
+    fun `a finger that lets go before the home screen is there still gets back`() {
+        var returns = 0
+        val start = SystemClock.uptimeMillis()
+        lead(start, from = 1000, to = 700, time = 60)
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 990f)
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 990f)
+        link.leaveHome = { returns++ }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        assertEquals(1, returns)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+    }
+
+    @Test
     fun `a quick swipe from the bottom goes home however short it is`() {
         swipeUp(distance = 24f, time = 300)
         assertEquals(emptyList<Int>(), actions)

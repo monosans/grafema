@@ -96,6 +96,14 @@ class GestureService : AccessibilityService() {
     /** Since when, or zero if it hasn't. */
     private var ledAt = 0L
 
+    /** Undoes the way home, once the home screen is there to be left. */
+    private val returnToApp = Runnable {
+        link.leaveHome?.let { leave ->
+            led = null
+            leave()
+        }
+    }
+
     /** Whether another finger is on the screen too. */
     private var isShared = false
     private var lastTrace = emptyList<Float>()
@@ -390,6 +398,7 @@ class GestureService : AccessibilityService() {
         restingX = event.rawX
         restingY = event.rawY
         movedAt = event.eventTime
+        handler.removeCallbacks(returnToApp)
         isOverApp = link.leaveHome == null
         led = null
         ledAt = 0
@@ -466,13 +475,8 @@ class GestureService : AccessibilityService() {
      */
     private fun lead(touch: EdgeTouch): Boolean {
         if (led != null) {
-            if (touch.isReturning && led == GLOBAL_ACTION_HOME && isOverApp) {
-                // Until the home screen is there, the finger gets another try with each move.
-                link.leaveHome?.let { leave ->
-                    led = null
-                    leave()
-                }
-            }
+            // Until the home screen is there, the finger gets another try with each move.
+            if (touch.isReturning && led == GLOBAL_ACTION_HOME && isOverApp) returnToApp.run()
             return true
         }
         speed.computeCurrentVelocity(1000)
@@ -492,7 +496,8 @@ class GestureService : AccessibilityService() {
     /** The finger has let go of the bottom edge without a pause. */
     private fun finish(touch: EdgeTouch) {
         when (led) {
-            GLOBAL_ACTION_HOME -> Unit
+            GLOBAL_ACTION_HOME ->
+                if (touch.isReturning && isOverApp) handler.postDelayed(returnToApp, APPEARING)
 
             GLOBAL_ACTION_RECENTS -> {
                 // The phone forgets about the way home if it is still opening the recent apps.
@@ -781,6 +786,7 @@ class GestureService : AccessibilityService() {
         /** In milliseconds, like the rest. */
         const val HOLD = 150L
         const val OPENING = 100L
+        const val APPEARING = 300L
         const val CONFIRMATION = 2000L
         const val KEYBOARD = 600L
         const val START = 2000L
