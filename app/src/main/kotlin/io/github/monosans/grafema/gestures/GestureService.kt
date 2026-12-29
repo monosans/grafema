@@ -81,11 +81,8 @@ class GestureService : AccessibilityService() {
     private var touch: EdgeTouch? = null
     private val speed = VelocityTracker.obtain()
 
-    /** What the finger from the bottom edge takes along, if anything. */
+    /** What the finger from the bottom edge is going to open, if anything. */
     private var pull: BottomPull? = null
-
-    /** How far it has taken it. */
-    private var pulled = 0f
 
     /** Whether the swipe began over an app and not over the home screen. */
     private var isOverApp = false
@@ -406,7 +403,6 @@ class GestureService : AccessibilityService() {
         isShared = event.getPointerId(0) != 0
         lastTrace = event.trace()
         pull = link.bottomPull?.takeIf { edge == Edge.BOTTOM && it.isReady }
-        pulled = 0f
         speed.clear()
         speed.addMovement(event)
         touch =
@@ -513,12 +509,10 @@ class GestureService : AccessibilityService() {
     private fun isFasterThan(limit: Int) =
         ledAt == 0L && -speed.yVelocity > resources.displayMetrics.density * limit
 
-    /** Has the finger take along what there is over the home screen. */
+    /** Tells what there is over the home screen where the finger is. */
     private fun follow(touch: EdgeTouch) {
         val taken = pull ?: return
-        val follows = touch.side == 0 && taken.drag(pulled - touch.distance)
-        pulled = touch.distance
-        if (follows) return
+        if (touch.side == 0 && taken.follow(touch.distance)) return
         // The swipe does what it does everywhere else.
         taken.cancel()
         pull = null

@@ -197,12 +197,12 @@ class GestureServiceTest {
     }
 
     @Test
-    fun `over the home screen a swipe from the bottom takes the list along`() {
+    fun `over the home screen a swipe from the bottom opens the list`() {
         val pull = Pull()
         link.bottomPull = pull
         swipeUp(distance = 100f, time = 100)
         assertEquals(emptyList<Int>(), actions)
-        assertTrue(pull.distance in -100f..-80f)
+        assertTrue(pull.distance in 80f..100f)
         assertTrue(pull.velocity!! < -500f)
 
         // The list is open now, so the next one goes home.
@@ -213,13 +213,13 @@ class GestureServiceTest {
     }
 
     @Test
-    fun `a swipe that ends as soon as it begins takes the list along too`() {
+    fun `a swipe that ends as soon as it begins opens the list too`() {
         val pull = Pull()
         link.bottomPull = pull
         val start = SystemClock.uptimeMillis()
         send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
         send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 800f)
-        assertTrue(pull.distance < 0f)
+        assertTrue(pull.distance > 0f)
         assertEquals(emptyList<Int>(), actions)
         assertNotNull(pull.velocity)
     }
@@ -570,8 +570,8 @@ class GestureServiceTest {
         var velocity: Float? = null
         var cancels = 0
 
-        override fun drag(amount: Float): Boolean {
-            distance += amount
+        override fun follow(distance: Float): Boolean {
+            this.distance = distance
             return follows
         }
 
