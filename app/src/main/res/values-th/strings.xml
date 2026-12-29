@@ -132,6 +132,9 @@
     <string name="gestures_summary">ความกว้างของขอบ การสลับแอป การปิด</string>
     <string name="gestures_turn_on">เปิดท่าทางสัมผัส</string>
     <string name="gestures_where">แตะ \"%1$s\" แล้วแตะ \"%2$s\"</string>
+    <string name="gestures_restart">เปิดอยู่แต่ใช้งานไม่ได้ใช่ไหม ปิดที่นั่นแล้วเปิดใหม่</string>
+    <string name="gestures_autostart">อนุญาตให้ Grafema เริ่มทำงานเอง</string>
+    <string name="gestures_autostart_text">เปิดให้ Grafema ในรายการ ไม่เช่นนั้นท่าทางสัมผัสอาจหยุดทำงานเมื่อคุณล้างแอปล่าสุด</string>
     <string name="gestures_allow">อนุญาตท่าทางสัมผัส</string>
     <string name="gestures_allow_text">เปิด \"%1$s\" ที่ด้านล่างของหน้าหรือในเมนูที่มุมหน้าจอ ไม่มีใช่ไหม ให้ทำขั้นตอนถัดไปก่อน โทรศัพท์จะปฏิเสธ แล้วตัวเลือกจะปรากฏ</string>
     <string name="gestures_buttons">ซ่อนปุ่ม</string>

@@ -132,6 +132,9 @@
     <string name="gestures_summary">Ширина ивице, мењање апликација, искључивање.</string>
     <string name="gestures_turn_on">Укључите покрете</string>
     <string name="gestures_where">Додирните „%1$s“, па „%2$s“</string>
+    <string name="gestures_restart">Укључени су, али не раде? Искључите их тамо, па их поново укључите.</string>
+    <string name="gestures_autostart">Дозволите да се Grafema сама покреће</string>
+    <string name="gestures_autostart_text">Укључите то за Grafema на списку. Иначе покрети могу да престану да раде када очистите недавне апликације.</string>
     <string name="gestures_allow">Дозволите покрете</string>
     <string name="gestures_allow_text">Укључите „%1$s“ на дну странице или у менију у углу. Нема те ставке? Прво урадите следећи корак: телефон ће одбити, па ће се она појавити.</string>
     <string name="gestures_buttons">Сакријте дугмад</string>

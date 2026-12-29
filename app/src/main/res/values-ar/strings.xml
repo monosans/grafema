@@ -132,6 +132,9 @@
     <string name="gestures_summary">عرض الحافة، والتبديل بين التطبيقات، وإيقاف الإيماءات.</string>
     <string name="gestures_turn_on">تفعيل الإيماءات</string>
     <string name="gestures_where">انقر على \"%1$s\"، ثم على \"%2$s\"</string>
+    <string name="gestures_restart">مفعّلة لكنها لا تعمل؟ أوقفها هناك ثم فعّلها من جديد.</string>
+    <string name="gestures_autostart">السماح لـ Grafema بالتشغيل التلقائي</string>
+    <string name="gestures_autostart_text">فعّله لـ Grafema في القائمة. وإلا فقد تتوقف الإيماءات عند مسح التطبيقات الأخيرة.</string>
     <string name="gestures_allow">السماح بالإيماءات</string>
     <string name="gestures_allow_text">فعّل \"%1$s\" في أسفل الصفحة أو في القائمة في الزاوية. لا تجده؟ نفّذ الخطوة التالية أولًا: سيرفض الهاتف، ثم سيظهر الخيار.</string>
     <string name="gestures_buttons">إخفاء الأزرار</string>

@@ -132,6 +132,9 @@
     <string name="gestures_summary">Larghezza del bordo, cambio di app, disattivazione.</string>
     <string name="gestures_turn_on">Attiva i gesti</string>
     <string name="gestures_where">Tocca \"%1$s\", poi \"%2$s\"</string>
+    <string name="gestures_restart">Sono attivi ma non funzionano? Disattivali lì e riattivali.</string>
+    <string name="gestures_autostart">Consenti a Grafema di avviarsi da sola</string>
+    <string name="gestures_autostart_text">Attivalo per Grafema nell\'elenco. Altrimenti i gesti possono smettere di funzionare quando chiudi le app recenti.</string>
     <string name="gestures_allow">Consenti i gesti</string>
     <string name="gestures_allow_text">Attiva \"%1$s\" in fondo alla pagina o nel menu nell\'angolo. Non c\'è? Esegui prima il passaggio successivo: il telefono rifiuterà e poi l\'opzione comparirà.</string>
     <string name="gestures_buttons">Nascondi i pulsanti</string>

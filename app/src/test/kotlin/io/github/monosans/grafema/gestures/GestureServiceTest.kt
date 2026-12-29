@@ -363,6 +363,46 @@ class GestureServiceTest {
     }
 
     @Test
+    fun `gestures that the phone has stopped go off and on again`() {
+        val application = service.application as GrafemaApplication
+        shadowOf(application).grantPermissions(WRITE_SECURE_SETTINGS)
+        val other = "com.example/com.example.Reader"
+        Settings.Secure.putString(
+            application.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+            "$other:${application.gestureService.flattenToString()}"
+        )
+        application.awaitPreferences { !it.gesturesPaused }
+        // While they work, there is nothing to do.
+        application.launcher.onHomeShown()
+        Thread.sleep(100)
+        assertTrue(application.areGesturesOn)
+
+        controller.unbind()
+        application.launcher.onHomeShown()
+        await { !application.areGesturesOn }
+        assertEquals(listOf(other), application.enabledServices)
+        await { application.areGesturesOn }
+        assertTrue(other in application.enabledServices)
+        service.onServiceConnected()
+        application.awaitPreferences { !it.gesturesPaused }
+    }
+
+    @Test
+    fun `without the right to turn them on again they stay as they are`() {
+        val application = service.application as GrafemaApplication
+        Settings.Secure.putString(
+            application.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+            application.gestureService.flattenToString()
+        )
+        controller.unbind()
+        assertFalse(runBlocking { application.turnOnGestures(link) })
+        assertTrue(application.areGesturesOn)
+        service.onServiceConnected()
+    }
+
+    @Test
     fun `the gestures pause only for apps that have the buttons then`() {
         val application = service.application as GrafemaApplication
         shadowOf(application).grantPermissions(WRITE_SECURE_SETTINGS)

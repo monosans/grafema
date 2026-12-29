@@ -246,9 +246,11 @@ class GestureService : AccessibilityService() {
         }
         // The line of the system comes and goes with it.
         scope.launch { lineChanges.collect { fitSoon() } }
+        link.isRunning.value = true
     }
 
     override fun onUnbind(intent: Intent): Boolean {
+        link.isRunning.value = false
         if (strips.isNotEmpty()) {
             unregisterReceiver(screen)
             displays.unregisterDisplayListener(turns)

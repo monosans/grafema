@@ -132,6 +132,9 @@
     <string name="gestures_summary">Kenar genişliği, uygulama değiştirme, kapatma.</string>
     <string name="gestures_turn_on">Hareketleri açın</string>
     <string name="gestures_where">Önce \"%1$s\", sonra \"%2$s\" seçeneğine dokunun</string>
+    <string name="gestures_restart">Açık ama çalışmıyor mu? Orada kapatıp yeniden açın.</string>
+    <string name="gestures_autostart">Grafema\'nın kendiliğinden başlamasına izin verin</string>
+    <string name="gestures_autostart_text">Listede Grafema için açın. Yoksa son uygulamaları temizlediğinizde hareketler durabilir.</string>
     <string name="gestures_allow">Hareketlere izin verin</string>
     <string name="gestures_allow_text">Sayfanın altındaki veya köşedeki menüdeki \"%1$s\" seçeneğini açın. Orada yok mu? Önce sonraki adımı yapın: Telefon reddeder, ardından seçenek görünür.</string>
     <string name="gestures_buttons">Düğmeleri gizleyin</string>

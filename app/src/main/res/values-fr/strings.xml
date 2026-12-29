@@ -132,6 +132,9 @@
     <string name="gestures_summary">Largeur du bord, changement d\'appli, désactivation.</string>
     <string name="gestures_turn_on">Activez les gestes</string>
     <string name="gestures_where">Appuyez sur «\u00A0%1$s\u00A0», puis sur «\u00A0%2$s\u00A0»</string>
+    <string name="gestures_restart">Ils sont activés mais ne fonctionnent pas\u00A0? Désactivez-les à cet endroit, puis réactivez-les.</string>
+    <string name="gestures_autostart">Autorisez Grafema à démarrer seule</string>
+    <string name="gestures_autostart_text">Activez cette option pour Grafema dans la liste. Sinon, les gestes peuvent s\'arrêter quand vous fermez les applis récentes.</string>
     <string name="gestures_allow">Autorisez les gestes</string>
     <string name="gestures_allow_text">Activez «\u00A0%1$s\u00A0» en bas de la page ou dans le menu dans l\'angle. L\'option n\'y est pas\u00A0? Faites d\'abord l\'étape suivante\u00A0: le téléphone refusera, puis elle apparaîtra.</string>
     <string name="gestures_buttons">Masquez les boutons</string>

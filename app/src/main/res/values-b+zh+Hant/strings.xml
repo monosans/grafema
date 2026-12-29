@@ -132,6 +132,9 @@
     <string name="gestures_summary">邊緣寬度、切換應用程式、關閉手勢。</string>
     <string name="gestures_turn_on">開啟手勢</string>
     <string name="gestures_where">輕觸「%1$s」，然後輕觸「%2$s」</string>
+    <string name="gestures_restart">已開啟但沒有作用？請在那裡關閉後重新開啟。</string>
+    <string name="gestures_autostart">允許 Grafema 自動啟動</string>
+    <string name="gestures_autostart_text">在清單中為 Grafema 開啟。否則清除最近使用的應用程式時，手勢可能會停止運作。</string>
     <string name="gestures_allow">允許使用手勢</string>
     <string name="gestures_allow_text">在頁面底部或角落選單中開啟「%1$s」。沒有這個選項？請先做下一步：手機會拒絕，之後它就會出現。</string>
     <string name="gestures_buttons">隱藏按鈕</string>

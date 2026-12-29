@@ -112,6 +112,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowRoleManager
 import org.robolectric.shadows.ShadowToast
 import org.robolectric.util.ReflectionHelpers
@@ -1603,6 +1604,12 @@ class HomeActivityTest {
                 "other/.Service:${context.packageName}/${GestureService::class.java.name}"
             )
             page.moveToState(Lifecycle.State.RESUMED)
+            // On, but the service doesn't run.
+            val stopped =
+                hasText("turn them off there and on again", substring = true, ignoreCase = true)
+            compose.waitUntilAtLeastOneExists(stopped, TIMEOUT)
+            launcher.gestures.isRunning.value = true
+            compose.waitUntilDoesNotExist(stopped, TIMEOUT)
             compose.onAllNodesWithContentDescription("Done").onFirst().assertExists()
             // Nothing comes of that choice since Android 17.
             compose.onNodeWithText("Hide the buttons").assertDoesNotExist()
@@ -1614,6 +1621,22 @@ class HomeActivityTest {
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.edge == 30
             }
+        }
+    }
+
+    @Test
+    @Config(sdk = [Config.NEWEST_SDK])
+    fun `on Xiaomi phones Grafema should start by itself`() {
+        ShadowBuild.setManufacturer("Xiaomi")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use {
+            val autostart = hasText("Let Grafema start by itself")
+            compose.waitUntilAtLeastOneExists(autostart, TIMEOUT)
+            compose.onNode(autostart).performScrollTo().performClick()
+            assertEquals(
+                "miui.intent.action.OP_AUTO_START",
+                shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity.action
+            )
         }
     }
 

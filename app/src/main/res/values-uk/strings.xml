@@ -132,6 +132,9 @@
     <string name="gestures_summary">Ширина краю, перемикання додатків, вимкнення.</string>
     <string name="gestures_turn_on">Увімкніть жести</string>
     <string name="gestures_where">Натисніть \"%1$s\", потім \"%2$s\"</string>
+    <string name="gestures_restart">Вони ввімкнені, але не працюють? Вимкніть їх там і ввімкніть знову.</string>
+    <string name="gestures_autostart">Дозвольте Grafema автозапуск</string>
+    <string name="gestures_autostart_text">Увімкніть його для Grafema у списку. Інакше жести можуть зупинитися, коли ви очищаєте нещодавні додатки.</string>
     <string name="gestures_allow">Дозвольте жести</string>
     <string name="gestures_allow_text">Увімкніть \"%1$s\" внизу сторінки або в меню в кутку. Немає такого пункту? Спочатку зробіть наступний крок: телефон відмовить, і пункт з\'явиться.</string>
     <string name="gestures_buttons">Приховайте кнопки</string>

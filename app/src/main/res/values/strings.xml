@@ -133,6 +133,9 @@
     <string name="gestures_summary">Edge width, switching apps, turning off.</string>
     <string name="gestures_turn_on">Turn on the gestures</string>
     <string name="gestures_where">Tap \"%1$s\", then \"%2$s\"</string>
+    <string name="gestures_restart">They are on but don\'t work? Turn them off there and on again.</string>
+    <string name="gestures_autostart">Let Grafema start by itself</string>
+    <string name="gestures_autostart_text">Turn it on for Grafema in the list. Otherwise the gestures may stop when you clear the recent apps.</string>
     <string name="gestures_allow">Allow the gestures</string>
     <string name="gestures_allow_text">Turn on \"%1$s\" at the bottom of the page or in the menu in the corner. Not there? Take the next step first: the phone will refuse, and then it appears.</string>
     <string name="gestures_buttons">Hide the buttons</string>

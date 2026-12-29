@@ -132,6 +132,9 @@
     <string name="gestures_summary">Độ rộng cạnh, chuyển ứng dụng, tắt cử chỉ.</string>
     <string name="gestures_turn_on">Bật cử chỉ</string>
     <string name="gestures_where">Nhấn vào \"%1$s\", rồi \"%2$s\"</string>
+    <string name="gestures_restart">Đã bật nhưng không hoạt động? Hãy tắt ở đó rồi bật lại.</string>
+    <string name="gestures_autostart">Cho phép Grafema tự khởi động</string>
+    <string name="gestures_autostart_text">Bật cho Grafema trong danh sách. Nếu không, cử chỉ có thể ngừng khi bạn xóa các ứng dụng gần đây.</string>
     <string name="gestures_allow">Cho phép cử chỉ</string>
     <string name="gestures_allow_text">Bật \"%1$s\" ở cuối trang hoặc trong trình đơn ở góc. Không thấy? Hãy làm bước tiếp theo trước: điện thoại sẽ từ chối, rồi mục này xuất hiện.</string>
     <string name="gestures_buttons">Ẩn các nút</string>

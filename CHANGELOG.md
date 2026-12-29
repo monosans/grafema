@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The gestures come back by themselves after a Xiaomi phone has stopped them, as it does when you clear the recent apps. They stayed off without a word before, and only a restart of the phone helped. Without the right to change settings Grafema can't turn them on by itself, but the home screen says so and leads to the switch.
+- On Xiaomi phones the page about the gestures leads to the list of apps that may start by themselves. Turn Grafema on in it, so that the phone can start the gestures again on its own.
 - With the gestures of Grafema, an app shrinks as soon as you swipe up from the bottom, not only once you let go. Pause and the recent apps open, turn back and the app returns.
 - A swipe up from the bottom goes home while a keyboard is open too. Only the very edge of the screen worked then, so it seemed impossible to leave a chat.
 - A hand that rests on one edge of the screen no longer blocks the gestures on the others.

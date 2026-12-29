@@ -62,6 +62,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.ANDROID_EDGE
 import io.github.monosans.grafema.data.EDGE_WIDTHS
@@ -70,6 +71,7 @@ import io.github.monosans.grafema.data.PhoneNames
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.SettingsItem
 import io.github.monosans.grafema.data.XIAOMI_EDGE
+import io.github.monosans.grafema.gestures.GestureLink
 import io.github.monosans.grafema.gestures.areGesturesOffered
 import io.github.monosans.grafema.gestures.areGesturesOn
 import io.github.monosans.grafema.gestures.canHaveGestures
@@ -79,10 +81,13 @@ import io.github.monosans.grafema.gestures.gestureSwitches
 import io.github.monosans.grafema.gestures.mayBeRestricted
 import io.github.monosans.grafema.gestures.offerGestures
 import io.github.monosans.grafema.gestures.ownsSettings
-import io.github.monosans.grafema.gestures.resumeGestures
 import io.github.monosans.grafema.gestures.switchButtons
+import io.github.monosans.grafema.gestures.timeToRestart
+import io.github.monosans.grafema.gestures.turnOnGestures
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -114,13 +119,14 @@ fun GesturesScreen(
     val turnOn = {
         scope.launch {
             context.offerGestures(true)
-            if (!context.resumeGestures()) openSettings()
+            if (!context.turnOnGestures(launcher.gestures)) openSettings()
         }
         Unit
     }
     val isOn = areGesturesOn()
     // The system tells no app whether the user has already allowed them.
-    val isRestricted = !isOn && !canWriteSettings && context.mayBeRestricted
+    val hasStopped = !isOn && context.areGesturesOn
+    val isRestricted = !isOn && !hasStopped && !canWriteSettings && context.mayBeRestricted
     val hasButtons = hasButtons()
     val steps =
         listOfNotNull(
@@ -136,7 +142,11 @@ fun GesturesScreen(
             }.takeIf { isRestricted },
             Step(
                 title = R.string.gestures_turn_on,
-                text = whereToTurnOn.takeUnless { canWriteSettings },
+                text =
+                    listOfNotNull(
+                        whereToTurnOn,
+                        stringResource(R.string.gestures_restart).takeIf { hasStopped }
+                    ).joinToString("\n").takeUnless { canWriteSettings },
                 isDone = isOn,
                 open = if (canWriteSettings && !isOn) turnOn else openSettings
             ),
@@ -171,6 +181,14 @@ fun GesturesScreen(
             if (!canHaveGestures) return@Page
             Note(stringResource(R.string.gestures_privacy))
             Steps(steps)
+            if (isXiaomi) {
+                LinkRow(
+                    title = stringResource(R.string.gestures_autostart),
+                    summary = stringResource(R.string.gestures_autostart_text),
+                    modifier = Modifier.padding(top = 8.dp),
+                    onClick = { context.tryStart(Intent(AUTOSTART)) }
+                )
+            }
             Note(stringResource(R.string.gestures_text))
             val withoutGestures = stringResource(R.string.gestures_without)
             if (canPause) {
@@ -300,20 +318,25 @@ fun GesturesNotice(
             state.gesturesNotice =
                 when {
                     isOn && hasButtons && buttonsWereHidden -> R.string.gestures_buttons_back
+
                     isOn -> null
-                    isPaused || hidesButtons || !hasButtons -> R.string.gestures_stopped
+
+                    isPaused || hidesButtons || !hasButtons || context.areGesturesOn ->
+                        R.string.gestures_stopped
+
                     else -> null
                 }
             if (isOn && !hasButtons && !buttonsWereHidden) currentOnButtonsHidden(true)
         }
     }
     val scope = rememberCoroutineScope()
+    val link = gestureLink()
     val shown = state.gesturesNotice ?: return
     Surface(
         onClick = {
             if (shown == R.string.gestures_stopped) {
                 scope.launch {
-                    val isBack = context.canWriteSettings && context.resumeGestures()
+                    val isBack = context.canWriteSettings && context.turnOnGestures(link)
                     if (!isBack) {
                         context.tryStart(SettingsActivity.intent(context, SettingsPage.GESTURES))
                     }
@@ -402,14 +425,26 @@ fun hasButtons(): Boolean {
         insets.getRight(density, direction) > 0
 }
 
+/** Whether the gestures are on and work, or are about to. */
 @Composable
 fun areGesturesOn(): Boolean {
     val context = LocalContext.current
+    val link = gestureLink()
     val isOn by produceState(context.areGesturesOn, context) {
-        context.gestureSwitches().collect { value = context.areGesturesOn }
+        combine(context.gestureSwitches(), link.isRunning) { _, isRunning -> isRunning }
+            .collectLatest { isRunning ->
+                value = context.areGesturesOn
+                if (!value || isRunning) return@collectLatest
+                delay(context.timeToRestart)
+                value = false
+            }
     }
     return isOn
 }
+
+@Composable
+private fun gestureLink(): GestureLink =
+    (LocalContext.current.applicationContext as GrafemaApplication).launcher.gestures
 
 /** What [look] finds, asked again each time the user comes back. */
 @Composable
@@ -435,6 +470,9 @@ private fun Context.openNavigationSettings() {
 
 /** Since HyperOS 4 that choice changes nothing with a home screen that isn't Xiaomi's. */
 private val keepsButtons = Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN
+
+/** Opens Xiaomi's list of the apps that may start by themselves. */
+private const val AUTOSTART = "miui.intent.action.OP_AUTO_START"
 
 /** How long the service may take to hide the buttons, in milliseconds. */
 private fun Context.timeToHide(): Long {

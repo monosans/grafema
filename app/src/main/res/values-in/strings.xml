@@ -132,6 +132,9 @@
     <string name="gestures_summary">Lebar tepi, beralih aplikasi, menonaktifkan.</string>
     <string name="gestures_turn_on">Aktifkan gestur</string>
     <string name="gestures_where">Ketuk \"%1$s\", lalu \"%2$s\"</string>
+    <string name="gestures_restart">Sudah aktif tetapi tidak berfungsi? Nonaktifkan di sana, lalu aktifkan lagi.</string>
+    <string name="gestures_autostart">Izinkan Grafema dimulai sendiri</string>
+    <string name="gestures_autostart_text">Aktifkan untuk Grafema di daftar. Jika tidak, gestur bisa berhenti saat Anda membersihkan aplikasi terbaru.</string>
     <string name="gestures_allow">Izinkan gestur</string>
     <string name="gestures_allow_text">Aktifkan \"%1$s\" di bagian bawah halaman atau di menu di pojok. Tidak ada? Lakukan dulu langkah berikutnya: ponsel akan menolak, lalu pilihan ini muncul.</string>
     <string name="gestures_buttons">Sembunyikan tombol</string>

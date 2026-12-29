@@ -132,6 +132,9 @@
     <string name="gestures_summary">Szerokość krawędzi, przełączanie aplikacji, wyłączanie.</string>
     <string name="gestures_turn_on">Włącz gesty</string>
     <string name="gestures_where">Kliknij „%1$s”, a potem „%2$s”</string>
+    <string name="gestures_restart">Są włączone, ale nie działają? Wyłącz je tam i włącz ponownie.</string>
+    <string name="gestures_autostart">Zezwól Grafemie na autostart</string>
+    <string name="gestures_autostart_text">Włącz go dla aplikacji Grafema na liście. Inaczej gesty mogą przestać działać po wyczyszczeniu ostatnich aplikacji.</string>
     <string name="gestures_allow">Zezwól na gesty</string>
     <string name="gestures_allow_text">Włącz „%1$s” na dole strony lub w menu w rogu. Nie ma tej opcji? Wykonaj najpierw następny krok: telefon odmówi, a potem ona się pojawi.</string>
     <string name="gestures_buttons">Ukryj przyciski</string>

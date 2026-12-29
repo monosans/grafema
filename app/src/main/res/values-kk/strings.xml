@@ -132,6 +132,9 @@
     <string name="gestures_summary">Шет ені, қолданба ауыстыру, өшіру.</string>
     <string name="gestures_turn_on">Қимылдарды қосыңыз</string>
     <string name="gestures_where">\"%1$s\", содан кейін \"%2$s\" дегенді түртіңіз</string>
+    <string name="gestures_restart">Қосулы, бірақ жұмыс істемей ме? Сол жерде өшіріп, қайта қосыңыз.</string>
+    <string name="gestures_autostart">Grafema өздігінен іске қосылсын</string>
+    <string name="gestures_autostart_text">Тізімде Grafema үшін қосыңыз. Әйтпесе соңғы қолданбаларды тазалағанда қимылдар тоқтап қалуы мүмкін.</string>
     <string name="gestures_allow">Қимылдарға рұқсат беріңіз</string>
     <string name="gestures_allow_text">Беттің төменгі жағындағы немесе бұрыштағы мәзірдегі \"%1$s\" параметрін қосыңыз. Ол жоқ па? Алдымен келесі қадамды орындаңыз: телефон бас тартады, содан кейін ол пайда болады.</string>
     <string name="gestures_buttons">Түймелерді жасырыңыз</string>

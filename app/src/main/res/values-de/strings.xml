@@ -132,6 +132,9 @@
     <string name="gestures_summary">Randbreite, App-Wechsel, Ausschalten.</string>
     <string name="gestures_turn_on">Gesten einschalten</string>
     <string name="gestures_where">Tippe auf „%1$s“, dann auf „%2$s“</string>
+    <string name="gestures_restart">Sie sind an, funktionieren aber nicht? Schalte sie dort aus und wieder ein.</string>
+    <string name="gestures_autostart">Grafema den Autostart erlauben</string>
+    <string name="gestures_autostart_text">Schalte ihn in der Liste für Grafema ein. Sonst können die Gesten ausfallen, wenn du die letzten Apps schließt.</string>
     <string name="gestures_allow">Gesten erlauben</string>
     <string name="gestures_allow_text">Schalte unten auf der Seite oder im Menü in der Ecke „%1$s“ ein. Fehlt es dort? Mach zuerst den nächsten Schritt: Das Smartphone lehnt ab, und danach erscheint es.</string>
     <string name="gestures_buttons">Schaltflächen ausblenden</string>

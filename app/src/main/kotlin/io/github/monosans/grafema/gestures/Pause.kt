@@ -16,8 +16,7 @@ val Context.canPauseGestures: Boolean
     get() = canHaveGestures && areGesturesOn && canWriteSettings
 
 /** Emits at once and whenever the user or an app turns the gestures or another such service on or off. */
-fun Context.gestureSwitches(): Flow<Unit> =
-    settingChanges(Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES))
+fun Context.gestureSwitches(): Flow<Unit> = settingChanges(Settings.Secure.getUriFor(SERVICES))
 
 /** Some apps look for such services as they start, so this waits until the system has taken note. */
 suspend fun Context.pauseGestures(link: GestureLink) {
@@ -25,21 +24,50 @@ suspend fun Context.pauseGestures(link: GestureLink) {
     withTimeoutOrNull(PATIENCE) { gestureSwitches().first { !areGesturesOn } }
 }
 
+/** Turns the gestures on or gets them to work again. Returns whether they are on. */
+suspend fun Context.turnOnGestures(link: GestureLink): Boolean =
+    if (areGesturesOn && !link.isRunning.value) restartGestures(link) else resumeGestures()
+
+/**
+ * A phone that frees memory may end the launcher and refuse to start its service again. The system
+ * then takes the service for a broken one and leaves it alone until it is turned off and on.
+ */
+private suspend fun Context.restartGestures(link: GestureLink): Boolean {
+    if (!awaitRight()) return false
+    for (gap in GAPS) {
+        val others = enabledServices.filterNot(::isGestureService).joinToString(":")
+        val off = SystemSetting(SystemSetting.Table.SECURE, SERVICES, others)
+        if (withContext(Dispatchers.IO) { write(listOf(off)) } != null) return false
+        // Sooner, the system would see no change.
+        delay(gap)
+        if (!resumeGestures()) return false
+        if (link.awaitRunning()) return true
+    }
+    return false
+}
+
+/** Along with the launcher the system starts the service, which takes a moment. */
+suspend fun GestureLink.awaitRunning(): Boolean =
+    withTimeoutOrNull(STARTING) { isRunning.first { it } } == true
+
+/** How long the gestures may be on without working, in milliseconds. */
+val Context.timeToRestart: Long
+    get() = if (canWriteSettings) RESTARTING else STARTING
+
+/** After a restart of the launcher the connection to Shizuku takes a moment. */
+private suspend fun Context.awaitRight(): Boolean =
+    withTimeoutOrNull(PATIENCE) { shizukuChanges.first { canWriteSettings } } != null
+
 /** Returns whether the gestures are on again. */
 suspend fun Context.resumeGestures(): Boolean {
     if (areGesturesOn) return true
-    // After a restart of the launcher the connection to Shizuku takes a moment.
-    withTimeoutOrNull(PATIENCE) {
-        shizukuChanges.first { canWriteSettings }
-    } ?: return false
+    if (!awaitRight()) return false
     // The system crosses out services it hasn't heard of, such as one that has just been offered.
     withTimeoutOrNull(PATIENCE) { while (!areGesturesListed) delay(LOOK_AGAIN) }
-    val setting = Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
-    val others = Settings.Secure.getString(contentResolver, setting).orEmpty()
-    val services = listOf(others, gestureService.flattenToString()).filter(String::isNotEmpty)
+    val services = enabledServices + gestureService.flattenToString()
     val settings =
         listOf(
-            SystemSetting(SystemSetting.Table.SECURE, setting, services.joinToString(":")),
+            SystemSetting(SystemSetting.Table.SECURE, SERVICES, services.joinToString(":")),
             SystemSetting(SystemSetting.Table.SECURE, Settings.Secure.ACCESSIBILITY_ENABLED, "1")
         )
     return withContext(Dispatchers.IO) { write(settings) } == null
@@ -51,6 +79,11 @@ private val Context.areGesturesListed: Boolean
             .installedAccessibilityServiceList
             .any { ComponentName.unflattenFromString(it.id) == gestureService }
 
+private const val SERVICES = Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+
 /** In milliseconds. */
 private const val PATIENCE = 2000L
+private const val STARTING = 1500L
+private const val RESTARTING = 7000L
+private val GAPS = listOf(300L, 1000L)
 private const val LOOK_AGAIN = 50L

@@ -4,11 +4,14 @@ import android.content.Context
 import android.net.Uri
 import io.github.monosans.grafema.BuildConfig
 import io.github.monosans.grafema.gestures.GestureLink
+import io.github.monosans.grafema.gestures.areGesturesOn
+import io.github.monosans.grafema.gestures.awaitRunning
 import io.github.monosans.grafema.gestures.canPauseGestures
 import io.github.monosans.grafema.gestures.canWriteSettings
 import io.github.monosans.grafema.gestures.pauseGestures
 import io.github.monosans.grafema.gestures.resumeGestures
 import io.github.monosans.grafema.gestures.switchButtons
+import io.github.monosans.grafema.gestures.turnOnGestures
 import io.github.monosans.grafema.letters.LetterIndex
 import java.io.IOException
 import java.util.Locale
@@ -32,6 +35,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** The state behind every screen. It lives as long as the process. */
@@ -50,6 +55,9 @@ class Launcher(private val context: Context) {
 
     /** The connection to the gestures of phones that have none of their own for this app. */
     val gestures = GestureLink()
+
+    /** Has one attempt to bring them back wait for the other. */
+    private val returning = Mutex()
 
     private val notifiedApps = MutableStateFlow(emptySet<AppOwner>())
 
@@ -94,6 +102,7 @@ class Launcher(private val context: Context) {
             val apps = context.everydayApps(first.apps).map(App::key)
             save { if (it.isNew) it.copy(favorites = apps, furnished = true) else it }
         }
+        bringGesturesBack()
     }
 
     /** Built when the search is first opened. Reading the translated names takes a while. */
@@ -137,10 +146,26 @@ class Launcher(private val context: Context) {
     /** Whether this is the default home screen, which decides about [refresh], may have changed. */
     fun onHomeShown() {
         onShortcutsChanged()
-        if (catalog.value?.preferences?.gesturesPaused == false) return
+        bringGesturesBack()
+    }
+
+    /** After an app that is open without them, and after the phone has ended the launcher. */
+    private fun bringGesturesBack() {
+        val isPaused = catalog.value?.preferences?.gesturesPaused ?: true
+        if (!isPaused && (gestures.isRunning.value || !context.areGesturesOn)) return
         scope.launch {
-            val isPaused = context.preferences.data.first().gesturesPaused
-            if (isPaused && context.resumeGestures()) save { it.copy(gesturesPaused = false) }
+            returning.withLock {
+                if (context.preferences.data.first().gesturesPaused) {
+                    if (!context.resumeGestures()) return@launch
+                    save { it.copy(gesturesPaused = false) }
+                }
+                if (!context.areGesturesOn || gestures.awaitRunning()) return@launch
+                // Saved first, in case the phone ends the launcher while they are off.
+                if (!context.canWriteSettings || !save { it.copy(gesturesPaused = true) }) {
+                    return@launch
+                }
+                if (context.turnOnGestures(gestures)) save { it.copy(gesturesPaused = false) }
+            }
         }
     }
 

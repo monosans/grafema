@@ -132,6 +132,9 @@
     <string name="gestures_summary">Ширина края, переключение приложений, выключение.</string>
     <string name="gestures_turn_on">Включите жесты</string>
     <string name="gestures_where">Нажмите \"%1$s\", затем \"%2$s\"</string>
+    <string name="gestures_restart">Они включены, но не работают? Выключите их там и включите снова.</string>
+    <string name="gestures_autostart">Разрешите Графеме автозапуск</string>
+    <string name="gestures_autostart_text">Включите его для Графемы в списке. Иначе жесты могут отключиться, когда вы очищаете недавние приложения.</string>
     <string name="gestures_allow">Разрешите жесты</string>
     <string name="gestures_allow_text">Включите \"%1$s\" внизу страницы или в меню в углу. Нет такого пункта? Сначала сделайте следующий шаг: телефон откажет, и пункт появится.</string>
     <string name="gestures_buttons">Уберите кнопки</string>

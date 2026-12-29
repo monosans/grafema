@@ -132,6 +132,9 @@
     <string name="gestures_summary">Πλάτος άκρης, εναλλαγή εφαρμογών, απενεργοποίηση.</string>
     <string name="gestures_turn_on">Ενεργοποιήστε τις κινήσεις</string>
     <string name="gestures_where">Πατήστε «%1$s» και μετά «%2$s»</string>
+    <string name="gestures_restart">Είναι ενεργές αλλά δεν λειτουργούν; Απενεργοποιήστε τις εκεί και ενεργοποιήστε τις ξανά.</string>
+    <string name="gestures_autostart">Επιτρέψτε στο Grafema να ξεκινά μόνο του</string>
+    <string name="gestures_autostart_text">Ενεργοποιήστε το για το Grafema στη λίστα. Αλλιώς οι κινήσεις μπορεί να σταματήσουν όταν κλείνετε τις πρόσφατες εφαρμογές.</string>
     <string name="gestures_allow">Επιτρέψτε τις κινήσεις</string>
     <string name="gestures_allow_text">Ενεργοποιήστε το «%1$s» στο κάτω μέρος της σελίδας ή στο μενού στη γωνία. Δεν υπάρχει; Κάντε πρώτα το επόμενο βήμα: το τηλέφωνο θα αρνηθεί και μετά θα εμφανιστεί.</string>
     <string name="gestures_buttons">Κρύψτε τα κουμπιά</string>

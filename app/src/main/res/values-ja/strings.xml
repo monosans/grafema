@@ -132,6 +132,9 @@
     <string name="gestures_summary">端の幅、アプリの切り替え、オフにする</string>
     <string name="gestures_turn_on">ジェスチャーをオンにする</string>
     <string name="gestures_where">「%1$s」、「%2$s」の順にタップします</string>
+    <string name="gestures_restart">オンなのに動作しない場合は、そこで一度オフにしてから、もう一度オンにしてください。</string>
+    <string name="gestures_autostart">Grafema の自動起動を許可する</string>
+    <string name="gestures_autostart_text">リストで Grafema をオンにしてください。オフのままだと、最近使ったアプリを消去したときにジェスチャーが停止することがあります。</string>
     <string name="gestures_allow">ジェスチャーを許可する</string>
     <string name="gestures_allow_text">ページの下部または隅にあるメニューで「%1$s」をオンにします。見当たらない場合は、先に次の手順を行ってください。スマートフォンに拒否された後、表示されます。</string>
     <string name="gestures_buttons">ボタンを非表示にする</string>

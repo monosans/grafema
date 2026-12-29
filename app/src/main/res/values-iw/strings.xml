@@ -132,6 +132,9 @@
     <string name="gestures_summary">רוחב השוליים, מעבר בין אפליקציות, כיבוי.</string>
     <string name="gestures_turn_on">הפעלת התנועות</string>
     <string name="gestures_where">לוחצים על \"%1$s\" ואז על \"%2$s\"</string>
+    <string name="gestures_restart">הן מופעלות אבל לא פועלות? יש לכבות אותן שם ולהפעיל שוב.</string>
+    <string name="gestures_autostart">לאפשר ל-Grafema לפעול אוטומטית</string>
+    <string name="gestures_autostart_text">יש להפעיל עבור Grafema ברשימה. אחרת התנועות עלולות להפסיק לפעול כשמנקים את האפליקציות האחרונות.</string>
     <string name="gestures_allow">אישור התנועות</string>
     <string name="gestures_allow_text">מפעילים את \"%1$s\" בתחתית הדף או בתפריט שבפינה. האפשרות לא מופיעה? מבצעים קודם את השלב הבא: הטלפון יסרב, ואז היא תופיע.</string>
     <string name="gestures_buttons">הסתרת הלחצנים</string>
