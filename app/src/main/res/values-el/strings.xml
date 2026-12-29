@@ -126,12 +126,17 @@
     <string name="change_home_summary">Ανοίγει την επιλογή στις ρυθμίσεις συστήματος. Το Grafema μένει στο τηλέφωνο με όλα όσα ρυθμίσατε.</string>
     <string name="gestures_warning">Τα Xiaomi, Redmi και POCO απενεργοποιούν τις κινήσεις με κάθε αρχική οθόνη εκτός από τη δική τους.</string>
     <string name="gestures_help">Πώς να επαναφέρετε τις κινήσεις</string>
+    <string name="late_home">Αργεί να εμφανιστεί η αρχική οθόνη;</string>
+    <string name="late_home_text">Στα OnePlus, OPPO και realme την καθυστερούν οι κινήσεις του ίδιου του τηλεφώνου. Πατήστε και επιλέξτε τα κουμπιά.</string>
     <string name="gestures_text">Από το πλάι: πίσω.\nΑπό κάτω: αρχική οθόνη.\nΑπό κάτω με παύση: πρόσφατες εφαρμογές.</string>
     <string name="gestures_privacy">Το Grafema έχει δικές του κινήσεις. Είναι υπηρεσία προσβασιμότητας που νιώθει μόνο τα αγγίγματα στις άκρες. Δεν βλέπει ούτε την οθόνη ούτε όσα πληκτρολογείτε, αν και το σύστημα θα προειδοποιήσει για πλήρη έλεγχο.</string>
     <string name="gestures_service">Κινήσεις Grafema</string>
     <string name="gestures_summary">Πλάτος άκρης, εναλλαγή εφαρμογών, απενεργοποίηση.</string>
     <string name="gestures_turn_on">Ενεργοποιήστε τις κινήσεις</string>
     <string name="gestures_where">Πατήστε «%1$s» και μετά «%2$s»</string>
+    <string name="gestures_restart">Είναι ενεργές αλλά δεν λειτουργούν; Απενεργοποιήστε τις εκεί και ενεργοποιήστε τις ξανά.</string>
+    <string name="gestures_autostart">Επιτρέψτε στο Grafema να ξεκινά μόνο του</string>
+    <string name="gestures_autostart_text">Ενεργοποιήστε το για το Grafema στη λίστα. Αλλιώς οι κινήσεις μπορεί να σταματήσουν όταν κλείνετε τις πρόσφατες εφαρμογές.</string>
     <string name="gestures_allow">Επιτρέψτε τις κινήσεις</string>
     <string name="gestures_allow_text">Ενεργοποιήστε το «%1$s» στο κάτω μέρος της σελίδας ή στο μενού στη γωνία. Δεν υπάρχει; Κάντε πρώτα το επόμενο βήμα: το τηλέφωνο θα αρνηθεί και μετά θα εμφανιστεί.</string>
     <string name="gestures_buttons">Κρύψτε τα κουμπιά</string>

@@ -87,6 +87,23 @@ class GestureService : AccessibilityService() {
     /** How far it has taken it. */
     private var pulled = 0f
 
+    /** Whether the swipe began over an app and not over the home screen. */
+    private var isOverApp = false
+
+    /** What the swipe has opened already, before the finger lets go. */
+    private var led: Int? = null
+
+    /** Since when, or zero if it hasn't. */
+    private var ledAt = 0L
+
+    /** Undoes the way home, once the home screen is there to be left. */
+    private val returnToApp = Runnable {
+        link.leaveHome?.let { leave ->
+            led = null
+            leave()
+        }
+    }
+
     /** Whether another finger is on the screen too. */
     private var isShared = false
     private var lastTrace = emptyList<Float>()
@@ -111,15 +128,17 @@ class GestureService : AccessibilityService() {
 
     /** An app without the status bar is a game or a video, where a swipe is easily made by chance. */
     private var isFullScreen = false
+    private var hasKeyboard = false
     private var askedAt = -CONFIRMATION
 
     /** Until when the line shows in full screen, to say that the bottom edge has asked. */
     private var lineUntil = 0L
     private var outsideAt = 0L
 
-    /** Where the finger was when it last moved for real. */
+    /** Where and when the finger last moved for real. */
     private var restingX = 0f
     private var restingY = 0f
+    private var movedAt = 0L
 
     private val fit = Runnable(::fitStrips)
     private val onQuiet = Runnable {
@@ -132,11 +151,12 @@ class GestureService : AccessibilityService() {
     }
     private val onHeld = Runnable {
         val held = touch ?: return@Runnable
+        val isConfirmed = led != null || isConfirmed(held)
         endTouch()
-        finish(held) {
-            strips[held.edge]?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-            performGlobalAction(GLOBAL_ACTION_RECENTS)
-        }
+        fitStrips()
+        if (!isConfirmed) return@Runnable
+        strips[held.edge]?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        if (led != GLOBAL_ACTION_RECENTS) performGlobalAction(GLOBAL_ACTION_RECENTS)
     }
 
     private val screen =
@@ -238,9 +258,11 @@ class GestureService : AccessibilityService() {
         }
         // The line of the system comes and goes with it.
         scope.launch { lineChanges.collect { fitSoon() } }
+        link.isRunning.value = true
     }
 
     override fun onUnbind(intent: Intent): Boolean {
+        link.isRunning.value = false
         if (strips.isNotEmpty()) {
             unregisterReceiver(screen)
             displays.unregisterDisplayListener(turns)
@@ -353,7 +375,7 @@ class GestureService : AccessibilityService() {
                 MotionEvent.ACTION_POINTER_DOWN -> onSecondFinger(edge)
                 MotionEvent.ACTION_MOVE -> onMove(edge, event)
                 MotionEvent.ACTION_UP -> onUp(edge, event)
-                MotionEvent.ACTION_CANCEL -> if (touch?.edge == edge) dropTouch()
+                MotionEvent.ACTION_CANCEL -> onCancel(edge)
             }
             return true
         }
@@ -368,13 +390,18 @@ class GestureService : AccessibilityService() {
     }
 
     private fun onDown(edge: Edge, event: MotionEvent) {
-        // A hand that holds the phone may rest on another edge.
-        if (touch?.isSwipe == true) return
-        endTouch()
+        // A hand that holds the phone may rest on another edge, even if it has slid there.
+        if (touch?.isSwipe == true && event.eventTime - movedAt < RESTING) return
+        if (touch != null) dropTouch()
         fitStrips()
         val density = resources.displayMetrics.density
         restingX = event.rawX
         restingY = event.rawY
+        movedAt = event.eventTime
+        handler.removeCallbacks(returnToApp)
+        isOverApp = link.leaveHome == null
+        led = null
+        ledAt = 0
         // The first finger on the screen gets the number 0, wherever it is.
         isShared = event.getPointerId(0) != 0
         lastTrace = event.trace()
@@ -404,6 +431,13 @@ class GestureService : AccessibilityService() {
         if (touch?.edge == edge && touch?.isSwipe != true) dropTouch()
     }
 
+    private fun onCancel(edge: Edge) {
+        if (touch?.edge != edge) return
+        dropTouch()
+        fitStrips()
+        fitSoon()
+    }
+
     private fun onMove(edge: Edge, event: MotionEvent) {
         val touch = touch?.takeIf { it.edge == edge } ?: return
         expectMore()
@@ -418,16 +452,66 @@ class GestureService : AccessibilityService() {
         if (edge != Edge.BOTTOM) hint?.show(touch, windows)
         follow(touch)
         if (touch.isFar != wasFar && pull == null) strips[edge]?.feelThreshold(touch.isFar)
-        if (edge != Edge.BOTTOM || touch.side != 0) return
         val moved = hypot(event.rawX - restingX, event.rawY - restingY)
         val isMoving = moved > resources.displayMetrics.density * STILL
-        if (isMoving || touch.isFar != wasFar) {
+        if (isMoving) {
             restingX = event.rawX
             restingY = event.rawY
+            movedAt = event.eventTime
+        }
+        if (edge != Edge.BOTTOM || touch.side != 0) return
+        if (pull == null && !lead(touch)) return
+        if (isMoving || touch.isFar != wasFar) {
             handler.removeCallbacks(onHeld)
             if (touch.isFar) handler.postDelayed(onHeld, HOLD)
         }
     }
+
+    /**
+     * Opens something while the finger still moves, so that the app shrinks right under it. A fast
+     * finger goes home, and the app comes back if it turns back. A slower one may be about to pause,
+     * so it gets the recent apps, which are the first step of the way home too. Returns whether the
+     * swipe goes on.
+     */
+    private fun lead(touch: EdgeTouch): Boolean {
+        if (led != null) {
+            // Until the home screen is there, the finger gets another try with each move.
+            if (touch.isReturning && led == GLOBAL_ACTION_HOME && isOverApp) returnToApp.run()
+            return true
+        }
+        speed.computeCurrentVelocity(1000)
+        val isFast = isFasterThan(FAST)
+        if (!touch.isFar && !isFast) return true
+        if (!isConfirmed(touch)) return false
+        if (isFast || !isOverApp || keyguard.isKeyguardLocked) {
+            goHome()
+        } else {
+            performGlobalAction(GLOBAL_ACTION_RECENTS)
+            led = GLOBAL_ACTION_RECENTS
+        }
+        ledAt = SystemClock.uptimeMillis()
+        return true
+    }
+
+    /** The finger has let go of the bottom edge without a pause. */
+    private fun finish(touch: EdgeTouch) {
+        when (led) {
+            GLOBAL_ACTION_HOME ->
+                if (touch.isReturning && isOverApp) handler.postDelayed(returnToApp, APPEARING)
+
+            GLOBAL_ACTION_RECENTS -> {
+                // The phone forgets about the way home if it is still opening the recent apps.
+                val rest = ledAt + OPENING - SystemClock.uptimeMillis()
+                if (touch.isFar) handler.postDelayed(::goHome, rest.coerceAtLeast(0))
+            }
+
+            else -> if ((touch.isFar || isFasterThan(FLICK)) && isConfirmed(touch)) goHome()
+        }
+    }
+
+    /** Whether the finger flies up. After turning back, the speed still tells of the way there. */
+    private fun isFasterThan(limit: Int) =
+        ledAt == 0L && -speed.yVelocity > resources.displayMetrics.density * limit
 
     /** Has the finger take along what there is over the home screen. */
     private fun follow(touch: EdgeTouch) {
@@ -451,19 +535,20 @@ class GestureService : AccessibilityService() {
         if (pull != null) this.pull = null
         dropTouch()
         fitSoon()
-        val isFlick = -speed.yVelocity > resources.displayMetrics.density * FLICK
         when {
             touch.isSwipe != true -> giveBack(touch, event)
             pull != null -> pull.release(speed.yVelocity)
-            edge == Edge.BOTTOM && touch.side == 0 && isFlick -> finish(touch, ::goHome)
-            !touch.isFar -> Unit
-            touch.side != 0 -> finish(touch) { switchApp(back = touch.side < 0) }
-            edge == Edge.BOTTOM -> finish(touch, ::goHome)
-            else -> finish(touch) { performGlobalAction(GLOBAL_ACTION_BACK) }
+            edge == Edge.BOTTOM && touch.side == 0 -> finish(touch)
+            !touch.isFar || !isConfirmed(touch) -> Unit
+            touch.side != 0 -> switchApp(back = touch.side < 0)
+            else -> performGlobalAction(GLOBAL_ACTION_BACK)
         }
+        // What has come to the front meanwhile may need other edges.
+        if (led != null) fitStrips()
     }
 
     private fun goHome() {
+        led = GLOBAL_ACTION_HOME
         performGlobalAction(GLOBAL_ACTION_HOME)
         // The lock screen mustn't wait for the system to tell of it.
         if (keyguard.isKeyguardLocked) onFront(null)
@@ -506,29 +591,33 @@ class GestureService : AccessibilityService() {
         }
     }
 
-    private fun finish(touch: EdgeTouch, act: () -> Unit) {
+    /**
+     * In full screen only the next swipe counts, and this one is over. Until then something stays
+     * in sight.
+     */
+    private fun isConfirmed(touch: EdgeTouch): Boolean {
         val now = SystemClock.elapsedRealtime()
-        if (isFullScreen && asksInFullScreen && now - askedAt > CONFIRMATION) {
-            // The next swipe counts. Until then something stays in sight.
-            askedAt = now
-            if (touch.edge == Edge.BOTTOM) {
-                lineUntil = now + CONFIRMATION
-                fitStrips()
-                fitSoon(CONFIRMATION)
-            } else {
-                hint?.show(touch, windows)
-                hint?.hide(delay = CONFIRMATION)
-            }
-            return
+        if (!isFullScreen || !asksInFullScreen || now - askedAt <= CONFIRMATION) {
+            hint?.hide()
+            return true
         }
-        hint?.hide()
-        act()
+        askedAt = now
+        endTouch()
+        if (touch.edge == Edge.BOTTOM) {
+            lineUntil = now + CONFIRMATION
+            fitStrips()
+            fitSoon(CONFIRMATION)
+        } else {
+            hint?.show(touch, windows)
+            hint?.hide(delay = CONFIRMATION)
+        }
+        return false
     }
 
     /** Repeats a tap or a scroll that began on a strip for the app under it. */
     private fun giveBack(touch: EdgeTouch, event: MotionEvent) {
-        // It would let go of everything else a player is holding.
-        if (isShared || isFullScreen) return
+        // It would let go of everything else a player is holding. Nobody plays on a keyboard.
+        if (isShared || (isFullScreen && !hasKeyboard)) return
         val endX = event.rawX.coerceAtLeast(0f)
         val endY = event.rawY.coerceAtLeast(0f)
         val path =
@@ -588,6 +677,7 @@ class GestureService : AccessibilityService() {
             !insets.isVisible(statusBars) &&
             insets.getInsetsIgnoringVisibility(statusBars) != Insets.NONE
         val keyboard = insets.getInsets(WindowInsets.Type.ime()).bottom
+        hasKeyboard = keyboard > 0
         // A keyboard may have a row of its own where the hidden buttons were.
         if (keyboard == 0) {
             val type = WindowInsets.Type.tappableElement()
@@ -690,12 +780,20 @@ class GestureService : AccessibilityService() {
         /** The speed in a second from which a swipe goes home however short it is, as in Android. */
         const val FLICK = 500
 
+        /** The speed in a second from which a pause is unlikely. The way home starts sooner. */
+        const val FAST = 1000
+
         /** In milliseconds, like the rest. */
         const val HOLD = 150L
+        const val OPENING = 100L
+        const val APPEARING = 300L
         const val CONFIRMATION = 2000L
         const val KEYBOARD = 600L
         const val START = 2000L
         const val QUIET = 3000L
+
+        /** A finger that has been still for this long isn't about to finish its swipe. */
+        const val RESTING = 1000L
         const val UNLOCKING = 250L
         const val TAP = 50L
         const val STOP = 60L

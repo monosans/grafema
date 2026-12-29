@@ -126,12 +126,17 @@
     <string name="change_home_summary">Жүйе параметрлеріндегі таңдау ашылады. Grafema барлық баптауларыңызбен бірге телефонда қалады.</string>
     <string name="gestures_warning">Xiaomi, Redmi және POCO өздерінікінен басқа негізгі экранмен қимылдарды өшіреді.</string>
     <string name="gestures_help">Қимылдарды қалай қайтаруға болады</string>
+    <string name="late_home">Негізгі экран кешігіп шыға ма?</string>
+    <string name="late_home_text">OnePlus, OPPO және realme телефондарында оны телефонның өз қимылдары кешіктіреді. Түртіп, олардың орнына түймелерді таңдаңыз.</string>
     <string name="gestures_text">Бүйірден: артқа.\nТөменнен: негізгі экран.\nТөменнен кідіріспен: соңғы қолданбалар.</string>
     <string name="gestures_privacy">Grafema-ның өз қимылдары бар. Бұл тек шеттердегі түртуді сезетін арнайы мүмкіндіктер қызметі. Ол экранды да, не теретініңізді де көрмейді, бірақ жүйе толық бақылау туралы ескертеді.</string>
     <string name="gestures_service">Grafema қимылдары</string>
     <string name="gestures_summary">Шет ені, қолданба ауыстыру, өшіру.</string>
     <string name="gestures_turn_on">Қимылдарды қосыңыз</string>
     <string name="gestures_where">\"%1$s\", содан кейін \"%2$s\" дегенді түртіңіз</string>
+    <string name="gestures_restart">Қосулы, бірақ жұмыс істемей ме? Сол жерде өшіріп, қайта қосыңыз.</string>
+    <string name="gestures_autostart">Grafema өздігінен іске қосылсын</string>
+    <string name="gestures_autostart_text">Тізімде Grafema үшін қосыңыз. Әйтпесе соңғы қолданбаларды тазалағанда қимылдар тоқтап қалуы мүмкін.</string>
     <string name="gestures_allow">Қимылдарға рұқсат беріңіз</string>
     <string name="gestures_allow_text">Беттің төменгі жағындағы немесе бұрыштағы мәзірдегі \"%1$s\" параметрін қосыңыз. Ол жоқ па? Алдымен келесі қадамды орындаңыз: телефон бас тартады, содан кейін ол пайда болады.</string>
     <string name="gestures_buttons">Түймелерді жасырыңыз</string>

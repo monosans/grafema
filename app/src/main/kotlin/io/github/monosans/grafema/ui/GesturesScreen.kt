@@ -62,6 +62,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import io.github.monosans.grafema.GrafemaApplication
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.ANDROID_EDGE
 import io.github.monosans.grafema.data.EDGE_WIDTHS
@@ -79,10 +80,14 @@ import io.github.monosans.grafema.gestures.gestureSwitches
 import io.github.monosans.grafema.gestures.mayBeRestricted
 import io.github.monosans.grafema.gestures.offerGestures
 import io.github.monosans.grafema.gestures.ownsSettings
-import io.github.monosans.grafema.gestures.resumeGestures
 import io.github.monosans.grafema.gestures.switchButtons
+import io.github.monosans.grafema.gestures.timeToRestart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -114,13 +119,14 @@ fun GesturesScreen(
     val turnOn = {
         scope.launch {
             context.offerGestures(true)
-            if (!context.resumeGestures()) openSettings()
+            if (!launcher.turnOnGestures()) openSettings()
         }
         Unit
     }
     val isOn = areGesturesOn()
     // The system tells no app whether the user has already allowed them.
-    val isRestricted = !isOn && !canWriteSettings && context.mayBeRestricted
+    val hasStopped = !isOn && context.areGesturesOn
+    val isRestricted = !isOn && !hasStopped && !canWriteSettings && context.mayBeRestricted
     val hasButtons = hasButtons()
     val steps =
         listOfNotNull(
@@ -136,7 +142,11 @@ fun GesturesScreen(
             }.takeIf { isRestricted },
             Step(
                 title = R.string.gestures_turn_on,
-                text = whereToTurnOn.takeUnless { canWriteSettings },
+                text =
+                    listOfNotNull(
+                        whereToTurnOn,
+                        stringResource(R.string.gestures_restart).takeIf { hasStopped }
+                    ).joinToString("\n").takeUnless { canWriteSettings },
                 isDone = isOn,
                 open = if (canWriteSettings && !isOn) turnOn else openSettings
             ),
@@ -171,6 +181,14 @@ fun GesturesScreen(
             if (!canHaveGestures) return@Page
             Note(stringResource(R.string.gestures_privacy))
             Steps(steps)
+            if (isXiaomi) {
+                LinkRow(
+                    title = stringResource(R.string.gestures_autostart),
+                    summary = stringResource(R.string.gestures_autostart_text),
+                    modifier = Modifier.padding(top = 8.dp),
+                    onClick = { context.tryStart(Intent(AUTOSTART)) }
+                )
+            }
             Note(stringResource(R.string.gestures_text))
             val withoutGestures = stringResource(R.string.gestures_without)
             if (canPause) {
@@ -300,20 +318,25 @@ fun GesturesNotice(
             state.gesturesNotice =
                 when {
                     isOn && hasButtons && buttonsWereHidden -> R.string.gestures_buttons_back
+
                     isOn -> null
-                    isPaused || hidesButtons || !hasButtons -> R.string.gestures_stopped
+
+                    isPaused || hidesButtons || !hasButtons || context.areGesturesOn ->
+                        R.string.gestures_stopped
+
                     else -> null
                 }
             if (isOn && !hasButtons && !buttonsWereHidden) currentOnButtonsHidden(true)
         }
     }
     val scope = rememberCoroutineScope()
+    val launcher = launcher()
     val shown = state.gesturesNotice ?: return
     Surface(
         onClick = {
             if (shown == R.string.gestures_stopped) {
                 scope.launch {
-                    val isBack = context.canWriteSettings && context.resumeGestures()
+                    val isBack = context.canWriteSettings && launcher.turnOnGestures()
                     if (!isBack) {
                         context.tryStart(SettingsActivity.intent(context, SettingsPage.GESTURES))
                     }
@@ -328,13 +351,17 @@ fun GesturesNotice(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
-        Row(Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        val hasButton = shown == R.string.gestures_buttons_back
+        Row(
+            Modifier.padding(start = 16.dp, end = if (hasButton) 0.dp else 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Text(
                 stringResource(shown),
                 Modifier.weight(1f).padding(vertical = 12.dp),
                 style = MaterialTheme.typography.bodyMedium
             )
-            if (shown == R.string.gestures_buttons_back) {
+            if (hasButton) {
                 TextButton({
                     onButtonsHidden(false)
                 }) { Text(stringResource(R.string.gestures_buttons_keep)) }
@@ -402,14 +429,28 @@ fun hasButtons(): Boolean {
         insets.getRight(density, direction) > 0
 }
 
+/** Whether the gestures are on and work, or are about to. */
 @Composable
 fun areGesturesOn(): Boolean {
     val context = LocalContext.current
+    val link = launcher().gestures
     val isOn by produceState(context.areGesturesOn, context) {
-        context.gestureSwitches().collect { value = context.areGesturesOn }
+        val switches = context.gestureSwitches().map { context.areGesturesOn }
+        // Other services come and go in the same setting.
+        combine(switches.distinctUntilChanged(), link.isRunning, ::Pair)
+            .collectLatest { (isSwitchedOn, isRunning) ->
+                value = isSwitchedOn
+                if (!isSwitchedOn || isRunning) return@collectLatest
+                delay(context.timeToRestart)
+                value = false
+            }
     }
     return isOn
 }
+
+@Composable
+private fun launcher(): Launcher =
+    (LocalContext.current.applicationContext as GrafemaApplication).launcher
 
 /** What [look] finds, asked again each time the user comes back. */
 @Composable
@@ -423,7 +464,7 @@ private fun <T> onResume(look: () -> T): T {
 }
 
 /** The choice between gestures and buttons has no intent of its own that all phones know. */
-private fun Context.openNavigationSettings() {
+fun Context.openNavigationSettings() {
     try {
         startActivity(Intent("com.android.settings.NAVIGATION_MODE_SETTINGS"))
     } catch (_: ActivityNotFoundException) {
@@ -435,6 +476,9 @@ private fun Context.openNavigationSettings() {
 
 /** Since HyperOS 4 that choice changes nothing with a home screen that isn't Xiaomi's. */
 private val keepsButtons = Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN
+
+/** Opens Xiaomi's list of the apps that may start by themselves. */
+private const val AUTOSTART = "miui.intent.action.OP_AUTO_START"
 
 /** How long the service may take to hide the buttons, in milliseconds. */
 private fun Context.timeToHide(): Long {

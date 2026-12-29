@@ -34,10 +34,9 @@ fun stripsIn(screen: Surroundings, sideWidth: Int, bottomHeight: Int): Map<Edge,
     // outside the screen touches them first. When a full screen has hidden the buttons, the swipe
     // that brings them back belongs to the system.
     if (!screen.hasButtons || showsButtons) {
-        // The lowest keys of a keyboard are right above the edge, unless there are buttons.
-        val isTight = screen.keyboard > 0 && bottom == screen.height
-        val height = if (isTight) bottomHeight / 3 else bottomHeight
-        put(Edge.BOTTOM, Rect(left, screen.height - height, right, screen.height))
+        // It stays over a keyboard too, or there would be no way out of a chat. Without buttons a
+        // keyboard has a row for its own ones there, and the keys are above it.
+        put(Edge.BOTTOM, Rect(left, screen.height - bottomHeight, right, screen.height))
     }
     // The notifications come from the top, and apps have their menus in the corners there.
     val sideTop = screen.height / 4
@@ -89,6 +88,11 @@ class EdgeTouch(
     var distance = 0f
         private set
 
+    /** Whether the finger is on its way back to the edge. */
+    val isReturning get() = !isFar && distance < farthest - minOf(slop, farthest / 2)
+
+    private var farthest = 0f
+
     /** The point the finger last turned at. */
     private var turn = Float.NEGATIVE_INFINITY
 
@@ -118,6 +122,7 @@ class EdgeTouch(
         if (isSwipe != true) return
         val reach = sideReach?.takeIf { side != 0 } ?: reach
         distance = (inward - slop).coerceAtLeast(0f)
+        farthest = maxOf(farthest, distance)
         val counts = inward >= reach && inward * 2 >= along
         if (isFar) {
             turn = maxOf(turn, inward)

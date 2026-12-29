@@ -126,12 +126,17 @@
     <string name="change_home_summary">يفتح الاختيار في إعدادات النظام. يبقى Grafema على الهاتف مع كل ما أعددته.</string>
     <string name="gestures_warning">تعطّل هواتف Xiaomi وRedmi وPOCO الإيماءات مع أي شاشة رئيسية غير شاشتها.</string>
     <string name="gestures_help">كيفية استعادة الإيماءات</string>
+    <string name="late_home">هل تظهر الشاشة الرئيسية متأخرة؟</string>
+    <string name="late_home_text">في هواتف OnePlus وOPPO وrealme تؤخرها إيماءات الهاتف نفسه. انقر واختر الأزرار بدلاً منها.</string>
     <string name="gestures_text">من الجانب: رجوع.\nمن الأسفل: الشاشة الرئيسية.\nمن الأسفل مع توقف: التطبيقات الأخيرة.</string>
     <string name="gestures_privacy">لدى Grafema إيماءات خاصة به. وهي خدمة تسهيل استخدام لا تشعر إلا باللمسات عند الحواف. لا ترى الشاشة ولا ما تكتبه، مع أن النظام سيحذّر من التحكم الكامل.</string>
     <string name="gestures_service">إيماءات Grafema</string>
     <string name="gestures_summary">عرض الحافة، والتبديل بين التطبيقات، وإيقاف الإيماءات.</string>
     <string name="gestures_turn_on">تفعيل الإيماءات</string>
     <string name="gestures_where">انقر على \"%1$s\"، ثم على \"%2$s\"</string>
+    <string name="gestures_restart">مفعّلة لكنها لا تعمل؟ أوقفها هناك ثم فعّلها من جديد.</string>
+    <string name="gestures_autostart">السماح لـ Grafema بالتشغيل التلقائي</string>
+    <string name="gestures_autostart_text">فعّله لـ Grafema في القائمة. وإلا فقد تتوقف الإيماءات عند مسح التطبيقات الأخيرة.</string>
     <string name="gestures_allow">السماح بالإيماءات</string>
     <string name="gestures_allow_text">فعّل \"%1$s\" في أسفل الصفحة أو في القائمة في الزاوية. لا تجده؟ نفّذ الخطوة التالية أولًا: سيرفض الهاتف، ثم سيظهر الخيار.</string>
     <string name="gestures_buttons">إخفاء الأزرار</string>

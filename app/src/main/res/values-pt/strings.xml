@@ -126,12 +126,17 @@
     <string name="change_home_summary">Abre a escolha nas configurações do sistema. O Grafema continua no celular com tudo o que você configurou.</string>
     <string name="gestures_warning">Xiaomi, Redmi e POCO desativam os gestos com qualquer tela inicial que não seja a deles.</string>
     <string name="gestures_help">Como recuperar os gestos</string>
+    <string name="late_home">A tela inicial demora a aparecer?</string>
+    <string name="late_home_text">Em OnePlus, OPPO e realme, são os gestos do próprio celular que a atrasam. Toque e escolha os botões.</string>
     <string name="gestures_text">Pela lateral: voltar.\nDe baixo: tela inicial.\nDe baixo com uma pausa: apps recentes.</string>
     <string name="gestures_privacy">O Grafema tem gestos próprios. É um serviço de acessibilidade que só sente toques nas bordas. Ele não vê a tela nem o que você digita, embora o sistema avise sobre controle total.</string>
     <string name="gestures_service">Gestos do Grafema</string>
     <string name="gestures_summary">Largura da borda, troca de apps, desativação.</string>
     <string name="gestures_turn_on">Ative os gestos</string>
     <string name="gestures_where">Toque em \"%1$s\" e depois em \"%2$s\"</string>
+    <string name="gestures_restart">Estão ativados, mas não funcionam? Desative-os ali e ative de novo.</string>
+    <string name="gestures_autostart">Permita que o Grafema inicie sozinho</string>
+    <string name="gestures_autostart_text">Ative para o Grafema na lista. Senão, os gestos podem parar quando você limpar os apps recentes.</string>
     <string name="gestures_allow">Permita os gestos</string>
     <string name="gestures_allow_text">Ative \"%1$s\" no fim da página ou no menu no canto. Não está lá? Faça antes a próxima etapa: o celular vai recusar e depois a opção aparece.</string>
     <string name="gestures_buttons">Oculte os botões</string>

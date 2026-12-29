@@ -126,12 +126,17 @@
     <string name="change_home_summary">Apre la scelta nelle impostazioni di sistema. Grafema resta sul telefono con tutto ciò che hai configurato.</string>
     <string name="gestures_warning">Xiaomi, Redmi e POCO disattivano i gesti con qualsiasi schermata Home che non sia la loro.</string>
     <string name="gestures_help">Come riavere i gesti</string>
+    <string name="late_home">La schermata Home appare in ritardo?</string>
+    <string name="late_home_text">Su OnePlus, OPPO e realme la rallentano i gesti del telefono. Tocca e scegli i pulsanti al loro posto.</string>
     <string name="gestures_text">Dal lato: indietro.\nDal basso: schermata Home.\nDal basso con una pausa: app recenti.</string>
     <string name="gestures_privacy">Grafema ha i suoi gesti. È un servizio di accessibilità che sente solo i tocchi sui bordi. Non vede né lo schermo né ciò che scrivi, anche se il sistema avvisa di un controllo completo.</string>
     <string name="gestures_service">Gesti di Grafema</string>
     <string name="gestures_summary">Larghezza del bordo, cambio di app, disattivazione.</string>
     <string name="gestures_turn_on">Attiva i gesti</string>
     <string name="gestures_where">Tocca \"%1$s\", poi \"%2$s\"</string>
+    <string name="gestures_restart">Sono attivi ma non funzionano? Disattivali lì e riattivali.</string>
+    <string name="gestures_autostart">Consenti a Grafema di avviarsi da sola</string>
+    <string name="gestures_autostart_text">Attivalo per Grafema nell\'elenco. Altrimenti i gesti possono smettere di funzionare quando chiudi le app recenti.</string>
     <string name="gestures_allow">Consenti i gesti</string>
     <string name="gestures_allow_text">Attiva \"%1$s\" in fondo alla pagina o nel menu nell\'angolo. Non c\'è? Esegui prima il passaggio successivo: il telefono rifiuterà e poi l\'opzione comparirà.</string>
     <string name="gestures_buttons">Nascondi i pulsanti</string>

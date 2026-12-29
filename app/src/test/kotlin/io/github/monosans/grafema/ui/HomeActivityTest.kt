@@ -100,6 +100,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -111,6 +112,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowRoleManager
 import org.robolectric.shadows.ShadowToast
 import org.robolectric.util.ReflectionHelpers
@@ -210,9 +212,11 @@ class HomeActivityTest {
             }
             compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
             assertFalse(gestures.bottomPull!!.isReady)
+            assertNotNull(gestures.leaveHome)
             // Another app comes to the front.
             home.moveToState(Lifecycle.State.STARTED)
             compose.waitUntil(TIMEOUT) { gestures.bottomPull == null }
+            assertNull(gestures.leaveHome)
         }
     }
 
@@ -1600,6 +1604,12 @@ class HomeActivityTest {
                 "other/.Service:${context.packageName}/${GestureService::class.java.name}"
             )
             page.moveToState(Lifecycle.State.RESUMED)
+            // On, but the service doesn't run.
+            val stopped =
+                hasText("turn them off there and on again", substring = true, ignoreCase = true)
+            compose.waitUntilAtLeastOneExists(stopped, TIMEOUT)
+            launcher.gestures.isRunning.value = true
+            compose.waitUntilDoesNotExist(stopped, TIMEOUT)
             compose.onAllNodesWithContentDescription("Done").onFirst().assertExists()
             // Nothing comes of that choice since Android 17.
             compose.onNodeWithText("Hide the buttons").assertDoesNotExist()
@@ -1611,6 +1621,42 @@ class HomeActivityTest {
             compose.waitUntil(TIMEOUT) {
                 launcher.catalog.value?.preferences?.edge == 30
             }
+        }
+    }
+
+    @Test
+    fun `phones that hold up the home screen should have buttons`() {
+        ShadowBuild.setManufacturer("OnePlus")
+        ShadowRoleManager.addRoleHolder(
+            RoleManager.ROLE_HOME,
+            RuntimeEnvironment.getApplication().packageName,
+            Process.myUserHandle()
+        )
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.MAIN)).use {
+            val hint = hasText("Does the home screen appear late?")
+            compose.waitUntilAtLeastOneExists(hint, TIMEOUT)
+            compose.onNode(hint).performScrollTo().performClick()
+            assertEquals(
+                "com.android.settings.NAVIGATION_MODE_SETTINGS",
+                shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity.action
+            )
+        }
+    }
+
+    @Test
+    @Config(sdk = [Config.NEWEST_SDK])
+    fun `on Xiaomi phones Grafema should start by itself`() {
+        ShadowBuild.setManufacturer("Xiaomi")
+        skipIntroduction()
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use {
+            val autostart = hasText("Let Grafema start by itself")
+            compose.waitUntilAtLeastOneExists(autostart, TIMEOUT)
+            compose.onNode(autostart).performScrollTo().performClick()
+            assertEquals(
+                "miui.intent.action.OP_AUTO_START",
+                shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity.action
+            )
         }
     }
 

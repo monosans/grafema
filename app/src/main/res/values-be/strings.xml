@@ -126,12 +126,17 @@
     <string name="change_home_summary">Адкрыецца выбар у наладах сістэмы. Grafema застанецца на тэлефоне з усім, што вы наладзілі.</string>
     <string name="gestures_warning">Xiaomi, Redmi і POCO адключаюць жэсты з любым галоўным экранам, акрамя свайго.</string>
     <string name="gestures_help">Як вярнуць жэсты</string>
+    <string name="late_home">Галоўны экран з\'яўляецца са спазненнем?</string>
+    <string name="late_home_text">На OnePlus, OPPO і realme яго затрымліваюць жэсты самога тэлефона. Націсніце і выберыце замест іх кнопкі.</string>
     <string name="gestures_text">Збоку: назад.\nЗнізу: на галоўны экран.\nЗнізу з затрымкай: нядаўнія праграмы.</string>
     <string name="gestures_privacy">У Grafema ёсць свае жэсты. Гэта служба спецыяльных магчымасцей, якая адчувае толькі дакрананні ля краёў. Ні экрана, ні таго, што вы ўводзіце, яна не бачыць, хоць сістэма і папярэдзіць пра поўны кантроль.</string>
     <string name="gestures_service">Жэсты Grafema</string>
     <string name="gestures_summary">Шырыня края, пераключэнне праграм, выключэнне.</string>
     <string name="gestures_turn_on">Уключыце жэсты</string>
     <string name="gestures_where">Націсніце \"%1$s\", потым \"%2$s\"</string>
+    <string name="gestures_restart">Яны ўключаны, але не працуюць? Выключыце іх там і ўключыце зноў.</string>
+    <string name="gestures_autostart">Дазвольце Grafema аўтазапуск</string>
+    <string name="gestures_autostart_text">Уключыце яго для Grafema ў спісе. Інакш жэсты могуць спыніцца, калі вы ачышчаеце нядаўнія праграмы.</string>
     <string name="gestures_allow">Дазвольце жэсты</string>
     <string name="gestures_allow_text">Уключыце \"%1$s\" унізе старонкі або ў меню ў куце. Няма такога пункта? Спачатку зрабіце наступны крок: тэлефон адмовіць, і пункт з\'явіцца.</string>
     <string name="gestures_buttons">Схавайце кнопкі</string>

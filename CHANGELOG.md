@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+- The gestures come back by themselves after a Xiaomi phone has stopped them, as it does when you clear the recent apps. They stayed off without a word before, and only a restart of the phone helped. Without the right to change settings Grafema can't turn them on by itself, but the home screen says so and leads to the switch.
+- On Xiaomi phones the page about the gestures leads to the list of apps that may start by themselves. Turn Grafema on in it, so that the phone can start the gestures again on its own.
+- On Android 14 and later the gestures work right after the screen has changed, such as when a keyboard closes or the phone turns. The edges that feel the finger used to glide to their new places for a third of a second and missed it meanwhile.
+- With the gestures of Grafema, an app shrinks as soon as you swipe up from the bottom, not only once you let go. A quick swipe goes home at once. A slower one turns the app into its card among the recent apps: pause to stay there, let go to go home.
+- A swipe up from the bottom goes home while a keyboard is open too. Only the very edge of the screen worked then, so it seemed impossible to leave a chat.
+- A hand that rests on one edge of the screen no longer blocks the gestures on the others.
+- On OnePlus, OPPO and realme phones the settings tell what to do if the home screen appears late: choose buttons in the system, since its own gestures hold up other home screens there.
+
 ## [0.8.3] - 2026-12-29
 
 - After the phone has been locked, it wakes up with the home screen, even if the list of all apps was open.

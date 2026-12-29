@@ -126,12 +126,17 @@
     <string name="change_home_summary">システム設定の選択画面を開きます。Grafema は設定内容ごとスマートフォンに残ります。</string>
     <string name="gestures_warning">Xiaomi、Redmi、POCO では、標準以外のホームアプリにするとジェスチャーが使えなくなります。</string>
     <string name="gestures_help">ジェスチャーを使えるようにする方法</string>
+    <string name="late_home">ホーム画面の表示が遅いですか？</string>
+    <string name="late_home_text">OnePlus、OPPO、realme では、本体のジェスチャーが原因です。タップしてボタンに切り替えてください。</string>
     <string name="gestures_text">横の端から: 戻る\n下から: ホーム\n下からスワイプして止める: 最近使ったアプリ</string>
     <string name="gestures_privacy">Grafema には独自のジェスチャーがあります。画面の端のタッチだけを感知するユーザー補助サービスです。画面の内容や入力した文字は見えませんが、システムは完全な制御について警告します。</string>
     <string name="gestures_service">Grafema のジェスチャー</string>
     <string name="gestures_summary">端の幅、アプリの切り替え、オフにする</string>
     <string name="gestures_turn_on">ジェスチャーをオンにする</string>
     <string name="gestures_where">「%1$s」、「%2$s」の順にタップします</string>
+    <string name="gestures_restart">オンなのに動作しない場合は、そこで一度オフにしてから、もう一度オンにしてください。</string>
+    <string name="gestures_autostart">Grafema の自動起動を許可する</string>
+    <string name="gestures_autostart_text">リストで Grafema をオンにしてください。オフのままだと、最近使ったアプリを消去したときにジェスチャーが停止することがあります。</string>
     <string name="gestures_allow">ジェスチャーを許可する</string>
     <string name="gestures_allow_text">ページの下部または隅にあるメニューで「%1$s」をオンにします。見当たらない場合は、先に次の手順を行ってください。スマートフォンに拒否された後、表示されます。</string>
     <string name="gestures_buttons">ボタンを非表示にする</string>

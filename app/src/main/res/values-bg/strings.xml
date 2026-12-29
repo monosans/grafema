@@ -126,12 +126,17 @@
     <string name="change_home_summary">Отваря избора в системните настройки. Grafema остава на телефона с всичко, което сте настроили.</string>
     <string name="gestures_warning">Xiaomi, Redmi и POCO изключват жестовете с всеки начален екран освен своя.</string>
     <string name="gestures_help">Как да си върнете жестовете</string>
+    <string name="late_home">Началният екран се появява със закъснение?</string>
+    <string name="late_home_text">При OnePlus, OPPO и realme го бавят жестовете на самия телефон. Докоснете и изберете бутоните вместо тях.</string>
     <string name="gestures_text">Отстрани: назад.\nОтдолу: начален екран.\nОтдолу със задържане: скорошни приложения.</string>
     <string name="gestures_privacy">Grafema има свои жестове. Това е услуга за достъпност, която усеща само докосвания по краищата. Тя не вижда нито екрана, нито какво въвеждате, макар че системата ще предупреди за пълен контрол.</string>
     <string name="gestures_service">Жестове на Grafema</string>
     <string name="gestures_summary">Ширина на края, превключване на приложения, изключване.</string>
     <string name="gestures_turn_on">Включете жестовете</string>
     <string name="gestures_where">Докоснете „%1$s“, после „%2$s“</string>
+    <string name="gestures_restart">Включени са, но не работят? Изключете ги там и ги включете отново.</string>
+    <string name="gestures_autostart">Разрешете на Grafema да се стартира сама</string>
+    <string name="gestures_autostart_text">Включете го за Grafema в списъка. Иначе жестовете може да спрат, когато изчистите скорошните приложения.</string>
     <string name="gestures_allow">Разрешете жестовете</string>
     <string name="gestures_allow_text">Включете „%1$s“ в долната част на страницата или в менюто в ъгъла. Няма го? Първо изпълнете следващата стъпка: телефонът ще откаже и след това то ще се появи.</string>
     <string name="gestures_buttons">Скрийте бутоните</string>

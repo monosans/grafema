@@ -36,8 +36,14 @@ class GestureLink {
     /** Null unless the home screen is in front with nothing over it. */
     var bottomPull: BottomPull? = null
 
+    /** Puts the app that was in front before back there. Null unless the home screen shows. */
+    var leaveHome: (() -> Unit)? = null
+
     /** Outlives the service, which stops for some apps. */
     val recentApps = RecentApps(SystemClock::elapsedRealtime)
+
+    /** Whether the service runs in this process, whatever the system settings say. */
+    val isRunning = MutableStateFlow(false)
 
     /** Asks the service to turn itself off. */
     val stop = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
@@ -79,12 +85,19 @@ private const val HIGHLIGHT = ":settings:fragment_args_key"
 
 /** Whether the user has turned the gestures on in the system settings. */
 val Context.areGesturesOn: Boolean
+    get() = enabledServices.any(::isGestureService)
+
+/** All services of this kind that are on. */
+internal val Context.enabledServices: List<String>
     get() =
         Settings.Secure
             .getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
             .orEmpty()
             .split(':')
-            .any { ComponentName.unflattenFromString(it) == gestureService }
+            .filter(String::isNotEmpty)
+
+internal fun Context.isGestureService(name: String): Boolean =
+    ComponentName.unflattenFromString(name) == gestureService
 
 /**
  * Whether the system may refuse to turn the gestures on until the user allows it. Android 13 and

@@ -126,12 +126,17 @@
     <string name="change_home_summary">सिस्टम सेटिंग में विकल्प खुलेगा. Grafema आपकी सभी सेटिंग के साथ फ़ोन में रहेगा.</string>
     <string name="gestures_warning">Xiaomi, Redmi और POCO अपनी होम स्क्रीन के अलावा किसी और के साथ जेस्चर बंद कर देते हैं.</string>
     <string name="gestures_help">जेस्चर वापस कैसे पाएं</string>
+    <string name="late_home">होम स्क्रीन देर से दिखती है?</string>
+    <string name="late_home_text">OnePlus, OPPO और realme पर फ़ोन के अपने जेस्चर इसे रोकते हैं. टैप करें और उनकी जगह बटन चुनें.</string>
     <string name="gestures_text">किनारे से: वापस.\nनीचे से: होम स्क्रीन.\nनीचे से रुककर: हाल ही के ऐप.</string>
     <string name="gestures_privacy">Grafema के अपने जेस्चर हैं. यह एक सुलभता सेवा है, जो सिर्फ़ किनारों पर टच महसूस करती है. इसे न स्क्रीन दिखती है, न आपका टाइप किया हुआ, हालांकि सिस्टम पूरे नियंत्रण की चेतावनी देगा.</string>
     <string name="gestures_service">Grafema के जेस्चर</string>
     <string name="gestures_summary">किनारे की चौड़ाई, ऐप बदलना, बंद करना.</string>
     <string name="gestures_turn_on">जेस्चर चालू करें</string>
     <string name="gestures_where">\"%1$s\" पर टैप करें, फिर \"%2$s\" पर</string>
+    <string name="gestures_restart">चालू हैं, लेकिन काम नहीं कर रहे? उन्हें वहाँ बंद करके फिर से चालू करें.</string>
+    <string name="gestures_autostart">Grafema को अपने-आप शुरू होने दें</string>
+    <string name="gestures_autostart_text">सूची में Grafema के लिए इसे चालू करें. नहीं तो हाल के ऐप्लिकेशन हटाने पर जेस्चर बंद हो सकते हैं.</string>
     <string name="gestures_allow">जेस्चर को अनुमति दें</string>
     <string name="gestures_allow_text">पेज के सबसे नीचे या कोने में मौजूद मेन्यू में \"%1$s\" चालू करें. नहीं दिख रहा? पहले अगला चरण करें: फ़ोन मना करेगा और फिर यह दिखेगा.</string>
     <string name="gestures_buttons">बटन छिपाएं</string>

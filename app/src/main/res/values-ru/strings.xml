@@ -126,12 +126,17 @@
     <string name="change_home_summary">Откроется выбор в настройках системы. Графема останется на телефоне со всем, что вы настроили.</string>
     <string name="gestures_warning">Xiaomi, Redmi и POCO отключают жесты с любым главным экраном, кроме своего.</string>
     <string name="gestures_help">Как вернуть жесты</string>
+    <string name="late_home">Главный экран появляется с задержкой?</string>
+    <string name="late_home_text">На OnePlus, OPPO и realme его задерживают жесты самого телефона. Нажмите и выберите вместо них кнопки.</string>
     <string name="gestures_text">Сбоку: назад.\nСнизу: на главный экран.\nСнизу с задержкой: недавние приложения.</string>
     <string name="gestures_privacy">У Графемы есть свои жесты. Это служба специальных возможностей, которая чувствует только касания у краёв. Ни экрана, ни того, что вы вводите, она не видит, хотя система и предупредит о полном контроле.</string>
     <string name="gestures_service">Жесты Графемы</string>
     <string name="gestures_summary">Ширина края, переключение приложений, выключение.</string>
     <string name="gestures_turn_on">Включите жесты</string>
     <string name="gestures_where">Нажмите \"%1$s\", затем \"%2$s\"</string>
+    <string name="gestures_restart">Они включены, но не работают? Выключите их там и включите снова.</string>
+    <string name="gestures_autostart">Разрешите Графеме автозапуск</string>
+    <string name="gestures_autostart_text">Включите его для Графемы в списке. Иначе жесты могут отключиться, когда вы очищаете недавние приложения.</string>
     <string name="gestures_allow">Разрешите жесты</string>
     <string name="gestures_allow_text">Включите \"%1$s\" внизу страницы или в меню в углу. Нет такого пункта? Сначала сделайте следующий шаг: телефон откажет, и пункт появится.</string>
     <string name="gestures_buttons">Уберите кнопки</string>

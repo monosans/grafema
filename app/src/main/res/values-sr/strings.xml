@@ -126,12 +126,17 @@
     <string name="change_home_summary">Отвара избор у подешавањима система. Grafema остаје на телефону са свиме што сте подесили.</string>
     <string name="gestures_warning">Xiaomi, Redmi и POCO искључују покрете уз сваки почетни екран осим свог.</string>
     <string name="gestures_help">Како да вратите покрете</string>
+    <string name="late_home">Почетни екран се појављује са закашњењем?</string>
+    <string name="late_home_text">На OnePlus, OPPO и realme успоравају га покрети самог телефона. Додирните и изаберите дугмад уместо њих.</string>
     <string name="gestures_text">Са стране: назад.\nОдоздо: почетни екран.\nОдоздо уз задржавање: недавне апликације.</string>
     <string name="gestures_privacy">Grafema има сопствене покрете. То је услуга приступачности која осећа само додире уз ивице. Не види ни екран ни шта куцате, иако ће систем упозорити на потпуну контролу.</string>
     <string name="gestures_service">Покрети за Grafema</string>
     <string name="gestures_summary">Ширина ивице, мењање апликација, искључивање.</string>
     <string name="gestures_turn_on">Укључите покрете</string>
     <string name="gestures_where">Додирните „%1$s“, па „%2$s“</string>
+    <string name="gestures_restart">Укључени су, али не раде? Искључите их тамо, па их поново укључите.</string>
+    <string name="gestures_autostart">Дозволите да се Grafema сама покреће</string>
+    <string name="gestures_autostart_text">Укључите то за Grafema на списку. Иначе покрети могу да престану да раде када очистите недавне апликације.</string>
     <string name="gestures_allow">Дозволите покрете</string>
     <string name="gestures_allow_text">Укључите „%1$s“ на дну странице или у менију у углу. Нема те ставке? Прво урадите следећи корак: телефон ће одбити, па ће се она појавити.</string>
     <string name="gestures_buttons">Сакријте дугмад</string>

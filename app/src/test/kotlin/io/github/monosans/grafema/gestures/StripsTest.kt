@@ -69,10 +69,10 @@ class StripsTest {
     }
 
     @Test
-    fun `the strips stay off the keys of a keyboard`() {
+    fun `the sides stay off the keys of a keyboard, and the way home stays open`() {
         val strips = stripsIn(phone.copy(keyboard = 800), 30, 30)
         assertEquals(Rect(0, 500, 30, 1200), strips[Edge.LEFT])
-        assertEquals(Rect(0, 1990, 1000, 2000), strips[Edge.BOTTOM])
+        assertEquals(Rect(0, 1970, 1000, 2000), strips[Edge.BOTTOM])
         assertEquals(setOf(Edge.BOTTOM), stripsIn(phone.copy(keyboard = 1600), 30, 30).keys)
     }
 
@@ -155,6 +155,26 @@ class StripsTest {
         left.moveTo(530f, 985f, 0)
         assertEquals(false, left.isSwipe)
         assertEquals(0, left.side)
+    }
+
+    @Test
+    fun `a finger is on its way back once the swipe no longer counts`() {
+        val far = EdgeTouch(Edge.BOTTOM, 500f, 990f, 0, 10f, 50f, 100f)
+        far.moveTo(500f, 930f, 0)
+        assertFalse(far.isReturning)
+        // No hand is quite still.
+        far.moveTo(500f, 941f, 0)
+        far.moveTo(500f, 935f, 0)
+        assertFalse(far.isReturning)
+        far.moveTo(500f, 945f, 0)
+        assertTrue(far.isReturning)
+
+        // Too short to count, it returns the same way.
+        val short = EdgeTouch(Edge.BOTTOM, 500f, 990f, 0, 10f, 50f, 100f)
+        short.moveTo(500f, 950f, 0)
+        assertFalse(short.isReturning)
+        short.moveTo(500f, 970f, 0)
+        assertTrue(short.isReturning)
     }
 
     private fun touch(edge: Edge, x: Float, y: Float) =

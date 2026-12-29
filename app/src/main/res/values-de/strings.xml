@@ -126,12 +126,17 @@
     <string name="change_home_summary">Öffnet die Auswahl in den Systemeinstellungen. Grafema bleibt mit all deinen Einstellungen auf dem Smartphone.</string>
     <string name="gestures_warning">Xiaomi, Redmi und POCO schalten Gesten bei jedem fremden Startbildschirm ab.</string>
     <string name="gestures_help">So bekommst du die Gesten zurück</string>
+    <string name="late_home">Erscheint der Startbildschirm verspätet?</string>
+    <string name="late_home_text">Bei OnePlus, OPPO und realme bremsen ihn die Gesten des Smartphones. Tippe und wähle stattdessen die Schaltflächen.</string>
     <string name="gestures_text">Vom Seitenrand: zurück.\nVon unten: Startbildschirm.\nVon unten und kurz halten: letzte Apps.</string>
     <string name="gestures_privacy">Grafema hat eigene Gesten. Sie laufen als Bedienungshilfe, die nur Berührungen am Rand spürt. Sie sieht weder den Bildschirm noch deine Eingaben, auch wenn das System vor voller Kontrolle warnt.</string>
     <string name="gestures_service">Grafema-Gesten</string>
     <string name="gestures_summary">Randbreite, App-Wechsel, Ausschalten.</string>
     <string name="gestures_turn_on">Gesten einschalten</string>
     <string name="gestures_where">Tippe auf „%1$s“, dann auf „%2$s“</string>
+    <string name="gestures_restart">Sie sind an, funktionieren aber nicht? Schalte sie dort aus und wieder ein.</string>
+    <string name="gestures_autostart">Grafema den Autostart erlauben</string>
+    <string name="gestures_autostart_text">Schalte ihn in der Liste für Grafema ein. Sonst können die Gesten ausfallen, wenn du die letzten Apps schließt.</string>
     <string name="gestures_allow">Gesten erlauben</string>
     <string name="gestures_allow_text">Schalte unten auf der Seite oder im Menü in der Ecke „%1$s“ ein. Fehlt es dort? Mach zuerst den nächsten Schritt: Das Smartphone lehnt ab, und danach erscheint es.</string>
     <string name="gestures_buttons">Schaltflächen ausblenden</string>
