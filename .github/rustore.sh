@@ -59,15 +59,25 @@ if [[ -n $status ]]; then
   exit
 fi
 
-# An app can have one draft, and a run that failed halfway leaves its own behind.
-jq '.content[] | select(.versionStatus == "DRAFT") | .versionId' <<< "$versions" |
-  while read -r id; do
+changes=$(news || true)
+changes=${changes:-Исправления и мелкие улучшения.}
+
+# An app can have one draft. The one with the same news is left by a run that failed halfway;
+# any other may be made by hand and stays.
+drafts=$(jq --raw-output --arg changes "$changes" 'def words: [splits("\\s+") | select(. != "")];
+  .content[] | select(.versionStatus == "DRAFT")
+    | "\(.versionId) \((.whatsNew // "" | words) == ($changes | words))"' <<< "$versions")
+while read -r id ours; do
+  if [[ $ours == false ]]; then
+    echo "The draft $id isn't from this release: send it or delete it in the console, then rerun" >&2
+    exit 1
+  elif [[ $ours == true ]]; then
     send --request DELETE "$app/$id" > /dev/null
     echo "Deleted the draft $id"
-  done
+  fi
+done <<< "$drafts"
 
-changes=$(news || true)
-draft=$(jq --null-input --arg changes "${changes:-Исправления и мелкие улучшения.}" \
+draft=$(jq --null-input --arg changes "$changes" \
   '{whatsNew: $changes, publishType: "INSTANTLY"}' | send --json @- "$app")
 send --form "file=@$apk" "$app/$draft/apk?isMainApk=true&servicesType=Unknown" | jq .
 send --request POST "$app/$draft/commit"
