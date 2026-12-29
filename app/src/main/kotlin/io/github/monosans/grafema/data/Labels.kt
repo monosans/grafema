@@ -3,9 +3,6 @@ package io.github.monosans.grafema.data
 import android.content.Context
 import android.content.pm.LauncherActivityInfo
 import android.os.Build
-import android.util.AtomicFile
-import androidx.core.util.readText
-import androidx.core.util.writeText
 import java.io.File
 import java.io.IOException
 import kotlinx.serialization.Serializable
@@ -19,7 +16,7 @@ import kotlinx.serialization.json.Json
  * start, and the home screen has to wait.
  */
 class Labels(private val context: Context) {
-    private val file = AtomicFile(File(context.cacheDir, "labels.json"))
+    private val file = File(context.cacheDir, "labels.json")
     private var last: Saved? = null
 
     /** The names come in the language of the phone, and an update of the system may change them. */
@@ -48,7 +45,8 @@ class Labels(private val context: Context) {
             file.writeText(Json.encodeToString(saved))
             last = saved
         } catch (_: IOException) {
-            // The next change of the apps tries again.
+            // The file may be broken now. The next change of the apps reads it and tries again.
+            last = null
         }
     }
 

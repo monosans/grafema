@@ -67,4 +67,17 @@ class LabelsTest {
         File(context.cacheDir, "labels.json").writeText("{\"origin\":")
         assertEquals(emptyMap<String, String>(), labels())
     }
+
+    @Test
+    fun `a failed write is tried again`() {
+        val file = File(context.cacheDir, "labels.json")
+        val labels = Labels(context)
+        file.mkdir()
+        labels.load()
+        labels.save(listOf(maps))
+        assertEquals(emptyMap<String, String>(), labels.load())
+        file.delete()
+        labels.save(listOf(maps))
+        assertEquals("Maps", labels()[Labels.placeOf(maps.info)])
+    }
 }
