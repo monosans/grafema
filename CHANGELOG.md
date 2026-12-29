@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.3] - 2026-12-29
 
 - After the phone has been locked, it wakes up with the home screen, even if the list of all apps was open.
 - With the gestures of Grafema, a swipe up from the very bottom of the home screen opens the list of all apps. It used to do nothing.
