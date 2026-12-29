@@ -120,6 +120,7 @@ class GestureService : AccessibilityService() {
 
     /** An app without the status bar is a game or a video, where a swipe is easily made by chance. */
     private var isFullScreen = false
+    private var hasKeyboard = false
     private var askedAt = -CONFIRMATION
 
     /** Until when the line shows in full screen, to say that the bottom edge has asked. */
@@ -450,7 +451,7 @@ class GestureService : AccessibilityService() {
             movedAt = event.eventTime
         }
         if (edge != Edge.BOTTOM || touch.side != 0) return
-        if (pull == null && !lead(touch, hasTurned = wasFar && !touch.isFar)) return
+        if (pull == null && !lead(touch)) return
         if (isMoving || touch.isFar != wasFar) {
             handler.removeCallbacks(onHeld)
             if (touch.isFar) handler.postDelayed(onHeld, HOLD)
@@ -463,11 +464,14 @@ class GestureService : AccessibilityService() {
      * so it gets the recent apps, which are the first step of the way home too. Returns whether the
      * swipe goes on.
      */
-    private fun lead(touch: EdgeTouch, hasTurned: Boolean): Boolean {
+    private fun lead(touch: EdgeTouch): Boolean {
         if (led != null) {
-            if (hasTurned && led == GLOBAL_ACTION_HOME && isOverApp) {
-                led = null
-                link.leaveHome?.invoke()
+            if (touch.isReturning && led == GLOBAL_ACTION_HOME && isOverApp) {
+                // Until the home screen is there, the finger gets another try with each move.
+                link.leaveHome?.let { leave ->
+                    led = null
+                    leave()
+                }
             }
             return true
         }
@@ -607,8 +611,8 @@ class GestureService : AccessibilityService() {
 
     /** Repeats a tap or a scroll that began on a strip for the app under it. */
     private fun giveBack(touch: EdgeTouch, event: MotionEvent) {
-        // It would let go of everything else a player is holding.
-        if (isShared || isFullScreen) return
+        // It would let go of everything else a player is holding. Nobody plays on a keyboard.
+        if (isShared || (isFullScreen && !hasKeyboard)) return
         val endX = event.rawX.coerceAtLeast(0f)
         val endY = event.rawY.coerceAtLeast(0f)
         val path =
@@ -668,6 +672,7 @@ class GestureService : AccessibilityService() {
             !insets.isVisible(statusBars) &&
             insets.getInsetsIgnoringVisibility(statusBars) != Insets.NONE
         val keyboard = insets.getInsets(WindowInsets.Type.ime()).bottom
+        hasKeyboard = keyboard > 0
         // A keyboard may have a row of its own where the hidden buttons were.
         if (keyboard == 0) {
             val type = WindowInsets.Type.tappableElement()

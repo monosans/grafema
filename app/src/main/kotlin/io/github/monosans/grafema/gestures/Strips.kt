@@ -87,6 +87,11 @@ class EdgeTouch(
     var distance = 0f
         private set
 
+    /** Whether the finger is on its way back to the edge. */
+    val isReturning get() = distance <= maxOf(farthest - regret, farthest / 2)
+
+    private var farthest = 0f
+
     /** The point the finger last turned at. */
     private var turn = Float.NEGATIVE_INFINITY
 
@@ -116,6 +121,7 @@ class EdgeTouch(
         if (isSwipe != true) return
         val reach = sideReach?.takeIf { side != 0 } ?: reach
         distance = (inward - slop).coerceAtLeast(0f)
+        farthest = maxOf(farthest, distance)
         val counts = inward >= reach && inward * 2 >= along
         if (isFar) {
             turn = maxOf(turn, inward)

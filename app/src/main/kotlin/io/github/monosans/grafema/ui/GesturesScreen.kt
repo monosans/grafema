@@ -71,7 +71,6 @@ import io.github.monosans.grafema.data.PhoneNames
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.SettingsItem
 import io.github.monosans.grafema.data.XIAOMI_EDGE
-import io.github.monosans.grafema.gestures.GestureLink
 import io.github.monosans.grafema.gestures.areGesturesOffered
 import io.github.monosans.grafema.gestures.areGesturesOn
 import io.github.monosans.grafema.gestures.canHaveGestures
@@ -83,7 +82,6 @@ import io.github.monosans.grafema.gestures.offerGestures
 import io.github.monosans.grafema.gestures.ownsSettings
 import io.github.monosans.grafema.gestures.switchButtons
 import io.github.monosans.grafema.gestures.timeToRestart
-import io.github.monosans.grafema.gestures.turnOnGestures
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -119,7 +117,7 @@ fun GesturesScreen(
     val turnOn = {
         scope.launch {
             context.offerGestures(true)
-            if (!context.turnOnGestures(launcher.gestures)) openSettings()
+            if (!launcher.turnOnGestures()) openSettings()
         }
         Unit
     }
@@ -330,13 +328,13 @@ fun GesturesNotice(
         }
     }
     val scope = rememberCoroutineScope()
-    val link = gestureLink()
+    val launcher = launcher()
     val shown = state.gesturesNotice ?: return
     Surface(
         onClick = {
             if (shown == R.string.gestures_stopped) {
                 scope.launch {
-                    val isBack = context.canWriteSettings && context.turnOnGestures(link)
+                    val isBack = context.canWriteSettings && launcher.turnOnGestures()
                     if (!isBack) {
                         context.tryStart(SettingsActivity.intent(context, SettingsPage.GESTURES))
                     }
@@ -433,7 +431,7 @@ fun hasButtons(): Boolean {
 @Composable
 fun areGesturesOn(): Boolean {
     val context = LocalContext.current
-    val link = gestureLink()
+    val link = launcher().gestures
     val isOn by produceState(context.areGesturesOn, context) {
         combine(context.gestureSwitches(), link.isRunning) { _, isRunning -> isRunning }
             .collectLatest { isRunning ->
@@ -447,8 +445,8 @@ fun areGesturesOn(): Boolean {
 }
 
 @Composable
-private fun gestureLink(): GestureLink =
-    (LocalContext.current.applicationContext as GrafemaApplication).launcher.gestures
+private fun launcher(): Launcher =
+    (LocalContext.current.applicationContext as GrafemaApplication).launcher
 
 /** What [look] finds, asked again each time the user comes back. */
 @Composable

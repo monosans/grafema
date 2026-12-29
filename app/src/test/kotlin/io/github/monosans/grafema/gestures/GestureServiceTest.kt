@@ -20,11 +20,16 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.isVisible
 import io.github.monosans.grafema.GrafemaApplication
+import io.github.monosans.grafema.data.Launcher
 import io.github.monosans.grafema.data.Preferences
 import io.github.monosans.grafema.data.preferences
 import io.github.monosans.grafema.launcherActivity
 import io.github.monosans.grafema.ui.HomeActivity
 import java.time.Duration
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -152,6 +157,22 @@ class GestureServiceTest {
         // The home screen was there from the beginning, so it stays.
         touch(Edge.BOTTOM, 200f to 1000f, 200f to 700f, 200f to 900f, 200f to 1000f)
         assertEquals(1, returns)
+    }
+
+    @Test
+    fun `a short fast swipe can turn back too, even before the home screen is there`() {
+        var returns = 0
+        val density = service.resources.displayMetrics.density
+        val start = SystemClock.uptimeMillis()
+        lead(start, from = 1000, to = (1000 - 30 * density).toInt(), time = 20)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 998f)
+        link.leaveHome = { returns++ }
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 999f)
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 1000f)
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 1000f)
+        assertEquals(1, returns)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
     }
 
     @Test
@@ -414,6 +435,40 @@ class GestureServiceTest {
         assertEquals(listOf(other), application.enabledServices)
         await { application.areGesturesOn }
         assertTrue(other in application.enabledServices)
+        service.onServiceConnected()
+        application.awaitPreferences { !it.gesturesPaused }
+    }
+
+    @Test
+    fun `gestures that are off for an app come back only on the home screen`() {
+        val application = service.application as GrafemaApplication
+        shadowOf(application).grantPermissions(WRITE_SECURE_SETTINGS)
+        runBlocking { application.preferences.updateData { it.copy(gesturesPaused = true) } }
+        val launcher = Launcher(application)
+        Thread.sleep(300)
+        assertFalse(application.areGesturesOn)
+        launcher.onHomeShown()
+        await { application.areGesturesOn }
+        application.awaitPreferences { !it.gesturesPaused }
+    }
+
+    @Test
+    fun `a restart goes on without the page that asked for it`() {
+        val application = service.application as GrafemaApplication
+        shadowOf(application).grantPermissions(WRITE_SECURE_SETTINGS)
+        Settings.Secure.putString(
+            application.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+            application.gestureService.flattenToString()
+        )
+        controller.unbind()
+        val page = CoroutineScope(Dispatchers.Default).launch {
+            application.launcher.turnOnGestures()
+        }
+        await { !application.areGesturesOn }
+        assertTrue(runBlocking { application.preferences.data.first() }.gesturesPaused)
+        page.cancel()
+        await { application.areGesturesOn }
         service.onServiceConnected()
         application.awaitPreferences { !it.gesturesPaused }
     }
