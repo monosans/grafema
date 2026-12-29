@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.transform
 
 /** Something the list opens: an app, a shortcut or a folder with them. */
 sealed interface Installed {
@@ -54,6 +54,7 @@ class InstalledApps(val apps: List<InstalledApp>, val iconPacks: List<IconPackIn
 /** Apps of the user and their profiles, sent again after every change. */
 fun installedApps(context: Context): Flow<InstalledApps> {
     val launcherApps = context.getSystemService(LauncherApps::class.java)
+    val labels = Labels(context)
     return callbackFlow {
         val callback = PackageCallback { trySend(Unit) }
         launcherApps.registerCallback(callback, Handler(Looper.getMainLooper()))
@@ -69,27 +70,36 @@ fun installedApps(context: Context): Flow<InstalledApps> {
             launcherApps.unregisterCallback(callback)
         }
     }.conflate()
-        .map {
-            InstalledApps(
-                apps = launcherApps.openProfiles.flatMap { context.appsOf(it) },
-                iconPacks = iconPacks(context)
-            )
+        .transform {
+            val known = labels.load()
+            val apps = launcherApps.openProfiles.flatMap { context.appsOf(it, known) }
+            emit(InstalledApps(apps, iconPacks(context)))
+            labels.save(apps)
         }
         .flowOn(Dispatchers.IO)
 }
 
-suspend fun Context.appsOf(user: UserHandle): List<InstalledApp> = coroutineScope {
+/** @param labels The names that are known already, see [Labels]. */
+suspend fun Context.appsOf(
+    user: UserHandle,
+    labels: Map<String, String> = emptyMap()
+): List<InstalledApp> = coroutineScope {
     val serial = getSystemService(UserManager::class.java).getSerialNumberForUser(user)
     val activities = getSystemService(LauncherApps::class.java).getActivityList(null, user)
     val counts = activities.groupingBy { it.componentName.packageName }.eachCount()
     activities
         .map { info ->
-            // A label is read from the app's own APK, so the reads run side by side.
+            // A new label is read from the app's own APK, so the reads run side by side.
             async {
                 val key = "${info.componentName.flattenToShortString()}#$serial"
                 // The icon of this app opens the settings, and that is what one looks for.
                 val isOwn = info.componentName.packageName == packageName
-                val label = if (isOwn) getString(R.string.own_settings) else info.label
+                val label =
+                    if (isOwn) {
+                        getString(R.string.own_settings)
+                    } else {
+                        labels[Labels.placeOf(info)] ?: info.label
+                    }
                 val isOnly = counts[info.componentName.packageName] == 1
                 InstalledApp(key, label.toString().trim(), info, isOnly)
             }

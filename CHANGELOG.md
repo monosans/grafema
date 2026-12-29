@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The home screen shows up faster after the phone has closed Grafema to free memory, above all with many apps.
+
 ## [0.8.1] - 2026-12-29
 
 - The menu of a widget and the list of widgets in the settings also say which app the widget is from.
