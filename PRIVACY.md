@@ -22,7 +22,7 @@ The service learns which app opens in three cases only:
 
 The recent apps stay in memory and are gone once Grafema stops.
 
-If you set up Shizuku to hide the navigation buttons on such a phone, Grafema uses it only to hide the buttons or bring them back, and to turn its own gestures on: when you tap to do so, and again after an app you open without them. Shizuku asks you before it lets Grafema do so, and you can take this back in Shizuku. The permission for it is `moe.shizuku.manager.permission.API_V23`. Grafema also uses Shizuku once to give itself the permission `WRITE_SECURE_SETTINGS`, described below.
+If you set up Shizuku to hide the navigation buttons on such a phone, Grafema uses it only to hide the buttons and the line at the bottom or bring them back, and to turn its own gestures on: when you tap to do so, and again after an app you open without them. Shizuku asks you before it lets Grafema do so, and you can take this back in Shizuku. The permission for it is `moe.shizuku.manager.permission.API_V23`. Grafema also uses Shizuku once to give itself the permission `WRITE_SECURE_SETTINGS`, described below.
 
 Grafema can do the same without Shizuku once you grant it `WRITE_SECURE_SETTINGS`, either with Shizuku or from a computer. It uses this permission for nothing else. To take it back, run `adb shell pm revoke io.github.monosans.grafema android.permission.WRITE_SECURE_SETTINGS`.
 
@@ -64,7 +64,7 @@ Last updated on December 28, 2026.
 
 Недавние приложения она держит в оперативной памяти, и они пропадают, когда Графема останавливается.
 
-Если вы настроите Shizuku, чтобы убрать кнопки навигации на таком телефоне, Графема через него только убирает и возвращает кнопки, а ещё включает свои жесты: когда вы сами об этом просите и после приложения, которое открываете без них. Перед этим Shizuku спросит вас, и там же разрешение можно забрать. Называется оно `moe.shizuku.manager.permission.API_V23`. Графема ещё один раз выдаёт себе через Shizuku разрешение `WRITE_SECURE_SETTINGS`, о нём ниже.
+Если вы настроите Shizuku, чтобы убрать кнопки навигации на таком телефоне, Графема через него только убирает и возвращает кнопки и полоску внизу, а ещё включает свои жесты: когда вы сами об этом просите и после приложения, которое открываете без них. Перед этим Shizuku спросит вас, и там же разрешение можно забрать. Называется оно `moe.shizuku.manager.permission.API_V23`. Графема ещё один раз выдаёт себе через Shizuku разрешение `WRITE_SECURE_SETTINGS`, о нём ниже.
 
 Графема умеет то же без Shizuku, если выдать ей `WRITE_SECURE_SETTINGS` через Shizuku или с компьютера. Ни для чего другого она это разрешение не использует. Забрать его можно командой `adb shell pm revoke io.github.monosans.grafema android.permission.WRITE_SECURE_SETTINGS`.
 

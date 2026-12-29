@@ -147,8 +147,36 @@ suspend fun Context.keepButtonsHidden(
     }
 }
 
+/** Whether the phone has been told to hide the line it shows at the bottom without buttons. */
+val Context.isSystemLineHidden: Boolean
+    get() = Settings.Global.getInt(contentResolver, HIDDEN_LINE, 0) == 1
+
+/** Emits at once and whenever [isSystemLineHidden] changes. */
+val Context.lineChanges: Flow<Unit>
+    get() = settingChanges(Settings.Global.getUriFor(HIDDEN_LINE))
+
+/** Has the line of the phone go and come back along with ours, which is [shown] or not. */
+suspend fun Context.keepSystemLine(shown: Flow<Boolean>) {
+    // One that the user has hidden in the settings of the phone stays so until they ask for it.
+    var wasHidden = false
+    combine(shown, shizukuChanges, buttonChanges) { isShown, _, _ -> isShown }
+        .collectLatest { isShown ->
+            if (!isShown) wasHidden = true
+            // Only Xiaomi phones know this setting.
+            if (!areButtonsOff || isSystemLineHidden != isShown) return@collectLatest
+            if (!wasHidden || !canWriteSettings) return@collectLatest
+            val hidden = if (isShown) "0" else "1"
+            withContext(Dispatchers.IO) {
+                write(listOf(SystemSetting(SystemSetting.Table.GLOBAL, HIDDEN_LINE, hidden)))
+            }
+        }
+}
+
 /** Xiaomi's switch between gestures and buttons. */
 private const val FULL_SCREEN = "force_fsg_nav_bar"
+
+/** Xiaomi's switch for the line at the bottom. */
+private const val HIDDEN_LINE = "hide_gesture_line"
 
 /** Android's own one, with its values. */
 private const val MODE = "navigation_mode"

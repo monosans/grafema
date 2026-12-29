@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import io.github.monosans.grafema.gestures.BottomPull
 
 /**
  * A finger that takes the list of all apps along: up from the home screen, and down again from the
@@ -32,7 +33,8 @@ class ListPull(
     density: Density,
     private val onPullDown: () -> Unit,
     private val onStart: () -> Boolean
-) : NestedScrollConnection {
+) : NestedScrollConnection,
+    BottomPull {
     private val distance = with(density) { PULL_DISTANCE.toPx() }
     private val fling = with(density) { FLING.toPx() }
     private val enoughDown = with(density) { PULL_DOWN.toPx() }
@@ -44,8 +46,9 @@ class ListPull(
     /** Whether the notifications have been called. The rest of the swipe is of no use then. */
     private val hasPulledDown get() = down >= enoughDown
 
-    /** Follows the finger by [amount] pixels. Returns whether it did. */
-    fun drag(amount: Float): Boolean {
+    override val isReady get() = state.isAtRest
+
+    override fun drag(amount: Float): Boolean {
         if (hasPulledDown) return true
         if (state.moving != null) return false
         if (!state.isBetween && !state.listOpen && amount > 0f) {
@@ -60,8 +63,8 @@ class ListPull(
         return true
     }
 
-    /** Lets go at [velocity] pixels per second. A quick swipe decides, or else how far it went. */
-    fun release(velocity: Float) {
+    /** A quick swipe decides, or else how far it went. */
+    override fun release(velocity: Float) {
         down = 0f
         if (!state.isPulled) return
         val openness = state.openness
@@ -73,6 +76,11 @@ class ListPull(
                 else -> openness > ENOUGH
             }
         state.endPull(opens, -velocity / distance)
+    }
+
+    override fun cancel() {
+        down = 0f
+        if (state.isPulled) state.endPull(opens = false, speed = 0f)
     }
 
     override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {

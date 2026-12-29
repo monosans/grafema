@@ -117,6 +117,7 @@ fun HomeScreen(
             layout?.let { state.startPull(it, shown) }
             layout != null
         }
+    BottomEdgePulls(launcher.gestures, pull)
     Box(modifier.fillMaxSize().noteTouches(state).carries(state)) {
         if (showsHome) {
             Home(
@@ -278,6 +279,16 @@ private fun LettersKeepTheirEdges(gestures: GestureLink, sides: List<RailSide>) 
                 if ((it == RailSide.START) == isLtr) Edge.LEFT else Edge.RIGHT
             }
         onPauseOrDispose { gestures.letters.value = emptySet() }
+    }
+}
+
+/** A swipe from the bottom edge opens the list like any other, unless something lies on top. */
+@Composable
+private fun BottomEdgePulls(gestures: GestureLink, pull: ListPull) {
+    val isFocused = LocalWindowInfo.current.isWindowFocused
+    LifecycleResumeEffect(gestures, pull, isFocused) {
+        if (isFocused) gestures.bottomPull = pull
+        onPauseOrDispose { gestures.bottomPull = null }
     }
 }
 

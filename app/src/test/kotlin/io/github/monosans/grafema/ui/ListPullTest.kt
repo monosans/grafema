@@ -67,6 +67,27 @@ class ListPullTest {
         assertEquals(0, calls)
     }
 
+    @Test
+    fun `the bottom edge opens the list only from the start of the home screen`() {
+        assertTrue(pull.isReady)
+        state.menuOpen = true
+        assertFalse(pull.isReady)
+        state.menuOpen = false
+        pull.drag(-100f)
+        pull.release(-900f)
+        assertTrue(state.listOpen)
+        assertFalse(pull.isReady)
+    }
+
+    @Test
+    fun `a list that is let go of returns`() {
+        pull.drag(-150f)
+        pull.cancel()
+        assertFalse(state.isPulled)
+        assertFalse(state.listOpen)
+        assertEquals(0f, state.settling?.end)
+    }
+
     private fun scroll(consumed: Float, left: Float) {
         pull.onPostScroll(Offset(0f, consumed), Offset(0f, left), UserInput)
     }

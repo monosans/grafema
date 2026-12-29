@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+- After the phone has been locked, it wakes up with the home screen, even if the list of all apps was open.
+- With the gestures of Grafema, a swipe up from the very bottom of the home screen opens the list of all apps. It used to do nothing.
+- A quick swipe up from the bottom goes home even if it is short, as in Android.
+- On Xiaomi phones "Line at the bottom" also hides the line that the phone draws itself, if Grafema may change such settings. The two lines no longer lie on top of each other.
+
 ## [0.8.2] - 2026-12-29
 
 - The home screen shows up faster after the phone has closed Grafema to free memory, above all with many apps.

@@ -13,10 +13,28 @@ import android.provider.Settings
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 
+/** What a finger that comes up from the bottom edge takes along over the home screen. */
+interface BottomPull {
+    /** Whether there is something to take, or else the swipe goes home as everywhere. */
+    val isReady: Boolean
+
+    /** Follows the finger down by [amount] pixels. Returns whether it did. */
+    fun drag(amount: Float): Boolean
+
+    /** The finger lets go while it moves down at [velocity] pixels per second. */
+    fun release(velocity: Float)
+
+    /** Takes everything back to where it was. */
+    fun cancel()
+}
+
 /** What the home screen and the settings tell the gestures. */
 class GestureLink {
     /** The edges with letters while the home screen is in front. */
     val letters = MutableStateFlow(emptySet<Edge>())
+
+    /** Null unless the home screen is in front with nothing over it. */
+    var bottomPull: BottomPull? = null
 
     /** Outlives the service, which stops for some apps. */
     val recentApps = RecentApps(SystemClock::elapsedRealtime)

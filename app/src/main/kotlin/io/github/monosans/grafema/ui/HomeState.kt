@@ -186,6 +186,12 @@ class HomeState {
     /** Kept while the list covers them: making a widget anew takes time and shows. */
     val widgetViews = mutableMapOf<Int, WidgetView>()
 
+    /** Whether the start of the home screen shows and nothing is open or going on there. */
+    val isAtRest: Boolean
+        get() =
+            !listOpen && !pages.isAside && !menuOpen && folder == null && menuApp == null &&
+                menuWidget == null && moving == null && carried == null
+
     /** Lets go of the views of those widgets that aren't among [widgets] any more. */
     fun forgetViewsBut(widgets: List<Widget>) {
         widgetViews.keys.retainAll(widgets.map(Widget::id).toSet())
