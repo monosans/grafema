@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.2] - 2026-12-29
 
 - The home screen shows up faster after the phone has closed Grafema to free memory, above all with many apps.
 
