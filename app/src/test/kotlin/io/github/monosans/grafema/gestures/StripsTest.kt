@@ -162,10 +162,14 @@ class StripsTest {
         val far = EdgeTouch(Edge.BOTTOM, 500f, 990f, 0, 10f, 50f, 100f)
         far.moveTo(500f, 930f, 0)
         assertFalse(far.isReturning)
+        // No hand is quite still.
         far.moveTo(500f, 941f, 0)
+        far.moveTo(500f, 935f, 0)
+        assertFalse(far.isReturning)
+        far.moveTo(500f, 945f, 0)
         assertTrue(far.isReturning)
 
-        // Too short to count, it returns halfway.
+        // Too short to count, it returns the same way.
         val short = EdgeTouch(Edge.BOTTOM, 500f, 990f, 0, 10f, 50f, 100f)
         short.moveTo(500f, 950f, 0)
         assertFalse(short.isReturning)

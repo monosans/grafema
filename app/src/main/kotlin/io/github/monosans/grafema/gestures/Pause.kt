@@ -35,9 +35,12 @@ suspend fun Context.turnOnGestures(link: GestureLink): Boolean =
 private suspend fun Context.restartGestures(link: GestureLink): Boolean {
     if (!awaitRight()) return false
     for (gap in GAPS) {
-        val others = enabledServices.filterNot(::isGestureService).joinToString(":")
-        val off = SystemSetting(SystemSetting.Table.SECURE, SERVICES, others)
-        if (withContext(Dispatchers.IO) { write(listOf(off)) } != null) return false
+        val error =
+            withContext(Dispatchers.IO) {
+                val others = enabledServices.filterNot(::isGestureService).joinToString(":")
+                write(listOf(SystemSetting(SystemSetting.Table.SECURE, SERVICES, others)))
+            }
+        if (error != null) return false
         // Sooner, the system would see no change.
         delay(gap)
         if (!resumeGestures()) return false
@@ -64,13 +67,19 @@ suspend fun Context.resumeGestures(): Boolean {
     if (!awaitRight()) return false
     // The system crosses out services it hasn't heard of, such as one that has just been offered.
     withTimeoutOrNull(PATIENCE) { while (!areGesturesListed) delay(LOOK_AGAIN) }
-    val services = enabledServices + gestureService.flattenToString()
-    val settings =
-        listOf(
-            SystemSetting(SystemSetting.Table.SECURE, SERVICES, services.joinToString(":")),
-            SystemSetting(SystemSetting.Table.SECURE, Settings.Secure.ACCESSIBILITY_ENABLED, "1")
+    return withContext(Dispatchers.IO) {
+        val services = (enabledServices + gestureService.flattenToString()).joinToString(":")
+        write(
+            listOf(
+                SystemSetting(SystemSetting.Table.SECURE, SERVICES, services),
+                SystemSetting(
+                    SystemSetting.Table.SECURE,
+                    Settings.Secure.ACCESSIBILITY_ENABLED,
+                    "1"
+                )
+            )
         )
-    return withContext(Dispatchers.IO) { write(settings) } == null
+    } == null
 }
 
 private val Context.areGesturesListed: Boolean
