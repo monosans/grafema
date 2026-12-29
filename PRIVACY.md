@@ -4,7 +4,7 @@
 
 Grafema collects no data. It has no access to the internet, no ads, no analytics and no accounts.
 
-To do its job, it reads the list of apps on your device: their names, icons and shortcuts. The list stays on the device. Widgets on the home screen show their content in Grafema, which neither reads nor stores it.
+To do its job, it reads the list of apps on your device: their names, icons and shortcuts. The list stays on the device. Grafema remembers the names there so that the home screen opens faster. Widgets on the home screen show their content in Grafema, which neither reads nor stores it.
 
 Notification dots are off until you give Grafema access to notifications in the system settings. With the access, it looks at which apps have notifications and marks their icons. It doesn't read what the notifications say and stores nothing about them. You can take the access back at any time.
 
