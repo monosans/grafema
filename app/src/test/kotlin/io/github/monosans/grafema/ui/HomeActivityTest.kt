@@ -184,6 +184,39 @@ class HomeActivityTest {
     }
 
     @Test
+    fun `the phone wakes up with the home screen and not with the list`() {
+        install("Atlas")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use { home ->
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.onNodeWithContentDescription("All apps").performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+            home.onActivity { it.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF)) }
+            compose.waitUntilDoesNotExist(hasText("Atlas"), TIMEOUT)
+        }
+    }
+
+    @Test
+    fun `a finger from the bottom edge opens the list over the home screen alone`() {
+        install("Atlas")
+        skipIntroduction()
+        val gestures = launcher.gestures
+        ActivityScenario.launch(HomeActivity::class.java).use { home ->
+            compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
+            compose.waitUntil(TIMEOUT) { gestures.bottomPull?.isReady == true }
+            home.onActivity {
+                assertTrue(gestures.bottomPull!!.drag(-100f))
+                gestures.bottomPull!!.release(-1000f)
+            }
+            compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
+            assertFalse(gestures.bottomPull!!.isReady)
+            // Another app comes to the front.
+            home.moveToState(Lifecycle.State.STARTED)
+            compose.waitUntil(TIMEOUT) { gestures.bottomPull == null }
+        }
+    }
+
+    @Test
     fun `the letters can be stepped through`() {
         install("Atlas", "Maps")
         skipIntroduction()

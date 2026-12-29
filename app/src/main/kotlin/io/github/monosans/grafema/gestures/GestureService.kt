@@ -81,6 +81,12 @@ class GestureService : AccessibilityService() {
     private var touch: EdgeTouch? = null
     private val speed = VelocityTracker.obtain()
 
+    /** What the finger from the bottom edge takes along, if anything. */
+    private var pull: BottomPull? = null
+
+    /** How far it has taken it. */
+    private var pulled = 0f
+
     /** Whether another finger is on the screen too. */
     private var isShared = false
     private var lastTrace = emptyList<Float>()
@@ -227,6 +233,11 @@ class GestureService : AccessibilityService() {
                 }
             }
         }
+        scope.launch {
+            keepSystemLine(settings.map { it.gestureLine }.distinctUntilChanged())
+        }
+        // The line of the system comes and goes with it.
+        scope.launch { lineChanges.collect { fitSoon() } }
     }
 
     override fun onUnbind(intent: Intent): Boolean {
@@ -367,6 +378,8 @@ class GestureService : AccessibilityService() {
         // The first finger on the screen gets the number 0, wherever it is.
         isShared = event.getPointerId(0) != 0
         lastTrace = event.trace()
+        pull = link.bottomPull?.takeIf { edge == Edge.BOTTOM && it.isReady }
+        pulled = 0f
         speed.clear()
         speed.addMovement(event)
         touch =
@@ -403,7 +416,10 @@ class GestureService : AccessibilityService() {
         touch.moveTo(event.rawX, event.rawY, event.eventTime)
         if (touch.isSwipe != true) return
         if (edge != Edge.BOTTOM) hint?.show(touch, windows)
-        if (touch.isFar != wasFar) strips[edge]?.feelThreshold(touch.isFar)
+        if (touch.side != 0) pull = null
+        pull?.drag(pulled - touch.distance)
+        pulled = touch.distance
+        if (touch.isFar != wasFar && pull == null) strips[edge]?.feelThreshold(touch.isFar)
         if (edge != Edge.BOTTOM || touch.side != 0) return
         val moved = hypot(event.rawX - restingX, event.rawY - restingY)
         val isMoving = moved > resources.displayMetrics.density * STILL
@@ -419,10 +435,16 @@ class GestureService : AccessibilityService() {
         val touch = touch?.takeIf { it.edge == edge } ?: return
         speed.addMovement(event)
         touch.moveTo(event.rawX, event.rawY, event.eventTime)
+        speed.computeCurrentVelocity(1000)
+        val pull = pull.takeIf { touch.isSwipe == true && touch.side == 0 }
+        if (pull != null) this.pull = null
         dropTouch()
         fitSoon()
+        val isFlick = -speed.yVelocity > resources.displayMetrics.density * FLICK
         when {
             touch.isSwipe != true -> giveBack(touch, event)
+            pull != null -> pull.release(speed.yVelocity)
+            edge == Edge.BOTTOM && touch.side == 0 && isFlick -> finish(touch, ::goHome)
             !touch.isFar -> Unit
             touch.side != 0 -> finish(touch) { switchApp(back = touch.side < 0) }
             edge == Edge.BOTTOM -> finish(touch, ::goHome)
@@ -444,6 +466,8 @@ class GestureService : AccessibilityService() {
 
     private fun endTouch() {
         touch = null
+        pull?.cancel()
+        pull = null
         handler.removeCallbacks(onHeld)
         handler.removeCallbacks(onQuiet)
     }
@@ -504,7 +528,6 @@ class GestureService : AccessibilityService() {
         val time = event.eventTime - touch.startTime
         val isTap = touch.isSwipe == null && time < ViewConfiguration.getLongPressTimeout()
         val duration = time.coerceIn(1, if (isTap) TAP else LONGEST)
-        speed.computeCurrentVelocity(1000)
         val isFling =
             hypot(speed.xVelocity, speed.yVelocity) >
                 ViewConfiguration.get(this).scaledMinimumFlingVelocity
@@ -595,9 +618,14 @@ class GestureService : AccessibilityService() {
             if (isFullScreen) {
                 SystemClock.elapsedRealtime() < lineUntil
             } else {
-                showsLine && !hasButtons
+                showsLine && !hasButtons && !hasSystemLine(insets)
             }
         line?.isVisible = needsLine && Edge.BOTTOM in places
+    }
+
+    private fun hasSystemLine(insets: WindowInsets): Boolean {
+        val bars = insets.getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars())
+        return bars.bottom > 0 && !isSystemLineHidden
     }
 
     private val isPinned
@@ -647,6 +675,9 @@ class GestureService : AccessibilityService() {
         const val SWITCH_REACH = 48
         const val REGRET = 32
         const val STILL = 8
+
+        /** The speed in a second from which a swipe goes home however short it is, as in Android. */
+        const val FLICK = 500
 
         /** In milliseconds, like the rest. */
         const val HOLD = 150L

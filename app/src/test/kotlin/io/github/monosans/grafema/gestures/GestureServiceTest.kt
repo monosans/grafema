@@ -29,6 +29,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -71,6 +72,7 @@ class GestureServiceTest {
 
     @After
     fun disconnect() {
+        link.bottomPull = null
         controller.unbind()
         assertTrue(windows.isEmpty())
     }
@@ -106,6 +108,44 @@ class GestureServiceTest {
             ),
             actions
         )
+    }
+
+    @Test
+    fun `a quick swipe from the bottom goes home however short it is`() {
+        swipeUp(distance = 24f, time = 300)
+        assertEquals(emptyList<Int>(), actions)
+        swipeUp(distance = 24f, time = 30)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+    }
+
+    @Test
+    fun `over the home screen a swipe from the bottom takes the list along`() {
+        val pull = Pull()
+        link.bottomPull = pull
+        swipeUp(distance = 100f, time = 100)
+        assertEquals(emptyList<Int>(), actions)
+        assertTrue(pull.distance in -100f..-80f)
+        assertTrue(pull.velocity!! < -500f)
+
+        // The list is open now, so the next one goes home.
+        pull.isReady = false
+        swipeUp(distance = 100f, time = 100)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+        assertEquals(0, pull.cancels)
+    }
+
+    @Test
+    fun `a pause over the home screen leads to recent apps and leaves the list`() {
+        val pull = Pull()
+        link.bottomPull = pull
+        val start = SystemClock.uptimeMillis()
+        send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 800f)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 800f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_RECENTS), actions)
+        assertEquals(1, pull.cancels)
+        assertEquals(null, pull.velocity)
     }
 
     @Test
@@ -172,6 +212,20 @@ class GestureServiceTest {
         await { !windows.last().isVisible }
         launcher.setGestureLine(true)
         await { windows.last().isVisible }
+    }
+
+    @Test
+    fun `the line of the phone goes and comes back along with ours`() {
+        val application = service.application as GrafemaApplication
+        shadowOf(application).grantPermissions(WRITE_SECURE_SETTINGS)
+        assertNull(application.switchButtons(hidden = true))
+        val launcher = application.launcher
+        application.awaitPreferences { it.gestureLine }
+        assertFalse(application.isSystemLineHidden)
+        launcher.setGestureLine(false)
+        await { application.isSystemLineHidden }
+        launcher.setGestureLine(true)
+        await { !application.isSystemLineHidden }
     }
 
     @Test
@@ -296,6 +350,41 @@ class GestureServiceTest {
         service.onAccessibilityEvent(event)
     }
 
+    private val link get() = (service.application as GrafemaApplication).launcher.gestures
+
+    /** Goes up by [distance] dp in [time] milliseconds. */
+    private fun swipeUp(distance: Float, time: Long) {
+        val pixels = distance * service.resources.displayMetrics.density
+        val start = SystemClock.uptimeMillis()
+        send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
+        for (step in 1..STEPS) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(time / STEPS))
+            val point = 200f to 1000f - pixels * step / STEPS
+            send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, point)
+        }
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 1000f - pixels)
+    }
+
+    private class Pull : BottomPull {
+        override var isReady = true
+        var distance = 0f
+        var velocity: Float? = null
+        var cancels = 0
+
+        override fun drag(amount: Float): Boolean {
+            distance += amount
+            return true
+        }
+
+        override fun release(velocity: Float) {
+            this.velocity = velocity
+        }
+
+        override fun cancel() {
+            cancels++
+        }
+    }
+
     private val actions get() = shadowOf(service).globalActionsPerformed
 
     private fun touch(edge: Edge, vararg points: Pair<Float, Float>) {
@@ -313,6 +402,7 @@ class GestureServiceTest {
     }
 
     private companion object {
+        const val STEPS = 5
         const val WORK_USER = 10
         const val UIDS_PER_USER = 100_000
     }
