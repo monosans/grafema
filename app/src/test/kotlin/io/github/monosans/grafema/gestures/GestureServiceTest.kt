@@ -29,6 +29,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -135,6 +136,27 @@ class GestureServiceTest {
     }
 
     @Test
+    fun `a swipe that ends as soon as it begins takes the list along too`() {
+        val pull = Pull()
+        link.bottomPull = pull
+        val start = SystemClock.uptimeMillis()
+        send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 800f)
+        assertTrue(pull.distance < 0f)
+        assertEquals(emptyList<Int>(), actions)
+        assertNotNull(pull.velocity)
+    }
+
+    @Test
+    fun `without a list a swipe from the bottom goes home`() {
+        val pull = Pull(follows = false)
+        link.bottomPull = pull
+        swipeUp(distance = 100f, time = 100)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+        assertNull(pull.velocity)
+    }
+
+    @Test
     fun `a pause over the home screen leads to recent apps and leaves the list`() {
         val pull = Pull()
         link.bottomPull = pull
@@ -145,7 +167,7 @@ class GestureServiceTest {
         send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 800f)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_RECENTS), actions)
         assertEquals(1, pull.cancels)
-        assertEquals(null, pull.velocity)
+        assertNull(pull.velocity)
     }
 
     @Test
@@ -365,7 +387,7 @@ class GestureServiceTest {
         send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 1000f - pixels)
     }
 
-    private class Pull : BottomPull {
+    private class Pull(private val follows: Boolean = true) : BottomPull {
         override var isReady = true
         var distance = 0f
         var velocity: Float? = null
@@ -373,7 +395,7 @@ class GestureServiceTest {
 
         override fun drag(amount: Float): Boolean {
             distance += amount
-            return true
+            return follows
         }
 
         override fun release(velocity: Float) {

@@ -416,9 +416,7 @@ class GestureService : AccessibilityService() {
         touch.moveTo(event.rawX, event.rawY, event.eventTime)
         if (touch.isSwipe != true) return
         if (edge != Edge.BOTTOM) hint?.show(touch, windows)
-        if (touch.side != 0) pull = null
-        pull?.drag(pulled - touch.distance)
-        pulled = touch.distance
+        follow(touch)
         if (touch.isFar != wasFar && pull == null) strips[edge]?.feelThreshold(touch.isFar)
         if (edge != Edge.BOTTOM || touch.side != 0) return
         val moved = hypot(event.rawX - restingX, event.rawY - restingY)
@@ -431,12 +429,25 @@ class GestureService : AccessibilityService() {
         }
     }
 
+    /** Has the finger take along what there is over the home screen. */
+    private fun follow(touch: EdgeTouch) {
+        val taken = pull ?: return
+        val follows = touch.side == 0 && taken.drag(pulled - touch.distance)
+        pulled = touch.distance
+        if (follows) return
+        // The swipe does what it does everywhere else.
+        taken.cancel()
+        pull = null
+    }
+
     private fun onUp(edge: Edge, event: MotionEvent) {
         val touch = touch?.takeIf { it.edge == edge } ?: return
         speed.addMovement(event)
         touch.moveTo(event.rawX, event.rawY, event.eventTime)
         speed.computeCurrentVelocity(1000)
-        val pull = pull.takeIf { touch.isSwipe == true && touch.side == 0 }
+        // A quick one may be told from a tap only now.
+        if (touch.isSwipe == true) follow(touch)
+        val pull = pull.takeIf { touch.isSwipe == true }
         if (pull != null) this.pull = null
         dropTouch()
         fitSoon()
