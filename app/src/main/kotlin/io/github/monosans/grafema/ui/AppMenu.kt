@@ -99,6 +99,9 @@ fun AppMenu(
             }
     }
     val hasFolders = remember(catalog) { catalog.apps.any { it.installed is AppFolder } }
+    // On its way out the menu still offers what was chosen, not what that has led to.
+    val last = remember(app == null) { catalog }
+    val menuCatalog = if (app == null) last else catalog
     val editFolder = { folder: Folder ->
         onDismiss()
         onEditFolder(folder)
@@ -121,13 +124,21 @@ fun AppMenu(
         }
     ) { menu ->
         when (menu.page) {
-            AppPage.FOLDERS -> Folders(menu.app, catalog, launcher)
+            AppPage.FOLDERS -> Folders(menu.app, menuCatalog, launcher)
 
             AppPage.DELETE -> Delete(menu.app, launcher, onDismiss)
 
             else -> {
                 Shortcuts(menu.shortcuts, onDismiss)
-                Actions(menu.app, catalog, launcher, menu.isOnHome, onMove, editFolder, onDismiss) {
+                Actions(
+                    menu.app,
+                    menuCatalog,
+                    launcher,
+                    menu.isOnHome,
+                    onMove,
+                    editFolder,
+                    onDismiss
+                ) {
                     page = if (it == AppPage.FOLDERS && !hasFolders) AppPage.NEW_FOLDER else it
                 }
             }

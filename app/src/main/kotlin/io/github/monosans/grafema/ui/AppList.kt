@@ -1,6 +1,8 @@
 package io.github.monosans.grafema.ui
 
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -8,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,9 +36,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -56,6 +59,7 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -65,6 +69,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -135,6 +140,9 @@ private fun Letters(
     // Only the sides are kept clear: rows scroll under the status and navigation bars.
     val sides = screenInsets.only(WindowInsetsSides.Horizontal)
     val side = catalog.preferences.listSide
+    val isAtEnd = side == RailSide.END
+    // The alphabet of the other side has an order of its own.
+    val rearrangement = key(state.side) { rememberRearrangement(items, isAtEnd) }
     val isNarrow = LocalWindowInfo.current.containerDpSize.width < TABLET_WIDTH_DP.dp
     // The letter that comes out from under the finger would cover a part of a grid. So the one in the
     // list stands on that side, and the other takes its place. On a wide screen it would be too far
@@ -143,7 +151,7 @@ private fun Letters(
         if (catalog.preferences.listLayout == ListLayoutChoice.GRID && isNarrow) {
             state.side == RailSide.END
         } else {
-            side == RailSide.END
+            isAtEnd
         }
     val isCovered = isLetterLast == (state.side == RailSide.END)
     LazyColumn(
@@ -158,6 +166,7 @@ private fun Letters(
         items(items.items, ListItem::key, { it.isFirst to it.isGrid }) { item ->
             Row(
                 Modifier
+                    .animateItem(fadeOutSpec = FADE)
                     .fillMaxWidth()
                     .padding(top = if (item.isFirst) SECTION_GAP else 0.dp)
                     .height(if (item.isGrid) tileHeight else rowHeight)
@@ -191,59 +200,77 @@ private fun Letters(
                         }
                     }
                 val cellWidth = maxCellWidth(item.isGrid, iconSize)
-                val free = item.columns - item.apps.size
+                val cell =
+                    @Composable { app: App, modifier: Modifier ->
+                        val color = MaterialTheme.colorScheme.onSurface
+                        val open = { onOpen(app) }
+                        val hold = { state.menuApp = app }
+                        if (item.isGrid) {
+                            AppTile(app, catalog.icons, iconSize, color, open, hold, modifier)
+                        } else {
+                            // Icons of two sizes in one list would look like a mistake.
+                            val isMixed = catalog.preferences.listLayout == ListLayoutChoice.AUTO
+                            AppRow(
+                                app = app,
+                                icons = catalog.icons,
+                                color = color,
+                                onClick = open,
+                                onLongClick = hold,
+                                modifier = modifier,
+                                side = side,
+                                iconSize = if (isMixed) iconSize else catalog.icons.size.dp,
+                                iconMargin = iconMargin
+                            )
+                        }
+                    }
                 if (!isLetterLast) letter()
-                if (side == RailSide.END) Empty(free, cellWidth)
-                for (app in item.apps) {
-                    val color = MaterialTheme.colorScheme.onSurface
-                    val open = { onOpen(app) }
-                    val hold = { state.menuApp = app }
-                    val cell = Modifier.share(cellWidth)
-                    if (item.isGrid) {
-                        AppTile(
-                            app,
-                            catalog.icons,
-                            iconSize,
-                            color,
-                            open,
-                            hold,
-                            cell
-                        )
-                    } else {
-                        // Icons of two sizes in one list would look like a mistake.
-                        val isMixed = catalog.preferences.listLayout == ListLayoutChoice.AUTO
-                        AppRow(
-                            app = app,
-                            icons = catalog.icons,
-                            color = color,
-                            onClick = open,
-                            onLongClick = hold,
-                            modifier = cell,
-                            side = side,
-                            iconSize = if (isMixed) iconSize else catalog.icons.size.dp,
-                            iconMargin = iconMargin
-                        )
+                // Those without an app keep the others in line to the pixel.
+                for (column in 0 until item.columns) {
+                    val spot = item.spotAt(column)
+                    Box(
+                        Modifier.weight(1f, fill = false).width(cellWidth),
+                        propagateMinConstraints = true
+                    ) {
+                        rearrangement.goneFrom(spot)?.let {
+                            val fading = Modifier.fades(rearrangement::presence, item.isGrid)
+                            key(it.key) { cell(it, fading) }
+                        }
+                        item.appAt(column, isAtEnd)?.let {
+                            val gliding =
+                                Modifier.glides(
+                                    rearrangement.wayTo(spot, it),
+                                    if (item.isGrid) tileHeight else rowHeight,
+                                    rearrangement::rest
+                                )
+                            key(it.key) { cell(it, gliding) }
+                        }
                     }
                 }
-                if (side == RailSide.START) Empty(free, cellWidth)
                 if (isLetterLast) letter()
             }
         }
     }
 }
 
-/** The space of that many [cells], one by one for the others to be in line to the pixel. */
-@Composable
-private fun RowScope.Empty(cells: Int, cellWidth: Dp) {
-    repeat(cells) { Spacer(Modifier.share(cellWidth)) }
-}
-
-context(row: RowScope)
-private fun Modifier.share(cellWidth: Dp): Modifier =
-    with(row) { weight(1f, fill = false) }.width(cellWidth)
-
 private val RailSide.alignment: Alignment.Horizontal
     get() = if (this == RailSide.START) Alignment.Start else Alignment.End
+
+/**
+ * On the way to a place in a grid.
+ *
+ * @param way How many columns and rows it is long.
+ * @param rest What is left of it, from 1 to 0.
+ */
+@Composable
+@ReadOnlyComposable
+private fun Modifier.glides(way: IntOffset, rowHeight: Dp, rest: () -> Float): Modifier {
+    if (way == IntOffset.Zero) return this
+    val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    return graphicsLayer {
+        translationX = way.x * rest() * (if (isLtr) size.width else -size.width)
+        translationY = way.y * rest() * rowHeight.toPx()
+    }
+}
 
 /** Enough for the icon, the name and the initial at the font size of the system. */
 @Composable
@@ -299,7 +326,11 @@ private fun Search(
         catalog.shownPrivateSpace != null && query.trim().equals(privateSpace, ignoreCase = true)
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         // It would stay at the app it has shown first, with better ones out of sight below.
-        val list = remember(found) { LazyListState() }
+        val list = remember(query) { LazyListState() }
+        DisposableEffect(list, found) {
+            if (!list.canScrollBackward) list.requestScrollToItem(0)
+            onDispose {}
+        }
         LazyColumn(
             Modifier
                 .weight(1f)
@@ -328,6 +359,8 @@ private fun Search(
                     color = MaterialTheme.colorScheme.onSurface,
                     onClick = { onOpen(app) },
                     onLongClick = { state.menuApp = app },
+                    // Letters typed are to show what they find at once.
+                    modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = FADE),
                     side = catalog.preferences.listSide
                 )
             }
@@ -499,6 +532,9 @@ private val App.owners: List<AppOwner>
     }
 
 val ROW_PADDING = 24.dp
+
+/** Faster than the others close the gap. */
+private val FADE = spring<Float>(stiffness = Spring.StiffnessMedium)
 private val ICON_GAP = 16.dp
 private val MAX_FIELD = 640.dp
 

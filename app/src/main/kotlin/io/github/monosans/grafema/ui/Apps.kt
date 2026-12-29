@@ -1,7 +1,10 @@
 package io.github.monosans.grafema.ui
 
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateValueAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -14,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -39,11 +44,13 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
@@ -57,6 +64,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
 import androidx.compose.ui.zIndex
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
@@ -73,6 +81,7 @@ import kotlinx.coroutines.flow.filterNotNull
  * @param mover Lets the user change the order instead of opening the apps.
  * @param columns How many stand side by side, or null for as many as fit.
  * @param carried What a finger takes along. The [mover] is for the same app then.
+ * @param isAtBottom Whether the last row stays where it is when there are more rows or fewer.
  */
 @Composable
 fun Apps(
@@ -84,7 +93,8 @@ fun Apps(
     modifier: Modifier = Modifier,
     mover: Mover? = null,
     columns: Int? = null,
-    carried: Carried? = null
+    carried: Carried? = null,
+    isAtBottom: Boolean = false
 ) {
     val grid = catalog.preferences.grid
     val icons = catalog.icons
@@ -95,47 +105,132 @@ fun Apps(
         // Many columns on a narrow screen leave less than the icons ask for.
         val iconSize = minOf(icons.size.dp, iconRoom(count, maxWidth))
         val cells = AppCells(count, width, appHeight(catalog, iconSize))
-        Box(
-            Modifier
-                .size(width, cells.height * cells.rowsOf(apps.size))
-                .dragWith(mover.takeIf { carried == null }, cells)
-                .makesWayFor(carried, mover, cells)
-        ) {
-            apps.forEachIndexed { index, app ->
-                key(app.key) {
-                    val place by animateValueAsState(cells.placeOf(index), DpOffset.VectorConverter)
-                    val modifier =
-                        Modifier
-                            .offset { IntOffset(place.x.roundToPx(), place.y.roundToPx()) }
-                            .size(cells.width, cells.height)
-                    val click = { if (mover == null) onOpen(app) else mover.onPick(app) }
-                    val hold = { if (mover == null) onMenu(app) else mover.onPick(app) }
-                    val taken = carried?.takeIf { app.key == mover?.key }
-                    val looks = if (mover == null) modifier else modifier.lookOf(app, mover, taken)
-                    val onIconPlaced =
-                        taken?.let {
-                            { icon: LayoutCoordinates -> it.slot = icon.boundsWithoutClip() }
-                        }
-                    if (grid) {
-                        AppTile(
-                            app,
-                            icons,
-                            iconSize,
-                            color,
-                            click,
-                            hold,
-                            looks,
-                            hasName,
-                            onIconPlaced
-                        )
-                    } else {
-                        AppRow(app, icons, color, click, hold, looks, onIconPlaced = onIconPlaced)
-                    }
-                }
+        GlidingApps(
+            apps = apps,
+            cells = cells,
+            shrink = grid,
+            modifier =
+                Modifier
+                    .dragWith(mover.takeIf { carried == null }, cells)
+                    .makesWayFor(carried, mover, cells),
+            isAtBottom = isAtBottom,
+            isQuick = mover != null,
+            extra = { mover?.let { KeepInSight(cells.placeOf(it.index), cells) } }
+        ) { app, modifier ->
+            val click = { if (mover == null) onOpen(app) else mover.onPick(app) }
+            val hold = { if (mover == null) onMenu(app) else mover.onPick(app) }
+            val taken = carried?.takeIf { app.key == mover?.key }
+            val looks = if (mover == null) modifier else modifier.lookOf(app, mover, taken)
+            val onIconPlaced =
+                taken?.let { { icon: LayoutCoordinates -> it.slot = icon.boundsWithoutClip() } }
+            if (grid) {
+                AppTile(app, icons, iconSize, color, click, hold, looks, hasName, onIconPlaced)
+            } else {
+                AppRow(app, icons, color, click, hold, looks, onIconPlaced = onIconPlaced)
             }
-            mover?.let { KeepInSight(cells.placeOf(it.index), cells) }
         }
     }
+}
+
+/**
+ * Apps in [cells]. They glide to their new places when others come or go, and those that go fade
+ * where they were.
+ *
+ * @param shrink Whether they also get smaller then.
+ * @param isAtBottom Whether the last row stays where it is when there are more rows or fewer.
+ * @param isQuick Whether they have to keep up with a finger.
+ * @param extra What else is there, with places from the top.
+ */
+@Composable
+fun GlidingApps(
+    apps: List<App>,
+    cells: AppCells,
+    shrink: Boolean,
+    modifier: Modifier = Modifier,
+    isAtBottom: Boolean = false,
+    isQuick: Boolean = false,
+    extra: @Composable () -> Unit = {},
+    content: @Composable (app: App, modifier: Modifier) -> Unit
+) {
+    val leaving = remember { LeavingApps() }
+    val rows = glidingRows(cells.rowsOf(apps.size))
+    Box(modifier.width(cells.total).heightAtLeast { cells.height * rows.value }) {
+        for (placed in leaving.with(apps)) {
+            val app = placed.app
+            key(app.key) {
+                val top = cells.placeOf(placed.index)
+                val below = cells.height * (cells.rowsOf(placed.count) - 1)
+                val target = if (isAtBottom) top.copy(y = top.y - below) else top
+                val place by animateValueAsState(
+                    target,
+                    DpOffset.VectorConverter,
+                    spring(stiffness = if (isQuick) Spring.StiffnessMedium else GLIDE_STIFFNESS),
+                    DpOffset(0.1.dp, 0.1.dp)
+                )
+                val presence =
+                    animateFloatAsState(if (placed.isGone) 0f else 1f) {
+                        placed.hasFaded = it == 0f
+                    }
+                content(
+                    app,
+                    Modifier
+                        .align(if (isAtBottom) Alignment.BottomStart else Alignment.TopStart)
+                        .offset { IntOffset(place.x.roundToPx(), place.y.roundToPx()) }
+                        .size(cells.width, cells.height)
+                        .then(
+                            if (placed.isGone) Modifier.fades(presence::value, shrink) else Modifier
+                        )
+                )
+            }
+        }
+        extra()
+    }
+}
+
+/** Ends the last moments of an app that has gone. It is only a picture by then. */
+fun Modifier.fades(presence: () -> Float, shrink: Boolean): Modifier =
+    clearAndSetSemantics {}.graphicsLayer {
+        alpha = presence()
+        if (shrink) {
+            scaleX = lerp(GONE_SIZE, 1f, presence())
+            scaleY = scaleX
+        }
+    }
+
+/** @property count How many there were when it had this [index]. */
+private class PlacedApp(val app: App, val index: Int, val count: Int) {
+    var isGone = false
+
+    var hasFaded by mutableStateOf(false)
+}
+
+/** Remembers the apps that have just gone, until they have faded. */
+private class LeavingApps {
+    private var shown = emptyList<PlacedApp>()
+
+    /** All that show now that these are the [apps]. They come last, in front of those that go. */
+    fun with(apps: List<App>): List<PlacedApp> {
+        val keys = apps.mapTo(mutableSetOf(), App::key)
+        val gone = shown.filter { it.app.key !in keys && !it.hasFaded }
+        for (app in gone) app.isGone = true
+        shown = gone + apps.mapIndexed { index, app -> PlacedApp(app, index, apps.size) }
+        return shown
+    }
+}
+
+/** The number of [rows] of apps, on its way to another one at the pace of the apps themselves. */
+@Composable
+fun glidingRows(rows: Int): State<Float> = animateFloatAsState(
+    rows.toFloat(),
+    spring(stiffness = GLIDE_STIFFNESS),
+    visibilityThreshold = 0.001f
+)
+
+/** Like the usual one, but a [height] that changes with each frame composes nothing anew. */
+fun Modifier.heightAtLeast(height: () -> Dp): Modifier = layout { measurable, constraints ->
+    val least = height().roundToPx().coerceIn(constraints.minHeight, constraints.maxHeight)
+    val placeable = measurable.measure(constraints.copy(minHeight = least))
+    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 
 /** Scrolls to the app that moves. */
@@ -232,9 +327,17 @@ private fun Modifier.makesWayFor(carried: Carried?, mover: Mover?, cells: AppCel
     return onGloballyPositioned { bounds = it.boundsWithoutClip() }
 }
 
-/** Where the apps are. */
-private data class AppCells(val columns: Int, val total: Dp, val height: Dp) {
-    private val side = if (columns > 1) GRID_PADDING else 0.dp
+/**
+ * Where the apps are.
+ *
+ * @property side What is free on either side.
+ */
+data class AppCells(
+    val columns: Int,
+    val total: Dp,
+    val height: Dp,
+    private val side: Dp = if (columns > 1) GRID_PADDING else 0.dp
+) {
     val width = (total - side * 2) / columns
 
     fun rowsOf(count: Int): Int = (count + columns - 1) / columns
@@ -265,6 +368,15 @@ fun appsHeight(count: Int, catalog: Catalog, width: Dp): Dp {
 private fun appHeight(catalog: Catalog, iconSize: Dp): Dp {
     if (!catalog.preferences.grid) return rowHeight(catalog.icons)
     return if (catalog.preferences.gridNames) tileHeight(iconSize) else iconSize + TILE_GAP
+}
+
+/** The same while they glide to their places. */
+@Composable
+fun glidingAppsHeight(count: Int, catalog: Catalog, width: Dp): () -> Dp {
+    val columns = columnsIn(catalog.preferences, width)
+    val row = appsHeight(1, catalog, width)
+    val rows = glidingRows((count + columns - 1) / columns)
+    return { row * rows.value }
 }
 
 /** How high an icon with the name below it is. */
@@ -413,6 +525,12 @@ fun AppTile(
 }
 
 val MAX_LIST = 420.dp
+
+/** How fast apps close a gap: slow enough to see what goes where. A lazy list does it like that. */
+const val GLIDE_STIFFNESS = Spring.StiffnessMediumLow
+
+/** How large an app is when it is gone, as a share of its size. */
+private const val GONE_SIZE = 0.7f
 
 /** How much of an app shows in the place it would take. */
 private const val TRACE = 0.4f
