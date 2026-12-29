@@ -41,11 +41,11 @@ class Labels(private val context: Context) {
         // Some of the names may be in the old language if it has changed meanwhile.
         if (labels == before.labels || origin != before.origin) return
         val saved = Saved(before.origin, labels)
-        last = saved
         try {
             file.writeText(Json.encodeToString(saved))
+            last = saved
         } catch (_: IOException) {
-            // Then the next start reads them again.
+            // The next change of the apps tries again.
         }
     }
 
