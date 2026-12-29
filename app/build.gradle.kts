@@ -17,8 +17,8 @@ android {
         applicationId = "io.github.monosans.grafema"
         minSdk = libs.versions.min.sdk.get().toInt()
         targetSdk = libs.versions.target.sdk.get().toInt()
-        versionCode = 13
-        versionName = "0.8.3"
+        versionCode = 14
+        versionName = "0.8.4"
     }
 
     androidResources {
