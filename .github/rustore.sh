@@ -62,11 +62,13 @@ fi
 changes=$(news || true)
 changes=${changes:-Исправления и мелкие улучшения.}
 
-# An app can have one draft. The one with the same news is left by a run that failed halfway;
-# any other may be made by hand and stays.
-drafts=$(jq --raw-output --arg changes "$changes" 'def words: [splits("\\s+") | select(. != "")];
+# An app can have one draft. The one with the same news and no newer version is left by a run that
+# failed halfway; any other may be made by hand and stays.
+drafts=$(jq --raw-output --arg changes "$changes" --argjson code "$code" '
+  def words: [splits("\\s+") | select(. != "")];
   .content[] | select(.versionStatus == "DRAFT")
-    | "\(.versionId) \((.whatsNew // "" | words) == ($changes | words))"' <<< "$versions")
+    | ((.whatsNew // "" | words) == ($changes | words) and (.versionCode // 0) <= $code) as $ours
+    | "\(.versionId) \($ours)"' <<< "$versions")
 while read -r id ours; do
   if [[ $ours == false ]]; then
     echo "The draft $id isn't from this release: send it or delete it in the console, then rerun" >&2
