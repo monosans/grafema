@@ -54,6 +54,12 @@ class HomeActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         isReturning = false
+        launcher.gestures.leaveHome = { moveTaskToBack(true) }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        launcher.gestures.leaveHome = null
     }
 
     override fun onStop() {

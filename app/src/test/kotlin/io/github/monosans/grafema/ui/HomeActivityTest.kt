@@ -100,6 +100,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -210,9 +211,11 @@ class HomeActivityTest {
             }
             compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
             assertFalse(gestures.bottomPull!!.isReady)
+            assertNotNull(gestures.leaveHome)
             // Another app comes to the front.
             home.moveToState(Lifecycle.State.STARTED)
             compose.waitUntil(TIMEOUT) { gestures.bottomPull == null }
+            assertNull(gestures.leaveHome)
         }
     }
 

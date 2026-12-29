@@ -34,10 +34,8 @@ fun stripsIn(screen: Surroundings, sideWidth: Int, bottomHeight: Int): Map<Edge,
     // outside the screen touches them first. When a full screen has hidden the buttons, the swipe
     // that brings them back belongs to the system.
     if (!screen.hasButtons || showsButtons) {
-        // The lowest keys of a keyboard are right above the edge, unless there are buttons.
-        val isTight = screen.keyboard > 0 && bottom == screen.height
-        val height = if (isTight) bottomHeight / 3 else bottomHeight
-        put(Edge.BOTTOM, Rect(left, screen.height - height, right, screen.height))
+        // It stays over a keyboard too, or there would be no way out of a chat.
+        put(Edge.BOTTOM, Rect(left, screen.height - bottomHeight, right, screen.height))
     }
     // The notifications come from the top, and apps have their menus in the corners there.
     val sideTop = screen.height / 4

@@ -87,6 +87,12 @@ class GestureService : AccessibilityService() {
     /** How far it has taken it. */
     private var pulled = 0f
 
+    /** Whether the swipe began over an app and not over the home screen. */
+    private var isOverApp = false
+
+    /** Whether the swipe has gone home already, before the finger lets go. */
+    private var hasGoneHome = false
+
     /** Whether another finger is on the screen too. */
     private var isShared = false
     private var lastTrace = emptyList<Float>()
@@ -117,9 +123,10 @@ class GestureService : AccessibilityService() {
     private var lineUntil = 0L
     private var outsideAt = 0L
 
-    /** Where the finger was when it last moved for real. */
+    /** Where and when the finger last moved for real. */
     private var restingX = 0f
     private var restingY = 0f
+    private var movedAt = 0L
 
     private val fit = Runnable(::fitStrips)
     private val onQuiet = Runnable {
@@ -132,11 +139,12 @@ class GestureService : AccessibilityService() {
     }
     private val onHeld = Runnable {
         val held = touch ?: return@Runnable
+        val isConfirmed = hasGoneHome || isConfirmed(held)
         endTouch()
-        finish(held) {
-            strips[held.edge]?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-            performGlobalAction(GLOBAL_ACTION_RECENTS)
-        }
+        fitStrips()
+        if (!isConfirmed) return@Runnable
+        strips[held.edge]?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        performGlobalAction(GLOBAL_ACTION_RECENTS)
     }
 
     private val screen =
@@ -353,7 +361,7 @@ class GestureService : AccessibilityService() {
                 MotionEvent.ACTION_POINTER_DOWN -> onSecondFinger(edge)
                 MotionEvent.ACTION_MOVE -> onMove(edge, event)
                 MotionEvent.ACTION_UP -> onUp(edge, event)
-                MotionEvent.ACTION_CANCEL -> if (touch?.edge == edge) dropTouch()
+                MotionEvent.ACTION_CANCEL -> onCancel(edge)
             }
             return true
         }
@@ -368,13 +376,16 @@ class GestureService : AccessibilityService() {
     }
 
     private fun onDown(edge: Edge, event: MotionEvent) {
-        // A hand that holds the phone may rest on another edge.
-        if (touch?.isSwipe == true) return
-        endTouch()
+        // A hand that holds the phone may rest on another edge, even if it has slid there.
+        if (touch?.isSwipe == true && event.eventTime - movedAt < RESTING) return
+        if (touch != null) dropTouch()
         fitStrips()
         val density = resources.displayMetrics.density
         restingX = event.rawX
         restingY = event.rawY
+        movedAt = event.eventTime
+        isOverApp = link.leaveHome == null
+        hasGoneHome = false
         // The first finger on the screen gets the number 0, wherever it is.
         isShared = event.getPointerId(0) != 0
         lastTrace = event.trace()
@@ -404,6 +415,13 @@ class GestureService : AccessibilityService() {
         if (touch?.edge == edge && touch?.isSwipe != true) dropTouch()
     }
 
+    private fun onCancel(edge: Edge) {
+        if (touch?.edge != edge) return
+        dropTouch()
+        fitStrips()
+        fitSoon()
+    }
+
     private fun onMove(edge: Edge, event: MotionEvent) {
         val touch = touch?.takeIf { it.edge == edge } ?: return
         expectMore()
@@ -418,16 +436,43 @@ class GestureService : AccessibilityService() {
         if (edge != Edge.BOTTOM) hint?.show(touch, windows)
         follow(touch)
         if (touch.isFar != wasFar && pull == null) strips[edge]?.feelThreshold(touch.isFar)
-        if (edge != Edge.BOTTOM || touch.side != 0) return
         val moved = hypot(event.rawX - restingX, event.rawY - restingY)
         val isMoving = moved > resources.displayMetrics.density * STILL
-        if (isMoving || touch.isFar != wasFar) {
+        if (isMoving) {
             restingX = event.rawX
             restingY = event.rawY
+            movedAt = event.eventTime
+        }
+        if (edge != Edge.BOTTOM || touch.side != 0) return
+        if (pull == null && !leadHome(touch, hasTurned = wasFar && !touch.isFar)) return
+        if (isMoving || touch.isFar != wasFar) {
             handler.removeCallbacks(onHeld)
             if (touch.isFar) handler.postDelayed(onHeld, HOLD)
         }
     }
+
+    /**
+     * Goes home while the finger still moves, so that the app shrinks right under it, and back to
+     * the app if the finger turns back. Returns whether the swipe goes on.
+     */
+    private fun leadHome(touch: EdgeTouch, hasTurned: Boolean): Boolean {
+        if (hasGoneHome) {
+            if (hasTurned && isOverApp) {
+                hasGoneHome = false
+                link.leaveHome?.invoke()
+            }
+            return true
+        }
+        speed.computeCurrentVelocity(1000)
+        if (!touch.isFar && !isFlick) return true
+        if (!isConfirmed(touch)) return false
+        hasGoneHome = true
+        goHome()
+        return true
+    }
+
+    private val isFlick
+        get() = -speed.yVelocity > resources.displayMetrics.density * FLICK
 
     /** Has the finger take along what there is over the home screen. */
     private fun follow(touch: EdgeTouch) {
@@ -451,16 +496,16 @@ class GestureService : AccessibilityService() {
         if (pull != null) this.pull = null
         dropTouch()
         fitSoon()
-        val isFlick = -speed.yVelocity > resources.displayMetrics.density * FLICK
         when {
             touch.isSwipe != true -> giveBack(touch, event)
             pull != null -> pull.release(speed.yVelocity)
-            edge == Edge.BOTTOM && touch.side == 0 && isFlick -> finish(touch, ::goHome)
-            !touch.isFar -> Unit
-            touch.side != 0 -> finish(touch) { switchApp(back = touch.side < 0) }
-            edge == Edge.BOTTOM -> finish(touch, ::goHome)
-            else -> finish(touch) { performGlobalAction(GLOBAL_ACTION_BACK) }
+            edge == Edge.BOTTOM && touch.side == 0 -> leadHome(touch, hasTurned = false)
+            !touch.isFar || !isConfirmed(touch) -> Unit
+            touch.side != 0 -> switchApp(back = touch.side < 0)
+            else -> performGlobalAction(GLOBAL_ACTION_BACK)
         }
+        // What has come to the front meanwhile may need other edges.
+        if (hasGoneHome) fitStrips()
     }
 
     private fun goHome() {
@@ -506,23 +551,27 @@ class GestureService : AccessibilityService() {
         }
     }
 
-    private fun finish(touch: EdgeTouch, act: () -> Unit) {
+    /**
+     * In full screen only the next swipe counts, and this one is over. Until then something stays
+     * in sight.
+     */
+    private fun isConfirmed(touch: EdgeTouch): Boolean {
         val now = SystemClock.elapsedRealtime()
-        if (isFullScreen && asksInFullScreen && now - askedAt > CONFIRMATION) {
-            // The next swipe counts. Until then something stays in sight.
-            askedAt = now
-            if (touch.edge == Edge.BOTTOM) {
-                lineUntil = now + CONFIRMATION
-                fitStrips()
-                fitSoon(CONFIRMATION)
-            } else {
-                hint?.show(touch, windows)
-                hint?.hide(delay = CONFIRMATION)
-            }
-            return
+        if (!isFullScreen || !asksInFullScreen || now - askedAt <= CONFIRMATION) {
+            hint?.hide()
+            return true
         }
-        hint?.hide()
-        act()
+        askedAt = now
+        endTouch()
+        if (touch.edge == Edge.BOTTOM) {
+            lineUntil = now + CONFIRMATION
+            fitStrips()
+            fitSoon(CONFIRMATION)
+        } else {
+            hint?.show(touch, windows)
+            hint?.hide(delay = CONFIRMATION)
+        }
+        return false
     }
 
     /** Repeats a tap or a scroll that began on a strip for the app under it. */
@@ -696,6 +745,9 @@ class GestureService : AccessibilityService() {
         const val KEYBOARD = 600L
         const val START = 2000L
         const val QUIET = 3000L
+
+        /** A finger that has been still for this long isn't about to finish its swipe. */
+        const val RESTING = 1000L
         const val UNLOCKING = 250L
         const val TAP = 50L
         const val STOP = 60L

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+- With the gestures of Grafema, an app shrinks as soon as you swipe up from the bottom, not only once you let go. Pause and the recent apps open, turn back and the app returns.
+- A swipe up from the bottom goes home while a keyboard is open too. Only the very edge of the screen worked then, so it seemed impossible to leave a chat.
+- A hand that rests on one edge of the screen no longer blocks the gestures on the others.
+
 ## [0.8.3] - 2026-12-29
 
 - After the phone has been locked, it wakes up with the home screen, even if the list of all apps was open.

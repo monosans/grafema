@@ -36,6 +36,9 @@ class GestureLink {
     /** Null unless the home screen is in front with nothing over it. */
     var bottomPull: BottomPull? = null
 
+    /** Puts the app that was in front before back there. Null unless the home screen shows. */
+    var leaveHome: (() -> Unit)? = null
+
     /** Outlives the service, which stops for some apps. */
     val recentApps = RecentApps(SystemClock::elapsedRealtime)
 

@@ -69,10 +69,10 @@ class StripsTest {
     }
 
     @Test
-    fun `the strips stay off the keys of a keyboard`() {
+    fun `the sides stay off the keys of a keyboard, and the way home stays open`() {
         val strips = stripsIn(phone.copy(keyboard = 800), 30, 30)
         assertEquals(Rect(0, 500, 30, 1200), strips[Edge.LEFT])
-        assertEquals(Rect(0, 1990, 1000, 2000), strips[Edge.BOTTOM])
+        assertEquals(Rect(0, 1970, 1000, 2000), strips[Edge.BOTTOM])
         assertEquals(setOf(Edge.BOTTOM), stripsIn(phone.copy(keyboard = 1600), 30, 30).keys)
     }
 

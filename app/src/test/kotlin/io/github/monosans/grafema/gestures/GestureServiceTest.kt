@@ -74,6 +74,7 @@ class GestureServiceTest {
     @After
     fun disconnect() {
         link.bottomPull = null
+        link.leaveHome = null
         controller.unbind()
         assertTrue(windows.isEmpty())
     }
@@ -93,13 +94,13 @@ class GestureServiceTest {
     }
 
     @Test
-    fun `a swipe from the bottom goes home, and with a pause to recent apps`() {
-        touch(Edge.BOTTOM, 200f to 1000f, 200f to 800f, 200f to 500f)
-        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
-
+    fun `a swipe from the bottom goes home before it ends, and with a pause to recent apps`() {
         val start = SystemClock.uptimeMillis()
         send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 800f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
         send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 700f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 700f)
         assertEquals(
@@ -109,6 +110,27 @@ class GestureServiceTest {
             ),
             actions
         )
+
+        touch(Edge.BOTTOM, 200f to 1000f, 200f to 800f, 200f to 500f)
+        assertEquals(AccessibilityService.GLOBAL_ACTION_HOME, actions.last())
+        assertEquals(3, actions.size)
+    }
+
+    @Test
+    fun `a finger that turns back brings the app back`() {
+        var returns = 0
+        val start = SystemClock.uptimeMillis()
+        send(Edge.BOTTOM, MotionEvent.ACTION_DOWN, start, 200f to 1000f)
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 700f)
+        link.leaveHome = { returns++ }
+        send(Edge.BOTTOM, MotionEvent.ACTION_MOVE, start, 200f to 900f)
+        assertEquals(1, returns)
+        send(Edge.BOTTOM, MotionEvent.ACTION_UP, start, 200f to 1000f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
+
+        // The home screen was there from the beginning, so it stays.
+        touch(Edge.BOTTOM, 200f to 1000f, 200f to 700f, 200f to 900f, 200f to 1000f)
+        assertEquals(1, returns)
     }
 
     @Test
@@ -197,6 +219,23 @@ class GestureServiceTest {
         send(Edge.LEFT, MotionEvent.ACTION_UP, start, 5f to 1000f)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
         assertTrue(shadowOf(service).gesturesDispatched.isEmpty())
+    }
+
+    @Test
+    fun `a hand that has slid along one edge and rests there leaves the others to work`() {
+        val start = SystemClock.uptimeMillis()
+        send(Edge.LEFT, MotionEvent.ACTION_DOWN, start, 5f to 1000f)
+        send(Edge.LEFT, MotionEvent.ACTION_MOVE, start, 60f to 1000f)
+        touch(Edge.BOTTOM, 200f to 1000f, 200f to 500f)
+        assertEquals("It may still be a swipe", emptyList<Int>(), actions)
+        // It is never quite still.
+        for (step in 1..STEPS) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
+            send(Edge.LEFT, MotionEvent.ACTION_MOVE, start, 60f + step % 2 to 1000f)
+        }
+        touch(Edge.BOTTOM, 200f to 1000f, 200f to 500f)
+        send(Edge.LEFT, MotionEvent.ACTION_UP, start, 60f to 1000f)
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_HOME), actions)
     }
 
     @Test
