@@ -55,7 +55,7 @@ val Context.timeToRestart: Long
     get() = if (canWriteSettings) RESTARTING else STARTING
 
 /** After a restart of the launcher the connection to Shizuku takes a moment. */
-private suspend fun Context.awaitRight(): Boolean =
+suspend fun Context.awaitRight(): Boolean =
     withTimeoutOrNull(PATIENCE) { shizukuChanges.first { canWriteSettings } } != null
 
 /** Returns whether the gestures are on again. */

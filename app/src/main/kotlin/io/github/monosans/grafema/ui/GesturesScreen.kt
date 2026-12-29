@@ -86,6 +86,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -433,10 +435,12 @@ fun areGesturesOn(): Boolean {
     val context = LocalContext.current
     val link = launcher().gestures
     val isOn by produceState(context.areGesturesOn, context) {
-        combine(context.gestureSwitches(), link.isRunning) { _, isRunning -> isRunning }
-            .collectLatest { isRunning ->
-                value = context.areGesturesOn
-                if (!value || isRunning) return@collectLatest
+        val switches = context.gestureSwitches().map { context.areGesturesOn }
+        // Other services come and go in the same setting.
+        combine(switches.distinctUntilChanged(), link.isRunning, ::Pair)
+            .collectLatest { (isSwitchedOn, isRunning) ->
+                value = isSwitchedOn
+                if (!isSwitchedOn || isRunning) return@collectLatest
                 delay(context.timeToRestart)
                 value = false
             }

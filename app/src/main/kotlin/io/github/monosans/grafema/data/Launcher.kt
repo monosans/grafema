@@ -5,6 +5,7 @@ import android.net.Uri
 import io.github.monosans.grafema.BuildConfig
 import io.github.monosans.grafema.gestures.GestureLink
 import io.github.monosans.grafema.gestures.areGesturesOn
+import io.github.monosans.grafema.gestures.awaitRight
 import io.github.monosans.grafema.gestures.awaitRunning
 import io.github.monosans.grafema.gestures.canPauseGestures
 import io.github.monosans.grafema.gestures.canWriteSettings
@@ -163,7 +164,8 @@ class Launcher(private val context: Context) {
                     save { it.copy(gesturesPaused = false) }
                 }
                 if (!context.areGesturesOn || gestures.awaitRunning()) return@launch
-                if (context.canWriteSettings) restartGestures()
+                // The user may have turned them off in the meantime.
+                if (context.awaitRight() && context.areGesturesOn) restartGestures()
             }
         }
     }
