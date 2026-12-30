@@ -4,6 +4,7 @@
 
 - "Apps you changed" in the settings of the list also shows the apps that open without gestures, and gives them the gestures back. Until now only the menu of each app told that.
 - On Xiaomi phones letting Grafema start by itself is now one of the numbered steps to the gestures. It was easy to miss below them.
+- An app that you uninstall, hide or take off the home screen fades out, and the others glide into its place. It used to vanish at once, and the rest jumped.
 
 ## [0.8.5] - 2026-12-30
 

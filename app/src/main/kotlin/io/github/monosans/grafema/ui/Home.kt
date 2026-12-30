@@ -240,7 +240,8 @@ private fun HomePage(
                         onOpen = onOpen,
                         onMenu = { state.menuApp = it },
                         mover = mover,
-                        carried = state.carried?.takeIf { it.app != null }
+                        carried = state.carried?.takeIf { it.app != null },
+                        isAtBottom = true
                     )
                 }
             }
@@ -341,10 +342,12 @@ private fun HomePage(
             // However high the widgets are, that much is left for the apps: two rows on a phone.
             val least = minOf(rows, height * 0.3f)
             Column {
-                val most = height - least
-                val free = if (isLowered) (height - rows).coerceIn(0.dp, most) else 0.dp
+                val appsHeight = glidingAppsHeight(count, catalog, this@BoxWithConstraints.maxWidth)
+                val isLow = isLowered
                 top(
-                    Modifier.fillMaxWidth().heightIn(min = free, max = most),
+                    Modifier.fillMaxWidth().heightIn(max = height - least).heightAtLeast {
+                        if (isLow) height - appsHeight() - BOTTOM_PADDING else 0.dp
+                    },
                     rows - least
                 )
                 favorites(Modifier.weight(1f))

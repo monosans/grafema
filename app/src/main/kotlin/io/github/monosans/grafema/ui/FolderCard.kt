@@ -12,6 +12,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -74,11 +75,11 @@ private fun FolderContent(
     val iconSize = catalog.icons.size.dp
     val minWidth = minTileWidth(iconSize)
     val rows = ((maxHeight - FOOTER) / tileHeight(iconSize)).toInt()
+    val most = (maxWidth / minWidth).toInt()
+    // An open card that loses an app stays as wide as it is, and nothing jumps under the finger.
     val columns =
-        if (isGrid) {
-            folderColumns(folder.content.size, (maxWidth / minWidth).toInt(), rows)
-        } else {
-            1
+        remember(folder.key, isGrid, most, rows) {
+            if (isGrid) folderColumns(folder.content.size, most, rows) else 1
         }
     val appWidth = minOf(if (isGrid) minWidth * WIDER else ROW_WIDTH, maxWidth / columns)
     val color = MaterialTheme.colorScheme.onSurface
@@ -91,18 +92,15 @@ private fun FolderContent(
                 .verticalScroll(scroll)
                 .padding(top = PADDING)
         ) {
-            for (row in folder.content.chunked(columns)) {
-                Row {
-                    for (app in row) {
-                        val open = { onOpen(app) }
-                        val hold = { onMenu(app) }
-                        val cell = Modifier.width(appWidth)
-                        if (isGrid) {
-                            AppTile(app, catalog.icons, iconSize, color, open, hold, cell)
-                        } else {
-                            AppRow(app, catalog.icons, color, open, hold, cell)
-                        }
-                    }
+            val height = if (isGrid) tileHeight(iconSize) else rowHeight(catalog.icons)
+            val cells = AppCells(columns, appWidth * columns, height, side = 0.dp)
+            GlidingApps(folder.content, cells, shrink = isGrid) { app, isGone, cell ->
+                val open = { onOpen(app) }.takeUnless { isGone }
+                val hold = { onMenu(app) }
+                if (isGrid) {
+                    AppTile(app, catalog.icons, iconSize, color, open, hold, cell)
+                } else {
+                    AppRow(app, catalog.icons, color, open, hold, cell)
                 }
             }
         }
