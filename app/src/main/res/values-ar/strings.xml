@@ -343,6 +343,6 @@
     <string name="not_installed">غير مثبَّت</string>
     <string name="original_name">الاسم الأصلي: %s</string>
     <string name="reset_all">إعادة ضبط الكل</string>
-    <string name="reset_all_summary">ستعود إلى جميع التطبيقات أسماؤها الأصلية ورموزها المعتادة وحروفها التلقائية. ولن يُفتح أي تطبيق بدون إيماءات بعد الآن.</string>
+    <string name="reset_all_summary">ستعود إلى جميع التطبيقات أسماؤها الأصلية ورموزها المعتادة وحروفها التلقائية. وسيتم إيقاف \"الفتح بدون إيماءات\" لها جميعًا.</string>
     <string name="reset_all_title">هل تريد إعادة ضبط جميع التطبيقات؟</string>
 </resources>

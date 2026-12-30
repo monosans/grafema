@@ -343,6 +343,6 @@
     <string name="not_installed">Yüklü değil</string>
     <string name="original_name">Asıl adı: %s</string>
     <string name="reset_all">Tümünü sıfırla</string>
-    <string name="reset_all_summary">Tüm uygulamalar kendi adlarına, olağan simgelerine ve otomatik harflerine döner. Artık hiçbir uygulama hareketler olmadan açılmaz.</string>
+    <string name="reset_all_summary">Tüm uygulamalar kendi adlarına, olağan simgelerine ve otomatik harflerine döner. \"Hareketler olmadan aç\" hepsi için kapatılır.</string>
     <string name="reset_all_title">Tüm uygulamalar sıfırlansın mı?</string>
 </resources>

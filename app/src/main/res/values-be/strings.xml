@@ -343,6 +343,6 @@
     <string name="not_installed">Не ўсталявана</string>
     <string name="original_name">Першапачатковая назва: %s</string>
     <string name="reset_all">Скінуць усё</string>
-    <string name="reset_all_summary">Да ўсіх праграм вернуцца іх назвы, звычайныя значкі і аўтаматычныя літары. Адключэнне жэстаў для асобных праграм таксама скінецца.</string>
+    <string name="reset_all_summary">Да ўсіх праграм вернуцца іх назвы, звычайныя значкі і аўтаматычныя літары. \"Адкрываць без жэстаў\" выключыцца для ўсіх.</string>
     <string name="reset_all_title">Скінуць усе праграмы?</string>
 </resources>

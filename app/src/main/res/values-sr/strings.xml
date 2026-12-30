@@ -343,6 +343,6 @@
     <string name="not_installed">Није инсталирано</string>
     <string name="original_name">Првобитни назив: %s</string>
     <string name="reset_all">Ресетуј све</string>
-    <string name="reset_all_summary">Све апликације ће поново добити своје називе, уобичајене иконе и аутоматска слова. Ниједна апликација се више неће отварати без покрета.</string>
+    <string name="reset_all_summary">Све апликације ће поново добити своје називе, уобичајене иконе и аутоматска слова. „Отварај без покрета“ се искључује за све.</string>
     <string name="reset_all_title">Желите ли да ресетујете све апликације?</string>
 </resources>

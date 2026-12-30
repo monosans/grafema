@@ -343,6 +343,6 @@
     <string name="not_installed">未インストール</string>
     <string name="original_name">元の名前: %s</string>
     <string name="reset_all">すべてリセット</string>
-    <string name="reset_all_summary">すべてのアプリの名前とアイコンが元に戻り、見出しは自動選択になります。「ジェスチャーなしで開く」の設定もすべて解除されます。</string>
+    <string name="reset_all_summary">すべてのアプリの名前とアイコンが元に戻り、見出しは自動選択になります。「ジェスチャーなしで開く」もすべてのアプリでオフになります。</string>
     <string name="reset_all_title">すべてのアプリをリセットしますか？</string>
 </resources>

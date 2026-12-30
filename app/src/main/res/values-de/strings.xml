@@ -343,6 +343,6 @@
     <string name="not_installed">Nicht installiert</string>
     <string name="original_name">Ursprünglich: %s</string>
     <string name="reset_all">Alle zurücksetzen</string>
-    <string name="reset_all_summary">Alle Apps bekommen wieder ihren eigenen Namen, das übliche Symbol und automatische Buchstaben. Keine App wird mehr ohne Gesten geöffnet.</string>
+    <string name="reset_all_summary">Alle Apps bekommen wieder ihren eigenen Namen, das übliche Symbol und automatische Buchstaben. „Ohne Gesten öffnen“ wird für alle ausgeschaltet.</string>
     <string name="reset_all_title">Alle Apps zurücksetzen?</string>
 </resources>

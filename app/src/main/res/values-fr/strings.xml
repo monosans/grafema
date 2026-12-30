@@ -343,6 +343,6 @@
     <string name="not_installed">Non installée</string>
     <string name="original_name">Nom d\'origine\u00A0: %s</string>
     <string name="reset_all">Tout réinitialiser</string>
-    <string name="reset_all_summary">Toutes les applis retrouvent leur nom d’origine, l’icône habituelle et leurs lettres automatiques. Aucune appli ne s’ouvre plus sans les gestes.</string>
+    <string name="reset_all_summary">Toutes les applis retrouvent leur nom d’origine, l’icône habituelle et leurs lettres automatiques. «\u00A0Ouvrir sans les gestes\u00A0» est désactivé pour toutes.</string>
     <string name="reset_all_title">Réinitialiser toutes les applis\u00A0?</string>
 </resources>

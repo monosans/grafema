@@ -343,6 +343,6 @@
     <string name="not_installed">Не встановлено</string>
     <string name="original_name">Початкова назва: %s</string>
     <string name="reset_all">Скинути все</string>
-    <string name="reset_all_summary">До всіх додатків повернуться їхні назви, звичайні значки й автоматичні літери. Вимкнення жестів для окремих додатків теж скинеться.</string>
+    <string name="reset_all_summary">До всіх додатків повернуться їхні назви, звичайні значки й автоматичні літери. \"Відкривати без жестів\" вимкнеться для всіх.</string>
     <string name="reset_all_title">Скинути всі додатки?</string>
 </resources>

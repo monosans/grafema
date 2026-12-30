@@ -343,6 +343,6 @@
     <string name="not_installed">לא מותקנת</string>
     <string name="original_name">השם המקורי: %s</string>
     <string name="reset_all">איפוס הכול</string>
-    <string name="reset_all_summary">כל האפליקציות יחזרו לשמות המקוריים, לסמלים הרגילים ולאותיות האוטומטיות. אף אפליקציה לא תיפתח יותר בלי תנועות.</string>
+    <string name="reset_all_summary">כל האפליקציות יחזרו לשמות המקוריים, לסמלים הרגילים ולאותיות האוטומטיות. האפשרות \"פתיחה בלי תנועות\" תכבה בכולן.</string>
     <string name="reset_all_title">לאפס את כל האפליקציות?</string>
 </resources>

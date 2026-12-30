@@ -343,6 +343,6 @@
     <string name="not_installed">نصب نشده است</string>
     <string name="original_name">نام اصلی: %s</string>
     <string name="reset_all">بازنشانی همه</string>
-    <string name="reset_all_summary">همه برنامه‌ها به نام اصلی، نماد معمول و حرف‌های خودکارشان برمی‌گردند. دیگر هیچ برنامه‌ای بدون اشاره‌ها باز نمی‌شود.</string>
+    <string name="reset_all_summary">همه برنامه‌ها به نام اصلی، نماد معمول و حرف‌های خودکارشان برمی‌گردند. «باز کردن بدون اشاره‌ها» برای همه آن‌ها خاموش می‌شود.</string>
     <string name="reset_all_title">همه برنامه‌ها بازنشانی شوند؟</string>
 </resources>

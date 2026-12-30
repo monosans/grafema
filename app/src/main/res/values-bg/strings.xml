@@ -343,6 +343,6 @@
     <string name="not_installed">Не е инсталирано</string>
     <string name="original_name">Първоначално име: %s</string>
     <string name="reset_all">Нулиране на всички</string>
-    <string name="reset_all_summary">Всички приложения ще си върнат имената, обичайните икони и автоматичните букви. Изключването на жестовете за отделни приложения също ще се нулира.</string>
+    <string name="reset_all_summary">Всички приложения ще си върнат имената, обичайните икони и автоматичните букви. „Отваряне без жестове“ ще се изключи за всички.</string>
     <string name="reset_all_title">Да се нулират ли всички приложения?</string>
 </resources>

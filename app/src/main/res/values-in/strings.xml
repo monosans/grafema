@@ -343,6 +343,6 @@
     <string name="not_installed">Tidak diinstal</string>
     <string name="original_name">Nama asli: %s</string>
     <string name="reset_all">Reset semua</string>
-    <string name="reset_all_summary">Semua aplikasi kembali ke nama aslinya, ikon biasa, dan huruf otomatis. Tidak ada lagi aplikasi yang dibuka tanpa gestur.</string>
+    <string name="reset_all_summary">Semua aplikasi kembali ke nama aslinya, ikon biasa, dan huruf otomatis. \"Buka tanpa gestur\" dinonaktifkan untuk semuanya.</string>
     <string name="reset_all_title">Reset semua aplikasi?</string>
 </resources>

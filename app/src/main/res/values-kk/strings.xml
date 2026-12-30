@@ -343,6 +343,6 @@
     <string name="not_installed">Орнатылмаған</string>
     <string name="original_name">Бастапқы атауы: %s</string>
     <string name="reset_all">Барлығын қалпына келтіру</string>
-    <string name="reset_all_summary">Барлық қолданбаның өз атауы, әдеттегі белгішесі мен автоматты әріптері қайтарылады. Ешбір қолданба енді қимылдарсыз ашылмайды.</string>
+    <string name="reset_all_summary">Барлық қолданбаның өз атауы, әдеттегі белгішесі мен автоматты әріптері қайтарылады. \"Қимылдарсыз ашу\" барлығы үшін өшіріледі.</string>
     <string name="reset_all_title">Барлық қолданба қалпына келтірілсін бе?</string>
 </resources>

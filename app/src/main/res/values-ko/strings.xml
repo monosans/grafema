@@ -343,6 +343,6 @@
     <string name="not_installed">설치되지 않음</string>
     <string name="original_name">원래 이름: %s</string>
     <string name="reset_all">모두 초기화</string>
-    <string name="reset_all_summary">모든 앱의 이름과 아이콘이 원래대로 돌아가고 글자는 다시 자동으로 선택됩니다. 제스처 없이 열리도록 한 설정도 모두 해제됩니다.</string>
+    <string name="reset_all_summary">모든 앱의 이름과 아이콘이 원래대로 돌아가고 글자는 다시 자동으로 선택됩니다. \'제스처 없이 열기\'도 모든 앱에서 꺼집니다.</string>
     <string name="reset_all_title">모든 앱을 초기화할까요?</string>
 </resources>
