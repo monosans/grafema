@@ -313,8 +313,8 @@
     <string name="backup_widgets">Виджеты на другом телефоне придётся добавить заново.</string>
     <string name="cancel">Отмена</string>
     <string name="changed_apps">Изменённые приложения</string>
-    <string name="changed_apps_count">Со своей иконкой, названием или буквами: %d</string>
-    <string name="changed_apps_summary">Чтобы изменить другое приложение, удерживайте его в списке и нажмите \"Иконка, название и буквы\".</string>
+    <string name="changed_apps_count">Со своими настройками: %d</string>
+    <string name="changed_apps_summary">Чтобы изменить другое приложение, удерживайте его в списке.</string>
     <string name="hidden_apps">Скрытые приложения</string>
     <string name="hidden_apps_count">Их нет ни в списке, ни на главном экране, ни в поиске: %d</string>
     <string name="hidden_apps_summary">Нажмите на приложение, чтобы открыть его. Чтобы скрыть другое, удерживайте его в списке и нажмите \"Скрыть\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Не установлено</string>
     <string name="original_name">Исходное название: %s</string>
     <string name="reset_all">Сбросить все</string>
-    <string name="reset_all_summary">Ко всем приложениям вернутся их названия, обычные иконки и автоматические буквы.</string>
+    <string name="reset_all_summary">Ко всем приложениям вернутся их названия, обычные иконки и автоматические буквы. \"Открывать без жестов\" выключится для всех.</string>
     <string name="reset_all_title">Сбросить все приложения?</string>
 </resources>

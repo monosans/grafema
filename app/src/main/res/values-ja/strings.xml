@@ -313,8 +313,8 @@
     <string name="backup_widgets">移行先のスマートフォンではウィジェットを追加し直す必要があります。</string>
     <string name="cancel">キャンセル</string>
     <string name="changed_apps">変更したアプリ</string>
-    <string name="changed_apps_count">アイコン、名前、見出しを変更したアプリ: %d</string>
-    <string name="changed_apps_summary">ほかのアプリを変更するには、一覧でアプリを長押しして「アイコン、名前、見出し」をタップします。</string>
+    <string name="changed_apps_count">個別に設定したアプリ: %d</string>
+    <string name="changed_apps_summary">ほかのアプリを変更するには、一覧でアプリを長押しします。</string>
     <string name="hidden_apps">非表示のアプリ</string>
     <string name="hidden_apps_count">一覧、ホーム画面、検索に表示しないアプリ: %d</string>
     <string name="hidden_apps_summary">アプリをタップすると開きます。ほかのアプリを非表示にするには、一覧でアプリを長押しして「非表示」をタップします。</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">未インストール</string>
     <string name="original_name">元の名前: %s</string>
     <string name="reset_all">すべてリセット</string>
-    <string name="reset_all_summary">すべてのアプリの名前とアイコンが元に戻り、見出しは自動選択になります。</string>
+    <string name="reset_all_summary">すべてのアプリの名前とアイコンが元に戻り、見出しは自動選択になります。「ジェスチャーなしで開く」もすべてのアプリでオフになります。</string>
     <string name="reset_all_title">すべてのアプリをリセットしますか？</string>
 </resources>

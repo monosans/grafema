@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- "Apps you changed" in the settings of the list also shows the apps that open without gestures, and gives them the gestures back. Until now only the menu of each app told that.
+- On Xiaomi phones letting Grafema start by itself is now one of the numbered steps to the gestures. It was easy to miss below them.
+
 ## [0.8.5] - 2026-12-30
 
 - With the gestures of Grafema, a swipe up from the bottom of the home screen with a pause goes right to the recent apps. The list of all apps used to open on the way there. Without a pause the list opens once you let go.

@@ -313,8 +313,8 @@
     <string name="backup_widgets">Віджети на іншому телефоні доведеться додати знову.</string>
     <string name="cancel">Скасувати</string>
     <string name="changed_apps">Змінені додатки</string>
-    <string name="changed_apps_count">Зі зміненим значком, назвою або літерами: %d</string>
-    <string name="changed_apps_summary">Щоб змінити інший додаток, утримуйте його в списку й натисніть \"Значок, назва й літери\".</string>
+    <string name="changed_apps_count">З власними налаштуваннями: %d</string>
+    <string name="changed_apps_summary">Щоб змінити інший додаток, утримуйте його в списку.</string>
     <string name="hidden_apps">Приховані додатки</string>
     <string name="hidden_apps_count">Їх немає ні в списку, ні на головному екрані, ні в пошуку: %d</string>
     <string name="hidden_apps_summary">Натисніть на додаток, щоб відкрити його. Щоб приховати інший, утримуйте його в списку й натисніть \"Приховати\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Не встановлено</string>
     <string name="original_name">Початкова назва: %s</string>
     <string name="reset_all">Скинути все</string>
-    <string name="reset_all_summary">До всіх додатків повернуться їхні назви, звичайні значки й автоматичні літери.</string>
+    <string name="reset_all_summary">До всіх додатків повернуться їхні назви, звичайні значки й автоматичні літери. \"Відкривати без жестів\" вимкнеться для всіх.</string>
     <string name="reset_all_title">Скинути всі додатки?</string>
 </resources>

@@ -313,8 +313,8 @@
     <string name="backup_widgets">ابزاره‌ها را باید در تلفن دیگر دوباره اضافه کنید.</string>
     <string name="cancel">لغو</string>
     <string name="changed_apps">برنامه‌هایی که تغییر داده‌اید</string>
-    <string name="changed_apps_count">با نماد، نام یا حرف‌های دلخواه: %d</string>
-    <string name="changed_apps_summary">برای تغییر برنامه‌ای دیگر، آن را در فهرست لمس کنید و نگه دارید، سپس روی «نماد، نام و حرف‌ها» تک‌ضرب بزنید.</string>
+    <string name="changed_apps_count">با تنظیمات مخصوص خود: %d</string>
+    <string name="changed_apps_summary">برای تغییر برنامه‌ای دیگر، آن را در فهرست لمس کنید و نگه دارید.</string>
     <string name="hidden_apps">برنامه‌های پنهان</string>
     <string name="hidden_apps_count">نه در فهرست، نه در صفحهٔ اصلی و نه در جستجو: %d</string>
     <string name="hidden_apps_summary">برای باز کردن برنامه، روی آن تک‌ضرب بزنید. برای پنهان کردن برنامه‌ای دیگر، آن را در فهرست لمس کنید و نگه دارید، سپس روی «پنهان کردن» تک‌ضرب بزنید.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">نصب نشده است</string>
     <string name="original_name">نام اصلی: %s</string>
     <string name="reset_all">بازنشانی همه</string>
-    <string name="reset_all_summary">همه برنامه‌ها به نام اصلی، نماد معمول و حرف‌های خودکارشان برمی‌گردند.</string>
+    <string name="reset_all_summary">همه برنامه‌ها به نام اصلی، نماد معمول و حرف‌های خودکارشان برمی‌گردند. «باز کردن بدون اشاره‌ها» برای همه آن‌ها خاموش می‌شود.</string>
     <string name="reset_all_title">همه برنامه‌ها بازنشانی شوند؟</string>
 </resources>

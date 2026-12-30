@@ -313,8 +313,8 @@
     <string name="backup_widgets">Widget\'ları diğer telefonda yeniden eklemeniz gerekir.</string>
     <string name="cancel">İptal</string>
     <string name="changed_apps">Değiştirdiğiniz uygulamalar</string>
-    <string name="changed_apps_count">Özel simge, ad veya harf verilenler: %d</string>
-    <string name="changed_apps_summary">Başka bir uygulamayı değiştirmek için listede uygulamaya dokunup basılı tutun, ardından \"Simge, ad ve harfler\" seçeneğine dokunun.</string>
+    <string name="changed_apps_count">Kendi ayarları olanlar: %d</string>
+    <string name="changed_apps_summary">Başka bir uygulamayı değiştirmek için listede uygulamaya dokunup basılı tutun.</string>
     <string name="hidden_apps">Gizli uygulamalar</string>
     <string name="hidden_apps_count">Listede, ana ekranda ve aramada olmayanlar: %d</string>
     <string name="hidden_apps_summary">Açmak için uygulamaya dokunun. Başka bir uygulamayı gizlemek için listede uygulamaya dokunup basılı tutun, ardından \"Gizle\" seçeneğine dokunun.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Yüklü değil</string>
     <string name="original_name">Asıl adı: %s</string>
     <string name="reset_all">Tümünü sıfırla</string>
-    <string name="reset_all_summary">Tüm uygulamalar kendi adlarına, olağan simgelerine ve otomatik harflerine döner.</string>
+    <string name="reset_all_summary">Tüm uygulamalar kendi adlarına, olağan simgelerine ve otomatik harflerine döner. \"Hareketler olmadan aç\" hepsi için kapatılır.</string>
     <string name="reset_all_title">Tüm uygulamalar sıfırlansın mı?</string>
 </resources>

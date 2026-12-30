@@ -156,7 +156,7 @@ private fun ColumnScope.AppSettings(
     LinkRow(
         title = stringResource(R.string.changed_apps),
         summary =
-            stringResource(R.string.changed_apps_count, catalog.preferences.customizations.size),
+            stringResource(R.string.changed_apps_count, catalog.preferences.changedApps.size),
         shapes = ListItemDefaults.segmentedShapes(0, count),
         onClick = { onOpen(SettingsPage.CHANGED_APPS) }
     )

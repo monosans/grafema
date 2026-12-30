@@ -150,6 +150,11 @@ fun GesturesScreen(
                 isDone = isOn,
                 open = if (canWriteSettings && !isOn) turnOn else openSettings
             ),
+            // The phone tells no app whether it's done, so the step keeps its number.
+            Step(
+                title = R.string.gestures_autostart,
+                text = stringResource(R.string.gestures_autostart_text)
+            ) { context.tryStart(Intent(AUTOSTART)) }.takeIf { isXiaomi },
             Step(
                 title = R.string.gestures_buttons,
                 text =
@@ -181,14 +186,6 @@ fun GesturesScreen(
             if (!canHaveGestures) return@Page
             Note(stringResource(R.string.gestures_privacy))
             Steps(steps)
-            if (isXiaomi) {
-                LinkRow(
-                    title = stringResource(R.string.gestures_autostart),
-                    summary = stringResource(R.string.gestures_autostart_text),
-                    modifier = Modifier.padding(top = 8.dp),
-                    onClick = { context.tryStart(Intent(AUTOSTART)) }
-                )
-            }
             Note(stringResource(R.string.gestures_text))
             val withoutGestures = stringResource(R.string.gestures_without)
             if (canPause) {

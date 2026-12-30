@@ -313,8 +313,8 @@
     <string name="backup_widgets">На другия телефон ще трябва да добавите приспособленията отново.</string>
     <string name="cancel">Отказ</string>
     <string name="changed_apps">Променени приложения</string>
-    <string name="changed_apps_count">С променена икона, име или букви: %d</string>
-    <string name="changed_apps_summary">За да промените друго приложение, задръжте върху него в списъка и докоснете „Икона, име и букви“.</string>
+    <string name="changed_apps_count">Със собствени настройки: %d</string>
+    <string name="changed_apps_summary">За да промените друго приложение, задръжте върху него в списъка.</string>
     <string name="hidden_apps">Скрити приложения</string>
     <string name="hidden_apps_count">Не са в списъка, на началния екран и в търсенето: %d</string>
     <string name="hidden_apps_summary">Докоснете приложение, за да го отворите. За да скриете друго, задръжте върху него в списъка и докоснете „Скриване“.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Не е инсталирано</string>
     <string name="original_name">Първоначално име: %s</string>
     <string name="reset_all">Нулиране на всички</string>
-    <string name="reset_all_summary">Всички приложения ще си върнат имената, обичайните икони и автоматичните букви.</string>
+    <string name="reset_all_summary">Всички приложения ще си върнат имената, обичайните икони и автоматичните букви. „Отваряне без жестове“ ще се изключи за всички.</string>
     <string name="reset_all_title">Да се нулират ли всички приложения?</string>
 </resources>

@@ -313,8 +313,8 @@
     <string name="backup_widgets">Басқа телефонда виджеттерді қайта қосу керек болады.</string>
     <string name="cancel">Бас тарту</string>
     <string name="changed_apps">Өзіңіз өзгерткен қолданбалар</string>
-    <string name="changed_apps_count">Белгішесін, атауын немесе әріптерін өзіңіз таңдағандар: %d</string>
-    <string name="changed_apps_summary">Басқа қолданбаны өзгерту үшін оны тізімде басып тұрып, \"Белгішесі, атауы мен әріптері\" түймесін түртіңіз.</string>
+    <string name="changed_apps_count">Өз параметрлері барлар: %d</string>
+    <string name="changed_apps_summary">Басқа қолданбаны өзгерту үшін оны тізімде басып тұрыңыз.</string>
     <string name="hidden_apps">Жасырылған қолданбалар</string>
     <string name="hidden_apps_count">Тізімде де, негізгі экранда да, іздеуде де жоқ: %d</string>
     <string name="hidden_apps_summary">Қолданбаны ашу үшін оны түртіңіз. Басқасын жасыру үшін оны тізімде басып тұрып, \"Жасыру\" түймесін түртіңіз.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Орнатылмаған</string>
     <string name="original_name">Бастапқы атауы: %s</string>
     <string name="reset_all">Барлығын қалпына келтіру</string>
-    <string name="reset_all_summary">Барлық қолданбаның өз атауы, әдеттегі белгішесі мен автоматты әріптері қайтарылады.</string>
+    <string name="reset_all_summary">Барлық қолданбаның өз атауы, әдеттегі белгішесі мен автоматты әріптері қайтарылады. \"Қимылдарсыз ашу\" барлығы үшін өшіріледі.</string>
     <string name="reset_all_title">Барлық қолданба қалпына келтірілсін бе?</string>
 </resources>

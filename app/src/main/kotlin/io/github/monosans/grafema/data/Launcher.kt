@@ -416,7 +416,18 @@ class Launcher(private val context: Context) {
     private fun Preferences.withFolder(key: String, change: Folder.() -> Folder): Preferences =
         copy(folders = folders.map { if (it.key == key) it.change() else it })
 
-    fun resetCustomizations() = edit { it.copy(customizations = emptyMap()) }
+    /** Takes back everything chosen for the app with this [key] alone, even if it's gone. */
+    fun resetApp(key: String) = edit {
+        it.copy(
+            customizations = it.customizations - key,
+            withoutGestures = it.withoutGestures - key
+        )
+    }
+
+    /** Takes back everything chosen for single apps. */
+    fun resetApps() = edit {
+        it.copy(customizations = emptyMap(), withoutGestures = emptySet())
+    }
 
     fun setButtonsHidden(hidden: Boolean) = edit {
         it.copy(buttonsHidden = hidden, hidesButtons = it.hidesButtons && hidden)

@@ -313,8 +313,8 @@
     <string name="backup_widgets">Bạn sẽ phải thêm lại các tiện ích trên điện thoại kia.</string>
     <string name="cancel">Hủy</string>
     <string name="changed_apps">Ứng dụng bạn đã thay đổi</string>
-    <string name="changed_apps_count">Có biểu tượng, tên hoặc chữ cái do bạn chọn: %d</string>
-    <string name="changed_apps_summary">Để thay đổi ứng dụng khác, hãy chạm và giữ ứng dụng đó trong danh sách rồi nhấn vào \"Biểu tượng, tên và chữ cái\".</string>
+    <string name="changed_apps_count">Có chế độ cài đặt riêng: %d</string>
+    <string name="changed_apps_summary">Để thay đổi ứng dụng khác, hãy chạm và giữ ứng dụng đó trong danh sách.</string>
     <string name="hidden_apps">Ứng dụng đã ẩn</string>
     <string name="hidden_apps_count">Không có trong danh sách, màn hình chính và kết quả tìm kiếm: %d</string>
     <string name="hidden_apps_summary">Nhấn vào ứng dụng để mở. Để ẩn ứng dụng khác, hãy chạm và giữ ứng dụng đó trong danh sách rồi nhấn vào \"Ẩn\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Chưa cài đặt</string>
     <string name="original_name">Tên gốc: %s</string>
     <string name="reset_all">Đặt lại tất cả</string>
-    <string name="reset_all_summary">Mọi ứng dụng sẽ trở về tên gốc, biểu tượng thông thường và chữ cái được chọn tự động.</string>
+    <string name="reset_all_summary">Mọi ứng dụng sẽ trở về tên gốc, biểu tượng thông thường và chữ cái được chọn tự động. \"Mở không có cử chỉ\" sẽ tắt cho tất cả ứng dụng.</string>
     <string name="reset_all_title">Đặt lại tất cả ứng dụng?</string>
 </resources>

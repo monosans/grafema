@@ -313,8 +313,8 @@
     <string name="backup_widgets">Στο άλλο τηλέφωνο θα χρειαστεί να προσθέσετε ξανά τα γραφικά στοιχεία.</string>
     <string name="cancel">Ακύρωση</string>
     <string name="changed_apps">Εφαρμογές που αλλάξατε</string>
-    <string name="changed_apps_count">Με δικό σας εικονίδιο, όνομα ή γράμματα: %d</string>
-    <string name="changed_apps_summary">Για να αλλάξετε άλλη εφαρμογή, πατήστε την παρατεταμένα στη λίστα και μετά πατήστε «Εικονίδιο, όνομα και γράμματα».</string>
+    <string name="changed_apps_count">Με δικές τους ρυθμίσεις: %d</string>
+    <string name="changed_apps_summary">Για να αλλάξετε άλλη εφαρμογή, πατήστε την παρατεταμένα στη λίστα.</string>
     <string name="hidden_apps">Κρυφές εφαρμογές</string>
     <string name="hidden_apps_count">Εκτός λίστας, αρχικής οθόνης και αναζήτησης: %d</string>
     <string name="hidden_apps_summary">Πατήστε μια εφαρμογή για να ανοίξει. Για να κρύψετε άλλη, πατήστε την παρατεταμένα στη λίστα και μετά πατήστε «Απόκρυψη».</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Δεν έχει εγκατασταθεί</string>
     <string name="original_name">Αρχικό όνομα: %s</string>
     <string name="reset_all">Επαναφορά όλων</string>
-    <string name="reset_all_summary">Όλες οι εφαρμογές παίρνουν πίσω τα ονόματά τους, τα συνηθισμένα εικονίδια και τα αυτόματα γράμματα.</string>
+    <string name="reset_all_summary">Όλες οι εφαρμογές παίρνουν πίσω τα ονόματά τους, τα συνηθισμένα εικονίδια και τα αυτόματα γράμματα. Το «Άνοιγμα χωρίς κινήσεις» απενεργοποιείται για όλες.</string>
     <string name="reset_all_title">Επαναφορά όλων των εφαρμογών;</string>
 </resources>

@@ -313,8 +313,8 @@
     <string name="backup_widgets">Widget harus ditambahkan lagi di ponsel lain.</string>
     <string name="cancel">Batal</string>
     <string name="changed_apps">Aplikasi yang Anda ubah</string>
-    <string name="changed_apps_count">Dengan ikon, nama, atau huruf pilihan Anda: %d</string>
-    <string name="changed_apps_summary">Untuk mengubah aplikasi lain, sentuh lama aplikasi itu di daftar, lalu ketuk \"Ikon, nama, dan huruf\".</string>
+    <string name="changed_apps_count">Dengan setelan sendiri: %d</string>
+    <string name="changed_apps_summary">Untuk mengubah aplikasi lain, sentuh lama aplikasi itu di daftar.</string>
     <string name="hidden_apps">Aplikasi tersembunyi</string>
     <string name="hidden_apps_count">Tidak ada di daftar, layar utama, dan penelusuran: %d</string>
     <string name="hidden_apps_summary">Ketuk aplikasi untuk membukanya. Untuk menyembunyikan aplikasi lain, sentuh lama aplikasi itu di daftar, lalu ketuk \"Sembunyikan\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Tidak diinstal</string>
     <string name="original_name">Nama asli: %s</string>
     <string name="reset_all">Reset semua</string>
-    <string name="reset_all_summary">Semua aplikasi kembali ke nama aslinya, ikon biasa, dan huruf otomatis.</string>
+    <string name="reset_all_summary">Semua aplikasi kembali ke nama aslinya, ikon biasa, dan huruf otomatis. \"Buka tanpa gestur\" dinonaktifkan untuk semuanya.</string>
     <string name="reset_all_title">Reset semua aplikasi?</string>
 </resources>

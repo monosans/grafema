@@ -313,8 +313,8 @@
     <string name="backup_widgets">عليك إضافة التطبيقات المصغّرة من جديد على الهاتف الآخر.</string>
     <string name="cancel">إلغاء</string>
     <string name="changed_apps">التطبيقات التي عدّلتها</string>
-    <string name="changed_apps_count">برمز أو اسم أو حروف من اختيارك: %d</string>
-    <string name="changed_apps_summary">لتعديل تطبيق آخر، انقر عليه مع الاستمرار في القائمة، ثم انقر على \"الرمز والاسم والحروف\".</string>
+    <string name="changed_apps_count">بإعدادات خاصة بها: %d</string>
+    <string name="changed_apps_summary">لتعديل تطبيق آخر، انقر عليه مع الاستمرار في القائمة.</string>
     <string name="hidden_apps">التطبيقات المخفية</string>
     <string name="hidden_apps_count">لا تظهر في القائمة ولا في الشاشة الرئيسية ولا في البحث: %d</string>
     <string name="hidden_apps_summary">انقر على تطبيق لفتحه. لإخفاء تطبيق آخر، انقر عليه مع الاستمرار في القائمة، ثم انقر على \"إخفاء\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">غير مثبَّت</string>
     <string name="original_name">الاسم الأصلي: %s</string>
     <string name="reset_all">إعادة ضبط الكل</string>
-    <string name="reset_all_summary">ستعود إلى جميع التطبيقات أسماؤها الأصلية ورموزها المعتادة وحروفها التلقائية.</string>
+    <string name="reset_all_summary">ستعود إلى جميع التطبيقات أسماؤها الأصلية ورموزها المعتادة وحروفها التلقائية. وسيتم إيقاف \"الفتح بدون إيماءات\" لها جميعًا.</string>
     <string name="reset_all_title">هل تريد إعادة ضبط جميع التطبيقات؟</string>
 </resources>

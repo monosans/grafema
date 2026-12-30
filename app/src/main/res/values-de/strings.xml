@@ -313,8 +313,8 @@
     <string name="backup_widgets">Widgets musst du auf dem anderen Smartphone neu hinzufügen.</string>
     <string name="cancel">Abbrechen</string>
     <string name="changed_apps">Geänderte Apps</string>
-    <string name="changed_apps_count">Mit eigenem Symbol, Namen oder eigenen Buchstaben: %d</string>
-    <string name="changed_apps_summary">Um eine weitere App zu ändern, halte sie in der Liste gedrückt und tippe auf „Symbol, Name und Buchstaben“.</string>
+    <string name="changed_apps_count">Mit eigenen Einstellungen: %d</string>
+    <string name="changed_apps_summary">Um eine weitere App zu ändern, halte sie in der Liste gedrückt.</string>
     <string name="hidden_apps">Ausgeblendete Apps</string>
     <string name="hidden_apps_count">Weder in der Liste noch auf dem Startbildschirm oder in der Suche: %d</string>
     <string name="hidden_apps_summary">Tippe auf eine App, um sie zu öffnen. Um eine weitere auszublenden, halte sie in der Liste gedrückt und tippe auf „Ausblenden“.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Nicht installiert</string>
     <string name="original_name">Ursprünglich: %s</string>
     <string name="reset_all">Alle zurücksetzen</string>
-    <string name="reset_all_summary">Alle Apps bekommen wieder ihren eigenen Namen, das übliche Symbol und automatische Buchstaben.</string>
+    <string name="reset_all_summary">Alle Apps bekommen wieder ihren eigenen Namen, das übliche Symbol und automatische Buchstaben. „Ohne Gesten öffnen“ wird für alle ausgeschaltet.</string>
     <string name="reset_all_title">Alle Apps zurücksetzen?</string>
 </resources>

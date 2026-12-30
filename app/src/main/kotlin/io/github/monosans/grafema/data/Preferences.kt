@@ -150,6 +150,9 @@ data class Preferences(
         )
     }
 
+    /** Keys of the apps with anything chosen for them alone. */
+    val changedApps: Set<String> get() = customizations.keys + withoutGestures
+
     /** An icon comes from the first of them that has it, and otherwise from the app itself. */
     val iconSources: List<String>
         get() = iconPack?.let { (listOf(it) + moreIconPacks).distinct() }.orEmpty()

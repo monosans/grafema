@@ -313,8 +313,8 @@
     <string name="backup_widgets">את הווידג\'טים צריך להוסיף מחדש בטלפון האחר.</string>
     <string name="cancel">ביטול</string>
     <string name="changed_apps">אפליקציות ששינית</string>
-    <string name="changed_apps_count">עם סמל, שם או אותיות משלך: %d</string>
-    <string name="changed_apps_summary">כדי לשנות אפליקציה אחרת, לוחצים עליה לחיצה ארוכה ברשימה ואז לוחצים על \"סמל, שם ואותיות\".</string>
+    <string name="changed_apps_count">עם הגדרות משלהן: %d</string>
+    <string name="changed_apps_summary">כדי לשנות אפליקציה אחרת, לוחצים עליה לחיצה ארוכה ברשימה.</string>
     <string name="hidden_apps">אפליקציות מוסתרות</string>
     <string name="hidden_apps_count">לא ברשימה, לא במסך הבית ולא בחיפוש: %d</string>
     <string name="hidden_apps_summary">לוחצים על אפליקציה כדי לפתוח אותה. כדי להסתיר אפליקציה אחרת, לוחצים עליה לחיצה ארוכה ברשימה ואז לוחצים על \"הסתרה\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">לא מותקנת</string>
     <string name="original_name">השם המקורי: %s</string>
     <string name="reset_all">איפוס הכול</string>
-    <string name="reset_all_summary">כל האפליקציות יחזרו לשמות המקוריים, לסמלים הרגילים ולאותיות האוטומטיות.</string>
+    <string name="reset_all_summary">כל האפליקציות יחזרו לשמות המקוריים, לסמלים הרגילים ולאותיות האוטומטיות. האפשרות \"פתיחה בלי תנועות\" תכבה בכולן.</string>
     <string name="reset_all_title">לאפס את כל האפליקציות?</string>
 </resources>

@@ -313,8 +313,8 @@
     <string name="backup_widgets">Il faudra ajouter à nouveau les widgets sur l\'autre téléphone.</string>
     <string name="cancel">Annuler</string>
     <string name="changed_apps">Applis modifiées</string>
-    <string name="changed_apps_count">Avec une icône, un nom ou des lettres personnalisés\u00A0: %d</string>
-    <string name="changed_apps_summary">Pour modifier une autre appli, maintenez le doigt dessus dans la liste et appuyez sur «\u00A0Icône, nom et lettres\u00A0».</string>
+    <string name="changed_apps_count">Avec leurs propres réglages\u00A0: %d</string>
+    <string name="changed_apps_summary">Pour modifier une autre appli, maintenez le doigt dessus dans la liste.</string>
     <string name="hidden_apps">Applis masquées</string>
     <string name="hidden_apps_count">Absentes de la liste, de l\'écran d\'accueil et de la recherche\u00A0: %d</string>
     <string name="hidden_apps_summary">Appuyez sur une appli pour l\'ouvrir. Pour en masquer une autre, maintenez le doigt dessus dans la liste et appuyez sur «\u00A0Masquer\u00A0».</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Non installée</string>
     <string name="original_name">Nom d\'origine\u00A0: %s</string>
     <string name="reset_all">Tout réinitialiser</string>
-    <string name="reset_all_summary">Toutes les applis retrouvent leur nom d’origine, l’icône habituelle et leurs lettres automatiques.</string>
+    <string name="reset_all_summary">Toutes les applis retrouvent leur nom d’origine, l’icône habituelle et leurs lettres automatiques. «\u00A0Ouvrir sans les gestes\u00A0» est désactivé pour toutes.</string>
     <string name="reset_all_title">Réinitialiser toutes les applis\u00A0?</string>
 </resources>
