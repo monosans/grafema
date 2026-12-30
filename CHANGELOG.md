@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.5] - 2026-12-30
 
 - With the gestures of Grafema, a swipe up from the bottom of the home screen with a pause goes right to the recent apps. The list of all apps used to open on the way there. Without a pause the list opens once you let go.
 
