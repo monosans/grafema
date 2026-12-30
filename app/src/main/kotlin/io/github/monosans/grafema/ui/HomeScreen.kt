@@ -287,7 +287,7 @@ private fun LettersKeepTheirEdges(gestures: GestureLink, sides: List<RailSide>) 
 private fun BottomEdgePulls(gestures: GestureLink, pull: ListPull) {
     val isFocused = LocalWindowInfo.current.isWindowFocused
     LifecycleResumeEffect(gestures, pull, isFocused) {
-        if (isFocused) gestures.bottomPull = pull
+        if (isFocused) gestures.bottomPull = pull.fromEdge
         onPauseOrDispose { gestures.bottomPull = null }
     }
 }

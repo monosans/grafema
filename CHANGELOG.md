@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- With the gestures of Grafema, a swipe up from the bottom of the home screen with a pause goes right to the recent apps. The list of all apps used to open on the way there. Without a pause the list opens once you let go.
+
 ## [0.8.4] - 2026-12-30
 
 - The gestures come back by themselves after a Xiaomi phone has stopped them, as it does when you clear the recent apps. They stayed off without a word before, and only a restart of the phone helped. Without the right to change settings Grafema can't turn them on by itself, but the home screen says so and leads to the switch.

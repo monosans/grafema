@@ -13,13 +13,16 @@ import android.provider.Settings
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/** What a finger that comes up from the bottom edge takes along over the home screen. */
+/**
+ * What a finger that comes up from the bottom edge opens over the home screen when it lets go. Until
+ * then it may still pause for the recent apps.
+ */
 interface BottomPull {
-    /** Whether there is something to take, or else the swipe goes home as everywhere. */
+    /** Whether there is something to open, or else the swipe goes home as everywhere. */
     val isReady: Boolean
 
-    /** Follows the finger down by [amount] pixels. Returns whether it did. */
-    fun drag(amount: Float): Boolean
+    /** The finger is [distance] pixels away from the edge. Returns whether there is still a use for it. */
+    fun follow(distance: Float): Boolean
 
     /** The finger lets go while it moves down at [velocity] pixels per second. */
     fun release(velocity: Float)

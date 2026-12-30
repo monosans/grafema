@@ -20,6 +20,7 @@ class ListPullTest {
             state.startPull(layout, RailSide.END)
             true
         }
+    private val edge = pull.fromEdge
 
     @Test
     fun `a swipe down on the home screen calls the notifications once`() {
@@ -69,23 +70,45 @@ class ListPullTest {
 
     @Test
     fun `the bottom edge opens the list only from the start of the home screen`() {
-        assertTrue(pull.isReady)
+        assertTrue(edge.isReady)
         state.menuOpen = true
-        assertFalse(pull.isReady)
+        assertFalse(edge.isReady)
         state.menuOpen = false
-        pull.drag(-100f)
-        pull.release(-900f)
+        edge.follow(20f)
+        edge.release(-900f)
         assertTrue(state.listOpen)
-        assertFalse(pull.isReady)
+        assertFalse(edge.isReady)
     }
 
     @Test
-    fun `a list that is let go of returns`() {
-        pull.drag(-150f)
-        pull.cancel()
+    fun `the list stays out of sight until a finger from the bottom edge lets go`() {
+        for (distance in 0..600 step 20) {
+            assertTrue(edge.follow(distance.toFloat()))
+            assertTrue(state.openness < 0.2f)
+        }
+        // It has paused for the recent apps.
+        edge.cancel()
         assertFalse(state.isPulled)
         assertFalse(state.listOpen)
         assertEquals(0f, state.settling?.end)
+    }
+
+    @Test
+    fun `a slow finger from the bottom edge has to go far enough`() {
+        edge.follow(30f)
+        edge.release(0f)
+        assertFalse(state.listOpen)
+        edge.follow(100f)
+        edge.release(0f)
+        assertTrue(state.listOpen)
+    }
+
+    @Test
+    fun `a finger that turns back to the bottom edge opens nothing`() {
+        edge.follow(100f)
+        edge.follow(10f)
+        edge.release(300f)
+        assertFalse(state.listOpen)
     }
 
     private fun scroll(consumed: Float, left: Float) {

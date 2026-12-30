@@ -207,7 +207,7 @@ class HomeActivityTest {
             compose.waitUntilAtLeastOneExists(hasContentDescription("All apps"), TIMEOUT)
             compose.waitUntil(TIMEOUT) { gestures.bottomPull?.isReady == true }
             home.onActivity {
-                assertTrue(gestures.bottomPull!!.drag(-100f))
+                assertTrue(gestures.bottomPull!!.follow(100f))
                 gestures.bottomPull!!.release(-1000f)
             }
             compose.waitUntilAtLeastOneExists(hasText("Atlas"), TIMEOUT)
