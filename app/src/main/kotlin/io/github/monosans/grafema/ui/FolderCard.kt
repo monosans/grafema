@@ -94,8 +94,8 @@ private fun FolderContent(
         ) {
             val height = if (isGrid) tileHeight(iconSize) else rowHeight(catalog.icons)
             val cells = AppCells(columns, appWidth * columns, height, side = 0.dp)
-            GlidingApps(folder.content, cells, shrink = isGrid) { app, cell ->
-                val open = { onOpen(app) }
+            GlidingApps(folder.content, cells, shrink = isGrid) { app, isGone, cell ->
+                val open = { onOpen(app) }.takeUnless { isGone }
                 val hold = { onMenu(app) }
                 if (isGrid) {
                     AppTile(app, catalog.icons, iconSize, color, open, hold, cell)

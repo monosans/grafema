@@ -116,8 +116,9 @@ fun Apps(
             isAtBottom = isAtBottom,
             isQuick = mover != null,
             extra = { mover?.let { KeepInSight(cells.placeOf(it.index), cells) } }
-        ) { app, modifier ->
-            val click = { if (mover == null) onOpen(app) else mover.onPick(app) }
+        ) { app, isGone, modifier ->
+            val press = { if (mover == null) onOpen(app) else mover.onPick(app) }
+            val click = press.takeUnless { isGone }
             val hold = { if (mover == null) onMenu(app) else mover.onPick(app) }
             val taken = carried?.takeIf { app.key == mover?.key }
             val looks = if (mover == null) modifier else modifier.lookOf(app, mover, taken)
@@ -140,6 +141,7 @@ fun Apps(
  * @param isAtBottom Whether the last row stays where it is when there are more rows or fewer.
  * @param isQuick Whether they have to keep up with a finger.
  * @param extra What else is there, with places from the top.
+ * @param content An app, which can't be touched any more once it has gone.
  */
 @Composable
 fun GlidingApps(
@@ -150,7 +152,7 @@ fun GlidingApps(
     isAtBottom: Boolean = false,
     isQuick: Boolean = false,
     extra: @Composable () -> Unit = {},
-    content: @Composable (app: App, modifier: Modifier) -> Unit
+    content: @Composable (app: App, isGone: Boolean, modifier: Modifier) -> Unit
 ) {
     val leaving = remember { LeavingApps() }
     val rows = glidingRows(cells.rowsOf(apps.size))
@@ -173,6 +175,7 @@ fun GlidingApps(
                     }
                 content(
                     app,
+                    placed.isGone,
                     Modifier
                         .align(if (isAtBottom) Alignment.BottomStart else Alignment.TopStart)
                         .offset { IntOffset(place.x.roundToPx(), place.y.roundToPx()) }
@@ -186,6 +189,10 @@ fun GlidingApps(
         extra()
     }
 }
+
+/** Without [onClick] a touch goes to what lies below. */
+fun Modifier.pressable(onClick: (() -> Unit)?, onLongClick: () -> Unit): Modifier =
+    if (onClick == null) this else combinedClickable(onClick = onClick, onLongClick = onLongClick)
 
 /** Ends the last moments of an app that has gone. It is only a picture by then. */
 fun Modifier.fades(presence: () -> Float, shrink: Boolean): Modifier =
@@ -481,6 +488,7 @@ private fun nameStyle(): TextStyle = MaterialTheme.typography.run {
 /**
  * @param hasName Whether its name stands below the icon for all to see.
  * @param onIconPlaced Gets to know where the icon is whenever that changes.
+ * @param onClick Null for one that can't be touched.
  */
 @Composable
 fun AppTile(
@@ -488,7 +496,7 @@ fun AppTile(
     icons: Icons,
     size: Dp,
     color: Color,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     hasName: Boolean = true,
@@ -505,7 +513,7 @@ fun AppTile(
     Column(
         modifier
             .clip(MaterialTheme.shapes.large)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .pressable(onClick, onLongClick)
             .then(description)
             .padding(TILE_PADDING, TILE_GAP / 2),
         horizontalAlignment = Alignment.CenterHorizontally

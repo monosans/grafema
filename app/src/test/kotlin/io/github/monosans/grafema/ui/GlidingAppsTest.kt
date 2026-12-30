@@ -3,13 +3,17 @@ package io.github.monosans.grafema.ui
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import io.github.monosans.grafema.data.App
@@ -35,17 +39,21 @@ class GlidingAppsTest {
     /** How high on the screen each app is, as long as it is there. */
     private val heights = mutableMapOf<String, Float>()
 
+    private val pressed = mutableListOf<String>()
+
     private var shown by mutableStateOf(apps.take(3))
 
     private fun show(cells: AppCells) {
         ActivityScenario.launch(HomeActivity::class.java).onActivity { activity ->
             activity.setContent {
                 Box {
-                    GlidingApps(shown, cells, shrink = false) { app, modifier ->
+                    GlidingApps(shown, cells, shrink = false) { app, isGone, modifier ->
+                        val press = { pressed += app.name }.takeUnless { isGone }
                         Box(
-                            modifier.onGloballyPositioned {
-                                heights[app.name] = it.positionInRoot().y
-                            }
+                            modifier
+                                .onGloballyPositioned {
+                                    heights[app.name] = it.positionInRoot().y
+                                }.pressable(press) {}
                         )
                         DisposableEffect(app.name) { onDispose { heights -= app.name } }
                     }
@@ -82,6 +90,26 @@ class GlidingAppsTest {
     }
 
     @Test
+    fun `an app that fades can't be opened`() {
+        show(AppCells(1, 100.dp, 50.dp))
+        fun press(name: String) = compose.onRoot().performTouchInput {
+            click(Offset(10f, heights.getValue(name) + 10f))
+        }
+        press("Avenue")
+        compose.waitUntil { pressed == listOf("Avenue") }
+
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { shown -= apps[2] }
+        compose.mainClock.advanceTimeByFrame()
+        compose.waitForIdle()
+        assertTrue("Avenue" in heights)
+        press("Avenue")
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertEquals(listOf("Avenue"), pressed)
+    }
+
+    @Test
     fun `apps that come back at once stay`() {
         show(AppCells(3, 300.dp, 50.dp))
         compose.mainClock.autoAdvance = false
@@ -97,15 +125,44 @@ class GlidingAppsTest {
     fun `apps in the list fill the gap from the row below`() {
         val before = itemsOf(apps)
         val after = itemsOf(apps - apps[0])
-        val rearrangement = Rearrangement(before.spots(false), after.spots(false))
-        val (first, second) = after.items
-        assertEquals(apps[0], rearrangement.goneFrom(first.spotAt(0)))
-        assertNull(rearrangement.goneFrom(first.spotAt(1)))
-        assertEquals(IntOffset(1, 0), rearrangement.wayTo(first.spotAt(0), apps[1]))
+        val rearrangement =
+            Rearrangement(after.spots(false), Rearrangement(before.spots(false)))
+        val first = after.items.first()
+        assertEquals(apps[0], rearrangement.goneFrom(first.spotAt(0)).single().app)
+        assertTrue(rearrangement.goneFrom(first.spotAt(1)).isEmpty())
+        assertEquals(Offset(1f, 0f), rearrangement.wayOf("A", apps[1]))
         // The third stood at the start of the second row and is now at the end of the first.
-        assertEquals(IntOffset(-1, 1), rearrangement.wayTo(first.spotAt(1), apps[2]))
-        assertEquals(IntOffset(1, 0), rearrangement.wayTo(second.spotAt(0), apps[3]))
+        assertEquals(Offset(-1f, 1f), rearrangement.wayOf("A", apps[2]))
+        assertEquals(Offset(1f, 0f), rearrangement.wayOf("A", apps[3]))
         assertEquals(before.items.take(2).map(ListItem::key), after.items.map(ListItem::key))
+    }
+
+    @Test
+    fun `an app that goes while others are on their way stops none of them`() {
+        val first = Rearrangement(spotsOf(apps - apps[0]), Rearrangement(spotsOf(apps)))
+        compose.mainClock.autoAdvance = false
+        ActivityScenario.launch(HomeActivity::class.java).onActivity { activity ->
+            activity.setContent { LaunchedEffect(Unit) { first.run() } }
+        }
+        compose.mainClock.advanceTimeUntil { first.rest < 0.7f }
+        val rest = first.rest
+        assertTrue("$rest", rest > 0f)
+
+        val second = Rearrangement(spotsOf(apps - apps[0] - apps[1]), first)
+        val gone = second.goneFrom(Spot("A", 0, 0, 2, true))
+        assertEquals(listOf(apps[0], apps[1]), gone.map(PlacedAt::app))
+        assertEquals(listOf(Offset.Zero, Offset(rest, 0f)), gone.map(PlacedAt::way))
+        assertEquals(listOf(rest * rest, 1f), gone.map(second::presenceOf))
+        // The third was on its way from the second row to the end of the first.
+        assertEquals(Offset(1f - rest, rest), second.wayOf("A", apps[2]))
+    }
+
+    @Test
+    fun `an app that goes along with its row fades below the last one`() {
+        val rearrangement = Rearrangement(spotsOf(apps - apps[4]), Rearrangement(spotsOf(apps)))
+        val gone = rearrangement.goneFrom(Spot("A", 1, 0, 2, true)).single()
+        assertEquals(apps[4], gone.app)
+        assertEquals(Offset(0f, 1f), gone.way)
     }
 
     @Test
@@ -119,9 +176,12 @@ class GlidingAppsTest {
     @Test
     fun `the first look at the list moves nothing`() {
         val spots = itemsOf(apps).spots(false)
-        assertEquals(0f, Rearrangement(spots, spots).rest)
-        assertEquals(0f, Rearrangement(emptyMap(), spots).rest)
+        assertEquals(0f, Rearrangement(spots).rest)
+        assertEquals(0f, Rearrangement(spots, Rearrangement(spots)).rest)
+        assertEquals(0f, Rearrangement(spots, Rearrangement(emptyMap())).rest)
     }
+
+    private fun spotsOf(apps: List<App>) = itemsOf(apps).spots(false)
 
     private fun itemsOf(apps: List<App>) = ListItems(
         listOf(Section("A", apps)),

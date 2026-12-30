@@ -5,7 +5,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -69,7 +68,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -166,7 +164,10 @@ private fun Letters(
         items(items.items, ListItem::key, { it.isFirst to it.isGrid }) { item ->
             Row(
                 Modifier
-                    .animateItem(fadeOutSpec = FADE)
+                    // The apps of a row that others fill up have moved or fade on their own.
+                    .animateItem(
+                        fadeOutSpec = FADE.takeIf { item.isFirst || item.columns == 1 }
+                    )
                     .fillMaxWidth()
                     .padding(top = if (item.isFirst) SECTION_GAP else 0.dp)
                     .height(if (item.isGrid) tileHeight else rowHeight)
@@ -201,9 +202,9 @@ private fun Letters(
                     }
                 val cellWidth = maxCellWidth(item.isGrid, iconSize)
                 val cell =
-                    @Composable { app: App, modifier: Modifier ->
+                    @Composable { app: App, isGone: Boolean, modifier: Modifier ->
                         val color = MaterialTheme.colorScheme.onSurface
-                        val open = { onOpen(app) }
+                        val open = { onOpen(app) }.takeUnless { isGone }
                         val hold = { state.menuApp = app }
                         if (item.isGrid) {
                             AppTile(app, catalog.icons, iconSize, color, open, hold, modifier)
@@ -226,23 +227,26 @@ private fun Letters(
                 if (!isLetterLast) letter()
                 // Those without an app keep the others in line to the pixel.
                 for (column in 0 until item.columns) {
-                    val spot = item.spotAt(column)
+                    val cellHeight = if (item.isGrid) tileHeight else rowHeight
                     Box(
                         Modifier.weight(1f, fill = false).width(cellWidth),
                         propagateMinConstraints = true
                     ) {
-                        rearrangement.goneFrom(spot)?.let {
-                            val fading = Modifier.fades(rearrangement::presence, item.isGrid)
-                            key(it.key) { cell(it, fading) }
+                        for (gone in rearrangement.goneFrom(item.spotAt(column))) {
+                            val fading =
+                                Modifier
+                                    .glides(gone.way, cellHeight) { 1f }
+                                    .fades({ rearrangement.presenceOf(gone) }, item.isGrid)
+                            key(gone.app.key) { cell(gone.app, true, fading) }
                         }
                         item.appAt(column, isAtEnd)?.let {
                             val gliding =
                                 Modifier.glides(
-                                    rearrangement.wayTo(spot, it),
-                                    if (item.isGrid) tileHeight else rowHeight,
+                                    rearrangement.wayOf(item.letter, it),
+                                    cellHeight,
                                     rearrangement::rest
                                 )
-                            key(it.key) { cell(it, gliding) }
+                            key(it.key) { cell(it, false, gliding) }
                         }
                     }
                 }
@@ -263,8 +267,8 @@ private val RailSide.alignment: Alignment.Horizontal
  */
 @Composable
 @ReadOnlyComposable
-private fun Modifier.glides(way: IntOffset, rowHeight: Dp, rest: () -> Float): Modifier {
-    if (way == IntOffset.Zero) return this
+private fun Modifier.glides(way: Offset, rowHeight: Dp, rest: () -> Float): Modifier {
+    if (way == Offset.Zero) return this
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     return graphicsLayer {
         translationX = way.x * rest() * (if (isLtr) size.width else -size.width)
@@ -438,13 +442,14 @@ private fun SearchField(
  * @param side Where the icon is, so that those of several rows are in line.
  * @param iconMargin How far it is from there.
  * @param onIconPlaced Gets to know where the icon is whenever that changes.
+ * @param onClick Null for one that can't be touched.
  */
 @Composable
 fun AppRow(
     app: App,
     icons: Icons,
     color: Color,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     side: RailSide = RailSide.START,
@@ -457,7 +462,7 @@ fun AppRow(
     Row(
         modifier
             .fillMaxWidth()
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .pressable(onClick, onLongClick)
             .padding(
                 start = if (isFirst) iconMargin else ROW_PADDING,
                 top = ROW_GAP / 2,
