@@ -313,8 +313,8 @@
     <string name="backup_widgets">En el otro teléfono tendrás que volver a añadir los widgets.</string>
     <string name="cancel">Cancelar</string>
     <string name="changed_apps">Aplicaciones modificadas</string>
-    <string name="changed_apps_count">Con icono, nombre o letras personalizados: %d</string>
-    <string name="changed_apps_summary">Para cambiar otra aplicación, mantenla pulsada en la lista y toca «Icono, nombre y letras».</string>
+    <string name="changed_apps_count">Con ajustes propios: %d</string>
+    <string name="changed_apps_summary">Para cambiar otra aplicación, mantenla pulsada en la lista.</string>
     <string name="hidden_apps">Aplicaciones ocultas</string>
     <string name="hidden_apps_count">No aparecen en la lista, en la pantalla de inicio ni en la búsqueda: %d</string>
     <string name="hidden_apps_summary">Toca una aplicación para abrirla. Para ocultar otra, mantenla pulsada en la lista y toca «Ocultar».</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">No instalada</string>
     <string name="original_name">Nombre original: %s</string>
     <string name="reset_all">Restablecer todo</string>
-    <string name="reset_all_summary">Todas las aplicaciones recuperarán su nombre original, el icono habitual y sus letras automáticas.</string>
+    <string name="reset_all_summary">Todas las aplicaciones recuperarán su nombre original, el icono habitual y sus letras automáticas. Los gestos volverán a funcionar en todas.</string>
     <string name="reset_all_title">¿Restablecer todas las aplicaciones?</string>
 </resources>

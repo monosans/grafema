@@ -313,8 +313,8 @@
     <string name="backup_widgets">Sull\'altro telefono dovrai aggiungere di nuovo i widget.</string>
     <string name="cancel">Annulla</string>
     <string name="changed_apps">App modificate</string>
-    <string name="changed_apps_count">Con icona, nome o lettere personalizzati: %d</string>
-    <string name="changed_apps_summary">Per modificare un\'altra app, tienila premuta nell\'elenco e tocca \"Icona, nome e lettere\".</string>
+    <string name="changed_apps_count">Con impostazioni proprie: %d</string>
+    <string name="changed_apps_summary">Per modificare un\'altra app, tienila premuta nell\'elenco.</string>
     <string name="hidden_apps">App nascoste</string>
     <string name="hidden_apps_count">Non sono nell\'elenco, nella schermata Home né nella ricerca: %d</string>
     <string name="hidden_apps_summary">Tocca un\'app per aprirla. Per nasconderne un\'altra, tienila premuta nell\'elenco e tocca \"Nascondi\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Non installata</string>
     <string name="original_name">Nome originale: %s</string>
     <string name="reset_all">Ripristina tutto</string>
-    <string name="reset_all_summary">Tutte le app riavranno il nome originale, l’icona consueta e le lettere automatiche.</string>
+    <string name="reset_all_summary">Tutte le app riavranno il nome originale, l’icona consueta e le lettere automatiche. I gesti funzioneranno di nuovo in tutte.</string>
     <string name="reset_all_title">Ripristinare tutte le app?</string>
 </resources>

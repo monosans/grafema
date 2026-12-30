@@ -313,8 +313,8 @@
     <string name="backup_widgets">दूसरे फ़ोन पर विजेट फिर से जोड़ने होंगे.</string>
     <string name="cancel">रद्द करें</string>
     <string name="changed_apps">आपके बदले हुए ऐप</string>
-    <string name="changed_apps_count">जिनका आइकॉन, नाम या अक्षर आपने चुना है: %d</string>
-    <string name="changed_apps_summary">किसी और ऐप में बदलाव करने के लिए, उसे सूची में दबाकर रखें और \"आइकॉन, नाम और अक्षर\" पर टैप करें.</string>
+    <string name="changed_apps_count">जिनकी अपनी सेटिंग हैं: %d</string>
+    <string name="changed_apps_summary">किसी और ऐप में बदलाव करने के लिए, उसे सूची में दबाकर रखें.</string>
     <string name="hidden_apps">छिपाए गए ऐप</string>
     <string name="hidden_apps_count">जो सूची, होम स्क्रीन और खोज में नहीं हैं: %d</string>
     <string name="hidden_apps_summary">ऐप खोलने के लिए उस पर टैप करें. किसी और ऐप को छिपाने के लिए, उसे सूची में दबाकर रखें और \"छिपाएं\" पर टैप करें.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">इंस्टॉल नहीं है</string>
     <string name="original_name">असली नाम: %s</string>
     <string name="reset_all">सभी रीसेट करें</string>
-    <string name="reset_all_summary">सभी ऐप के असली नाम, सामान्य आइकॉन और अपने-आप चुने गए अक्षर वापस आ जाएंगे.</string>
+    <string name="reset_all_summary">सभी ऐप के असली नाम, सामान्य आइकॉन और अपने-आप चुने गए अक्षर वापस आ जाएंगे. जेस्चर भी सभी ऐप में फिर से काम करेंगे.</string>
     <string name="reset_all_title">सभी ऐप रीसेट करें?</string>
 </resources>

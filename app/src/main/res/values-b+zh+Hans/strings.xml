@@ -313,8 +313,8 @@
     <string name="backup_widgets">在另一部手机上需要重新添加微件。</string>
     <string name="cancel">取消</string>
     <string name="changed_apps">您更改过的应用</string>
-    <string name="changed_apps_count">自定义了图标、名称或字母的应用：%d</string>
-    <string name="changed_apps_summary">要更改其他应用，请在列表中长按该应用，然后点按“图标、名称和字母”。</string>
+    <string name="changed_apps_count">有单独设置的应用：%d</string>
+    <string name="changed_apps_summary">要更改其他应用，请在列表中长按该应用。</string>
     <string name="hidden_apps">已隐藏的应用</string>
     <string name="hidden_apps_count">不在列表、主屏幕和搜索中显示的应用：%d</string>
     <string name="hidden_apps_summary">点按应用即可打开。要隐藏其他应用，请在列表中长按该应用，然后点按“隐藏”。</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">未安装</string>
     <string name="original_name">原名称：%s</string>
     <string name="reset_all">全部重置</string>
-    <string name="reset_all_summary">所有应用都将恢复原名称和常规图标，并重新自动选择字母。</string>
+    <string name="reset_all_summary">所有应用都将恢复原名称和常规图标，并重新自动选择字母。手势也会在所有应用中重新生效。</string>
     <string name="reset_all_title">要重置所有应用吗？</string>
 </resources>

@@ -313,8 +313,8 @@
     <string name="backup_widgets">Віджэты на іншым тэлефоне давядзецца дадаць нанова.</string>
     <string name="cancel">Скасаваць</string>
     <string name="changed_apps">Змененыя праграмы</string>
-    <string name="changed_apps_count">Са зменам значка, назвы або літар: %d</string>
-    <string name="changed_apps_summary">Каб змяніць іншую праграму, утрымлівайце яе ў спісе і націсніце \"Значок, назва і літары\".</string>
+    <string name="changed_apps_count">З уласнымі наладамі: %d</string>
+    <string name="changed_apps_summary">Каб змяніць іншую праграму, утрымлівайце яе ў спісе.</string>
     <string name="hidden_apps">Схаваныя праграмы</string>
     <string name="hidden_apps_count">Іх няма ні ў спісе, ні на галоўным экране, ні ў пошуку: %d</string>
     <string name="hidden_apps_summary">Націсніце на праграму, каб адкрыць яе. Каб схаваць іншую, утрымлівайце яе ў спісе і націсніце \"Схаваць\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Не ўсталявана</string>
     <string name="original_name">Першапачатковая назва: %s</string>
     <string name="reset_all">Скінуць усё</string>
-    <string name="reset_all_summary">Да ўсіх праграм вернуцца іх назвы, звычайныя значкі і аўтаматычныя літары.</string>
+    <string name="reset_all_summary">Да ўсіх праграм вернуцца іх назвы, звычайныя значкі і аўтаматычныя літары. Жэсты зноў будуць працаваць ва ўсіх праграмах.</string>
     <string name="reset_all_title">Скінуць усе праграмы?</string>
 </resources>

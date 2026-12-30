@@ -313,8 +313,8 @@
     <string name="backup_widgets">Widżety trzeba dodać na innym telefonie od nowa.</string>
     <string name="cancel">Anuluj</string>
     <string name="changed_apps">Zmienione aplikacje</string>
-    <string name="changed_apps_count">Ze zmienioną ikoną, nazwą lub literami: %d</string>
-    <string name="changed_apps_summary">Aby zmienić inną aplikację, przytrzymaj ją na liście i kliknij „Ikona, nazwa i litery”.</string>
+    <string name="changed_apps_count">Z własnymi ustawieniami: %d</string>
+    <string name="changed_apps_summary">Aby zmienić inną aplikację, przytrzymaj ją na liście.</string>
     <string name="hidden_apps">Ukryte aplikacje</string>
     <string name="hidden_apps_count">Nie ma ich na liście, ekranie głównym ani w wyszukiwaniu: %d</string>
     <string name="hidden_apps_summary">Kliknij aplikację, aby ją otworzyć. Aby ukryć inną, przytrzymaj ją na liście i kliknij „Ukryj”.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Niezainstalowana</string>
     <string name="original_name">Pierwotna nazwa: %s</string>
     <string name="reset_all">Resetuj wszystkie</string>
-    <string name="reset_all_summary">Wszystkie aplikacje odzyskają swoje nazwy, zwykłe ikony i automatyczne litery.</string>
+    <string name="reset_all_summary">Wszystkie aplikacje odzyskają swoje nazwy, zwykłe ikony i automatyczne litery. Gesty znów będą działać we wszystkich.</string>
     <string name="reset_all_title">Zresetować wszystkie aplikacje?</string>
 </resources>

@@ -313,8 +313,8 @@
     <string name="backup_widgets">คุณต้องเพิ่มวิดเจ็ตใหม่ในโทรศัพท์อีกเครื่อง</string>
     <string name="cancel">ยกเลิก</string>
     <string name="changed_apps">แอปที่คุณเปลี่ยน</string>
-    <string name="changed_apps_count">แอปที่คุณเลือกไอคอน ตั้งชื่อ หรือเลือกตัวอักษรเอง: %d</string>
-    <string name="changed_apps_summary">หากต้องการเปลี่ยนแอปอื่น ให้แตะแอปนั้นในรายชื่อค้างไว้ แล้วแตะ \"ไอคอน ชื่อ และตัวอักษร\"</string>
+    <string name="changed_apps_count">แอปที่ตั้งค่าแยกไว้: %d</string>
+    <string name="changed_apps_summary">หากต้องการเปลี่ยนแอปอื่น ให้แตะแอปนั้นในรายชื่อค้างไว้</string>
     <string name="hidden_apps">แอปที่ซ่อนไว้</string>
     <string name="hidden_apps_count">ไม่อยู่ในรายชื่อ หน้าจอหลัก และการค้นหา: %d</string>
     <string name="hidden_apps_summary">แตะแอปเพื่อเปิด หากต้องการซ่อนแอปอื่น ให้แตะแอปนั้นในรายชื่อค้างไว้ แล้วแตะ \"ซ่อน\"</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">ไม่ได้ติดตั้ง</string>
     <string name="original_name">ชื่อเดิม: %s</string>
     <string name="reset_all">รีเซ็ตทั้งหมด</string>
-    <string name="reset_all_summary">ทุกแอปจะกลับไปใช้ชื่อเดิม ไอคอนปกติ และตัวอักษรที่เลือกให้อัตโนมัติ</string>
+    <string name="reset_all_summary">ทุกแอปจะกลับไปใช้ชื่อเดิม ไอคอนปกติ และตัวอักษรที่เลือกให้อัตโนมัติ และท่าทางสัมผัสจะใช้ได้ในทุกแอปอีกครั้ง</string>
     <string name="reset_all_title">รีเซ็ตแอปทั้งหมดไหม</string>
 </resources>

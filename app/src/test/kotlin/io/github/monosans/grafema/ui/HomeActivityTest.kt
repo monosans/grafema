@@ -1557,6 +1557,34 @@ class HomeActivityTest {
     }
 
     @Test
+    fun `apps without gestures get them back in the settings`() {
+        install("Atlas", "Bank", "Game")
+        skipIntroduction()
+        fun without() = launcher.catalog.value?.preferences?.withoutGestures
+        ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.LIST)).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 3 }
+            val apps = launcher.catalog.value!!.apps.associateBy { it.name }
+            launcher.setWithoutGestures(apps.getValue("Bank"), true)
+            launcher.setWithoutGestures(apps.getValue("Game"), true)
+            launcher.customize(apps.getValue("Game").key, Customization(name = "Fun"))
+            compose.waitUntilAtLeastOneExists(hasText("With settings of their own: 2"), TIMEOUT)
+            compose.onNodeWithText("Apps you changed").performScrollTo().performClick()
+            compose.waitUntilAtLeastOneExists(hasText("Open without gestures"), TIMEOUT)
+            compose.onNodeWithText("Originally: Game\nOpen without gestures").assertExists()
+
+            compose.onAllNodesWithContentDescription("Reset")[0].performClick()
+            compose.waitUntil(TIMEOUT) { without() == setOf(apps.getValue("Game").key) }
+            compose.waitUntil(TIMEOUT) {
+                compose.onAllNodesWithText("Bank").fetchSemanticsNodes().isEmpty()
+            }
+            compose.onNodeWithContentDescription("Reset").performClick()
+            compose.waitUntil(TIMEOUT) { without()?.isEmpty() == true }
+            val changed = launcher.catalog.value?.preferences?.changedApps
+            assertEquals(emptySet<String>(), changed)
+        }
+    }
+
+    @Test
     fun `an icon of its own is taken back in the settings`() {
         install("Atlas", "Lucky App")
         skipIntroduction()

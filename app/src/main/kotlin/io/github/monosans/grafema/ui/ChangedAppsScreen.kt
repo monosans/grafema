@@ -20,10 +20,12 @@ import androidx.compose.ui.res.stringResource
 import io.github.monosans.grafema.R
 import io.github.monosans.grafema.data.App
 import io.github.monosans.grafema.data.Catalog
-import io.github.monosans.grafema.data.Customization
 import io.github.monosans.grafema.data.Launcher
 
-/** The apps with an icon, a name or letters of the user's own, the removed apps included. */
+/**
+ * The apps with an icon, a name or letters of the user's own and those that open without gestures,
+ * the removed apps included.
+ */
 @Composable
 fun ChangedAppsScreen(
     catalog: Catalog,
@@ -33,11 +35,11 @@ fun ChangedAppsScreen(
 ) {
     var edited by rememberSaveable { mutableStateOf<String?>(null) }
     var resetting by rememberSaveable { mutableStateOf(false) }
-    val customizations = catalog.preferences.customizations
-    val installed = (catalog.apps + catalog.hidden).filter { it.key in customizations }
+    val changed = catalog.preferences.changedApps
+    val installed = (catalog.apps + catalog.hidden).filter { it.key in changed }
     val rows: List<Pair<String, App?>> =
         installed.map { it.key to it } +
-            (customizations.keys - installed.map(App::key).toSet()).map { it to null }
+            (changed - installed.map(App::key).toSet()).map { it to null }
     LazyPage(stringResource(R.string.changed_apps), onBack, modifier) {
         itemsIndexed(rows, { _, (key) -> key }) { index, (key, app) ->
             ChangedApp(
@@ -45,7 +47,7 @@ fun ChangedAppsScreen(
                 app = app,
                 catalog = catalog,
                 onEdit = { edited = key },
-                onReset = { launcher.customize(key, Customization()) },
+                onReset = { launcher.resetApp(key) },
                 modifier = Modifier.animateItem(),
                 position = index,
                 count = rows.size
@@ -66,7 +68,7 @@ fun ChangedAppsScreen(
             onDismissRequest = { resetting = false },
             confirmButton = {
                 TextButton({
-                    launcher.resetCustomizations()
+                    launcher.resetApps()
                     resetting = false
                 }) { Text(stringResource(R.string.reset)) }
             },
@@ -111,7 +113,9 @@ private fun ChangedApp(
                     stringResource(R.string.letters_none)
                 } else {
                     stringResource(R.string.letters_are, letters.joinToString(" · "))
-                }.takeIf { chosen.isNotEmpty() }
+                }.takeIf { chosen.isNotEmpty() },
+                stringResource(R.string.gestures_without)
+                    .takeIf { key in catalog.preferences.withoutGestures }
             )
         }
     SegmentedListItem(

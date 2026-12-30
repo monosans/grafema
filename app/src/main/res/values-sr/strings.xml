@@ -313,8 +313,8 @@
     <string name="backup_widgets">Виџете ћете на другом телефону морати поново да додате.</string>
     <string name="cancel">Откажи</string>
     <string name="changed_apps">Измењене апликације</string>
-    <string name="changed_apps_count">Са измењеном иконом, називом или словима: %d</string>
-    <string name="changed_apps_summary">Да бисте изменили неку другу апликацију, задржите прст на њој на листи и додирните „Икона, назив и слова“.</string>
+    <string name="changed_apps_count">Са сопственим подешавањима: %d</string>
+    <string name="changed_apps_summary">Да бисте изменили неку другу апликацију, задржите прст на њој на листи.</string>
     <string name="hidden_apps">Сакривене апликације</string>
     <string name="hidden_apps_count">Нису на листи, на почетном екрану ни у претрази: %d</string>
     <string name="hidden_apps_summary">Додирните апликацију да бисте је отворили. Да бисте сакрили другу, задржите прст на њој на листи и додирните „Сакриј“.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Није инсталирано</string>
     <string name="original_name">Првобитни назив: %s</string>
     <string name="reset_all">Ресетуј све</string>
-    <string name="reset_all_summary">Све апликације ће поново добити своје називе, уобичајене иконе и аутоматска слова.</string>
+    <string name="reset_all_summary">Све апликације ће поново добити своје називе, уобичајене иконе и аутоматска слова. Покрети ће поново радити у свима.</string>
     <string name="reset_all_title">Желите ли да ресетујете све апликације?</string>
 </resources>

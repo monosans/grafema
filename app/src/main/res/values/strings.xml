@@ -314,8 +314,8 @@
     <string name="backup_widgets">Widgets have to be added anew on the other phone.</string>
     <string name="cancel">Cancel</string>
     <string name="changed_apps">Apps you changed</string>
-    <string name="changed_apps_count">With an icon, a name or letters of your own: %d</string>
-    <string name="changed_apps_summary">To change another app, hold it in the list and tap \"Icon, name and letters\".</string>
+    <string name="changed_apps_count">With settings of their own: %d</string>
+    <string name="changed_apps_summary">To change another app, hold it in the list.</string>
     <string name="hidden_apps">Hidden apps</string>
     <string name="hidden_apps_count">Not in the list, on the home screen or in the search: %d</string>
     <string name="hidden_apps_summary">Tap an app to open it. To hide another one, hold it in the list and tap \"Hide\".</string>
@@ -344,6 +344,6 @@
     <string name="not_installed">Not installed</string>
     <string name="original_name">Originally: %s</string>
     <string name="reset_all">Reset all</string>
-    <string name="reset_all_summary">All apps get their own names, the usual icons and automatic letters back.</string>
+    <string name="reset_all_summary">All apps get their own names, the usual icons and automatic letters back. The gestures work in all of them again.</string>
     <string name="reset_all_title">Reset all apps?</string>
 </resources>

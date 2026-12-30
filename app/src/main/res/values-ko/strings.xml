@@ -313,8 +313,8 @@
     <string name="backup_widgets">위젯은 다른 휴대전화에서 다시 추가해야 합니다.</string>
     <string name="cancel">취소</string>
     <string name="changed_apps">변경한 앱</string>
-    <string name="changed_apps_count">아이콘, 이름이나 글자를 바꾼 앱: %d개</string>
-    <string name="changed_apps_summary">다른 앱을 변경하려면 목록에서 앱을 길게 터치하고 \'아이콘, 이름 및 글자\'를 탭하세요.</string>
+    <string name="changed_apps_count">따로 설정한 앱: %d개</string>
+    <string name="changed_apps_summary">다른 앱을 변경하려면 목록에서 앱을 길게 터치하세요.</string>
     <string name="hidden_apps">숨긴 앱</string>
     <string name="hidden_apps_count">목록, 홈 화면, 검색에 없는 앱: %d개</string>
     <string name="hidden_apps_summary">앱을 탭하면 열립니다. 다른 앱을 숨기려면 목록에서 앱을 길게 터치하고 \'숨기기\'를 탭하세요.</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">설치되지 않음</string>
     <string name="original_name">원래 이름: %s</string>
     <string name="reset_all">모두 초기화</string>
-    <string name="reset_all_summary">모든 앱의 이름과 아이콘이 원래대로 돌아가고 글자는 다시 자동으로 선택됩니다.</string>
+    <string name="reset_all_summary">모든 앱의 이름과 아이콘이 원래대로 돌아가고 글자는 다시 자동으로 선택됩니다. 제스처도 모든 앱에서 다시 작동합니다.</string>
     <string name="reset_all_title">모든 앱을 초기화할까요?</string>
 </resources>

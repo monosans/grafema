@@ -313,8 +313,8 @@
     <string name="backup_widgets">No outro celular, você vai precisar adicionar os widgets de novo.</string>
     <string name="cancel">Cancelar</string>
     <string name="changed_apps">Apps modificados</string>
-    <string name="changed_apps_count">Com ícone, nome ou letras personalizados: %d</string>
-    <string name="changed_apps_summary">Para mudar outro app, mantenha-o pressionado na lista e toque em \"Ícone, nome e letras\".</string>
+    <string name="changed_apps_count">Com configurações próprias: %d</string>
+    <string name="changed_apps_summary">Para mudar outro app, mantenha-o pressionado na lista.</string>
     <string name="hidden_apps">Apps ocultos</string>
     <string name="hidden_apps_count">Fora da lista, da tela inicial e da pesquisa: %d</string>
     <string name="hidden_apps_summary">Toque em um app para abrir. Para ocultar outro, mantenha-o pressionado na lista e toque em \"Ocultar\".</string>
@@ -343,6 +343,6 @@
     <string name="not_installed">Não instalado</string>
     <string name="original_name">Nome original: %s</string>
     <string name="reset_all">Redefinir tudo</string>
-    <string name="reset_all_summary">Todos os apps voltam a ter o nome original, o ícone de sempre e as letras automáticas.</string>
+    <string name="reset_all_summary">Todos os apps voltam a ter o nome original, o ícone de sempre e as letras automáticas. Os gestos voltam a funcionar em todos.</string>
     <string name="reset_all_title">Redefinir todos os apps?</string>
 </resources>
