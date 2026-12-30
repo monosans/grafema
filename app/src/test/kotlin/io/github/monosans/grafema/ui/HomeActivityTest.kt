@@ -1680,7 +1680,8 @@ class HomeActivityTest {
         ActivityScenario.launch<SettingsActivity>(settings(SettingsPage.GESTURES)).use {
             val autostart = hasText("Let Grafema start by itself")
             compose.waitUntilAtLeastOneExists(autostart, TIMEOUT)
-            compose.onNode(autostart).performScrollTo().performClick()
+            // After those to allow and to turn on the gestures.
+            compose.onNode(autostart and hasText("3")).performScrollTo().performClick()
             assertEquals(
                 "miui.intent.action.OP_AUTO_START",
                 shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity.action
