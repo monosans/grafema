@@ -90,6 +90,37 @@ class GlidingAppsTest {
     }
 
     @Test
+    fun `an app that goes on its way to another place fades right there`() {
+        show(AppCells(1, 100.dp, 50.dp))
+        val before = heights.toMap()
+        fun run(frames: Int) = repeat(frames) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
+
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { shown -= apps[0] }
+        run(6)
+        val onItsWay = heights.getValue("Atlas")
+        assertTrue(
+            "$onItsWay $before",
+            onItsWay > before.getValue("Alpha") && onItsWay < before.getValue("Atlas")
+        )
+        compose.runOnUiThread { shown -= apps[1] }
+        run(1)
+        val stopped = heights.getValue("Atlas")
+        assertTrue("$stopped $onItsWay", stopped <= onItsWay)
+        val next = heights.getValue("Avenue")
+        run(5)
+        assertEquals(stopped, heights["Atlas"])
+        assertTrue(heights.getValue("Avenue") < next)
+
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertEquals(mapOf("Avenue" to before["Alpha"]), heights)
+    }
+
+    @Test
     fun `an app that fades can't be opened`() {
         show(AppCells(1, 100.dp, 50.dp))
         fun press(name: String) = compose.onRoot().performTouchInput {

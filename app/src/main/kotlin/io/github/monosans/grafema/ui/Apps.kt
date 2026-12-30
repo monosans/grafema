@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateValueAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -33,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -163,12 +165,15 @@ fun GlidingApps(
                 val top = cells.placeOf(placed.index)
                 val below = cells.height * (cells.rowsOf(placed.count) - 1)
                 val target = if (isAtBottom) top.copy(y = top.y - below) else top
-                val place by animateValueAsState(
-                    target,
-                    DpOffset.VectorConverter,
-                    spring(stiffness = if (isQuick) Spring.StiffnessMedium else GLIDE_STIFFNESS),
-                    DpOffset(0.1.dp, 0.1.dp)
-                )
+                val stiffness = if (isQuick) Spring.StiffnessMedium else GLIDE_STIFFNESS
+                val place =
+                    animateValueAsState(
+                        placed.goneAt ?: target,
+                        DpOffset.VectorConverter,
+                        if (placed.isGone) snap() else spring(stiffness = stiffness),
+                        DpOffset(0.1.dp, 0.1.dp)
+                    )
+                placed.place = place
                 val presence =
                     animateFloatAsState(if (placed.isGone) 0f else 1f) {
                         placed.hasFaded = it == 0f
@@ -178,7 +183,7 @@ fun GlidingApps(
                     placed.isGone,
                     Modifier
                         .align(if (isAtBottom) Alignment.BottomStart else Alignment.TopStart)
-                        .offset { IntOffset(place.x.roundToPx(), place.y.roundToPx()) }
+                        .offset { IntOffset(place.value.x.roundToPx(), place.value.y.roundToPx()) }
                         .size(cells.width, cells.height)
                         .then(
                             if (placed.isGone) Modifier.fades(presence::value, shrink) else Modifier
@@ -206,9 +211,20 @@ fun Modifier.fades(presence: () -> Float, shrink: Boolean): Modifier =
 
 /** @property count How many there were when it had this [index]. */
 private class PlacedApp(val app: App, val index: Int, val count: Int) {
-    var isGone = false
+    /** Where it is drawn, maybe on its way. */
+    lateinit var place: State<DpOffset>
+
+    /** Where it was drawn when it went. */
+    var goneAt: DpOffset? = null
+        private set
+
+    val isGone get() = goneAt != null
 
     var hasFaded by mutableStateOf(false)
+
+    fun leave() {
+        if (!isGone) goneAt = Snapshot.withoutReadObservation { place.value }
+    }
 }
 
 /** Remembers the apps that have just gone, until they have faded. */
@@ -219,7 +235,7 @@ private class LeavingApps {
     fun with(apps: List<App>): List<PlacedApp> {
         val keys = apps.mapTo(mutableSetOf(), App::key)
         val gone = shown.filter { it.app.key !in keys && !it.hasFaded }
-        for (app in gone) app.isGone = true
+        gone.forEach(PlacedApp::leave)
         shown = gone + apps.mapIndexed { index, app -> PlacedApp(app, index, apps.size) }
         return shown
     }
