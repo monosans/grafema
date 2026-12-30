@@ -344,6 +344,6 @@
     <string name="not_installed">Not installed</string>
     <string name="original_name">Originally: %s</string>
     <string name="reset_all">Reset all</string>
-    <string name="reset_all_summary">All apps get their own names, the usual icons and automatic letters back. The gestures work in all of them again.</string>
+    <string name="reset_all_summary">All apps get their own names, the usual icons and automatic letters back. Apps that open without gestures no longer do.</string>
     <string name="reset_all_title">Reset all apps?</string>
 </resources>

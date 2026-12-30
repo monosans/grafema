@@ -343,6 +343,6 @@
     <string name="not_installed">ไม่ได้ติดตั้ง</string>
     <string name="original_name">ชื่อเดิม: %s</string>
     <string name="reset_all">รีเซ็ตทั้งหมด</string>
-    <string name="reset_all_summary">ทุกแอปจะกลับไปใช้ชื่อเดิม ไอคอนปกติ และตัวอักษรที่เลือกให้อัตโนมัติ และท่าทางสัมผัสจะใช้ได้ในทุกแอปอีกครั้ง</string>
+    <string name="reset_all_summary">ทุกแอปจะกลับไปใช้ชื่อเดิม ไอคอนปกติ และตัวอักษรที่เลือกให้อัตโนมัติ และจะไม่มีแอปใดเปิดโดยไม่ใช้ท่าทางสัมผัสอีก</string>
     <string name="reset_all_title">รีเซ็ตแอปทั้งหมดไหม</string>
 </resources>

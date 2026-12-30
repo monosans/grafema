@@ -343,6 +343,6 @@
     <string name="not_installed">Не установлено</string>
     <string name="original_name">Исходное название: %s</string>
     <string name="reset_all">Сбросить все</string>
-    <string name="reset_all_summary">Ко всем приложениям вернутся их названия, обычные иконки и автоматические буквы. Жесты снова заработают во всех.</string>
+    <string name="reset_all_summary">Ко всем приложениям вернутся их названия, обычные иконки и автоматические буквы. Отключение жестов для отдельных приложений тоже сбросится.</string>
     <string name="reset_all_title">Сбросить все приложения?</string>
 </resources>

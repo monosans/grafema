@@ -343,6 +343,6 @@
     <string name="not_installed">No instalada</string>
     <string name="original_name">Nombre original: %s</string>
     <string name="reset_all">Restablecer todo</string>
-    <string name="reset_all_summary">Todas las aplicaciones recuperarán su nombre original, el icono habitual y sus letras automáticas. Los gestos volverán a funcionar en todas.</string>
+    <string name="reset_all_summary">Todas las aplicaciones recuperarán su nombre original, el icono habitual y sus letras automáticas. Ninguna se abrirá ya sin gestos.</string>
     <string name="reset_all_title">¿Restablecer todas las aplicaciones?</string>
 </resources>

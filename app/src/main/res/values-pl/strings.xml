@@ -343,6 +343,6 @@
     <string name="not_installed">Niezainstalowana</string>
     <string name="original_name">Pierwotna nazwa: %s</string>
     <string name="reset_all">Resetuj wszystkie</string>
-    <string name="reset_all_summary">Wszystkie aplikacje odzyskają swoje nazwy, zwykłe ikony i automatyczne litery. Gesty znów będą działać we wszystkich.</string>
+    <string name="reset_all_summary">Wszystkie aplikacje odzyskają swoje nazwy, zwykłe ikony i automatyczne litery. Żadna aplikacja nie będzie już otwierana bez gestów.</string>
     <string name="reset_all_title">Zresetować wszystkie aplikacje?</string>
 </resources>

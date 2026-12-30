@@ -343,6 +343,6 @@
     <string name="not_installed">Non installata</string>
     <string name="original_name">Nome originale: %s</string>
     <string name="reset_all">Ripristina tutto</string>
-    <string name="reset_all_summary">Tutte le app riavranno il nome originale, l’icona consueta e le lettere automatiche. I gesti funzioneranno di nuovo in tutte.</string>
+    <string name="reset_all_summary">Tutte le app riavranno il nome originale, l’icona consueta e le lettere automatiche. Nessuna app si aprirà più senza gesti.</string>
     <string name="reset_all_title">Ripristinare tutte le app?</string>
 </resources>

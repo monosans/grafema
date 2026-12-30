@@ -343,6 +343,6 @@
     <string name="not_installed">未安装</string>
     <string name="original_name">原名称：%s</string>
     <string name="reset_all">全部重置</string>
-    <string name="reset_all_summary">所有应用都将恢复原名称和常规图标，并重新自动选择字母。手势也会在所有应用中重新生效。</string>
+    <string name="reset_all_summary">所有应用都将恢复原名称和常规图标，并重新自动选择字母。也不再有应用设为不带手势打开。</string>
     <string name="reset_all_title">要重置所有应用吗？</string>
 </resources>

@@ -343,6 +343,6 @@
     <string name="not_installed">Chưa cài đặt</string>
     <string name="original_name">Tên gốc: %s</string>
     <string name="reset_all">Đặt lại tất cả</string>
-    <string name="reset_all_summary">Mọi ứng dụng sẽ trở về tên gốc, biểu tượng thông thường và chữ cái được chọn tự động. Cử chỉ sẽ hoạt động lại trong tất cả ứng dụng.</string>
+    <string name="reset_all_summary">Mọi ứng dụng sẽ trở về tên gốc, biểu tượng thông thường và chữ cái được chọn tự động. Không còn ứng dụng nào mở không có cử chỉ nữa.</string>
     <string name="reset_all_title">Đặt lại tất cả ứng dụng?</string>
 </resources>

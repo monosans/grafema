@@ -343,6 +343,6 @@
     <string name="not_installed">Não instalado</string>
     <string name="original_name">Nome original: %s</string>
     <string name="reset_all">Redefinir tudo</string>
-    <string name="reset_all_summary">Todos os apps voltam a ter o nome original, o ícone de sempre e as letras automáticas. Os gestos voltam a funcionar em todos.</string>
+    <string name="reset_all_summary">Todos os apps voltam a ter o nome original, o ícone de sempre e as letras automáticas. Nenhum app vai mais abrir sem gestos.</string>
     <string name="reset_all_title">Redefinir todos os apps?</string>
 </resources>

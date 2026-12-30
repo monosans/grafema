@@ -343,6 +343,6 @@
     <string name="not_installed">इंस्टॉल नहीं है</string>
     <string name="original_name">असली नाम: %s</string>
     <string name="reset_all">सभी रीसेट करें</string>
-    <string name="reset_all_summary">सभी ऐप के असली नाम, सामान्य आइकॉन और अपने-आप चुने गए अक्षर वापस आ जाएंगे. जेस्चर भी सभी ऐप में फिर से काम करेंगे.</string>
+    <string name="reset_all_summary">सभी ऐप के असली नाम, सामान्य आइकॉन और अपने-आप चुने गए अक्षर वापस आ जाएंगे. कोई भी ऐप अब जेस्चर के बिना नहीं खुलेगा.</string>
     <string name="reset_all_title">सभी ऐप रीसेट करें?</string>
 </resources>
