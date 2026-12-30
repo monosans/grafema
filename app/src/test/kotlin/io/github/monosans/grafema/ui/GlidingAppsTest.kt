@@ -109,7 +109,7 @@ class GlidingAppsTest {
         compose.runOnUiThread { shown -= apps[1] }
         run(1)
         val stopped = heights.getValue("Atlas")
-        assertTrue("$stopped $onItsWay", stopped <= onItsWay)
+        assertTrue("$stopped $onItsWay", stopped > before.getValue("Alpha") && stopped <= onItsWay)
         val next = heights.getValue("Avenue")
         run(5)
         assertEquals(stopped, heights["Atlas"])
