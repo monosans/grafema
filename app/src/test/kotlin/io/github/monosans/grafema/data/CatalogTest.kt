@@ -2,6 +2,7 @@ package io.github.monosans.grafema.data
 
 import android.content.pm.ShortcutInfo
 import io.github.monosans.grafema.fakeApp
+import io.github.monosans.grafema.launcherActivity
 import io.github.monosans.grafema.letters.LetterIndex
 import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -55,6 +56,55 @@ class CatalogTest {
         assertEquals(
             mapOf("A" to listOf("АЗС Рядом"), "L" to listOf("Lucky App", "Луковый рыцарь")),
             catalog(Preferences(language = "en", everyWord = false)).names()
+        )
+    }
+
+    private fun opened(key: String, isOnly: Boolean = true) =
+        InstalledApp(key, "Bank", launcherActivity("Bank"), isOnly)
+
+    @Test
+    fun `what is chosen for an app follows it to its new icon`() {
+        val old = "bank/.Usual#0"
+        val new = "bank/.NewYear#0"
+        val name = Customization(name = "Money")
+        fun chosen(key: String) = Preferences(
+            favorites = listOf("a", key, "b"),
+            onlyOnHome = setOf(key),
+            folders = listOf(Folder("folder:1", "F", setOf(key, "a"), kept = setOf(key))),
+            customizations = mapOf(key to name),
+            withoutGestures = setOf(key)
+        )
+        assertEquals(chosen(new), chosen(old).following(listOf(opened(new))))
+        val unchanged =
+            listOf(
+                emptyList(),
+                listOf(opened(old, isOnly = false), opened(new, isOnly = false)),
+                // The same app in the work profile.
+                listOf(opened("bank/.NewYear#10")),
+                // It could be either of them.
+                listOf(opened(new, isOnly = false), opened("bank/.Winter#0", isOnly = false))
+            )
+        unchanged.forEach { assertEquals(chosen(old), chosen(old).following(it)) }
+    }
+
+    @Test
+    fun `the last icon of an app keeps its own settings and stays in sight`() {
+        val old = "bank/.Usual#0"
+        val new = "bank/.NewYear#0"
+        val own = Customization(name = "Own")
+        val preferences =
+            Preferences(
+                favorites = listOf(new, "a", old),
+                customizations = mapOf(old to Customization(name = "Old"), new to own),
+                hidden = setOf(old)
+            )
+        assertEquals(
+            Preferences(
+                favorites = listOf(new, "a"),
+                customizations = mapOf(new to own),
+                hidden = setOf(old)
+            ),
+            preferences.following(listOf(opened(new)))
         )
     }
 

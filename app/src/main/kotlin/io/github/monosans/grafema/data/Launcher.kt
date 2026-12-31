@@ -81,7 +81,9 @@ class Launcher(private val context: Context) {
             privateSpace(context, refresh),
             context.preferences.data,
             combine(systemColors, screen, ::Pair)
-        ) { installed, shortcuts, privateSpace, preferences, (colors, screen) ->
+        ) { installed, shortcuts, privateSpace, saved, (colors, screen) ->
+            val preferences = saved.following(installed.apps)
+            if (preferences != saved) scope.launch { save { it.following(installed.apps) } }
             buildCatalog(
                 installed = installed.apps + shortcuts,
                 privateSpace = privateSpace,

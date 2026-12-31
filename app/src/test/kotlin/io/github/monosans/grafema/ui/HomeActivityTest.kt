@@ -470,6 +470,23 @@ class HomeActivityTest {
     }
 
     @Test
+    fun `an app stays on the home screen when something else opens it`() {
+        install("Atlas", "Maps")
+        skipIntroduction()
+        ActivityScenario.launch(HomeActivity::class.java).use {
+            compose.waitUntil(TIMEOUT) { launcher.catalog.value?.apps?.size == 2 }
+            val (atlas, maps) = launcher.catalog.value!!.apps.map(App::key)
+            launcher.setPlacement(atlas.replace("/Main", "/NewYear"), Placement.BOTH)
+            launcher.setPlacement(maps, Placement.BOTH)
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Atlas", "Maps") }
+            val context = RuntimeEnvironment.getApplication()
+            compose.waitUntil(TIMEOUT) {
+                runBlocking { context.preferences.data.first() }.favorites == listOf(atlas, maps)
+            }
+        }
+    }
+
+    @Test
     @Config(qualifiers = "w375dp-h834dp")
     fun `the letters show their new height before it is chosen`() {
         install("Atlas", "Lucky App")
