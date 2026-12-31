@@ -153,7 +153,7 @@
     <string name="gestures_line">Ligne en bas</string>
     <string name="gestures_line_text">Montre d\'où balayer vers le haut. Elle apparaît une fois les boutons masqués.</string>
     <string name="gestures_full_screen">Balayer deux fois en plein écran</string>
-    <string name="gestures_full_screen_text">Pour que rien n\'arrive par accident dans les jeux et les vidéos.</string>
+    <string name="gestures_full_screen_text">En mode paysage, pour que rien n\'arrive par accident dans les jeux et les vidéos.</string>
     <string name="gestures_switch">Changer d\'appli le long du bord inférieur</string>
     <string name="gestures_switch_text">Vers la droite\u00A0: l\'appli précédente. Vers la gauche\u00A0: retour. Pour cela, les gestes savent quelle appli s\'ouvre et ne le gardent qu\'en mémoire vive.</string>
     <string name="gestures_off">Désactiver les gestes</string>

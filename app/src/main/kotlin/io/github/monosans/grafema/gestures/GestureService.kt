@@ -37,6 +37,8 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED
+import android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED
 import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import io.github.monosans.grafema.GrafemaApplication
@@ -116,6 +118,13 @@ class GestureService : AccessibilityService() {
 
     /** The app on the screen, or null for the home screen, the lock screen and while nobody asks. */
     private var front: String? = null
+        set(value) {
+            field = value
+            isCovered = false
+        }
+
+    /** Whether the lock screen or the notifications are over [front] while the phone is locked. */
+    private var isCovered = false
     private var events = NOTHING
     private var buttons = Insets.NONE
     private var hasButtons = true
@@ -123,8 +132,8 @@ class GestureService : AccessibilityService() {
     /** While a touch is given back to the app under the strips, they let it through. */
     private var isGivingBack = false
 
-    /** An app without the status bar is a game or a video, where a swipe is easily made by chance. */
     private var isFullScreen = false
+    private var isRisky = false
     private var hasKeyboard = false
     private var askedAt = -CONFIRMATION
 
@@ -309,8 +318,14 @@ class GestureService : AccessibilityService() {
                 if (app in unwanted && launcher.canPauseGestures) launcher.pauseGestures()
                 return onFront(app)
             }
-            // A dialog, the keyboard, the notifications or the lock screen.
-            if (app == SYSTEM && keyguard.isKeyguardLocked) onFront(null)
+            if (!keyguard.isKeyguardLocked) return
+            // Dialogs and the keyboard are smaller. An app without an icon, such as the one for calls,
+            // fills the screen, but can't be looked up.
+            if (app == SYSTEM) {
+                onPane(event.contentChangeTypes)
+            } else if (event.isFullScreen) {
+                onFront(app)
+            }
             return
         }
         if (app in unwanted && launcher.canPauseGestures) launcher.pauseGestures()
@@ -327,8 +342,22 @@ class GestureService : AccessibilityService() {
     }
 
     private fun onFront(app: String?) {
-        if (app == front) return
+        if (app == front && !isCovered) return
         front = app
+        fitStrips()
+    }
+
+    /**
+     * The lock screen and the notifications are panes, unlike the volume or the dot that tells of the
+     * camera, which leave the app in front.
+     */
+    private fun onPane(changes: Int) {
+        isCovered =
+            when {
+                changes and CONTENT_CHANGE_TYPE_PANE_APPEARED != 0 -> true
+                changes and CONTENT_CHANGE_TYPE_PANE_DISAPPEARED != 0 -> false
+                else -> return
+            }
         fitStrips()
     }
 
@@ -586,12 +615,12 @@ class GestureService : AccessibilityService() {
     }
 
     /**
-     * In full screen only the next swipe counts, and this one is over. Until then something stays
-     * in sight.
+     * Where a swipe is risky, only the next one counts, and this one is over. Until then something
+     * stays in sight.
      */
     private fun isConfirmed(touch: EdgeTouch): Boolean {
         val now = SystemClock.elapsedRealtime()
-        if (!isFullScreen || !asksInFullScreen || now - askedAt <= CONFIRMATION) {
+        if (!isRisky || !asksInFullScreen || now - askedAt <= CONFIRMATION) {
             hint?.hide()
             return true
         }
@@ -666,10 +695,8 @@ class GestureService : AccessibilityService() {
         if (touch != null) return
         val metrics = windows.currentWindowMetrics
         val insets = metrics.windowInsets
-        val statusBars = WindowInsets.Type.statusBars()
-        isFullScreen =
-            !insets.isVisible(statusBars) &&
-            insets.getInsetsIgnoringVisibility(statusBars) != Insets.NONE
+        isFullScreen = metrics.isFullScreen
+        isRisky = metrics.isRisky
         val keyboard = insets.getInsets(WindowInsets.Type.ime()).bottom
         hasKeyboard = keyboard > 0
         // A keyboard may have a row of its own where the hidden buttons were.
@@ -691,7 +718,7 @@ class GestureService : AccessibilityService() {
         // The system tells of the unlocking up to two seconds late.
         if (isLocked && power.isInteractive) fitSoon(UNLOCKING)
         listen(isLocked)
-        val isLockScreen = isLocked && front == null
+        val isLockScreen = isLocked && (front == null || isCovered)
         val places =
             if (isLockScreen || !roles.isRoleHeld(RoleManager.ROLE_HOME)) {
                 // Swipes unlock the phone there, and another home screen comes with its own gestures.

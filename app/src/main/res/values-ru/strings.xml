@@ -153,7 +153,7 @@
     <string name="gestures_line">Полоска внизу</string>
     <string name="gestures_line_text">Показывает, откуда проводить вверх. Появляется, когда кнопки убраны.</string>
     <string name="gestures_full_screen">Проводить дважды в полном экране</string>
-    <string name="gestures_full_screen_text">Чтобы ничего не сработало случайно в играх и видео.</string>
+    <string name="gestures_full_screen_text">На горизонтальном экране, чтобы ничего не сработало случайно в играх и видео.</string>
     <string name="gestures_switch">Переключать приложения вдоль нижнего края</string>
     <string name="gestures_switch_text">Вправо: предыдущее приложение. Влево: обратно. Для этого жесты узнают, какое приложение открылось, и держат это только в оперативной памяти.</string>
     <string name="gestures_off">Выключить жесты</string>

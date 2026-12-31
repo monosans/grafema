@@ -153,7 +153,7 @@
     <string name="gestures_line">सबसे नीचे लाइन</string>
     <string name="gestures_line_text">दिखाती है कि ऊपर की ओर कहां से स्वाइप करना है. बटन छिपने पर दिखती है.</string>
     <string name="gestures_full_screen">फ़ुल स्क्रीन में दो बार स्वाइप करना</string>
-    <string name="gestures_full_screen_text">ताकि गेम और वीडियो में गलती से कुछ न हो.</string>
+    <string name="gestures_full_screen_text">आड़ी स्क्रीन पर, ताकि गेम और वीडियो में गलती से कुछ न हो.</string>
     <string name="gestures_switch">निचले किनारे पर ऐप बदलें</string>
     <string name="gestures_switch_text">दाईं ओर: पिछला ऐप. बाईं ओर: वापस. इसके लिए जेस्चर को पता चलता है कि कौन सा ऐप खुला और यह सिर्फ़ मेमोरी में रहता है.</string>
     <string name="gestures_off">जेस्चर बंद करें</string>

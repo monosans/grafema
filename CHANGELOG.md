@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- With the gestures of Grafema, you can always leave the camera, a call or another app over the lock screen. They vanished a moment after the camera had opened, and it seemed that only a restart of the phone helped.
+- "Swipe twice in full screen" now only applies while the screen is sideways, as in most games and videos. Upright, the first swipe is enough, such as in a photo, the camera or a video in a chat.
+
 ## [0.9.0] - 2026-12-30
 
 - "Apps you changed" in the settings of the list also shows the apps that open without gestures, and gives them the gestures back. Until now only the menu of each app told that.

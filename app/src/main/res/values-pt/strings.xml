@@ -153,7 +153,7 @@
     <string name="gestures_line">Linha na parte inferior</string>
     <string name="gestures_line_text">Mostra de onde deslizar para cima. Aparece quando os botões estão ocultos.</string>
     <string name="gestures_full_screen">Deslizar duas vezes em tela cheia</string>
-    <string name="gestures_full_screen_text">Para que nada aconteça por acidente em jogos e vídeos.</string>
+    <string name="gestures_full_screen_text">Com a tela na horizontal, para que nada aconteça por acidente em jogos e vídeos.</string>
     <string name="gestures_switch">Alternar apps pela borda inferior</string>
     <string name="gestures_switch_text">Para a direita: o app anterior. Para a esquerda: de volta. Para isso os gestos sabem qual app é aberto e guardam isso só na memória RAM.</string>
     <string name="gestures_off">Desativar os gestos</string>

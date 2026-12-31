@@ -153,7 +153,7 @@
     <string name="gestures_line">เส้นด้านล่าง</string>
     <string name="gestures_line_text">บอกตำแหน่งที่ให้ปัดขึ้น จะแสดงเมื่อซ่อนปุ่มแล้ว</string>
     <string name="gestures_full_screen">ปัดสองครั้งเมื่อแสดงเต็มหน้าจอ</string>
-    <string name="gestures_full_screen_text">เพื่อไม่ให้ทำงานโดยไม่ตั้งใจในเกมและวิดีโอ</string>
+    <string name="gestures_full_screen_text">ในแนวนอน เพื่อไม่ให้ทำงานโดยไม่ตั้งใจในเกมและวิดีโอ</string>
     <string name="gestures_switch">สลับแอปตามขอบด้านล่าง</string>
     <string name="gestures_switch_text">ไปทางขวา: แอปก่อนหน้า ไปทางซ้าย: กลับมา การทำงานนี้ทำให้ท่าทางสัมผัสรู้ว่าแอปใดเปิดอยู่ โดยเก็บไว้ในหน่วยความจำชั่วคราวเท่านั้น</string>
     <string name="gestures_off">ปิดท่าทางสัมผัส</string>

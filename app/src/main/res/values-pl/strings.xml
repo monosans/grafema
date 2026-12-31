@@ -153,7 +153,7 @@
     <string name="gestures_line">Linia na dole</string>
     <string name="gestures_line_text">Pokazuje, skąd przesunąć w górę. Pojawia się, gdy przyciski są ukryte.</string>
     <string name="gestures_full_screen">Dwa przesunięcia na pełnym ekranie</string>
-    <string name="gestures_full_screen_text">Aby w grach i filmach nic nie stało się przypadkiem.</string>
+    <string name="gestures_full_screen_text">Na ekranie poziomym, aby w grach i filmach nic nie stało się przypadkiem.</string>
     <string name="gestures_switch">Przełączanie aplikacji wzdłuż dolnej krawędzi</string>
     <string name="gestures_switch_text">W prawo: poprzednia aplikacja. W lewo: z powrotem. W tym celu gesty dowiadują się, która aplikacja się otwiera, i trzymają to tylko w pamięci operacyjnej.</string>
     <string name="gestures_off">Wyłącz gesty</string>

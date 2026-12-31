@@ -153,7 +153,7 @@
     <string name="gestures_line">קו בתחתית</string>
     <string name="gestures_line_text">מראה מאיפה מחליקים למעלה. מופיע אחרי שהלחצנים מוסתרים.</string>
     <string name="gestures_full_screen">החלקה כפולה במסך מלא</string>
-    <string name="gestures_full_screen_text">כדי ששום דבר לא יקרה בטעות במשחקים ובסרטונים.</string>
+    <string name="gestures_full_screen_text">במסך לרוחב, כדי ששום דבר לא יקרה בטעות במשחקים ובסרטונים.</string>
     <string name="gestures_switch">מעבר בין אפליקציות לאורך השוליים התחתונים</string>
     <string name="gestures_switch_text">ימינה: האפליקציה הקודמת. שמאלה: בחזרה. לשם כך התנועות יודעות איזו אפליקציה נפתחה, ושומרות זאת רק בזיכרון.</string>
     <string name="gestures_off">כיבוי התנועות</string>

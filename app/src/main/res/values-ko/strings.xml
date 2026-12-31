@@ -153,7 +153,7 @@
     <string name="gestures_line">하단 막대</string>
     <string name="gestures_line_text">위로 스와이프할 위치를 보여 줍니다. 버튼을 숨기면 나타납니다.</string>
     <string name="gestures_full_screen">전체 화면에서 두 번 스와이프</string>
-    <string name="gestures_full_screen_text">게임과 동영상에서 실수로 작동하지 않게 합니다.</string>
+    <string name="gestures_full_screen_text">가로 화면에서만, 게임과 동영상에서 실수로 작동하지 않게 합니다.</string>
     <string name="gestures_switch">아래쪽 가장자리에서 앱 전환</string>
     <string name="gestures_switch_text">오른쪽: 이전 앱. 왼쪽: 다시 돌아오기. 이를 위해 제스처는 어떤 앱이 열리는지 알게 되며 메모리에만 보관합니다.</string>
     <string name="gestures_off">제스처 끄기</string>

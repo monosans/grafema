@@ -2,6 +2,8 @@ package io.github.monosans.grafema.gestures
 
 import android.graphics.Insets
 import android.graphics.Rect
+import android.view.WindowInsets
+import android.view.WindowMetrics
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -21,6 +23,23 @@ class StripsTest {
             keyboard = 0,
             letters = emptySet()
         )
+
+    @Test
+    fun `only a sideways full screen is risky`() {
+        val bars = WindowInsets.Type.statusBars()
+        fun isRisky(width: Int, height: Int, showsBar: Boolean): Boolean {
+            val insets =
+                WindowInsets
+                    .Builder()
+                    .setInsetsIgnoringVisibility(bars, Insets.of(0, 100, 0, 0))
+                    .setVisible(bars, showsBar)
+                    .build()
+            return WindowMetrics(Rect(0, 0, width, height), insets, 1f).isRisky
+        }
+        assertTrue(isRisky(2000, 1000, showsBar = false))
+        assertFalse(isRisky(2000, 1000, showsBar = true))
+        assertFalse(isRisky(1000, 2000, showsBar = false))
+    }
 
     @Test
     fun `without buttons every edge has a strip and they don't overlap`() {
