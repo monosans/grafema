@@ -350,6 +350,7 @@ class GestureService : AccessibilityService() {
     /**
      * The lock screen and the notifications are panes, unlike the volume or the dot that tells of the
      * camera, which leave the app in front.
+     * Android calls the panes unimportant, so they only come here with the flag for such views.
      */
     private fun onPane(changes: Int) {
         isCovered =
