@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.9.2] - 2026-12-31
 
 - An app that changes its icon, for example for the New Year, keeps its place on the home screen and in folders, and the name, letters and icon you gave it. Grafema used to take it for a new app.
 
