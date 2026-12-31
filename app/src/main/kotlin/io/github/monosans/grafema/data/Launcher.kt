@@ -49,6 +49,10 @@ class Launcher(private val context: Context) {
     private val indexes = ConcurrentHashMap<Locale, LetterIndex>()
     private var lastIcons: Icons? = null
 
+    /** Those last read. Every change is made to the settings as they are [Preferences.following] them. */
+    @Volatile
+    private var installedApps = emptyList<InstalledApp>()
+
     /** Asks to read again what only the default home screen gets: the shortcuts, the private space. */
     private val refresh = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
@@ -81,7 +85,10 @@ class Launcher(private val context: Context) {
             privateSpace(context, refresh),
             context.preferences.data,
             combine(systemColors, screen, ::Pair)
-        ) { installed, shortcuts, privateSpace, preferences, (colors, screen) ->
+        ) { installed, shortcuts, privateSpace, saved, (colors, screen) ->
+            installedApps = installed.apps
+            val preferences = saved.following(installed.apps)
+            if (preferences != saved) edit { it }
             buildCatalog(
                 installed = installed.apps + shortcuts,
                 privateSpace = privateSpace,
@@ -502,7 +509,7 @@ class Launcher(private val context: Context) {
 
     /** Whether there was space for the change. Without it the settings stay as they are. */
     private suspend fun save(change: (Preferences) -> Preferences): Boolean = try {
-        context.preferences.updateData(change)
+        context.preferences.updateData { change(it.following(installedApps)) }
         true
     } catch (_: IOException) {
         false

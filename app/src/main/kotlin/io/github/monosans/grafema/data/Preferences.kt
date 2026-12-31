@@ -150,6 +150,38 @@ data class Preferences(
         )
     }
 
+    /**
+     * What is chosen for an app goes along when something else opens it from now on, such as its
+     * icon for the season.
+     *
+     * A [hidden] one stays behind: it may have been one of two icons of an app, and hiding the
+     * other as well would leave no way to open the app.
+     *
+     * @param apps All that are installed.
+     */
+    fun following(apps: List<InstalledApp>): Preferences {
+        val installed = apps.mapTo(mutableSetOf(), InstalledApp::key)
+        val only = apps.filter(InstalledApp::isOnly).associate { packageIn(it.key) to it.key }
+        val moved =
+            (favorites + changedApps + folders.flatMap { it.apps + it.kept })
+                .filter { it !in installed }
+                .mapNotNull { key -> only[packageIn(key)]?.let { key to it } }
+                .toMap()
+        if (moved.isEmpty()) return this
+        fun Set<String>.moved() = mapTo(mutableSetOf()) { moved[it] ?: it }
+        val (gone, others) = customizations.entries.partition { it.key in moved }
+        return copy(
+            favorites = favorites.map { moved[it] ?: it }.distinct(),
+            // One that is on the home screen itself stays in the list if it was there.
+            onlyOnHome = onlyOnHome.filter { moved[it] !in favorites }.toSet().moved(),
+            folders = folders.map { it.copy(apps = it.apps.moved(), kept = it.kept.moved()) },
+            customizations =
+                gone.associate { moved.getValue(it.key) to it.value } +
+                    others.associate { it.key to it.value },
+            withoutGestures = withoutGestures.moved()
+        )
+    }
+
     /** Keys of the apps with anything chosen for them alone. */
     val changedApps: Set<String> get() = customizations.keys + withoutGestures
 
@@ -306,6 +338,10 @@ val Context.preferences: DataStore<Preferences> by dataStore(
     serializer = PreferencesSerializer,
     corruptionHandler = ReplaceFileCorruptionHandler { Preferences() }
 )
+
+/** The package and the profile in the [key] of an app, see [appsOf]. */
+private fun packageIn(key: String): Pair<String, String> =
+    key.substringBefore('/') to key.substringAfterLast('#')
 
 /** One of them may be gone by now. The other then stays where it is. */
 private fun <T> List<T>.swap(one: T, other: T): List<T> = map {
