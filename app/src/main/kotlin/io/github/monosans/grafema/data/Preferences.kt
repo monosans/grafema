@@ -172,7 +172,8 @@ data class Preferences(
         val (gone, others) = customizations.entries.partition { it.key in moved }
         return copy(
             favorites = favorites.map { moved[it] ?: it }.distinct(),
-            onlyOnHome = onlyOnHome.moved(),
+            // One that is on the home screen itself stays in the list if it was there.
+            onlyOnHome = onlyOnHome.filter { moved[it] !in favorites }.toSet().moved(),
             folders = folders.map { it.copy(apps = it.apps.moved(), kept = it.kept.moved()) },
             customizations =
                 gone.associate { moved.getValue(it.key) to it.value } +

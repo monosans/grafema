@@ -95,6 +95,7 @@ class CatalogTest {
         val preferences =
             Preferences(
                 favorites = listOf(new, "a", old),
+                onlyOnHome = setOf(old),
                 customizations = mapOf(old to Customization(name = "Old"), new to own),
                 hidden = setOf(old)
             )

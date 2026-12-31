@@ -483,6 +483,13 @@ class HomeActivityTest {
             compose.waitUntil(TIMEOUT) {
                 runBlocking { context.preferences.data.first() }.favorites == listOf(atlas, maps)
             }
+            // A reset right after the change goes for what has been chosen before it.
+            launcher.customize(atlas.replace("/Main", "/NewYear"), Customization(name = "Old"))
+            launcher.resetApp(atlas)
+            launcher.setFavorite(maps, false)
+            compose.waitUntil(TIMEOUT) { favorites() == listOf("Atlas") }
+            val saved = runBlocking { context.preferences.data.first() }
+            assertEquals(emptyMap<String, Customization>(), saved.customizations)
         }
     }
 
