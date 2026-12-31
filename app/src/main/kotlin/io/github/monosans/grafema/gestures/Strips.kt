@@ -2,6 +2,10 @@ package io.github.monosans.grafema.gestures
 
 import android.graphics.Insets
 import android.graphics.Rect
+import android.os.Build
+import android.view.WindowInsets
+import android.view.WindowMetrics
+import androidx.annotation.RequiresApi
 import kotlin.math.abs
 
 /** The edges of the screen that swipes start from. */
@@ -52,6 +56,21 @@ fun stripsIn(screen: Surroundings, sideWidth: Int, bottomHeight: Int): Map<Edge,
     }
     keys -= screen.letters
 }
+
+/** Whether an app has hidden the status bar. */
+@get:RequiresApi(Build.VERSION_CODES.R)
+val WindowMetrics.isFullScreen
+    get() =
+        !windowInsets.isVisible(WindowInsets.Type.statusBars()) &&
+            windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()) != Insets.NONE
+
+/**
+ * Whether a swipe is easily made by chance, as in a game or a video that fills the screen sideways.
+ * Upright it is a photo, the camera or a book, which people leave all the time.
+ */
+@get:RequiresApi(Build.VERSION_CODES.R)
+val WindowMetrics.isRisky
+    get() = isFullScreen && bounds.width() > bounds.height()
 
 /**
  * A touch that began in the strip along [edge].

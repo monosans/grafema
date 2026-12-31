@@ -153,7 +153,7 @@
     <string name="gestures_line">Linea in basso</string>
     <string name="gestures_line_text">Mostra da dove scorrere verso l\'alto. Compare quando i pulsanti sono nascosti.</string>
     <string name="gestures_full_screen">Scorrere due volte a schermo intero</string>
-    <string name="gestures_full_screen_text">Per evitare gesti involontari nei giochi e nei video.</string>
+    <string name="gestures_full_screen_text">Con lo schermo orizzontale, per evitare gesti involontari nei giochi e nei video.</string>
     <string name="gestures_switch">Cambia app lungo il bordo inferiore</string>
     <string name="gestures_switch_text">A destra: l\'app precedente. A sinistra: di nuovo indietro. Per questo i gesti sanno quale app si apre e lo tengono solo nella memoria RAM.</string>
     <string name="gestures_off">Disattiva i gesti</string>

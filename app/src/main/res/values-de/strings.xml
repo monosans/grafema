@@ -153,7 +153,7 @@
     <string name="gestures_line">Linie am unteren Rand</string>
     <string name="gestures_line_text">Zeigt, wo du nach oben wischst. Erscheint, sobald die Schaltflächen ausgeblendet sind.</string>
     <string name="gestures_full_screen">Im Vollbild zweimal wischen</string>
-    <string name="gestures_full_screen_text">Damit in Spielen und Videos nichts aus Versehen passiert.</string>
+    <string name="gestures_full_screen_text">Im Querformat, damit in Spielen und Videos nichts aus Versehen passiert.</string>
     <string name="gestures_switch">Apps am unteren Rand wechseln</string>
     <string name="gestures_switch_text">Nach rechts: vorherige App. Nach links: wieder zurück. Dafür erfahren die Gesten, welche App sich öffnet. Das bleibt nur im Arbeitsspeicher.</string>
     <string name="gestures_off">Gesten ausschalten</string>

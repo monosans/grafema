@@ -153,7 +153,7 @@
     <string name="gestures_line">Línea en la parte inferior</string>
     <string name="gestures_line_text">Muestra desde dónde deslizar hacia arriba. Aparece cuando los botones están ocultos.</string>
     <string name="gestures_full_screen">Deslizar dos veces en pantalla completa</string>
-    <string name="gestures_full_screen_text">Para que no pase nada por accidente en juegos y vídeos.</string>
+    <string name="gestures_full_screen_text">En modo horizontal, para que no pase nada por accidente en juegos y vídeos.</string>
     <string name="gestures_switch">Cambiar de aplicación por el borde inferior</string>
     <string name="gestures_switch_text">A la derecha: la aplicación anterior. A la izquierda: de vuelta. Para ello los gestos saben qué aplicación se abre y solo lo guardan en la memoria RAM.</string>
     <string name="gestures_off">Desactivar los gestos</string>

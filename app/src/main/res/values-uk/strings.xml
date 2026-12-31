@@ -153,7 +153,7 @@
     <string name="gestures_line">Смужка внизу</string>
     <string name="gestures_line_text">Показує, звідки проводити вгору. З\'являється, коли кнопки приховано.</string>
     <string name="gestures_full_screen">Проводити двічі в повноекранному режимі</string>
-    <string name="gestures_full_screen_text">Щоб нічого не спрацювало випадково в іграх і відео.</string>
+    <string name="gestures_full_screen_text">На горизонтальному екрані, щоб нічого не спрацювало випадково в іграх і відео.</string>
     <string name="gestures_switch">Перемикати додатки вздовж нижнього краю</string>
     <string name="gestures_switch_text">Вправо: попередній додаток. Вліво: назад до поточного. Для цього жести дізнаються, який додаток відкрився, і тримають це лише в оперативній пам\'яті.</string>
     <string name="gestures_off">Вимкнути жести</string>

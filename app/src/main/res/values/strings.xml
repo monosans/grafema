@@ -154,7 +154,7 @@
     <string name="gestures_line">Line at the bottom</string>
     <string name="gestures_line_text">Shows where to swipe up from. Appears once the buttons are hidden.</string>
     <string name="gestures_full_screen">Swipe twice in full screen</string>
-    <string name="gestures_full_screen_text">So that nothing happens by accident in games and videos.</string>
+    <string name="gestures_full_screen_text">On a sideways screen, so that nothing happens by accident in games and videos.</string>
     <string name="gestures_switch">Switch apps along the bottom edge</string>
     <string name="gestures_switch_text">Right: the previous app. Left: back again. For this the gestures learn which app opens. They keep it only in memory.</string>
     <string name="gestures_off">Turn off the gestures</string>

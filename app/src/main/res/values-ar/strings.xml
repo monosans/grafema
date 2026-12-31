@@ -153,7 +153,7 @@
     <string name="gestures_line">خط في الأسفل</string>
     <string name="gestures_line_text">يوضّح من أين تسحب إلى الأعلى. يظهر بعد إخفاء الأزرار.</string>
     <string name="gestures_full_screen">التمرير مرتين في وضع ملء الشاشة</string>
-    <string name="gestures_full_screen_text">حتى لا يحدث شيء بالخطأ في الألعاب والفيديوهات.</string>
+    <string name="gestures_full_screen_text">في الوضع الأفقي، حتى لا يحدث شيء بالخطأ في الألعاب والفيديوهات.</string>
     <string name="gestures_switch">التبديل بين التطبيقات عند الحافة السفلية</string>
     <string name="gestures_switch_text">إلى اليمين: التطبيق السابق. إلى اليسار: العودة. لهذا تعرف الإيماءات أي تطبيق فُتح، ولا تحتفظ بذلك إلا في الذاكرة المؤقتة.</string>
     <string name="gestures_off">إيقاف الإيماءات</string>

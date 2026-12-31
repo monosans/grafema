@@ -153,7 +153,7 @@
     <string name="gestures_line">底部橫線</string>
     <string name="gestures_line_text">提示從哪裡向上滑動。隱藏按鈕後才會顯示。</string>
     <string name="gestures_full_screen">全螢幕時需滑動兩次</string>
-    <string name="gestures_full_screen_text">避免在遊戲和影片中誤觸。</string>
+    <string name="gestures_full_screen_text">僅限橫向，避免在遊戲和影片中誤觸。</string>
     <string name="gestures_switch">沿底部邊緣切換應用程式</string>
     <string name="gestures_switch_text">向右：上一個應用程式。向左：再回來。為此，手勢會知道開啟了哪個應用程式，但只保存在記憶體中。</string>
     <string name="gestures_off">關閉手勢</string>

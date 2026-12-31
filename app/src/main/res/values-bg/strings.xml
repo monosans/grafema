@@ -153,7 +153,7 @@
     <string name="gestures_line">Линия най-долу</string>
     <string name="gestures_line_text">Показва откъде да плъзнете нагоре. Появява се, когато бутоните са скрити.</string>
     <string name="gestures_full_screen">Двойно плъзгане на цял екран</string>
-    <string name="gestures_full_screen_text">За да не стане нищо случайно в игри и видеоклипове.</string>
+    <string name="gestures_full_screen_text">На хоризонтален екран, за да не стане нищо случайно в игри и видеоклипове.</string>
     <string name="gestures_switch">Превключване на приложения по долния край</string>
     <string name="gestures_switch_text">Надясно: предишното приложение. Наляво: обратно. За това жестовете научават кое приложение се отваря и го пазят само в оперативната памет.</string>
     <string name="gestures_off">Изключване на жестовете</string>

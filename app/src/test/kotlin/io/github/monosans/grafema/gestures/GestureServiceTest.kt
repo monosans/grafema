@@ -387,10 +387,23 @@ class GestureServiceTest {
         assertEquals(emptySet<Edge>(), shownEdges)
         open("com.example.camera")
         assertEquals(Edge.entries.toSet(), shownEdges)
-        open("com.android.systemui", "android.widget.FrameLayout")
+        // Such as the dot that tells of the camera.
+        changePane(0)
+        assertEquals(Edge.entries.toSet(), shownEdges)
+        changePane(AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED)
         assertEquals(emptySet<Edge>(), shownEdges)
-        // The home screen may show for a moment under the lock screen.
+        changePane(AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED)
+        assertEquals(Edge.entries.toSet(), shownEdges)
+        changePane(AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED)
         open("com.example.camera")
+        assertEquals(Edge.entries.toSet(), shownEdges)
+        changePane(AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED)
+        // Something small, and then an app that can't be looked up.
+        open("com.example.calls")
+        assertEquals(emptySet<Edge>(), shownEdges)
+        open("com.example.calls", isFullScreen = true)
+        assertEquals(Edge.entries.toSet(), shownEdges)
+        // The home screen may show for a moment under the lock screen.
         open(service.packageName, HomeActivity::class.java.name)
         assertEquals(emptySet<Edge>(), shownEdges)
     }
@@ -542,8 +555,19 @@ class GestureServiceTest {
         for (app in apps) packages.addActivityIfNotPresent(ComponentName(app, "$app.Main"))
     }
 
-    private fun open(app: String, name: String = "$app.Main") {
+    /** What the lock screen and the notifications tell of. */
+    private fun changePane(changes: Int) =
+        open("com.android.systemui", "android.widget.FrameLayout", changes)
+
+    private fun open(
+        app: String,
+        name: String = "$app.Main",
+        changes: Int = 0,
+        isFullScreen: Boolean = false
+    ) {
         val event = AccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
+        event.contentChangeTypes = changes
+        event.isFullScreen = isFullScreen
         event.packageName = app
         event.className = name
         service.onAccessibilityEvent(event)

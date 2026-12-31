@@ -153,7 +153,7 @@
     <string name="gestures_line">Alttaki çizgi</string>
     <string name="gestures_line_text">Yukarı nereden kaydıracağınızı gösterir. Düğmeler gizlenince belirir.</string>
     <string name="gestures_full_screen">Tam ekranda iki kez kaydırma</string>
-    <string name="gestures_full_screen_text">Oyunlarda ve videolarda yanlışlıkla bir şey olmaması için.</string>
+    <string name="gestures_full_screen_text">Yatay ekranda, oyunlarda ve videolarda yanlışlıkla bir şey olmaması için.</string>
     <string name="gestures_switch">Alt kenar boyunca uygulama değiştir</string>
     <string name="gestures_switch_text">Sağa: önceki uygulama. Sola: geri dönüş. Bunun için hareketler hangi uygulamanın açıldığını öğrenir ve yalnızca bellekte tutar.</string>
     <string name="gestures_off">Hareketleri kapat</string>

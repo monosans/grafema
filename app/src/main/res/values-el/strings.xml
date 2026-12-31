@@ -153,7 +153,7 @@
     <string name="gestures_line">Γραμμή στο κάτω μέρος</string>
     <string name="gestures_line_text">Δείχνει από πού να σύρετε προς τα πάνω. Εμφανίζεται όταν τα κουμπιά είναι κρυμμένα.</string>
     <string name="gestures_full_screen">Διπλή σάρωση σε πλήρη οθόνη</string>
-    <string name="gestures_full_screen_text">Για να μη γίνεται τίποτα κατά λάθος σε παιχνίδια και βίντεο.</string>
+    <string name="gestures_full_screen_text">Σε οριζόντια οθόνη, για να μη γίνεται τίποτα κατά λάθος σε παιχνίδια και βίντεο.</string>
     <string name="gestures_switch">Εναλλαγή εφαρμογών στην κάτω άκρη</string>
     <string name="gestures_switch_text">Δεξιά: η προηγούμενη εφαρμογή. Αριστερά: πάλι πίσω. Γι\' αυτό οι κινήσεις μαθαίνουν ποια εφαρμογή ανοίγει και το κρατούν μόνο στη μνήμη RAM.</string>
     <string name="gestures_off">Απενεργοποίηση κινήσεων</string>

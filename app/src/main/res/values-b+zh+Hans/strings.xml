@@ -153,7 +153,7 @@
     <string name="gestures_line">底部横线</string>
     <string name="gestures_line_text">提示从哪里向上滑动。隐藏按键后才会显示。</string>
     <string name="gestures_full_screen">全屏时需滑动两次</string>
-    <string name="gestures_full_screen_text">避免在游戏和视频中误触。</string>
+    <string name="gestures_full_screen_text">仅限横屏，避免在游戏和视频中误触。</string>
     <string name="gestures_switch">沿底部边缘切换应用</string>
     <string name="gestures_switch_text">向右：上一个应用。向左：再回来。为此，手势会知道打开了哪个应用，但只保存在内存中。</string>
     <string name="gestures_off">关闭手势</string>

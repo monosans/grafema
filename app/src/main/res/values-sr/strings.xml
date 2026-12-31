@@ -153,7 +153,7 @@
     <string name="gestures_line">Линија на дну</string>
     <string name="gestures_line_text">Показује одакле да превучете нагоре. Појављује се када се дугмад сакрију.</string>
     <string name="gestures_full_screen">Двоструко превлачење у режиму целог екрана</string>
-    <string name="gestures_full_screen_text">Да се у играма и видео снимцима ништа не деси случајно.</string>
+    <string name="gestures_full_screen_text">На водоравном екрану, да се у играма и видео снимцима ништа не деси случајно.</string>
     <string name="gestures_switch">Мењање апликација дуж доње ивице</string>
     <string name="gestures_switch_text">Удесно: претходна апликација. Улево: назад. За то покрети сазнају која се апликација отвара и чувају то само у радној меморији.</string>
     <string name="gestures_off">Искључи покрете</string>

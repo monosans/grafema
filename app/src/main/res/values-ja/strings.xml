@@ -153,7 +153,7 @@
     <string name="gestures_line">下部のバー</string>
     <string name="gestures_line_text">上にスワイプする位置を示します。ボタンを隠すと表示されます。</string>
     <string name="gestures_full_screen">全画面表示では 2 回スワイプ</string>
-    <string name="gestures_full_screen_text">ゲームや動画での誤操作を防ぎます。</string>
+    <string name="gestures_full_screen_text">横向きのときだけ。ゲームや動画での誤操作を防ぎます。</string>
     <string name="gestures_switch">下の端に沿ってアプリを切り替える</string>
     <string name="gestures_switch_text">右へ: 前のアプリ。左へ: 元のアプリ。そのためにジェスチャーは開いたアプリを把握しますが、メモリ内にしか保持しません。</string>
     <string name="gestures_off">ジェスチャーをオフにする</string>

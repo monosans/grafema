@@ -153,7 +153,7 @@
     <string name="gestures_line">Thanh ở cuối màn hình</string>
     <string name="gestures_line_text">Cho biết vuốt lên từ đâu. Xuất hiện khi các nút đã ẩn.</string>
     <string name="gestures_full_screen">Vuốt hai lần khi toàn màn hình</string>
-    <string name="gestures_full_screen_text">Để không có gì xảy ra ngoài ý muốn trong trò chơi và video.</string>
+    <string name="gestures_full_screen_text">Khi màn hình ngang, để không có gì xảy ra ngoài ý muốn trong trò chơi và video.</string>
     <string name="gestures_switch">Chuyển ứng dụng dọc cạnh dưới</string>
     <string name="gestures_switch_text">Sang phải: ứng dụng trước đó. Sang trái: quay về. Để làm vậy, cử chỉ biết ứng dụng nào được mở và chỉ giữ trong bộ nhớ tạm.</string>
     <string name="gestures_off">Tắt cử chỉ</string>

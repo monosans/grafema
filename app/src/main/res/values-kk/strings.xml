@@ -153,7 +153,7 @@
     <string name="gestures_line">Төмендегі сызық</string>
     <string name="gestures_line_text">Жоғары қарай қай жерден сырғыту керегін көрсетеді. Түймелер жасырылғанда пайда болады.</string>
     <string name="gestures_full_screen">Толық экранда екі рет сырғыту</string>
-    <string name="gestures_full_screen_text">Ойындар мен бейнелерде кездейсоқ ештеңе болмауы үшін.</string>
+    <string name="gestures_full_screen_text">Көлденең экранда, ойындар мен бейнелерде кездейсоқ ештеңе болмауы үшін.</string>
     <string name="gestures_switch">Төменгі шет бойымен қолданба ауыстыру</string>
     <string name="gestures_switch_text">Оңға: алдыңғы қолданба. Солға: кері қайту. Ол үшін қимылдар қай қолданба ашылғанын біледі және оны тек жедел жадта сақтайды.</string>
     <string name="gestures_off">Қимылдарды өшіру</string>

@@ -153,7 +153,7 @@
     <string name="gestures_line">Палоска ўнізе</string>
     <string name="gestures_line_text">Паказвае, адкуль праводзіць уверх. З\'яўляецца, калі кнопкі схаваныя.</string>
     <string name="gestures_full_screen">Праводзіць двойчы ў поўнаэкранным рэжыме</string>
-    <string name="gestures_full_screen_text">Каб нічога не здарылася выпадкова ў гульнях і відэа.</string>
+    <string name="gestures_full_screen_text">На гарызантальным экране, каб нічога не здарылася выпадкова ў гульнях і відэа.</string>
     <string name="gestures_switch">Пераключаць праграмы ўздоўж ніжняга краю</string>
     <string name="gestures_switch_text">Управа: папярэдняя праграма. Улева: зноў да бягучай. Для гэтага жэсты даведваюцца, якая праграма адкрылася, і трымаюць гэта толькі ў аператыўнай памяці.</string>
     <string name="gestures_off">Выключыць жэсты</string>

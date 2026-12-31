@@ -153,7 +153,7 @@
     <string name="gestures_line">خط پایین صفحه</string>
     <string name="gestures_line_text">نشان می‌دهد از کجا به بالا بکشید. وقتی دکمه‌ها پنهان باشند ظاهر می‌شود.</string>
     <string name="gestures_full_screen">دو بار کشیدن در حالت تمام‌صفحه</string>
-    <string name="gestures_full_screen_text">تا در بازی‌ها و ویدیوها چیزی اتفاقی رخ ندهد.</string>
+    <string name="gestures_full_screen_text">در حالت افقی، تا در بازی‌ها و ویدیوها چیزی اتفاقی رخ ندهد.</string>
     <string name="gestures_switch">جابه‌جایی بین برنامه‌ها در لبهٔ پایین</string>
     <string name="gestures_switch_text">به راست: برنامهٔ قبلی. به چپ: بازگشت. برای این کار اشاره‌ها می‌فهمند کدام برنامه باز شده و آن را فقط در حافظهٔ موقت نگه می‌دارند.</string>
     <string name="gestures_off">خاموش کردن اشاره‌ها</string>

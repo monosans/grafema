@@ -153,7 +153,7 @@
     <string name="gestures_line">Garis di bagian bawah</string>
     <string name="gestures_line_text">Menunjukkan dari mana mengusap ke atas. Muncul setelah tombol disembunyikan.</string>
     <string name="gestures_full_screen">Geser dua kali di layar penuh</string>
-    <string name="gestures_full_screen_text">Agar tidak ada yang terjadi tanpa sengaja di game dan video.</string>
+    <string name="gestures_full_screen_text">Di layar mendatar, agar tidak ada yang terjadi tanpa sengaja di game dan video.</string>
     <string name="gestures_switch">Beralih aplikasi di tepi bawah</string>
     <string name="gestures_switch_text">Ke kanan: aplikasi sebelumnya. Ke kiri: kembali lagi. Untuk ini gestur mengetahui aplikasi mana yang dibuka dan hanya menyimpannya di memori.</string>
     <string name="gestures_off">Nonaktifkan gestur</string>
