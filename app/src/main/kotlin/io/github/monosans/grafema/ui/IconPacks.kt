@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -141,6 +142,7 @@ fun IconPacks(catalog: Catalog, launcher: Launcher, modifier: Modifier = Modifie
 
 /** An empty line until it is counted, or the rows would jump. */
 @Composable
+@ReadOnlyComposable
 private fun countText(@StringRes text: Int, count: Int?): String =
     count?.let { stringResource(text, it) }.orEmpty()
 

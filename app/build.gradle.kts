@@ -93,8 +93,12 @@ android {
         warningsAsErrors = true
         // Renovate watches versions.
         disable += listOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
-        // Strong skipping compares lists by identity, so an unchanged one still skips.
-        disable += "ComposeUnstableCollections"
+        // Strong skipping spares a composable that gets the same object, whether it's stable or not.
+        disable += listOf("ComposeUnstableCollections", "ComposeUnstableReceiver")
+        // A slot is named after what goes there, such as an icon.
+        disable += listOf("ComposableLambdaParameterNaming", "ComposableLambdaParameterPosition")
+        // Different words can be the same in some languages.
+        disable += "DuplicateStrings"
         // R8 takes these accessors out.
         disable += "SyntheticAccessor"
         // The texts use straight quotes and apostrophes.

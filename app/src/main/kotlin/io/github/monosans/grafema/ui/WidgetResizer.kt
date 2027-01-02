@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -180,6 +181,7 @@ fun WidgetResizer(
 
 /** A size the way other home screens name it. */
 @Composable
+@ReadOnlyComposable
 fun cellsText(columns: Int, rows: Int): String = stringResource(R.string.cells, columns, rows)
 
 @Composable

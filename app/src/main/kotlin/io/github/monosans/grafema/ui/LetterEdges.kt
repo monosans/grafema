@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -56,6 +57,7 @@ fun rememberLetterEdges(sides: List<RailSide>): LetterEdges {
 
 /** Pushes the letters on [side] over the edge of the screen while they come or go. */
 @Composable
+@ReadOnlyComposable
 fun Modifier.slidesOver(side: RailSide, edges: LetterEdges): Modifier {
     val isLeft = (side == RailSide.START) == (LocalLayoutDirection.current == LayoutDirection.Ltr)
     return graphicsLayer {

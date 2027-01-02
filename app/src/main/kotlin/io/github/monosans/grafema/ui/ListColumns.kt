@@ -1,6 +1,7 @@
 package io.github.monosans.grafema.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.monosans.grafema.data.Catalog
@@ -26,6 +27,7 @@ fun listColumns(preferences: Preferences, isSideways: Boolean = isSideways(prefe
 }
 
 @Composable
+@ReadOnlyComposable
 fun suitedListColumns(preferences: Preferences, isSideways: Boolean): Int =
     (homeWindow(preferences, isSideways).width / SUITED_ROW).toInt().coerceAtLeast(1)
 
@@ -117,6 +119,7 @@ fun hasListNameRoom(preferences: Preferences, columns: Int, isSideways: Boolean)
 
 /** The most an app gets of the width, so that a few of them stay together. */
 @Composable
+@ReadOnlyComposable
 fun maxCellWidth(isGrid: Boolean, iconSize: Dp): Dp =
     if (isGrid) maxOf(minNameWidth() * ROOMY, iconSize + TILE_GAP) else MAX_LIST
 

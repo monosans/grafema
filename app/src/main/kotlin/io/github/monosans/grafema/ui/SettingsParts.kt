@@ -220,6 +220,7 @@ fun ColumnScope.RowChoices(
 
 /** For which way of holding the device the choices below are. */
 @Composable
+@ReadOnlyComposable
 fun wayName(isSideways: Boolean): String =
     stringResource(if (isSideways) R.string.held_sideways else R.string.held_upright)
 

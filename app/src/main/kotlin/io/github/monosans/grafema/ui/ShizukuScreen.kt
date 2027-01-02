@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -239,6 +240,7 @@ private fun rememberShizukuState(): ShizukuState {
 }
 
 @Composable
+@ReadOnlyComposable
 private fun howToDebug(names: PhoneNames, vararg switches: SettingsItem): String = stringResource(
     R.string.shizuku_debugging_text,
     names[SettingsItem.DEVELOPER_OPTIONS],
@@ -246,6 +248,7 @@ private fun howToDebug(names: PhoneNames, vararg switches: SettingsItem): String
 )
 
 @Composable
+@ReadOnlyComposable
 private fun howToPair(names: PhoneNames, isFork: Boolean): String {
     val steps =
         stringResource(
