@@ -88,6 +88,7 @@ android {
     }
 
     lint {
+        checkAllWarnings = true
         checkDependencies = true
         warningsAsErrors = true
         // Renovate watches versions.
@@ -114,6 +115,8 @@ androidComponents {
 kotlin {
     compilerOptions {
         allWarningsAsErrors = true
+        extraWarnings = true
+        progressiveMode = true
     }
 }
 
