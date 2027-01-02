@@ -8,7 +8,7 @@ plugins {
     `jvm-ecosystem`
 }
 
-val ktlint: Configuration by configurations.creating {
+val ktlint = configurations.create("ktlint") {
     attributes {
         attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL))
         attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))

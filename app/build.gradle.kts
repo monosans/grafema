@@ -93,6 +93,8 @@ android {
         warningsAsErrors = true
         // Renovate watches versions.
         disable += listOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
+        // R8 takes these accessors out.
+        disable += "SyntheticAccessor"
     }
 
     testOptions {

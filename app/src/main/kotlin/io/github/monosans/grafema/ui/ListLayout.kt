@@ -36,7 +36,8 @@ class ListLayout(
         buildList {
             var row = 0
             var offset = 0f
-            rows.forEachIndexed { index, (count, rowHeight) ->
+            for ((index, section) in rows.withIndex()) {
+                val (count, rowHeight) = section
                 val sectionHeight = count * rowHeight
                 val onScreen =
                     (letterAt(index) - sectionHeight / 2)
