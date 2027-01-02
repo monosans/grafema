@@ -103,6 +103,7 @@ fun homeInsets(isSideways: Boolean): WindowInsets {
 }
 
 @Composable
+@ReadOnlyComposable
 private fun WindowInsets.total(): DpSize = asPaddingValues().run {
     DpSize(
         calculateLeftPadding(LayoutDirection.Ltr) + calculateRightPadding(LayoutDirection.Ltr),

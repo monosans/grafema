@@ -40,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -446,6 +447,7 @@ fun areGesturesOn(): Boolean {
 }
 
 @Composable
+@ReadOnlyComposable
 private fun launcher(): Launcher =
     (LocalContext.current.applicationContext as GrafemaApplication).launcher
 

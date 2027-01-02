@@ -11,6 +11,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -182,6 +183,7 @@ fun PlaceChoices(title: String, place: Place, onChoose: (Place) -> Unit) {
 
 /** In the order they are on the screen. */
 @Composable
+@ReadOnlyComposable
 private fun placeNames(): List<Pair<Place, String>> {
     val left = stringResource(R.string.rail_left)
     val right = stringResource(R.string.rail_right)

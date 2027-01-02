@@ -275,6 +275,7 @@ private fun KeepInSight(place: DpOffset, cells: AppCells) {
  * @param taken The app itself in the hand, which leaves only a trace here.
  */
 @Composable
+@ReadOnlyComposable
 private fun Modifier.lookOf(app: App, mover: Mover, taken: Carried?): Modifier {
     val isMoving = app.key == mover.key
     val plate = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)

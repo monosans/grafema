@@ -65,6 +65,9 @@ jobs:
           java-version-file: .java-version
           cache: gradle
       - run: ./gradlew :app:lintGithubRelease :app:lintRustoreRelease
+      # Gradle prints only the first problem.
+      - if: failure()
+        run: cat app/build/intermediates/lint_intermediate_text_report/*/*/lint-results-*.txt
   pre-commit:
     runs-on: ubuntu-26.04
     steps:

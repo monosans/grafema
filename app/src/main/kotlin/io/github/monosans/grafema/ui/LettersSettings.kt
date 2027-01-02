@@ -124,6 +124,7 @@ fun RailSideChoices(
 
 /** In the order they are on the screen. */
 @Composable
+@ReadOnlyComposable
 fun sideNames(): List<Pair<RailSide, String>> {
     val left = stringResource(R.string.rail_left)
     val right = stringResource(R.string.rail_right)
