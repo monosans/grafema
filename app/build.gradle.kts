@@ -93,6 +93,8 @@ android {
         warningsAsErrors = true
         // Renovate watches versions.
         disable += listOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
+        // Strong skipping compares lists by identity, so an unchanged one still skips.
+        disable += "ComposeUnstableCollections"
         // R8 takes these accessors out.
         disable += "SyntheticAccessor"
         // The texts use straight quotes and apostrophes.
