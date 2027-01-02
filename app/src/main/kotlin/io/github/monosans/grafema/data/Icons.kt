@@ -179,7 +179,7 @@ class Icons(
             apps
                 .filter {
                     if (source == THEMED_ICONS) {
-                        it.info.getIcon(0).monochrome != null
+                        it.info.getIcon(0).themedLayer != null
                     } else {
                         pack?.nameFor(it) != null
                     }
@@ -315,12 +315,12 @@ class Icons(
             ?: nameFor(component.packageName)?.takeIf { app.isOnly }
     }
 
-    private val Drawable.monochrome: Drawable?
+    private val Drawable.themedLayer: Drawable?
         get() = if (hasThemedIcons) (this as? AdaptiveIconDrawable)?.monochrome else null
 
     private fun themed(icon: Drawable): Drawable? {
         val colors = style.colors ?: return null
-        val shape = icon.monochrome?.mutate() ?: return null
+        val shape = icon.themedLayer?.mutate() ?: return null
         shape.setTint(colors.foreground)
         return AdaptiveIconDrawable(colors.background.toDrawable(), shape)
     }
