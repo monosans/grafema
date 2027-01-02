@@ -33,19 +33,19 @@ class ListLayout(
     )
 
     private val sections =
-        buildList {
-            var row = 0
-            var offset = 0f
-            for ((index, section) in rows.withIndex()) {
-                val (count, rowHeight) = section
+        run {
+            val firstRows = rows.runningFold(0) { row, (count) -> row + count }
+            val offsets =
+                rows.runningFold(0f) { offset, (count, rowHeight) ->
+                    offset + (gap + count * rowHeight)
+                }
+            rows.mapIndexed { index, (count, rowHeight) ->
                 val sectionHeight = count * rowHeight
                 val onScreen =
                     (letterAt(index) - sectionHeight / 2)
                         .coerceAtMost(bottom - sectionHeight)
                         .coerceAtLeast(top)
-                add(Placed(row, rowHeight, offset, sectionHeight, onScreen))
-                row += count
-                offset += gap + sectionHeight
+                Placed(firstRows[index], rowHeight, offsets[index], sectionHeight, onScreen)
             }
         }
 

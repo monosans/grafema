@@ -95,6 +95,8 @@ android {
         disable += listOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
         // R8 takes these accessors out.
         disable += "SyntheticAccessor"
+        // The texts use straight quotes and apostrophes.
+        disable += "TypographyQuotes"
     }
 
     testOptions {
